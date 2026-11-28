@@ -7053,7 +7053,8 @@ const Telas = {
       <p class="texto">Sete poderes dormem dentro da pedra. Cada vitória desperta um pouco mais. E, do outro lado do espelho, outra pedra espera.</p>
       <div class="acoes-cartao">${botoes}<button class="btn btn--secundario btn--pequeno" id="b-visual">Personalizar · ${ICONE_MOEDA} ${P.moedas}</button></div>
       ${recorde}${deitar}
-      <p class="nota">Versão ${CONFIG.versao} · o progresso fica salvo neste aparelho</p>`, (cam) => {
+      <p class="nota">Versão ${CONFIG.versao} · o progresso fica salvo neste aparelho</p>
+      <p class="nota">Feito por Pedro Henrique de Lima</p>`, (cam) => {
       const bn = cam.querySelector('#b-novo'), bc = cam.querySelector('#b-continuar');
       bn.addEventListener('click', () => {
         Som.iniciar(); Som.tocar('clique');
@@ -7124,7 +7125,8 @@ const Telas = {
       </div>
       ${this.listaHabilidades()}
       ${this.listaControles()}
-      ${testes}`;
+      ${testes}
+      <p class="nota" style="text-align:center;margin-top:14px">Feito por Pedro Henrique de Lima</p>`;
     painel.querySelector('#b-continuar').addEventListener('click', () => { Som.tocar('clique'); Fluxo.alternarPausa(); });
     painel.querySelector('#b-som').addEventListener('click', (e) => { const on = Som.alternar(); e.currentTarget.textContent = `Som: ${on ? 'ligado' : 'desligado'}`; Som.tocar('clique'); });
     painel.querySelector('#b-recomecar').addEventListener('click', () => { Som.tocar('clique'); Fluxo.comecar(Fluxo.checkpoint.etapa, { xp: Fluxo.checkpoint.xp, tutorial: Fluxo.checkpoint.etapa === 'ato1' && Fluxo.checkpoint.xp === 0 }); });
