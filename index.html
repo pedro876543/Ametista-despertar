@@ -530,6 +530,58 @@ body.pedra-ilusao #btn-realidade { right: 99px; bottom: 284px; width: 58px; heig
   .barras { width: min(42vw, 180px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+/* 1.1: poderes da Pedra do Gelo */
+.pedra-gelo .gema { filter: hue-rotate(-70deg) saturate(.3) brightness(1.65) drop-shadow(0 0 10px rgba(210, 245, 255, .95)); }
+.barra--gelo { grid-template-columns: auto 1fr auto; }
+.barra--gelo .barra__fill { background: linear-gradient(90deg, #8DBFE6, #FFFFFF); }
+.barra--gelo .barra__trilho { box-shadow: inset 0 0 0 1px rgba(225, 245, 255, .5); }
+.barra--gelo .barra__tag { color: #EAF8FF; }
+.tem-gelo:not(.pedra-gelo) .barra--gelo, .pedra-gelo .barra--energia, .pedra-gelo .barra--ilusao { opacity: .45; }
+#poderes-gelo { display: none; }
+.pedra-gelo #poderes-gelo { display: flex; }
+.pedra-gelo #poderes, .pedra-gelo #poderes-ilusao { display: none; }
+.poder--gelo { box-shadow: inset 0 0 0 1px rgba(225, 245, 255, .3); }
+.poder--gelo.poder--ativo { background: linear-gradient(160deg, rgba(200, 235, 255, .55), rgba(40, 90, 140, .85)); box-shadow: inset 0 0 0 1px rgba(240, 250, 255, .9), 0 0 12px rgba(190, 235, 255, .5); }
+.acao--gelo[hidden] { display: none !important; }
+body:not(.pedra-gelo) .acao--gelo { display: none !important; }
+.pedra-gelo #btn-tk, .pedra-gelo #btn-rajada, .pedra-gelo #btn-escudo, .pedra-gelo #btn-explosao, .pedra-gelo #btn-gravidade, .pedra-gelo #btn-supremacia, .pedra-gelo #btn-modo, .pedra-gelo #btn-empurrar { display: none !important; }
+.acao--gelo { background: radial-gradient(circle at 50% 32%, rgba(235, 248, 255, .6), rgba(40, 90, 150, .92)); box-shadow: inset 0 0 0 2px rgba(235, 250, 255, .85), 0 0 18px rgba(180, 230, 255, .45); }
+.acao--gelo svg { width: 22px; height: 22px; }
+.acao--gelo span { font-size: 7.5px; letter-spacing: .02em; }
+.acao--gelo.ligado { box-shadow: inset 0 0 0 2px #fff, 0 0 30px rgba(210, 245, 255, .95); animation: pulsoPoder 1s ease-in-out infinite; }
+.acao--gl-congelar { right: 0; bottom: 0; width: 82px; height: 82px; }
+.acao--gl-congelar svg { width: 30px; height: 30px; }
+.acao--gl-lancaGelo { right: 94px; bottom: 2px; width: 70px; height: 70px; }
+.acao--gl-lancaGelo svg { width: 26px; height: 26px; }
+.acao--gl-muralha { right: 11px; bottom: 96px; width: 60px; height: 60px; }
+.acao--gl-campoGelo { right: 12px; bottom: 170px; width: 58px; height: 58px; }
+.acao--gl-caminhoGelo { right: 99px; bottom: 156px; width: 60px; height: 60px; }
+.acao--gl-casaGelo { right: 99px; bottom: 226px; width: 60px; height: 60px; }
+.acao--gl-nevasca { right: 10px; bottom: 304px; width: 62px; height: 62px; background: radial-gradient(circle at 50% 32%, rgba(255, 250, 235, .75), rgba(30, 80, 150, .95)); box-shadow: inset 0 0 0 2px rgba(255, 220, 140, .95), 0 0 24px rgba(220, 240, 255, .7); }
+.acao--gl-tempestadeGelo { right: 12px; bottom: 236px; width: 58px; height: 58px; box-shadow: inset 0 0 0 2px rgba(255, 225, 160, .85), 0 0 20px rgba(210, 240, 255, .55); }
+.pedra-gelo .acao--pedra { background: radial-gradient(circle at 50% 35%, rgba(214, 180, 255, .6), rgba(70, 26, 150, .9)); box-shadow: inset 0 0 0 2px rgba(230, 210, 255, .8), 0 0 16px rgba(181, 123, 255, .5); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .acao--gl-congelar { right: 0; bottom: 0; width: 62px; height: 62px; }
+  .acao--gl-lancaGelo { right: 66px; bottom: 0; width: 62px; height: 62px; }
+  .acao--gl-muralha { right: 132px; bottom: 0; width: 62px; height: 62px; }
+  .acao--gl-campoGelo { right: 0; bottom: 66px; width: 62px; height: 62px; }
+  .acao--gl-caminhoGelo { right: 66px; bottom: 66px; width: 62px; height: 62px; }
+  .acao--gl-tempestadeGelo { right: 132px; bottom: 66px; width: 62px; height: 62px; }
+  .acao--gl-casaGelo { right: 0; bottom: 132px; width: 62px; height: 62px; }
+  .acao--gl-nevasca { right: 66px; bottom: 132px; width: 62px; height: 62px; }
+  .acao--gl-congelar svg, .acao--gl-lancaGelo svg { width: 24px; height: 24px; }
+  body.pedra-gelo #btn-esquiva { right: 202px; bottom: 6px; width: 52px; height: 52px; }
+}
+.gelo-tut { display: grid; gap: 6px; margin: 8px 0; text-align: left; }
+.gelo-tut__item { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; padding: 7px 8px; border-radius: 10px; background: rgba(190, 230, 255, .08); box-shadow: inset 0 0 0 1px rgba(210, 240, 255, .25); }
+.gelo-tut__item--trav { opacity: .55; }
+.gelo-tut__ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #F2FBFF, #4C8FC8 75%); }
+.gelo-tut__ic svg { width: 19px; height: 19px; fill: none; stroke: #0E2A48; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gelo-tut__item b { display: block; font-size: 13px; color: #F2FAFF; }
+.gelo-tut__item small { display: block; font-size: 11.5px; opacity: .85; line-height: 1.35; }
+.gelo-tut__item em { display: block; font-style: normal; font-size: 10.5px; color: #A8E6FF; margin-top: 2px; }
+.gelo-tut__dicas { margin: 4px 0 8px; padding-left: 18px; text-align: left; font-size: 12px; line-height: 1.45; }
+.gelo-tut__dicas li { margin: 3px 0; }
 </style>
 </head>
 <body>
@@ -1240,6 +1292,16 @@ const Som = (() => {
     geloNasce: (t) => { acorde(t, [523, 659, 784, 1047], 'sine', 1.8, 0.05, 0.09); acorde(t + 0.35, [1319, 1568, 2093], 'triangle', 1.6, 0.022, 0.12); chiado(t, 2.2, 0.07, 'highpass', 3000, 6000); osc('sine', 98, 65, t, 2, 0.12); },
     portalGelo: (t) => { chiado(t, 1.4, 0.16, 'bandpass', 600, 3200); osc('sine', 330, 990, t, 1.1, 0.05); osc('triangle', 1760, 2640, t + 0.3, 0.6, 0.02); },
     vento: (t) => { chiado(t, 3.2, 0.04, 'bandpass', 380, 760); },
+    congelar: (t) => { osc('sine', 1760, 2637, t, 0.22, 0.05); osc('triangle', 880, 1320, t, 0.3, 0.035); chiado(t, 0.3, 0.05, 'highpass', 4000, 7000); },
+    lancaGelo: (t) => { chiado(t, 0.22, 0.07, 'bandpass', 2600, 900); osc('triangle', 1400, 700, t, 0.2, 0.04); },
+    quebraGelo: (t) => { chiado(t, 0.18, 0.09, 'highpass', 3500, 6000); osc('square', 2200, 1500, t, 0.06, 0.02); osc('triangle', 3100, 2400, t + 0.03, 0.12, 0.02); },
+    muralhaGelo: (t) => { osc('sine', 140, 70, t, 0.35, 0.12); chiado(t, 0.35, 0.08, 'bandpass', 1800, 4200); osc('triangle', 1760, 2349, t + 0.08, 0.25, 0.025); },
+    campoGelo: (t) => { chiado(t, 0.7, 0.1, 'bandpass', 600, 5000); osc('sine', 330, 1320, t, 0.5, 0.05); acorde(t + 0.1, [1568, 2093, 2637], 'triangle', 0.5, 0.02, 0.04); },
+    caminhoGelo: (t) => { acorde(t, [1047, 1319, 1568], 'sine', 0.4, 0.04, 0.06); chiado(t, 0.4, 0.04, 'highpass', 5000, 7000); },
+    cargaGelo: (t) => { osc('sine', 220, 880, t, 0.9, 0.06); chiado(t, 0.9, 0.06, 'bandpass', 400, 3000); },
+    tempestadeGelo: (t) => { chiado(t, 2.6, 0.14, 'bandpass', 500, 2600); osc('sine', 110, 55, t, 1.2, 0.14); acorde(t + 0.15, [1319, 1760, 2349], 'triangle', 1.2, 0.025, 0.08); },
+    nivelGelo: (t) => acorde(t, [1047, 1319, 1568, 2093], 'sine', 0.5, 0.07, 0.07),
+    despertaGelo: (t) => { acorde(t, [523, 784, 1047, 1568], 'sine', 2, 0.06, 0.12); acorde(t + 0.4, [2093, 2637, 3136], 'triangle', 1.6, 0.02, 0.1); chiado(t, 2.4, 0.06, 'highpass', 3000, 7000); },
     ventoForte: (t) => { chiado(t, 3.6, 0.08, 'bandpass', 520, 1300); chiado(t + 0.8, 2.4, 0.04, 'highpass', 2200, 3200); },
     vitoria: (t) => acorde(t, [523, 659, 784, 1047, 1319], 'triangle', 0.42, 0.1, 0.1),
     derrota: (t) => acorde(t, [392, 311, 247], 'sine', 0.5, 0.12, 0.2),
@@ -6783,7 +6845,7 @@ const Fluxo = {
         this.passo = 3; this.esperaOnda = 2.6;
         Hud.anunciar(cfg.nome, cfg.titulo, 'As sombras voltaram atrás da sexta luz. Mostre o que a ametista desperta em você.', '', 2.6);
       };
-      if (!Perfil.liberou('supremacia')) { this.aoTerminarDespertar = () => { iniciar(); setTimeout(() => { if (this.estado === 'jogando') { Hud.aviso(ehToque() ? 'Toque em Supremacia quando estiver cercado. Durante a transformação, toque de novo para o Golpe Supremo.' : 'Aperte Z para a Supremacia quando estiver cercado. Durante a transformação, Z de novo solta o Golpe Supremo.', false); Hud.tAviso = 6; } }, 2800); }; Cena.iniciar('despertar', { poder: 'supremacia' }); }
+      if (!Perfil.liberou('supremacia')) { this.aoTerminarDespertar = () => { iniciar(); setTimeout(() => { if (this.estado === 'jogando') { Hud.aviso(ehToque() ? 'Toque em Supremacia quando estiver cercado. Durante a transformação, toque de novo para o Golpe Supremo.' : 'Aperte 5 para a Supremacia quando estiver cercado. Durante a transformação, 5 de novo solta o Golpe Supremo.', false); Hud.tAviso = 6; } }, 2800); }; Cena.iniciar('despertar', { poder: 'supremacia' }); }
       else iniciar();
     } else if (etapa === 'arena') {
       this.passo = 3; this.esperaOnda = 2.4;
@@ -6793,10 +6855,10 @@ const Fluxo = {
   dicaPoder(poder, atraso) {
     const toque = ehToque();
     const textos = {
-      rajada: toque ? 'Toque em Rajada para disparar. Arraste o botão para mirar.' : 'Aperte F para disparar a Rajada, ou clique com o botão direito para mirar.',
-      escudo: toque ? 'Toque em Escudo para se proteger. Ligar logo antes de um golpe faz um Bloqueio perfeito.' : 'Aperte E para o Escudo. Ligar logo antes de um golpe faz um Bloqueio perfeito.',
-      explosao: toque ? 'Toque em Explosão quando estiver cercado. Quem cair fica exposto a um Combo com a Rajada.' : 'Aperte R para a Explosão quando estiver cercado. Quem cair fica exposto a um Combo com a Rajada.',
-      gravidade: toque ? 'Toque em Gravidade para suspender o inimigo mais perigoso. Arraste o botão para escolher onde o campo nasce.' : 'Aperte G para o Campo Gravitacional: ele suspende o inimigo mais perigoso por alguns segundos.',
+      rajada: toque ? 'Toque em Rajada para disparar. Arraste o botão para mirar.' : 'Aperte 1 para disparar a Rajada, ou clique com o botão direito para mirar.',
+      escudo: toque ? 'Toque em Escudo para se proteger. Ligar logo antes de um golpe faz um Bloqueio perfeito.' : 'Aperte 2 para o Escudo. Ligar logo antes de um golpe faz um Bloqueio perfeito.',
+      explosao: toque ? 'Toque em Explosão quando estiver cercado. Quem cair fica exposto a um Combo com a Rajada.' : 'Aperte 3 para a Explosão quando estiver cercado. Quem cair fica exposto a um Combo com a Rajada.',
+      gravidade: toque ? 'Toque em Gravidade para suspender o inimigo mais perigoso. Arraste o botão para escolher onde o campo nasce.' : 'Aperte 4 para o Campo Gravitacional: ele suspende o inimigo mais perigoso por alguns segundos.',
     };
     const fn = () => { Hud.aviso(textos[poder] || '', false); Hud.tAviso = 5; };
     if (atraso) setTimeout(fn, atraso * 1000); else fn();
@@ -6947,7 +7009,7 @@ const Fluxo = {
       }
     } else if (this.etapa === 'ato9') {
       if (!Perfil.liberou('vazio')) {
-        this.aoTerminarDespertar = () => { this.aguardandoVazio = true; Hud.aviso(ehToque() ? 'Toque no portal do Vazio, no alto da tela, para atravessar a fenda.' : 'Aperte B (ou clique no portal no alto da tela) para atravessar a fenda.', true); };
+        this.aoTerminarDespertar = () => { this.aguardandoVazio = true; Hud.aviso(ehToque() ? 'Toque no portal do Vazio, no alto da tela, para atravessar a fenda.' : 'Aperte V ou 6 (ou clique no portal no alto da tela) para atravessar a fenda.', true); };
         setTimeout(() => { if (this.etapa === 'ato9' && this.estado === 'jogando') Cena.iniciar('despertar', { poder: 'vazio' }); }, 1600);
       } else setTimeout(() => { if (this.etapa === 'ato9' && this.estado === 'jogando') this.finalizarAto9(); }, 1800);
     } else { this.proxEtapa = cfg.depois || 'ato4'; this.transicao = 2.4; }
@@ -14360,6 +14422,1476 @@ Telas.montarMundos = function (painel) {
   };
 }
 
+
+/* ========== 27. EXPANSÃO 1.1 · PODERES GLACIAIS ==========
+   27a. DADOS, NÍVEIS E ÁRVORE DA PEDRA DO GELO
+   27b. OS SEIS PODERES (Congelamento, Lança, Muralha, Campo, Caminho, Tempestade)
+   27c. LIGAÇÕES (troca de pedra, teclas, inimigos, Vazio, desenho)
+   27d. REINO GLACIAL (água aberta, cristais do vento, parede de gelo antigo, despertar)
+   27e. HUD, TELAS E TUTORIAL */
+CONFIG.versao = '1.1.0';
+
+/* ---------- 27a. DADOS, NÍVEIS E ÁRVORE ---------- */
+CONFIG.geloPoder = {
+  energiaBase: 100, regen: 14, troca: 1.2,
+  niveis: [0, 0, 70, 180, 320, 500, 720, 980, 1280, 1650],   // experiência da Pedra do Gelo por nível (máximo 9)
+  libera: { congelar: 1, lancaGelo: 2, muralha: 3, campoGelo: 4, caminhoGelo: 5, casaGelo: 6, tempestadeGelo: 8, nevasca: 9 },
+  congelar: { custo: 22, recarga: 3.5, alcance: 300, comum: 3.2, especial: 1.2, imune: 6, lentoChefe: 2.5, fatorChefe: 0.55, dano: 6, agua: 46 },
+  lancaGelo: { custo: 14, recarga: 1.4, alcance: 430, velocidade: 760, dano: 26, estilhaco: 1.6 },
+  muralha: { custo: 26, recarga: 9, duracao: 6, largura: 120, distancia: 58, max: 2 },
+  campoGelo: { custo: 34, recarga: 11, raio: 170, dano: 10, lento: 4, fator: 0.5, congelaFraco: 2.2 },
+  caminhoGelo: { custo: 24, recarga: 12, duracao: 5, vida: 6.5, passo: 20, raio: 28, fator: 0.55 },
+  casaGelo: { custo: 30, recarga: 20, duracao: 7, metade: 62, regen: 3, vida: 1.6 },
+  nevasca: { custo: 80, recarga: 60, erguer: 0.5, duracao: 8, raio: 230, dano: 150, cegoVilao: 1.2, fatorVilao: 0.6, fatorChefe: 0.6 },
+  tempestadeGelo: { custo: 60, recarga: 40, preparo: 0.9, duracao: 3.6, raio: 250, dano: 22, tick: 0.5, danoTick: 7, congela: 2.4 },
+};
+const PG_HAB = ['congelar', 'lancaGelo', 'muralha', 'campoGelo', 'caminhoGelo', 'casaGelo', 'tempestadeGelo', 'nevasca'];
+const PG_INFO = {
+  congelar: { curto: 'Congelar', tecla: 'Espaço', desc: 'Lança uma energia glacial no inimigo (ou alvo) mais próximo à sua frente.', efeito: 'Congela inimigos comuns por alguns segundos. Vilões resistem e só ficam presos por um instante; chefes apenas ficam lentos. Também congela água e mecanismos.' },
+  lancaGelo: { curto: 'Lança', tecla: '1', desc: 'Cria uma lança de gelo e a arremessa para a frente.', efeito: 'Dano de gelo e quebra obstáculos de gelo frágil. Para no primeiro inimigo, objeto ou parede. Num inimigo congelado, estilhaça o gelo com dano extra.' },
+  muralha: { curto: 'Muralha', tecla: '2', desc: 'Ergue uma parede sólida de gelo à sua frente.', efeito: 'Bloqueia tiros e a passagem dos inimigos: use como cobertura. Sobre a água, deita e vira uma plataforma temporária.' },
+  campoGelo: { curto: 'Campo', tecla: '3', desc: 'Libera uma onda congelante em volta de você.', efeito: 'Atinge todos os inimigos por perto, deixa todos lentos e congela os mais fracos. Deixa um círculo de gelo no chão e congela a água próxima.' },
+  caminhoGelo: { curto: 'Caminho', tecla: '4', desc: 'Por alguns segundos, o gelo nasce à sua frente enquanto você anda.', efeito: 'Atravessa água e pequenos lagos e deixa lentos os inimigos que pisam nele. Não atravessa paredes nem leva para fora do mapa.' },
+  casaGelo: { curto: 'Casa', tecla: '5', desc: 'Ergue quatro paredes de gelo em volta de você, formando uma casa.', efeito: 'Protege de todos os lados por alguns segundos: bloqueia tiros e a passagem dos inimigos. Dentro dela, a energia da Pedra do Gelo volta bem mais rápido. Chefes racham o gelo rápido. Não dá para erguer sobre a água.' },
+  tempestadeGelo: { curto: 'Tempestade', tecla: '6', desc: 'Concentra energia e libera uma tempestade de gelo numa área ampla.', efeito: 'Dano glacial alto em todos os inimigos da área e congela os comuns. Chefes e vilões resistem. É o poder mais forte e o de maior recarga.' },
+  nevasca: { curto: 'Nevasca', tecla: '7', desc: 'Supremacia: ergue um grande círculo de estacas de gelo em volta de você e solta uma nevasca giratória lá dentro.', efeito: 'Quem ficou dentro não sai; quem ficou fora não entra. A nevasca cega os inimigos (vilões resistem e só ficam cegos por um instante; chefes não ficam presos, só lentos). Você fica imóvel e intangível até o fim, quando solta uma onda de gelo com dano alto que quebra as estacas e liberta todos.' },
+  pedraGelo: { curto: 'Pedra', tecla: '', desc: 'A própria Pedra do Gelo.', efeito: 'Energia e eficiência de todos os poderes de gelo.' },
+};
+Object.assign(ARVORE_INFO, {
+  congelar: { pedra: 'gelo', nome: 'Congelamento Absoluto', curto: 'Congelar', foco: 'Duração do congelamento e ritmo.', icone: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>' },
+  lancaGelo: { pedra: 'gelo', nome: 'Lança Glacial', curto: 'Lança', foco: 'Dano e alcance da lança.', icone: '<path d="M4.5 19.5L15 9"/><path d="M13 5.5L20 4l-1.5 7z"/><path d="M6.5 14.5l3 3"/>' },
+  muralha: { pedra: 'gelo', nome: 'Muralha de Gelo', curto: 'Muralha', foco: 'Duração e largura da muralha.', icone: '<path d="M3 20V9l3-3 3 3 3-4 3 4 3-3 3 3v11z"/><path d="M3 14h18M9 9v11M15 9v11"/>' },
+  campoGelo: { pedra: 'gelo', nome: 'Campo Glacial', curto: 'Campo', foco: 'Raio da onda e tempo de lentidão.', icone: '<circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="6" stroke-dasharray="2.5 2"/><circle cx="12" cy="12" r="9.5"/>' },
+  caminhoGelo: { pedra: 'gelo', nome: 'Caminho de Gelo', curto: 'Caminho', foco: 'Tempo criando o caminho e até ele derreter.', icone: '<path d="M6 21l3-18M18 21L15 3"/><path d="M7.8 15h8.4M8.6 9h6.8"/>' },
+  casaGelo: { pedra: 'gelo', nome: 'Casa de Gelo', curto: 'Casa', foco: 'Duração da casa e energia recuperada dentro dela.', icone: '<path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/>' },
+  tempestadeGelo: { pedra: 'gelo', nome: 'Tempestade Glacial', curto: 'Tempestade', foco: 'Dano e área da tempestade.', icone: '<path d="M6 10a4.5 4.5 0 018.7-1.6A3.5 3.5 0 1118 15H7a3 3 0 01-1-5z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>' },
+  nevasca: { pedra: 'gelo', nome: 'Supremacia Nevasca', curto: 'Nevasca', foco: 'Dano da onda final e tamanho do círculo.', icone: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v11M7.2 9.2l9.6 5.6M7.2 14.8l9.6-5.6"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23"/>' },
+  pedraGelo: { pedra: 'gelo', nome: 'Pedra do Gelo', curto: 'Pedra', foco: 'Energia e eficiência de todos os poderes de gelo.', icone: '<path d="M12 2.5l6 6.2-1 9.3-5 3.5-5-3.5-1-9.3z"/><path d="M6 8.7h12M12 2.5v19"/>' },
+});
+Object.assign(MELHORIAS, {
+  congelar: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Gelo duradouro', passo: 0.2, max: 3, custo: [1, 1, 2], desc: 'tempo que os inimigos comuns ficam congelados' },
+    { id: 'recarga', ramo: 'Ritmo', nome: 'Ritmo glacial', passo: -0.12, max: 2, custo: [1, 2], desc: 'tempo até congelar de novo' },
+  ],
+  lancaGelo: [
+    { id: 'dano', ramo: 'Potência', nome: 'Ponta afiada', passo: 0.15, max: 3, custo: [1, 1, 2], desc: 'dano da lança' },
+    { id: 'alcance', ramo: 'Alcance', nome: 'Arremesso longo', passo: 0.15, max: 2, custo: [1, 1], desc: 'distância da lança' },
+  ],
+  muralha: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Gelo espesso', passo: 0.25, max: 2, custo: [1, 2], desc: 'tempo da muralha' },
+    { id: 'largura', ramo: 'Tamanho', nome: 'Muralha larga', passo: 0.2, max: 2, custo: [1, 2], nivel: 4, desc: 'largura da muralha' },
+  ],
+  campoGelo: [
+    { id: 'raio', ramo: 'Alcance', nome: 'Onda ampla', passo: 0.12, max: 3, custo: [1, 1, 2], desc: 'raio da onda congelante' },
+    { id: 'lento', ramo: 'Controle', nome: 'Frio que prende', passo: 0.25, max: 2, custo: [1, 2], desc: 'tempo de lentidão' },
+  ],
+  caminhoGelo: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Trilha longa', passo: 0.25, max: 2, custo: [1, 2], desc: 'tempo criando o caminho e até ele derreter' },
+  ],
+  casaGelo: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Paredes grossas', passo: 0.25, max: 2, custo: [1, 2], desc: 'tempo com a casa de pé' },
+    { id: 'regen', ramo: 'Recuperação', nome: 'Abrigo restaurador', passo: 0.3, max: 2, custo: [1, 2], desc: 'energia recuperada dentro da casa' },
+  ],
+  tempestadeGelo: [
+    { id: 'dano', ramo: 'Potência', nome: 'Granizo cortante', passo: 0.15, max: 2, custo: [2, 2], desc: 'dano da tempestade' },
+    { id: 'raio', ramo: 'Alcance', nome: 'Céu inteiro', passo: 0.12, max: 2, custo: [1, 2], desc: 'área da tempestade' },
+  ],
+  nevasca: [
+    { id: 'dano', ramo: 'Potência', nome: 'Onda do inverno', passo: 0.15, max: 2, custo: [2, 2], desc: 'dano da onda final' },
+    { id: 'raio', ramo: 'Alcance', nome: 'Círculo amplo', passo: 0.12, max: 2, custo: [1, 2], desc: 'tamanho do círculo de estacas' },
+  ],
+  pedraGelo: [
+    { id: 'energia', ramo: 'Eficiência', nome: 'Eficiência', passo: -0.1, max: 3, custo: [1, 1, 2], desc: 'energia gasta pelos poderes de gelo' },
+    { id: 'reserva', ramo: 'Eficiência', nome: 'Reserva glacial', passo: 0.15, max: 2, custo: [1, 2], desc: 'energia máxima da Pedra do Gelo' },
+  ],
+});
+// pontos próprios da Pedra do Gelo (1 por nível da pedra), na mesma árvore de evolução
+{
+  const livresOrig = Perfil.pontosLivres;
+  Perfil.pontosLivres = function (pedra = 'ametista') {
+    if (pedra === 'gelo') return PoderGelo.pontosTotais() - this.pontosGastos('gelo');
+    return livresOrig.call(this, pedra);
+  };
+  const motivoOrig = Perfil.motivo;
+  Perfil.motivo = function (poder, atr) {
+    if (pedraDe(poder) !== 'gelo') return motivoOrig.call(this, poder, atr);
+    const n = this.no(poder, atr), g = this.grau(poder, atr);
+    if (!n) return 'erro';
+    if (g >= n.max) return 'max';
+    if (!PoderGelo.habilidadeLiberada(poder)) return 'bloqueado';
+    if (n.excl && this.grau(poder, n.excl) > 0) return 'excl';
+    if (n.nivel && PoderGelo.nivel() < n.nivel) return 'nivel';
+    if (n.req && this.grau(poder, n.req.atr) < n.req.grau) return 'req';
+    if (this.pontosLivres('gelo') < n.custo[g]) return 'pontos';
+    return null;
+  };
+  const ajustarOrig = Perfil.ajustarPontos;
+  Perfil.ajustarPontos = function () {
+    ajustarOrig.call(this);
+    while (this.pontosLivres('gelo') < 0) {
+      let i = this.dados.historico.length - 1;
+      while (i >= 0 && pedraDe(this.dados.historico[i].split('.')[0]) !== 'gelo') i--;
+      if (i < 0) break;
+      const k = this.dados.historico.splice(i, 1)[0];
+      this.dados.melhorias[k] = Math.max(0, (this.dados.melhorias[k] || 0) - 1);
+      if (!this.dados.melhorias[k]) delete this.dados.melhorias[k];
+    }
+    if (this.pontosLivres('gelo') < 0) this.redefinirPontos('gelo');
+  };
+}
+
+/* ---------- 27b. OS SEIS PODERES ---------- */
+// Obs.: "Gelo.ativa" (da 1.0) marca a cerimônia de nascimento; a pedra selecionada é "PoderGelo.ativa".
+const PoderGelo = {
+  ativa: false, energia: 100, troca: 0, esperaRegen: 0, avisoNivel: [], noGlacial: false, guardado: null, seguro: null,
+  rec: {}, recTotal: {},
+  lancas: [], muralhas: [], gelos: [], fx: [], carga: null, tempestade: null, caminho: null, onda: null,
+  padraoPoder() { return { desperta: false, despertaEm: null, xp: 0, pontosExtra: 0, tutorial: false, puzzles: {} }; },
+  dados() {
+    const d = Gelo.dados();
+    if (!d.poder || typeof d.poder !== 'object') d.poder = this.padraoPoder();
+    if (!d.poder.puzzles || typeof d.poder.puzzles !== 'object') d.poder.puzzles = {};
+    return d.poder;
+  },
+  desperta() { return Gelo.formada() && !!this.dados().desperta; },
+  nivelPorXp(xp) { const N = CONFIG.geloPoder.niveis; let n = 1; for (let i = 2; i < N.length; i++) if (xp >= N[i]) n = i; return n; },
+  nivel() { return this.nivelPorXp(this.dados().xp); },
+  nivelMax() { return CONFIG.geloPoder.niveis.length - 1; },
+  habilidadeLiberada(id) { if (!this.desperta()) return false; if (id === 'pedraGelo') return true; return this.nivel() >= (CONFIG.geloPoder.libera[id] || 99); },
+  pontosTotais() { return this.desperta() ? this.nivel() + (this.dados().pontosExtra || 0) : 0; },
+  energiaMax() { return Math.round((CONFIG.geloPoder.energiaBase + (this.nivel() - 1) * 8) * Perfil.mult('pedraGelo', 'reserva')); },
+  custo(id) { return Math.round(CONFIG.geloPoder[id].custo * Perfil.mult('pedraGelo', 'energia')); },
+  recarga(id) { return CONFIG.geloPoder[id].recarga * Perfil.mult(id, 'recarga'); },
+  despertar() {
+    const d = this.dados();
+    if (d.desperta || !Gelo.formada()) return false;
+    d.desperta = true; d.despertaEm = Date.now(); Gelo.dados().estado = 'desperta';
+    Perfil.gravar();
+    this.energia = this.energiaMax(); this.limparCache();
+    return true;
+  },
+  ganharXp(q, x, y) {
+    if (!this.desperta() || q <= 0) return;
+    const antes = this.nivel();
+    this.dados().xp += Math.round(q); Perfil.marcar();
+    if (x !== undefined) Efeitos.texto(x, y, 96, `+${Math.round(q)} Gelo`, '#E6F8FF');
+    const depois = this.nivel();
+    for (let n = antes + 1; n <= depois; n++) this.avisoNivel.push([n, PG_HAB.find((h) => CONFIG.geloPoder.libera[h] === n)]);
+    if (depois > antes) { this.energia = this.energiaMax(); this.limparCache(); if (Glacial.ativo) PGGlacial.aplicarSelos(); }
+  },
+  limparCache() { Hud.cache = {}; if (typeof HudExt !== 'undefined') HudExt.cache = {}; HudIlusao.cache = {}; HudGelo.cache = {}; },
+  // ---- troca de pedra ----
+  prepararTroca() {
+    const j = Jogo.jogador;
+    if (j.segurando || j.extras.length) Telecinese.soltar();
+    if (j.inimigoTk) TK.largarInimigo();
+    if (j.supremo) Supremacia.terminar();
+    if (j.escudo) Escudo.terminar(false);
+    j.cargaRajada = 0; j.disparos = 0; j.cargaExplosao = 0; j.segundaOnda = 0;
+  },
+  ligar(v, silencioso) {
+    this.ativa = !!v;
+    document.body.classList.toggle('pedra-gelo', this.ativa);
+    if (!this.ativa) { this.carga = null; this.caminho = null; }
+    this.limparCache();
+    if (silencioso) return;
+    const j = Jogo.jogador;
+    this.troca = CONFIG.geloPoder.troca; Ilusao.troca = CONFIG.geloPoder.troca;
+    Som.tocar('trocaPedra'); vibrar([10, 20, 10]);
+    const cor = this.ativa ? '#EAF8FF' : '#D9B8FF';
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; Efeitos.particula(j.x, j.y, 26, { vx: Math.cos(a) * 200, vy: Math.sin(a) * 160, vz: 30, cor, vida: 0.5, tam: 2, aditivo: true, forma: this.ativa ? 'cristal' : undefined }); }
+    Efeitos.texto(j.x, j.y, 90, this.ativa ? 'Pedra do Gelo' : 'Ametista', cor);
+    if (this.ativa) TK.dica('trocaGelo', 'Pedra do Gelo ativa: a Ametista e a Ilusão adormecem enquanto ela brilha. Ela tem energia própria (a barra branca).');
+  },
+  negar(id) { const b = document.getElementById('btn-gl-' + id); if (!b) return; b.classList.remove('nega'); void b.offsetWidth; b.classList.add('nega'); },
+  dir(ponto) {
+    const j = Jogo.jogador;
+    if (ponto) { const n = normalizar(ponto.x - j.x, ponto.y - j.y); if (n.x || n.y) return n; }
+    const o = j.olhar || { x: 1, y: 0 }, n = normalizar(o.x, o.y);
+    return (n.x || n.y) ? n : { x: 1, y: 0 };
+  },
+  // inimigo mais próximo à frente (no celular a mira é automática)
+  alvo(alcance, d, ponto) {
+    const j = Jogo.jogador;
+    let melhor = null, ms = Infinity;
+    if (ponto) { let md = 80 ** 2; for (const e of Jogo.inimigos) if (alvejavel(e)) { const q = dist2(e, ponto); if (q < md && distancia(e, j) < alcance + 60) { md = q; melhor = e; } } if (melhor) return melhor; }
+    for (const e of Jogo.inimigos) {
+      if (!alvejavel(e)) continue;
+      const dx = e.x - j.x, dy = e.y - j.y, dd = Math.hypot(dx, dy);
+      if (dd > alcance + e.raio) continue;
+      const dot = dd > 1 ? (dx * d.x + dy * d.y) / dd : 1;
+      if (dot < 0.25 && dd > alcance * 0.45) continue;
+      const s = dd * (1.6 - dot);
+      if (s < ms) { ms = s; melhor = e; }
+    }
+    return melhor;
+  },
+  usar(id, ponto) {
+    const j = Jogo.jogador;
+    if (!this.ativa || !j || j.morto || Fluxo.estado !== 'jogando') return;
+    if (!this.habilidadeLiberada(id)) { Som.tocar('erro'); this.negar(id); Hud.toast(`${ARVORE_INFO[id].nome}: desperta no nível ${CONFIG.geloPoder.libera[id]} da Pedra do Gelo.`); return; }
+    if (this.carga || this.nevasca) { Som.tocar('erro'); return; }
+    if (this.rec[id] > 0) { Som.tocar('erro'); this.negar(id); return; }
+    const c = this.custo(id);
+    if (this.energia < c) { Som.tocar('erro'); this.negar(id); Hud.toast(`Energia do Gelo insuficiente para ${PG_INFO[id].curto}.`); return; }
+    if (this['p_' + id](ponto) === false) return;
+    this.energia -= c; this.esperaRegen = 0.8;
+    this.rec[id] = this.recTotal[id] = this.recarga(id);
+    Jogo.stats.gelo = (Jogo.stats.gelo || 0) + 1;
+    Ilusao.ametistaUsada();
+  },
+  // marca de gelo no chão (também é o que deixa a água andável no Reino Glacial)
+  gelo(x, y, r, dur, tipo) {
+    const W = CONFIG.mundo.largura, H = CONFIG.mundo.altura;
+    if (x < 0 || y < 0 || x > W || y > H) return null;
+    const g = { x, y, r, t: 0, dur, tipo, extra: 0, semente: Math.random() * 10 };
+    this.gelos.push(g);
+    if (this.gelos.length > 180) { const i = this.gelos.findIndex((q) => q.tipo === 'caminho' || q.tipo === 'chao'); this.gelos.splice(i >= 0 ? i : 0, 1); }
+    return g;
+  },
+  estilhacar(x, y, n, z = 24) {
+    for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 160; Efeitos.particula(x, y, z + Math.random() * 16, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.7, vz: 60 + Math.random() * 90, cor: k % 3 ? '#DFF6FF' : '#8FD0FF', vida: 0.5 + Math.random() * 0.3, tam: 2, forma: 'cristal' }); }
+  },
+  // ---- efeitos nos inimigos: congelar e desacelerar respeitando a resistência de cada um ----
+  congelarInimigo(e, dur, rotulo) {
+    if (!e || !alvejavel(e)) return false;
+    const cat = categoria(e), C = CONFIG.geloPoder.congelar;
+    e._geloT = Jogo.tempo + 3;
+    if (cat === 'boss') { this.desacelerar(e, C.lentoChefe, C.fatorChefe); Efeitos.texto(e.x, e.y, 84, 'Resistência glacial', '#BFE6FF'); return false; }
+    if ((e.imuneGelo || 0) > 0) { this.desacelerar(e, 1.5, 0.6); Efeitos.texto(e.x, e.y, 84, 'Resistiu ao gelo', '#BFE6FF'); return false; }
+    const t = cat === 'especial' ? C.especial : dur;
+    e.congelado = Math.max(e.congelado || 0, t); e.congeladoMax = Math.max(e.congeladoMax || 0, e.congelado);
+    if (cat === 'especial') e.imuneGelo = C.imune + t;
+    e.vx = 0; e.vy = 0;
+    Efeitos.texto(e.x, e.y, 78, rotulo || 'Congelado!', '#EAF8FF');
+    Efeitos.faiscas(e.x, e.y, 30, 14, '#DFF6FF');
+    Jogo.stats.congelados = (Jogo.stats.congelados || 0) + 1;
+    return true;
+  },
+  desacelerar(e, dur, fator) {
+    if (!e) return;
+    if (categoria(e) === 'boss') fator = Math.max(fator, 0.55);
+    e.lentoGelo = Math.max(e.lentoGelo || 0, dur);
+    e.fatorGelo = Math.min(e.lentoGelo > 0 && e.fatorGelo ? e.fatorGelo : 1, fator);
+    e._geloT = Jogo.tempo + 3;
+  },
+  danoGelo(e, dano, dir, forca, rotulo) {
+    e._geloT = Jogo.tempo + 3;
+    Combate.danoInimigo(e, Math.round(dano), dir || { x: 0, y: 0 }, forca || 0, 0.25, { fonte: 'gelo', rotulo, cor: '#CFEFFF' });
+  },
+  // 1 · Congelamento Absoluto
+  p_congelar(ponto) {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.congelar, d = this.dir(ponto);
+    const e = this.alvo(C.alcance, d, ponto);
+    let fim = null;
+    if (e) {
+      fim = { x: e.x, y: e.y };
+      const n = normalizar(e.x - j.x, e.y - j.y);
+      this.danoGelo(e, C.dano, n, 40);
+      if (alvejavel(e)) this.congelarInimigo(e, C.comum * Perfil.mult('congelar', 'duracao'));
+    } else {
+      fim = PGGlacial.alvoCongelar(d, ponto);
+      if (!fim) {
+        fim = ponto && distancia(j, ponto) < C.alcance ? { x: ponto.x, y: ponto.y } : { x: j.x + d.x * 150, y: j.y + d.y * 150 };
+        this.gelo(fim.x, fim.y, 30, 3.5, 'chao');
+      }
+    }
+    this.fx.push({ tipo: 'raio', x1: j.x + d.x * 14, y1: j.y + d.y * 10, x2: fim.x, y2: fim.y, t: 0, dur: 0.34 });
+    Efeitos.faiscas(fim.x, fim.y, 26, 10, '#EAF8FF');
+    Som.tocar('congelar'); vibrar(12);
+    TK.dica('congelar', 'Congelamento Absoluto: inimigos comuns ficam presos no gelo. Vilões resistem e chefes só ficam lentos.');
+  },
+  // 2 · Lança Glacial
+  p_lancaGelo(ponto) {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.lancaGelo, alc = C.alcance * Perfil.mult('lancaGelo', 'alcance');
+    let d = this.dir(ponto);
+    const e = this.alvo(alc * 0.9, d, ponto);
+    if (e) d = normalizar(e.x - j.x, e.y - j.y);
+    this.lancas.push({ pg: 'lanca', classe: 'miragem', x: j.x + d.x * 18, y: j.y + d.y * 14, vx: d.x * C.velocidade, vy: d.y * C.velocidade, ang: Math.atan2(d.y, d.x), dist: 0, max: alc, dano: Math.round(C.dano * Perfil.mult('lancaGelo', 'dano')), t: 0 });
+    Som.tocar('lancaGelo'); vibrar(10);
+  },
+  acertarLanca(L, e) {
+    const d = normalizar(L.vx, L.vy);
+    let dano = L.dano, rot = null;
+    if (e.congelado > 0) { dano *= CONFIG.geloPoder.lancaGelo.estilhaco; rot = 'Estilhaço!'; e.congelado = 0; this.estilhacar(e.x, e.y, 16, 30); Som.tocar('quebraGelo'); }
+    this.danoGelo(e, dano, d, 170, rot);
+  },
+  atualizarLancas(dt) {
+    const W = CONFIG.mundo.largura, H = CONFIG.mundo.altura;
+    for (let i = this.lancas.length - 1; i >= 0; i--) {
+      const L = this.lancas[i];
+      L.t += dt;
+      let fim = null;
+      for (let s = 0; s < 3 && !fim; s++) {
+        const k = dt / 3;
+        L.x += L.vx * k; L.y += L.vy * k; L.dist += Math.hypot(L.vx, L.vy) * k;
+        for (const e of Jogo.inimigos) { if (!alvejavel(e)) continue; if (dist2(e, L) < (e.raio + 9) ** 2) { this.acertarLanca(L, e); fim = 'inimigo'; break; } }
+        if (fim) break;
+        // não atravessa o cenário: árvores, rochas, colunas, paredes e objetos param a lança
+        for (const st of Mundo.estaticos) { if (dist2(st, L) < ((st.raio || 10) + 4) ** 2) { fim = 'cenario'; PGGlacial.lancaNoEstatico(st, L); break; } }
+        if (fim) break;
+        for (const o of Jogo.objetos) { if (o.estado && o.estado !== 'chao') continue; if (dist2(o, L) < ((o.raio || 12) + 4) ** 2) { fim = 'objeto'; break; } }
+        if (!fim && (L.dist >= L.max || L.x < 0 || L.y < 0 || L.x > W || L.y > H)) fim = 'fim';
+      }
+      if (fim) { this.lancas.splice(i, 1); this.estilhacar(L.x, L.y, fim === 'fim' ? 6 : 12); if (fim !== 'fim') Som.tocar('quebraGelo'); }
+    }
+  },
+  // 3 · Muralha de Gelo
+  p_muralha(ponto) {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.muralha, d = this.dir(ponto);
+    const dur = C.duracao * Perfil.mult('muralha', 'duracao'), larg = C.largura * Perfil.mult('muralha', 'largura');
+    // sobre a água a muralha deita e vira plataforma
+    if (PGGlacial.agua(j.x + d.x * 50, j.y + d.y * 50) || PGGlacial.agua(j.x + d.x * 80, j.y + d.y * 80)) {
+      for (let k = 0; k < 5; k++) this.gelo(j.x + d.x * (26 + k * 28), j.y + d.y * (26 + k * 28), 30, dur + 3, 'plataforma');
+      this.estilhacar(j.x + d.x * 70, j.y + d.y * 70, 14, 6);
+      Som.tocar('muralhaGelo'); vibrar([15, 20]);
+      TK.dica('muralhaAgua', 'Sobre a água, a Muralha de Gelo deita e vira uma plataforma temporária.');
+      return;
+    }
+    const cx = j.x + d.x * C.distancia, cy = j.y + d.y * C.distancia, perp = { x: -d.y, y: d.x }, n = Math.max(5, Math.round(larg / 22));
+    const segs = [];
+    for (let k = 0; k < n; k++) { const f = k / (n - 1) - 0.5; segs.push({ x: cx + perp.x * larg * f, y: cy + perp.y * larg * f, raio: 13, k }); }
+    const m = { x: cx, y: cy, segs, t: 0, dur, vida: 1 };
+    this.muralhas.push(m);
+    while (this.muralhas.filter((q) => !q.casa).length > C.max) { const i = this.muralhas.findIndex((q) => !q.casa); this.quebrarMuralha(this.muralhas.splice(i, 1)[0]); }
+    for (const s of segs) Efeitos.particula(s.x, s.y, 4, { vx: 0, vy: 0, vz: 120, cor: '#EAF8FF', vida: 0.4, tam: 2.4, forma: 'cristal' });
+    Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 4);
+    Som.tocar('muralhaGelo'); vibrar([15, 20]);
+    TK.dica('muralha', 'Muralha de Gelo: ela segura os tiros e a passagem dos inimigos. Fique atrás dela.');
+  },
+  quebrarMuralha(m) { for (const s of m.segs) this.estilhacar(s.x, s.y, 5, 20); Som.tocar('quebraGelo'); },
+  atualizarMuralhas(dt) {
+    const j = Jogo.jogador;
+    for (let i = this.muralhas.length - 1; i >= 0; i--) {
+      const m = this.muralhas[i];
+      m.t += dt;
+      for (const s of m.segs) {
+        // você não atravessa a parede (os inimigos já colidem com ela pelo cenário)
+        const r = s.raio + (j.raio || 14), dx = j.x - s.x, dy = j.y - s.y, d2 = dx * dx + dy * dy;
+        if (d2 < r * r && !j.morto) {
+          const dd = Math.sqrt(d2) || 0.01, nx = j.x + (dx / dd) * (r - dd), ny = j.y + (dy / dd) * (r - dd);
+          if (!Glacial.ativo || Glacial.andavel(nx, ny)) { j.x = nx; j.y = ny; }
+        }
+        // chefes não param: eles racham o gelo
+        for (const e of Jogo.inimigos) if (categoria(e) === 'boss' && alvejavel(e) && dist2(e, s) < (e.raio + s.raio) ** 2) m.vida -= dt * 1.5;
+        for (let q = Jogo.projeteisInimigos.length - 1; q >= 0; q--) {
+          const p = Jogo.projeteisInimigos[q];
+          if (dist2(p, s) < (s.raio + (p.raio || 6) + 2) ** 2) { Jogo.projeteisInimigos.splice(q, 1); Efeitos.faiscas(p.x, p.y, 20, 8, '#DFF6FF'); m.vida -= 0.1; m.tremer = 0.15; Jogo.stats.bloqueiosGelo = (Jogo.stats.bloqueiosGelo || 0) + 1; }
+        }
+      }
+      m.tremer = Math.max(0, (m.tremer || 0) - dt);
+      if (m.t >= m.dur || m.vida <= 0) { this.muralhas.splice(i, 1); this.quebrarMuralha(m); }
+    }
+  },
+  // 4 · Campo Glacial
+  p_campoGelo() {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.campoGelo, R = C.raio * Perfil.mult('campoGelo', 'raio');
+    this.onda = { x: j.x, y: j.y, R, t: 0, dur: 0.45, atingidos: new Set() };
+    this.fx.push({ tipo: 'anel', x: j.x, y: j.y, r: R, t: 0, dur: 0.55 });
+    this.gelo(j.x, j.y, R * 0.85, 4.5, 'campo');
+    PGGlacial.area(j.x, j.y, R);
+    Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 6);
+    Som.tocar('campoGelo'); vibrar([20, 30]);
+    TK.dica('campoGelo', 'Campo Glacial: todos por perto ficam lentos, e os mais fracos congelam.');
+  },
+  atualizarOnda(dt) {
+    const o = this.onda;
+    if (!o) return;
+    o.t += dt;
+    const C = CONFIG.geloPoder.campoGelo, rr = o.R * clamp(o.t / o.dur, 0, 1);
+    for (const e of Jogo.inimigos) {
+      if (!alvejavel(e) || o.atingidos.has(e) || Math.hypot(e.x - o.x, e.y - o.y) > rr + e.raio) continue;
+      o.atingidos.add(e);
+      this.danoGelo(e, C.dano, normalizar(e.x - o.x, e.y - o.y), 120);
+      if (!alvejavel(e)) continue;
+      this.desacelerar(e, C.lento * Perfil.mult('campoGelo', 'lento'), C.fator);
+      const fraco = categoria(e) === 'comum' && (e.tipo === 'cinza' || (e.def.vida || 99) <= 40 || e.vida <= 35);
+      if (fraco) this.congelarInimigo(e, C.congelaFraco);
+    }
+    if (o.t >= o.dur) this.onda = null;
+  },
+  // 5 · Caminho de Gelo
+  p_caminhoGelo() {
+    const C = CONFIG.geloPoder.caminhoGelo;
+    this.caminho = { t: 0, dur: C.duracao * Perfil.mult('caminhoGelo', 'duracao') };
+    Som.tocar('caminhoGelo'); vibrar(12);
+    TK.dica('caminhoGelo', 'Caminho de Gelo: ande e o gelo nasce à sua frente. Ele atravessa a água, mas não passa por paredes.');
+  },
+  atualizarCaminho(dt) {
+    const c = this.caminho;
+    if (!c) return;
+    c.t += dt;
+    if (c.t >= c.dur) { this.caminho = null; return; }
+    const j = Jogo.jogador, C = CONFIG.geloPoder.caminhoGelo, d = this.dir(), vida = C.vida * Perfil.mult('caminhoGelo', 'duracao');
+    for (const p of [{ x: j.x, y: j.y }, { x: j.x + d.x * 22, y: j.y + d.y * 22 }, { x: j.x + d.x * 40, y: j.y + d.y * 40 }]) {
+      if (!PGGlacial.podeGelo(p.x, p.y)) continue;
+      if (this.gelos.some((g) => (g.tipo === 'caminho' || g.tipo === 'plataforma') && g.t < g.dur - 1 && Math.hypot(g.x - p.x, g.y - p.y) < C.passo)) continue;
+      this.gelo(p.x, p.y, C.raio, vida, 'caminho');
+    }
+  },
+  // 6 · Casa de Gelo: quatro paredes em volta de você
+  p_casaGelo() {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.casaGelo;
+    if (PGGlacial.agua(j.x, j.y, 16)) { Som.tocar('erro'); Hud.toast('Não dá para erguer a Casa de Gelo sobre a água.'); return false; }
+    const dur = C.duracao * Perfil.mult('casaGelo', 'duracao'), H = C.metade, n = Math.round((2 * H) / 24), passo = (2 * H) / n, cx = j.x, cy = j.y, segs = [];
+    // só uma casa por vez
+    for (let i = this.muralhas.length - 1; i >= 0; i--) if (this.muralhas[i].casa) this.quebrarMuralha(this.muralhas.splice(i, 1)[0]);
+    for (let i = 0; i < n; i++) {
+      const f = -H + i * passo;
+      for (const [x, y] of [[cx + f, cy - H], [cx + H, cy + f], [cx - f, cy + H], [cx - H, cy - f]]) segs.push({ x, y, raio: 13, k: segs.length });
+    }
+    this.muralhas.push({ x: cx, y: cy, segs, t: 0, dur, vida: C.vida, casa: true });
+    for (const s of segs) Efeitos.particula(s.x, s.y, 4, { vx: 0, vy: 0, vz: 120, cor: '#EAF8FF', vida: 0.45, tam: 2.4, forma: 'cristal' });
+    this.fx.push({ tipo: 'anel', x: cx, y: cy, r: H * 1.6, t: 0, dur: 0.5 });
+    Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 5);
+    Som.tocar('muralhaGelo'); vibrar([15, 20, 30]);
+    TK.dica('casaGelo', 'Casa de Gelo: quatro paredes em volta de você. Dentro dela, a energia da Pedra do Gelo volta bem mais rápido.');
+  },
+  // 7 · Tempestade Glacial
+  p_tempestadeGelo() {
+    this.carga = { t: 0, dur: CONFIG.geloPoder.tempestadeGelo.preparo };
+    Som.tocar('cargaGelo'); vibrar(15);
+  },
+  soltarTempestade() {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.tempestadeGelo, R = C.raio * Perfil.mult('tempestadeGelo', 'raio'), dm = Perfil.mult('tempestadeGelo', 'dano');
+    this.tempestade = { x: j.x, y: j.y, R, t: 0, dur: C.duracao, tick: C.tick, cristais: [] };
+    for (const e of Jogo.inimigos) {
+      if (!alvejavel(e) || Math.hypot(e.x - j.x, e.y - j.y) > R + e.raio) continue;
+      this.danoGelo(e, C.dano * dm, normalizar(e.x - j.x, e.y - j.y), 140, 'Tempestade!');
+      if (alvejavel(e) && categoria(e) === 'comum') this.congelarInimigo(e, C.congela);
+      else if (alvejavel(e)) this.desacelerar(e, C.duracao, 0.6);
+    }
+    this.gelo(j.x, j.y, R * 0.7, C.duracao + 3, 'campo');
+    PGGlacial.area(j.x, j.y, R);
+    this.fx.push({ tipo: 'anel', x: j.x, y: j.y, r: R, t: 0, dur: 0.8 });
+    Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 10); Jogo.flashTela = Math.max(Jogo.flashTela || 0, 0.25);
+    Som.tocar('tempestadeGelo'); vibrar([30, 40, 60]);
+  },
+  atualizarTempestade(dt) {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.tempestadeGelo;
+    if (this.carga && j.morto) this.carga = null;   // a carga se desfaz se você cair
+    if (this.carga) {
+      const c = this.carga;
+      c.t += dt;
+      if (Math.random() < dt * 60) { const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 60; Efeitos.particula(j.x + Math.cos(a) * r, j.y + Math.sin(a) * r * 0.7, 20 + Math.random() * 40, { vx: -Math.cos(a) * r * 2.4, vy: -Math.sin(a) * r * 1.7, vz: 10, cor: '#EAF8FF', vida: 0.35, tam: 2, aditivo: true, forma: 'cristal' }); }
+      if (c.t >= c.dur) { this.carga = null; this.soltarTempestade(); }
+    }
+    const T = this.tempestade;
+    if (!T) return;
+    T.t += dt; T.tick -= dt;
+    for (let k = 0; k < 3; k++) if (Math.random() < dt * 22) { const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * T.R; T.cristais.push({ x: T.x + Math.cos(a) * r, y: T.y + Math.sin(a) * r, z: 220 + Math.random() * 80, v: 520 + Math.random() * 200 }); }
+    for (let i = T.cristais.length - 1; i >= 0; i--) { const q = T.cristais[i]; q.z -= q.v * dt; if (q.z <= 0) { T.cristais.splice(i, 1); this.estilhacar(q.x, q.y, 3, 2); } }
+    if (T.tick <= 0) {
+      T.tick = C.tick;
+      const dm = Perfil.mult('tempestadeGelo', 'dano');
+      for (const e of Jogo.inimigos) {
+        if (!alvejavel(e) || Math.hypot(e.x - T.x, e.y - T.y) > T.R + e.raio) continue;
+        this.danoGelo(e, C.danoTick * dm, { x: 0, y: 0 }, 0);
+        if (alvejavel(e)) this.desacelerar(e, 1, 0.6);
+      }
+      if (Math.random() < 0.6) Som.tocar('quebraGelo');
+    }
+    if (T.t >= T.dur) this.tempestade = null;
+  },
+  // ---- estado geral ----
+  reiniciar() {
+    this.limparMundo();
+    for (const h of PG_HAB) { this.rec[h] = 0; this.recTotal[h] = 1; }
+    this.energia = this.energiaMax(); this.troca = 0; this.avisoNivel = [];
+    if (!this.desperta()) this.ativa = false;
+    document.body.classList.toggle('pedra-gelo', this.ativa);
+    this.limparCache();
+  },
+  limparMundo() {
+    this.lancas = []; this.muralhas = []; this.gelos = []; this.fx = []; this.carga = null; this.tempestade = null; this.caminho = null; this.onda = null; this.nevasca = null;
+    for (const e of Jogo.inimigos || []) { e.congelado = 0; e.lentoGelo = 0; e._cego = 0; e._nev = false; }
+  },
+  sobreGelo(x, y, tipos) { for (const g of this.gelos) if ((!tipos || tipos.includes(g.tipo)) && Math.hypot(x - g.x, y - g.y) < g.r - 3) return g; return null; },
+  atualizar(dt) {
+    const j = Jogo.jogador;
+    if (!j) return;
+    PGGlacial.atualizar(dt);
+    if (!this.desperta()) return;
+    this.troca = Math.max(0, this.troca - dt);
+    for (const h of PG_HAB) this.rec[h] = Math.max(0, (this.rec[h] || 0) - dt);
+    this.esperaRegen = Math.max(0, this.esperaRegen - dt);
+    const dentro = this.muralhas.some((m) => m.casa && Math.hypot(j.x - m.x, j.y - m.y) < CONFIG.geloPoder.casaGelo.metade + 8);
+    if (dentro) { this.esperaRegen = 0; this.energia = Math.min(this.energiaMax(), this.energia + CONFIG.geloPoder.regen * CONFIG.geloPoder.casaGelo.regen * Perfil.mult('casaGelo', 'regen') * dt); if (Math.random() < dt * 3) Efeitos.particula(j.x, j.y, 10, { vz: 40, cor: '#EAF8FF', vida: 0.8, tam: 1.6, aditivo: true, forma: 'cristal' }); }
+    else if (this.esperaRegen <= 0) this.energia = Math.min(this.energiaMax(), this.energia + CONFIG.geloPoder.regen * dt);
+    // gelo no chão: derrete com o tempo, mas não some debaixo dos seus pés sobre a água
+    for (let i = this.gelos.length - 1; i >= 0; i--) {
+      const g = this.gelos[i];
+      g.t += dt;
+      if (g.t >= g.dur) {
+        if (Glacial.ativo && PGGlacial.agua(g.x, g.y, g.r) && Math.hypot(j.x - g.x, j.y - g.y) < g.r + 6 && g.extra < 8) { g.extra += dt; g.t = g.dur; continue; }
+        this.gelos.splice(i, 1);
+      }
+    }
+    // inimigos: tempo congelado, resistência e lentidão (e quem pisa no gelo escorrega devagar)
+    for (const e of Jogo.inimigos) {
+      if (e.congelado > 0) {
+        e.congelado -= dt;
+        // preso no gelo: nem os outros inimigos o empurram
+        // (se a Telecinese ou a Gravidade o levarem, ele fica preso de novo onde cair, sem voltar ao ponto antigo)
+        if (!['tk', 'arremessado', 'suspenso', 'prisaoTk'].includes(e.estado)) { if (e._gx === undefined) { e._gx = e.x; e._gy = e.y; } else { e.x = e._gx; e.y = e._gy; } }
+        else { e._gx = undefined; e._gy = undefined; }
+        if (e.congelado <= 0) { e.congelado = 0; e.congeladoMax = 0; this.estilhacar(e.x, e.y, 10, 24); }
+      }
+      if (!(e.congelado > 0) && e._gx !== undefined) { e._gx = undefined; e._gy = undefined; }
+      if (e.imuneGelo > 0) e.imuneGelo -= dt;
+      if (e.lentoGelo > 0) { e.lentoGelo -= dt; if (e.lentoGelo <= 0) { e.lentoGelo = 0; e.fatorGelo = 1; } }
+      if (alvejavel(e) && !(e.elev > 20) && this.sobreGelo(e.x, e.y, ['caminho', 'campo'])) this.desacelerar(e, 0.3, CONFIG.geloPoder.caminhoGelo.fator);
+    }
+    this.atualizarLancas(dt); this.atualizarMuralhas(dt); this.atualizarOnda(dt); this.atualizarCaminho(dt); this.atualizarTempestade(dt);
+    for (let i = this.fx.length - 1; i >= 0; i--) { const f = this.fx[i]; f.t += dt; if (f.t >= f.dur) this.fx.splice(i, 1); }
+    if (this.ativa && !j.morto && Math.random() < dt * 4) Efeitos.particula(j.x + (Math.random() - 0.5) * 24, j.y, 20 + Math.random() * 30, { vz: 18, cor: '#EAF8FF', vida: 0.9, tam: 1.4, aditivo: true, forma: 'cristal' });
+    if (this.avisoNivel.length && !Cena.atual && Hud.tAnuncio <= 0 && Fluxo.estado === 'jogando') {
+      const [n, nova] = this.avisoNivel.shift();
+      Hud.anunciar(`Pedra do Gelo · nível ${n}`, nova ? `${ARVORE_INFO[nova].nome} despertou` : 'O frio ficou mais forte', nova ? PG_INFO[nova].desc : '+1 ponto do Gelo e energia restaurada.', '', 3);
+      Som.tocar('nivelGelo');
+      this.limparCache();
+    }
+  },
+};
+for (const h of PG_HAB) { PoderGelo.rec[h] = 0; PoderGelo.recTotal[h] = 1; }
+
+/* ---------- 27c. LIGAÇÕES ---------- */
+{
+  const PG = PoderGelo;
+  // troca de pedra: Ametista → Ilusão → Gelo → Ametista
+  const trocarOrig = Ilusao.trocar;
+  Ilusao.trocar = function () {
+    if (!PG.desperta()) { trocarOrig.call(this); return; }
+    const j = Jogo.jogador;
+    if (Fluxo.estado !== 'jogando' || j.morto) return;
+    if (Vazio.ativo) { Hud.toast(Glacial.ativo ? 'No Reino Glacial, a Pedra do Gelo responde sozinha.' : 'No Vazio só a Ametista responde.'); Som.tocar('erro'); return; }
+    if (PG.troca > 0 || this.troca > 0) { Som.tocar('erro'); Entrada.negar('pedra'); return; }
+    if (PG.ativa) { PG.ligar(false); return; }
+    if (this.ativa) { this.ativa = false; document.body.classList.remove('pedra-ilusao'); PG.ligar(true); return; }
+    if (this.liberada()) { trocarOrig.call(this); return; }
+    PG.prepararTroca(); PG.ligar(true);
+  };
+  const bloquearOrig = Ilusao.bloquearAmetista;
+  Ilusao.bloquearAmetista = function () {
+    if (!PG.ativa) return bloquearOrig.call(this);
+    Som.tocar('erro');
+    Hud.toast(Glacial.ativo ? 'No Reino Glacial, só a Pedra do Gelo responde.' : ehToque() ? 'A Ametista dorme enquanto a Pedra do Gelo brilha. Toque em Pedra para trocar.' : 'A Ametista dorme enquanto a Pedra do Gelo brilha. Aperte I para trocar.');
+    return true;
+  };
+  // teclas: Espaço congelar, F lança, E muralha, R campo, G caminho, Z tempestade (ou 1 a 6)
+  const teclaOrig = Ilusao.tecla;
+  Ilusao.tecla = function (e) {
+    if (PG.ativa && e.code !== 'KeyI') {
+      const h = { Space: 'congelar', KeyJ: 'congelar', Digit1: 'congelar', KeyF: 'lancaGelo', KeyL: 'lancaGelo', Digit2: 'lancaGelo', KeyE: 'muralha', Digit3: 'muralha', KeyR: 'campoGelo', Digit4: 'campoGelo', KeyG: 'caminhoGelo', Digit5: 'caminhoGelo', KeyZ: 'tempestadeGelo', Digit6: 'tempestadeGelo' }[e.code];
+      if (h) { e.preventDefault(); if (!e.repeat) PG.usar(h); return true; }
+    }
+    return teclaOrig.call(this, e);
+  };
+  // clique do mouse com a Pedra do Gelo: congela no ponto
+  const noPontoOrig = TK.noPonto;
+  TK.noPonto = function (p, mouse) {
+    if (PG.ativa) { if (mouse) PG.usar('congelar', p); return; }
+    return noPontoOrig.call(this, p, mouse);
+  };
+  // inimigos congelados não agem; lentos agem mais devagar
+  const iaOrig = Ilusao.atualizarIA;
+  Ilusao.atualizarIA = function (e, dt) {
+    if (e.congelado > 0) { e.vx = 0; e.vy = 0; e.kx *= 0.8; e.ky *= 0.8; return; }
+    if (e.lentoGelo > 0) dt *= e.fatorGelo || 0.6;
+    return iaOrig.call(this, e, dt);
+  };
+  // a muralha também é parede para os inimigos (menos para os chefes, que a racham)
+  const obstOrig = Ilusao.obstaculos;
+  Ilusao.obstaculos = function (e) {
+    const a = obstOrig.call(this, e);
+    if (!PG.muralhas.length || (e && categoria(e) === 'boss')) return a;
+    const b = [];
+    for (const m of PG.muralhas) for (const s of m.segs) b.push(s);
+    return a.concat(b);
+  };
+  // as Cinzas (fagulhas) temem o gelo
+  const danoOrig = Combate.danoInimigo;
+  Combate.danoInimigo = function (e, dano, dir, forca, atordoar, op = {}) {
+    if (op.fonte === 'gelo' && e && e.tipo === 'cinza' && dano > 0) { dano = Math.round(dano * 1.5); if (!op.rotulo) op = { ...op, rotulo: 'Apagada!' }; }
+    return danoOrig.call(this, e, dano, dir, forca, atordoar, op);
+  };
+  // experiência da Pedra do Gelo: inimigos vencidos com ela ativa ou atingidos pelo gelo
+  const morrerOrig = Combate.morrer;
+  Combate.morrer = function (e) {
+    morrerOrig.call(this, e);
+    if (e) { e.congelado = 0; e.lentoGelo = 0; }
+    if (e && !Vazio.ativo && PG.desperta() && e.tipo !== 'boneco' && (PG.ativa || (e._geloT || 0) > Jogo.tempo)) PG.ganharXp((e.def.xp || 0) * 0.6, e.x, e.y);
+  };
+  const atualizarOrig = Ilusao.atualizar;
+  Ilusao.atualizar = function (dt) { atualizarOrig.call(this, dt); PG.atualizar(dt); };
+  const reiniciarOrig = Ilusao.reiniciar;
+  Ilusao.reiniciar = function () { reiniciarOrig.call(this); PG.reiniciar(); };
+  // o Vazio guarda o gelo do mundo enquanto você está lá dentro
+  const vmOrig = Vazio.montar, vdOrig = Vazio.desmontar;
+  Vazio.montar = function () {
+    PG.guardado = { ativa: PG.ativa, muralhas: PG.muralhas, gelos: PG.gelos, tempestade: PG.tempestade };
+    PG.lancas = []; PG.muralhas = []; PG.gelos = []; PG.fx = []; PG.tempestade = null; PG.carga = null; PG.caminho = null; PG.onda = null; PG.nevasca = null;
+    if (PG.ativa) PG.ligar(false, true);
+    vmOrig.call(this);
+  };
+  Vazio.desmontar = function () {
+    vdOrig.call(this);
+    const s = PG.guardado;
+    PG.lancas = []; PG.fx = []; PG.carga = null; PG.caminho = null; PG.onda = null;
+    if (s) { PG.muralhas = s.muralhas; PG.gelos = s.gelos; PG.tempestade = s.tempestade; PG.guardado = null; PG.ligar(!!s.ativa && PG.desperta(), true); }
+  };
+  // novo jogo e carregamento
+  const novoOrig = Perfil.novoJogo;
+  Perfil.novoJogo = function () { novoOrig.call(this); PG.ligar(false, true); PG.limparMundo(); PGGlacial.aplicarSelos(); };
+  const carregarOrig = Perfil.carregar;
+  Perfil.carregar = function () { carregarOrig.call(this); PG.dados(); PGGlacial.aplicarSelos(); };
+  // ---- desenho ----
+  const desOrig = Ilusao.adicionarDesenho;
+  Ilusao.adicionarDesenho = function (lista) {
+    desOrig.call(this, lista);
+    for (const L of PG.lancas) lista.push(L);
+    for (const m of PG.muralhas) for (const s of m.segs) lista.push({ classe: 'miragem', pg: 'seg', m, s, x: s.x, y: s.y });
+    for (const e of Jogo.inimigos) if (e.congelado > 0 && e.estado !== 'morrendo') lista.push({ classe: 'miragem', pg: 'bloco', e, x: e.x, y: e.y + 0.5 });
+  };
+  const desenharOrig = Ilusao.desenhar;
+  Ilusao.desenhar = function (c, it, t) { if (it.pg) { PGDesenho.item(c, it, t); return; } desenharOrig.call(this, c, it, t); };
+  const chaoOrig = Render.marcasChao;
+  Render.marcasChao = function (c, t, j) { PGDesenho.chao(c, t); return chaoOrig.call(this, c, t, j); };
+  const mundoOrig = Ext.desenharMundo;
+  Ext.desenharMundo = function (c, t, j) { mundoOrig.call(this, c, t, j); PGDesenho.mundo(c, t, j); };
+  const jogOrig = desenharJogador;
+  desenharJogador = function (c, j, t) {
+    jogOrig(c, j, t);
+    if (j !== Jogo.jogador || !PG.ativa || j.morto) return;
+    const K = CONFIG.K;
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const g = c.createRadialGradient(j.x, j.y * K - j.z - 30, 4, j.x, j.y * K - j.z - 30, 46);
+    g.addColorStop(0, 'rgba(225,245,255,0.3)'); g.addColorStop(1, 'rgba(200,235,255,0)');
+    c.fillStyle = g; c.fillRect(j.x - 46, j.y * K - j.z - 76, 92, 92);
+    c.restore();
+  };
+}
+
+// ---- desenho dos poderes ----
+const PGDesenho = {
+  // gelo no chão: círculos de geada, placas do caminho e plataformas
+  chao(c, t) {
+    const L = PoderGelo.gelos;
+    if (!L.length) return;
+    const K = CONFIG.K;
+    c.save();
+    for (const g of L) {
+      const entra = clamp(g.t / 0.15, 0, 1), resta = g.dur - g.t;
+      let a = entra * (resta < 1 ? clamp(resta, 0.25, 1) : 1);
+      if (g.extra > 0) a *= 0.55 + Math.sin(t * 14) * 0.3;
+      const r = g.r * (0.6 + 0.4 * entra), x = g.x, y = g.y * K;
+      if (g.tipo === 'campo') {
+        const gr = c.createRadialGradient(x, y, r * 0.1, x, y, r);
+        gr.addColorStop(0, `rgba(235,248,255,${(0.42 * a).toFixed(3)})`); gr.addColorStop(0.75, `rgba(190,228,255,${(0.3 * a).toFixed(3)})`); gr.addColorStop(1, 'rgba(170,215,255,0)');
+        c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * K, 0, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = `rgba(240,250,255,${(0.5 * a).toFixed(3)})`; c.lineWidth = 1.2;
+        for (let k = 0; k < 10; k++) { const ang = (k / 10) * Math.PI * 2 + g.semente; c.beginPath(); c.moveTo(x + Math.cos(ang) * r * 0.15, y + Math.sin(ang) * r * 0.15 * K); c.lineTo(x + Math.cos(ang) * r * 0.9, y + Math.sin(ang) * r * 0.9 * K); c.stroke(); }
+      } else {
+        const sobreAgua = Glacial.ativo && PGGlacial.agua(g.x, g.y);
+        c.fillStyle = sobreAgua ? `rgba(205,236,255,${(0.92 * a).toFixed(3)})` : `rgba(215,240,255,${(0.55 * a).toFixed(3)})`;
+        c.strokeStyle = `rgba(255,255,255,${(0.7 * a).toFixed(3)})`; c.lineWidth = 1.2;
+        c.beginPath();
+        for (let k = 0; k < 6; k++) { const ang = (k / 6) * Math.PI * 2 + g.semente, rr = r * (0.86 + ((k * 7 + g.semente * 3) % 3) * 0.06); c.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr * K); }
+        c.closePath(); c.fill(); c.stroke();
+        c.strokeStyle = `rgba(150,200,240,${(0.5 * a).toFixed(3)})`; c.beginPath(); c.moveTo(x - r * 0.4, y - r * 0.1 * K); c.lineTo(x + r * 0.3, y + r * 0.2 * K); c.stroke();
+      }
+    }
+    c.restore();
+  },
+  item(c, it, t) {
+    const K = CONFIG.K;
+    if (it.pg === 'lanca') {
+      const y = it.y * K - 26;
+      c.save(); c.translate(it.x, y); c.rotate(Math.atan2(it.vy * K, it.vx));
+      c.globalCompositeOperation = 'lighter';
+      const rastro = c.createLinearGradient(-60, 0, 0, 0); rastro.addColorStop(0, 'rgba(180,230,255,0)'); rastro.addColorStop(1, 'rgba(200,240,255,0.55)');
+      c.fillStyle = rastro; c.fillRect(-60, -3, 60, 6);
+      c.globalCompositeOperation = 'source-over';
+      const g = c.createLinearGradient(-22, 0, 16, 0); g.addColorStop(0, '#6FB6EA'); g.addColorStop(0.6, '#E8F8FF'); g.addColorStop(1, '#FFFFFF');
+      c.fillStyle = g; c.strokeStyle = 'rgba(20,50,90,0.8)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(18, 0); c.lineTo(4, -5); c.lineTo(-22, -2); c.lineTo(-26, 0); c.lineTo(-22, 2); c.lineTo(4, 5); c.closePath(); c.fill(); c.stroke();
+      c.restore();
+      return;
+    }
+    if (it.pg === 'seg') {
+      const m = it.m, s = it.s, entra = clamp(m.t / 0.2, 0, 1), resta = m.dur - m.t, a = resta < 0.8 ? clamp(resta / 0.8, 0, 1) : 1;
+      const h = (44 + ((s.k * 13) % 3) * 6) * entra, x = s.x + (m.tremer ? Math.sin(t * 80) * 1.5 : 0), by = s.y * K;
+      c.save(); c.globalAlpha = 0.35 + 0.6 * a;
+      const g = c.createLinearGradient(x - 14, 0, x + 14, 0); g.addColorStop(0, '#7DB9E6'); g.addColorStop(0.45, '#F2FBFF'); g.addColorStop(1, '#5E9FD6');
+      c.fillStyle = g; c.strokeStyle = 'rgba(20,50,90,0.7)'; c.lineWidth = 1.1;
+      c.beginPath(); c.moveTo(x - 14, by + 2); c.lineTo(x - 13, by - h * 0.8); c.lineTo(x - 4, by - h); c.lineTo(x + 8, by - h * 0.9); c.lineTo(x + 14, by - h * 0.7); c.lineTo(x + 14, by + 2); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.7)'; c.beginPath(); c.moveTo(x - 6, by - h * 0.9); c.lineTo(x - 8, by - 4); c.stroke();
+      if (m.vida < 0.7 || resta < 1) { c.strokeStyle = 'rgba(40,80,130,0.7)'; c.beginPath(); c.moveTo(x + 2, by - h * 0.7); c.lineTo(x - 3, by - h * 0.45); c.lineTo(x + 4, by - h * 0.25); c.stroke(); }
+      c.restore();
+      return;
+    }
+    if (it.pg === 'bloco') {
+      const e = it.e, f = e.congeladoMax ? clamp(e.congelado / Math.min(0.6, e.congeladoMax), 0, 1) : 1;
+      const w = e.raio * 1.35 + 6, h = e.raio * 2.6 + 18, x = e.x + (e.congelado < 0.6 ? Math.sin(t * 60) * 1.2 : 0), by = e.y * K - (e.elev || 0);
+      c.save(); c.globalAlpha = 0.5 + 0.35 * f;
+      const g = c.createLinearGradient(x - w, by - h, x + w, by); g.addColorStop(0, 'rgba(240,250,255,0.9)'); g.addColorStop(0.5, 'rgba(160,215,250,0.55)'); g.addColorStop(1, 'rgba(110,170,230,0.75)');
+      c.fillStyle = g; c.strokeStyle = 'rgba(235,248,255,0.9)'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(x - w, by + 3); c.lineTo(x - w * 0.95, by - h * 0.7); c.lineTo(x - w * 0.4, by - h); c.lineTo(x + w * 0.5, by - h * 0.92); c.lineTo(x + w, by - h * 0.6); c.lineTo(x + w * 0.9, by + 3); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.75)'; c.beginPath(); c.moveTo(x - w * 0.5, by - h * 0.85); c.lineTo(x - w * 0.6, by - h * 0.2); c.stroke();
+      if (e.congelado < 0.8) { c.strokeStyle = 'rgba(40,80,130,0.75)'; c.beginPath(); c.moveTo(x, by - h * 0.8); c.lineTo(x + w * 0.2, by - h * 0.5); c.lineTo(x - w * 0.1, by - h * 0.25); c.stroke(); }
+      c.restore();
+    }
+  },
+  // por cima de tudo: raio congelante, ondas, carga e tempestade
+  mundo(c, t, j) {
+    const PG = PoderGelo, K = CONFIG.K;
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (const f of PG.fx) {
+      const k = clamp(f.t / f.dur, 0, 1);
+      if (f.tipo === 'raio') {
+        const a = 1 - k, y1 = f.y1 * K - 28, y2 = f.y2 * K - 22;
+        c.strokeStyle = `rgba(160,220,255,${(0.55 * a).toFixed(3)})`; c.lineWidth = 10 * a + 2; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(f.x1, y1); c.lineTo(f.x2, y2); c.stroke();
+        c.strokeStyle = `rgba(255,255,255,${(0.9 * a).toFixed(3)})`; c.lineWidth = 3 * a + 1;
+        c.beginPath(); c.moveTo(f.x1, y1);
+        for (let s = 1; s <= 6; s++) { const q = s / 6; c.lineTo(lerp(f.x1, f.x2, q) + (s < 6 ? Math.sin(t * 50 + s) * 4 : 0), lerp(y1, y2, q) + (s < 6 ? Math.cos(t * 47 + s) * 3 : 0)); }
+        c.stroke();
+      } else if (f.tipo === 'anel') {
+        const a = 1 - k, r = f.r * (0.2 + 0.8 * Math.sqrt(k));
+        c.strokeStyle = `rgba(220,245,255,${(0.8 * a).toFixed(3)})`; c.lineWidth = 8 * a + 1.5;
+        c.beginPath(); c.ellipse(f.x, f.y * K, r, r * K, 0, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = `rgba(150,210,255,${(0.45 * a).toFixed(3)})`; c.lineWidth = 18 * a;
+        c.beginPath(); c.ellipse(f.x, f.y * K, r * 0.92, r * 0.92 * K, 0, 0, Math.PI * 2); c.stroke();
+      }
+    }
+    if (PG.carga && j) {
+      const k = clamp(PG.carga.t / PG.carga.dur, 0, 1), r = 70 * (1 - k) + 18;
+      c.strokeStyle = `rgba(230,248,255,${(0.4 + 0.5 * k).toFixed(3)})`; c.lineWidth = 2 + 3 * k;
+      c.beginPath(); c.ellipse(j.x, j.y * K - 10, r, r * K, 0, 0, Math.PI * 2); c.stroke();
+      const g = c.createRadialGradient(j.x, j.y * K - 30, 0, j.x, j.y * K - 30, 60); g.addColorStop(0, `rgba(230,248,255,${(0.45 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(200,235,255,0)');
+      c.fillStyle = g; c.fillRect(j.x - 60, j.y * K - 90, 120, 120);
+    }
+    const T = PG.tempestade;
+    if (T) {
+      const a = clamp(T.t / 0.3, 0, 1) * clamp((T.dur - T.t) / 0.5, 0, 1);
+      const g = c.createRadialGradient(T.x, T.y * K, T.R * 0.2, T.x, T.y * K, T.R);
+      g.addColorStop(0, `rgba(200,235,255,${(0.16 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(200,235,255,0)');
+      c.fillStyle = g; c.beginPath(); c.ellipse(T.x, T.y * K, T.R, T.R * K, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = `rgba(230,248,255,${(0.5 * a).toFixed(3)})`; c.lineWidth = 2; c.setLineDash([10, 12]); c.lineDashOffset = -t * 60;
+      c.beginPath(); c.ellipse(T.x, T.y * K, T.R, T.R * K, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = 'rgba(240,250,255,0.85)'; c.lineWidth = 2;
+      for (const q of T.cristais) { const y = q.y * K - q.z; c.beginPath(); c.moveTo(q.x + 6, y - 22); c.lineTo(q.x, y); c.stroke(); }
+    }
+    c.restore();
+  },
+};
+
+/* ---------- 27f. SUPREMACIA NEVASCA (8º poder, nível 9 da pedra) ---------- */
+// Um círculo de estacas prende quem está dentro e barra quem está fora; a nevasca cega os inimigos;
+// você fica imóvel e intangível até soltar a onda final, que dá dano alto, quebra as estacas e liberta todos.
+Object.assign(PoderGelo, {
+  nevasca: null,
+  p_nevasca() {
+    const j = Jogo.jogador, C = CONFIG.geloPoder.nevasca;
+    if (PGGlacial.agua(j.x, j.y, 20)) { Som.tocar('erro'); Hud.toast('A Supremacia Nevasca precisa de chão firme.'); return false; }
+    const R = C.raio * Perfil.mult('nevasca', 'raio'), n = Math.max(24, Math.round((Math.PI * 2 * R) / 26)), estacas = [];
+    for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2; estacas.push({ x: j.x + Math.cos(a) * R, y: j.y + Math.sin(a) * R, k, alto: 38 + ((k * 7) % 4) * 7 }); }
+    this.nevasca = { x: j.x, y: j.y, R, t: 0, dur: C.erguer + C.duracao, estacas, giro: 0 };
+    this.caminho = null;
+    for (const e of Jogo.inimigos) {
+      e._nev = false;
+      if (!alvejavel(e)) continue;
+      const cat = categoria(e), dentro = Math.hypot(e.x - j.x, e.y - j.y) < R - 8;
+      if (cat === 'boss') { if (dentro) this.desacelerar(e, C.duracao + C.erguer, C.fatorChefe); continue; }
+      if (!dentro) continue;
+      e._nev = true; e._geloT = Jogo.tempo + C.duracao + 3;
+      if (cat === 'especial') { e._cego = C.cegoVilao; this.desacelerar(e, C.duracao + C.erguer, C.fatorVilao); }
+      else e._cego = C.duracao + C.erguer;
+    }
+    j.vx = 0; j.vy = 0; j.kx = 0; j.ky = 0;
+    Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 8); Jogo.flashTela = Math.max(Jogo.flashTela || 0, 0.2);
+    Som.tocar('muralhaGelo'); Som.tocar('cargaGelo'); vibrar([20, 30, 50]);
+    TK.dica('nevasca', 'Supremacia Nevasca: ninguém entra nem sai do círculo. Você fica intangível até a onda final libertar todos.');
+  },
+  atualizarNevasca(dt) {
+    const N = this.nevasca, j = Jogo.jogador;
+    if (!N) return;
+    const C = CONFIG.geloPoder.nevasca;
+    N.t += dt; N.giro += dt * (N.t < C.erguer ? 1 : 3.2);
+    // você: imóvel no centro
+    j.x = N.x; j.y = N.y; j.vx = 0; j.vy = 0; j.kx = 0; j.ky = 0;
+    // o cercado: quem está dentro não sai; quem está fora não entra (chefes rompem o gelo)
+    for (const e of Jogo.inimigos) {
+      if (!alvejavel(e) || categoria(e) === 'boss') continue;
+      const dx = e.x - N.x, dy = e.y - N.y, d = Math.hypot(dx, dy) || 0.01, r = e.raio || 14;
+      if (e._nev) { const lim = N.R - r - 8; if (d > lim) { e.x = N.x + (dx / d) * lim; e.y = N.y + (dy / d) * lim; e.kx = 0; e.ky = 0; } }
+      else { const lim = N.R + r + 8; if (d < lim) { e.x = N.x + (dx / d) * lim; e.y = N.y + (dy / d) * lim; e.kx = 0; e.ky = 0; } }
+      if (e._cego > 0) e._cego -= dt;
+    }
+    // tiros não atravessam as estacas
+    for (let q = Jogo.projeteisInimigos.length - 1; q >= 0; q--) {
+      const p = Jogo.projeteisInimigos[q];
+      if (Math.abs(Math.hypot(p.x - N.x, p.y - N.y) - N.R) < 16) { Jogo.projeteisInimigos.splice(q, 1); Efeitos.faiscas(p.x, p.y, 20, 8, '#DFF6FF'); }
+    }
+    // a nevasca gira lá dentro
+    if (N.t > C.erguer && Math.random() < dt * 40) { const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * N.R * 0.95; Efeitos.particula(N.x + Math.cos(a) * rr, N.y + Math.sin(a) * rr, 10 + Math.random() * 50, { vx: -Math.sin(a) * 260, vy: Math.cos(a) * 190, vz: 0, cor: '#F2FAFF', vida: 0.6, tam: 1.8, aditivo: true, forma: 'cristal' }); }
+    if (N.t >= N.dur || j.morto) this.soltarNevasca();
+  },
+  soltarNevasca() {
+    const N = this.nevasca, C = CONFIG.geloPoder.nevasca;
+    if (!N) return;
+    this.nevasca = null;
+    const dano = C.dano * Perfil.mult('nevasca', 'dano');
+    for (const e of Jogo.inimigos) {
+      const dentro = e._nev || Math.hypot(e.x - N.x, e.y - N.y) < N.R + (e.raio || 14);
+      e._nev = false; e._cego = 0;
+      if (!dentro || !alvejavel(e)) continue;
+      this.danoGelo(e, dano, normalizar(e.x - N.x, e.y - N.y), 260, 'Nevasca!');
+    }
+    for (const s of N.estacas) this.estilhacar(s.x, s.y, 4, 24);
+    this.gelo(N.x, N.y, N.R * 0.8, 3, 'campo');
+    this.fx.push({ tipo: 'anel', x: N.x, y: N.y, r: N.R * 1.15, t: 0, dur: 0.8 });
+    this.fx.push({ tipo: 'anel', x: N.x, y: N.y, r: N.R * 0.6, t: 0, dur: 0.5 });
+    PGGlacial.area(N.x, N.y, N.R);
+    Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 14); Jogo.flashTela = Math.max(Jogo.flashTela || 0, 0.45);
+    Som.tocar('tempestadeGelo'); Som.tocar('quebraGelo'); vibrar([40, 30, 80]);
+  },
+});
+{
+  const PG = PoderGelo;
+  const atuOrig = PG.atualizar;
+  PG.atualizar = function (dt) { atuOrig.call(this, dt); if (this.desperta()) this.atualizarNevasca(dt); };
+  // intangível durante a Supremacia Nevasca
+  const danoJOrig = Combate.danoJogador;
+  Combate.danoJogador = function (dano, dir, op) { if (PG.nevasca) return; return danoJOrig.call(this, dano, dir, op); };
+  const esqOrig = Movimento.esquivar;
+  Movimento.esquivar = function (...a) { if (PG.nevasca) return; return esqOrig.apply(this, a); };
+  const trocaOrig = Ilusao.trocar;
+  Ilusao.trocar = function () { if (PG.nevasca) { Som.tocar('erro'); return; } return trocaOrig.call(this); };
+  const vzOrig = Vazio.entrar;
+  Vazio.entrar = function (...a) { if (PG.nevasca) { Som.tocar('erro'); return; } return vzOrig.apply(this, a); };
+  // cegos: perdem você de vista e andam perdidos (não atacam)
+  const iaOrig = Ilusao.atualizarIA;
+  Ilusao.atualizarIA = function (e, dt) {
+    if (!(PG.nevasca && e._cego > 0) || e.congelado > 0) return iaOrig.call(this, e, dt);
+    e._vagar = (e._vagar || 0) - dt;
+    if (e._vagar <= 0 || !e._dirV) { const a = Math.random() * Math.PI * 2; e._dirV = { x: Math.cos(a), y: Math.sin(a) }; e._vagar = 0.6 + Math.random() * 0.8; }
+    const v = (e.def.velocidade || 80) * 0.45, k = 1 - Math.exp(-6 * dt);
+    e.vx += (e._dirV.x * v - e.vx) * k; e.vy += (e._dirV.y * v - e.vy) * k;
+    e.x += (e.vx + (e.kx || 0)) * dt; e.y += (e.vy + (e.ky || 0)) * dt;
+    resolverEstaticos(e); limitar(e);
+    if (Math.random() < dt * 1.5) Efeitos.texto(e.x, e.y, 70, '?', '#E6F8FF');
+  };
+  // desenho: as estacas entram na ordem de profundidade; a nevasca gira por cima
+  const desOrig = Ilusao.adicionarDesenho;
+  Ilusao.adicionarDesenho = function (lista) {
+    desOrig.call(this, lista);
+    const N = PG.nevasca;
+    if (N) for (const s of N.estacas) lista.push({ classe: 'miragem', pg: 'estaca', N, s, x: s.x, y: s.y });
+  };
+  const itemOrig = PGDesenho.item;
+  PGDesenho.item = function (c, it, t) {
+    if (it.pg !== 'estaca') return itemOrig.call(this, c, it, t);
+    const K = CONFIG.K, N = it.N, s = it.s, sobe = clamp(N.t / CONFIG.geloPoder.nevasca.erguer - (s.k % 6) * 0.04, 0, 1);
+    const h = s.alto * sobe, x = s.x, by = s.y * K;
+    if (h < 1) return;
+    c.save();
+    const g = c.createLinearGradient(x - 9, 0, x + 9, 0); g.addColorStop(0, '#6FA9DA'); g.addColorStop(0.5, '#F4FBFF'); g.addColorStop(1, '#4E8FC6');
+    c.fillStyle = g; c.strokeStyle = 'rgba(20,50,90,0.75)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(x - 9, by + 2); c.lineTo(x - 2, by - h); c.lineTo(x + 1, by - h * 0.92); c.lineTo(x + 9, by + 2); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.75)'; c.beginPath(); c.moveTo(x - 3, by - h * 0.8); c.lineTo(x - 5, by - 3); c.stroke();
+    c.restore();
+  };
+  const mundoOrig = PGDesenho.mundo;
+  PGDesenho.mundo = function (c, t, j) {
+    mundoOrig.call(this, c, t, j);
+    const N = PG.nevasca;
+    if (!N) return;
+    const K = CONFIG.K, a = clamp((N.t - CONFIG.geloPoder.nevasca.erguer * 0.5) / 0.6, 0, 1) * clamp((N.dur - N.t) / 0.4, 0, 1);
+    c.save();
+    const g = c.createRadialGradient(N.x, N.y * K, N.R * 0.15, N.x, N.y * K, N.R);
+    g.addColorStop(0, `rgba(235,246,255,${(0.32 * a).toFixed(3)})`); g.addColorStop(1, `rgba(215,236,252,${(0.18 * a).toFixed(3)})`);
+    c.fillStyle = g; c.beginPath(); c.ellipse(N.x, N.y * K, N.R, N.R * K, 0, 0, Math.PI * 2); c.fill();
+    c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(245,251,255,${(0.55 * a).toFixed(3)})`; c.lineCap = 'round';
+    for (let k = 0; k < 26; k++) {
+      const r = N.R * (0.2 + ((k * 37) % 80) / 100), a0 = N.giro * (1.4 - r / N.R * 0.6) + k * 2.4;
+      c.lineWidth = 1.2 + (k % 3);
+      c.beginPath(); c.ellipse(N.x, N.y * K - 20 - (k % 4) * 8, r, r * K, 0, a0, a0 + 0.5); c.stroke();
+    }
+    c.restore();
+  };
+  // você fica translúcido (intangível) e coberto de geada
+  const jogOrig = desenharJogador;
+  desenharJogador = function (c, j, t) {
+    if (j !== Jogo.jogador || !PG.nevasca) return jogOrig(c, j, t);
+    c.save(); c.globalAlpha = 0.5 + Math.sin(t * 6) * 0.1; jogOrig(c, j, t); c.restore();
+    const K = CONFIG.K; c.save(); c.globalCompositeOperation = 'lighter';
+    const g = c.createRadialGradient(j.x, j.y * K - 30, 6, j.x, j.y * K - 30, 52); g.addColorStop(0, 'rgba(225,245,255,0.45)'); g.addColorStop(1, 'rgba(200,235,255,0)');
+    c.fillStyle = g; c.fillRect(j.x - 52, j.y * K - 82, 104, 104); c.restore();
+  };
+}
+
+/* ---------- 27d. O REINO GLACIAL E OS PODERES ---------- */
+// Três mistérios ensinam os poderes: a água aberta do Lago (congelar e atravessar), a parede de gelo
+// antigo das Profundezas (Lança Glacial) e os três cristais que alimentam a nevasca do Pico (congelar mecanismos).
+const PG_LAGO = { x: 1430, y: 1010, r: 78, ilha: 26 };
+const PG_VENTO = [{ x: 1300, y: 600 }, { x: 1445, y: 615 }, { x: 1330, y: 490 }];
+Object.assign(GL_LORE, {
+  ilha: { regiao: 'lago', titulo: 'O Floco Eterno', texto: 'No meio da única água que nunca congelou, um floco de gelo do tamanho da sua mão flutua sobre a pedra. Ele não derrete e não cai. Quando você o toca, a Pedra do Gelo responde com um brilho firme: o frio dela agora obedece a você.' },
+  profundezas: { regiao: 'profundezas', titulo: 'O Coração das Profundezas', texto: 'Atrás do gelo antigo, um salão de cristal escuro guarda um coração azul que bate devagar. Cada batida ecoa na Pedra do Gelo. Nas paredes, o mesmo desenho da gruta: uma pedra azul cercada de raios.' },
+  pico: { regiao: 'pico', titulo: 'O Alto do Pico', texto: 'Com a nevasca calma, o reino inteiro aparece lá embaixo: o lago, as ruínas, a clareira onde você chegou. Ao norte, o Portão do Gelo Eterno brilha um pouco mais forte, como se soubesse que você está mais perto.' },
+});
+const PGGlacial = {
+  avisado: {},
+  andavelBase: Glacial.andavel,
+  resolvido(id) { return !!PoderGelo.dados().puzzles[id]; },
+  agua(x, y, folga = 0) {
+    if (!Glacial.ativo) return false;
+    const d = Math.hypot(x - PG_LAGO.x, y - PG_LAGO.y);
+    return d < PG_LAGO.r + folga && d > PG_LAGO.ilha - folga;
+  },
+  // onde o gelo pode nascer: chão do reino ou água (nunca a neve funda fora do mapa)
+  podeGelo(x, y) {
+    const W = CONFIG.mundo.largura, H = CONFIG.mundo.altura;
+    if (x < 20 || y < 20 || x > W - 20 || y > H - 20) return false;
+    if (!Glacial.ativo) return true;
+    return this.andavelBase.call(Glacial, x, y, 4) || this.agua(x, y);
+  },
+  // regiões que se abrem quando o mistério é resolvido
+  aplicarSelos() {
+    const desperta = PoderGelo.desperta(), lanca = PoderGelo.habilidadeLiberada('lancaGelo');
+    const textos = {
+      profundezas: desperta ? (lanca ? 'o gelo antigo tem rachaduras finas: um golpe certeiro pode quebrá-lo' : 'o gelo antigo é duro demais para tocar; talvez para algo arremessado') : null,
+      pico: desperta ? 'três cristais na Trilha das Montanhas giram e alimentam a nevasca' : null,
+      portao: desperta ? 'o encaixe brilha, mas o portão pede a pedra no auge do seu poder' : null,
+    };
+    for (const id of ['profundezas', 'pico', 'portao']) {
+      const r = Glacial.reg(id);
+      if (r._selo === undefined) r._selo = r.selada;
+      r.selada = id !== 'portao' && this.resolvido(id) ? undefined : (textos[id] || r._selo);
+    }
+    Glacial._est = null;
+  },
+  remontar() { if (!Glacial.ativo) return; this.aplicarSelos(); Glacial.montarCenario(); Glacial.terreno = Glacial.gerarTerreno(); Glacial._est = null; },
+  resolver(id, xp, titulo, sub) {
+    const P = PoderGelo.dados(), j = Jogo.jogador;
+    if (P.puzzles[id]) return false;
+    P.puzzles[id] = Date.now(); Perfil.gravar();
+    if (id === 'profundezas' || id === 'pico') this.remontar();
+    Hud.anunciar('Reino Glacial', titulo, sub, '', 3.2);
+    Som.tocar('geloNasce'); vibrar([20, 40, 60]);
+    Jogo.flashTela = Math.max(Jogo.flashTela || 0, 0.3);
+    PoderGelo.ganharXp(xp, j.x, j.y);
+    return true;
+  },
+  // Congelamento sem inimigo: cristal do vento à frente, ou a água
+  alvoCongelar(d, ponto) {
+    if (!Glacial.ativo) return null;
+    const j = Jogo.jogador, C = CONFIG.geloPoder.congelar;
+    let melhor = null, ms = Infinity;
+    for (const s of Mundo.estaticos) {
+      if (s.tipo !== 'cristalVento') continue;
+      const dx = s.x - j.x, dy = s.y - j.y, dd = Math.hypot(dx, dy);
+      if (dd > C.alcance) continue;
+      const dot = (dx * d.x + dy * d.y) / (dd || 1);
+      if (ponto ? Math.hypot(s.x - ponto.x, s.y - ponto.y) > 90 : dot < 0.3) continue;
+      const sc = dd * (1.6 - dot) + (s.congelado > 0 ? 400 : 0);
+      if (sc < ms) { ms = sc; melhor = s; }
+    }
+    if (melhor) { this.congelarCristal(melhor, 10); return { x: melhor.x, y: melhor.y }; }
+    const alvos = ponto ? [ponto] : [40, 70, 100].map((k) => ({ x: j.x + d.x * k, y: j.y + d.y * k }));
+    for (const p of alvos) if (this.agua(p.x, p.y, 6) && distancia(j, p) < C.alcance) { PoderGelo.gelo(p.x, p.y, C.agua, 9, 'plataforma'); TK.dica('aguaGelo', 'A água congelou: dá para andar por cima enquanto o gelo durar.'); return p; }
+    return null;
+  },
+  // Campo e Tempestade congelam a água e os cristais ao redor
+  area(x, y, R) {
+    if (!Glacial.ativo) return;
+    for (const s of Mundo.estaticos) if (s.tipo === 'cristalVento' && Math.hypot(s.x - x, s.y - y) < R + 20) this.congelarCristal(s, 10);
+  },
+  congelarCristal(s, dur) {
+    if (this.resolvido('pico')) return;
+    const antes = s.congelado > 0;
+    s.congelado = Math.max(s.congelado || 0, dur);
+    PoderGelo.estilhacar(s.x, s.y, 10, 30);
+    if (!antes) Som.tocar('geloCristal');
+    const n = Mundo.estaticos.filter((q) => q.tipo === 'cristalVento' && q.congelado > 0).length;
+    if (n >= 3) { this.resolver('pico', 260, 'A nevasca se acalma', 'Os três cristais pararam de girar. O caminho para o Pico da Nevasca está aberto.'); return; }
+    if (!antes) Hud.toast(`Um cristal parou de girar (${n} de 3). A nevasca enfraquece… mas ele não fica congelado para sempre.`);
+  },
+  // a Lança contra o cenário do reino
+  lancaNoEstatico(s) {
+    if (!Glacial.ativo) return;
+    if (s.tipo === 'paredeGelo' && s.regiao === 'profundezas' && !this.resolvido('profundezas')) {
+      s.golpes = (s.golpes || 0) + 1; s.tremer = 0.3;
+      PoderGelo.estilhacar(s.x, s.y, 14, 40); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 6);
+      if (s.golpes >= 3) this.resolver('profundezas', 200, 'O gelo antigo se partiu', 'O túnel para as Profundezas de Cristal está aberto.');
+      else Hud.toast(s.golpes === 1 ? 'A parede de gelo antigo rachou.' : 'Mais uma rachadura. Ela está quase cedendo.');
+    } else if (s.tipo === 'portaoGelo' && !this.avisado.portaoLanca) { this.avisado.portaoLanca = true; Hud.toast('O Portão do Gelo Eterno nem treme. Ele espera outra coisa.'); }
+  },
+  atualizar(dt) {
+    if (!Glacial.ativo) return;
+    const j = Jogo.jogador, PG = PoderGelo;
+    // despertar da pedra (uma única vez, ao chegar ao reino)
+    if (PG.despertarEm && Glacial.tempo >= PG.despertarEm && Fluxo.estado === 'jogando' && !Cena.atual && !Vazio.cartaoAberto) { PG.despertarEm = 0; this.despertar(); }
+    // segurança sobre a água: se o gelo sumir debaixo de você, volta para a margem
+    const naAgua = this.agua(j.x, j.y) && !PG.sobreGelo(j.x, j.y);
+    if (!naAgua && !this.agua(j.x, j.y)) PG.seguro = { x: j.x, y: j.y };
+    else if (naAgua && PG.seguro) { j.x = PG.seguro.x; j.y = PG.seguro.y; j.kx = 0; j.ky = 0; PG.estilhacar(j.x, j.y, 12, 4); Hud.toast('O gelo cedeu: você voltou para a margem.'); Som.tocar('erro'); }
+    // cristais do vento: giram e sopram a nevasca rumo ao Pico
+    for (const s of Mundo.estaticos) {
+      if (s.tipo !== 'cristalVento') continue;
+      if (s.congelado > 0 && !this.resolvido('pico')) s.congelado -= dt;
+      s.giro = (s.giro || 0) + dt * (s.congelado > 0 || this.resolvido('pico') ? 0 : 5);
+      if (!(s.congelado > 0) && !this.resolvido('pico') && Math.random() < dt * 8) Efeitos.particula(s.x, s.y, 30 + Math.random() * 20, { vx: 140 + Math.random() * 60, vy: -150 - Math.random() * 60, vz: 10, cor: '#F2FAFF', vida: 0.9, tam: 1.6, aditivo: true, forma: 'cristal' });
+    }
+    for (const s of Mundo.estaticos) if (s.tremer > 0) s.tremer -= dt;
+    // dicas do ambiente na primeira vez que você chega perto de cada mistério
+    if (!PG.desperta()) return;
+    const perto = (id, x, y, r, txt) => { if (this.avisado[id] || Math.hypot(j.x - x, j.y - y) > r) return; this.avisado[id] = true; Hud.aviso(txt, false); Hud.tAviso = 5; };
+    if (!this.resolvido('lago')) perto('lago', PG_LAGO.x, PG_LAGO.y, PG_LAGO.r + 70, 'A água em volta da ilhota nunca congelou. Lá no meio, alguma coisa brilha.');
+    if (!this.resolvido('pico')) perto('pico', 1370, 560, 130, 'Três cristais giram com o vento e alimentam a nevasca que fecha a subida.');
+  },
+  despertar() {
+    const PG = PoderGelo, j = Jogo.jogador;
+    if (!PG.despertar()) return;
+    this.aplicarSelos();
+    PG.ligar(true, true); PG.noGlacial = true;
+    for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2; Efeitos.particula(j.x, j.y, 30, { vx: Math.cos(a) * 260, vy: Math.sin(a) * 200, vz: 50, cor: i % 2 ? '#FFFFFF' : '#9FDCFF', vida: 0.8, tam: 2.2, aditivo: true, forma: 'cristal' }); }
+    Jogo.flashTela = Math.max(Jogo.flashTela || 0, 0.5);
+    Hud.anunciar('Pedra do Gelo', 'A pedra despertou', 'O Reino Glacial reconheceu a pedra: o frio agora responde a você.', '', 3.2);
+    Som.tocar('despertaGelo'); vibrar([30, 50, 90]);
+    this.abrirTutorial(true, 3400);
+  },
+  // o resumo dos poderes espera o jogo voltar (pausa, cena ou outro cartão) em vez de ser pulado
+  abrirTutorial(novo, espera) {
+    const PG = PoderGelo;
+    setTimeout(() => {
+      if (!Glacial.ativo || PG.dados().tutorial) return;
+      if (Fluxo.estado !== 'jogando' || Cena.atual || Vazio.cartaoAberto) { this.abrirTutorial(novo, 600); return; }
+      Vazio.abrirCartao(() => Telas.tutorialGelo(novo, () => { PG.dados().tutorial = true; Perfil.marcar(); Vazio.fecharCartao(); }));
+    }, espera);
+  },
+};
+{
+  const PG = PoderGelo;
+  // a água aberta do lago não é chão (a não ser que esteja congelada)
+  Glacial.andavel = function (x, y, m = 12) {
+    if (!PGGlacial.andavelBase.call(this, x, y, m)) return false;
+    if (PGGlacial.agua(x, y) && !PG.sobreGelo(x, y)) return false;
+    return true;
+  };
+  // cenário novo: ilhota, cristais do vento e o que existe nas regiões que se abrem
+  const cenOrig = Glacial.montarCenario;
+  Glacial.montarCenario = function () {
+    PGGlacial.aplicarSelos();
+    cenOrig.call(this);
+    const longe = (x, y, d) => (s) => Math.hypot(s.x - x, s.y - y) >= d;
+    let est = Mundo.estaticos.filter(longe(PG_LAGO.x, PG_LAGO.y, PG_LAGO.r + 16));
+    for (const v of PG_VENTO) est = est.filter(longe(v.x, v.y, 36));
+    Mundo.estaticos.length = 0; Mundo.estaticos.push(...est);
+    const add = (s) => { Mundo.estaticos.push({ classe: 'estatico', ...s }); return s; };
+    add({ tipo: 'flocoEterno', x: PG_LAGO.x, y: PG_LAGO.y - 4, raio: 9, reage: 0 });
+    const fixo = PGGlacial.resolvido('pico');
+    for (const v of PG_VENTO) add({ tipo: 'cristalVento', x: v.x, y: v.y, raio: 13, congelado: fixo ? 99 : 0, giro: Math.random() * 6 });
+    if (PGGlacial.resolvido('profundezas')) {
+      const r = this.reg('profundezas');
+      for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.3; add({ tipo: 'cristalGelo', x: r.x + Math.cos(a) * r.r * 0.72, y: r.y + Math.sin(a) * r.r * 0.72, raio: 13, alto: 50 + (k % 3) * 14, grande: true, reage: 0, semente: k }); }
+      add({ tipo: 'cristalMae', x: r.x, y: r.y - 30, raio: 24, reage: 0, profundo: true });
+    }
+    if (PGGlacial.resolvido('pico')) {
+      const r = this.reg('pico');
+      for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2 + 0.5; add({ tipo: 'rochaGelo', x: r.x + Math.cos(a) * r.r * 0.72, y: r.y + Math.sin(a) * r.r * 0.72, raio: 16, alto: 22 + (k % 2) * 10 }); }
+      add({ tipo: 'marcoGelo', x: r.x + 30, y: r.y - 20, raio: 14 });
+    }
+  };
+  // pontos de interação novos
+  const estOrig = Glacial.estacoes;
+  Glacial.estacoes = function () {
+    const base = estOrig.call(this), j = Jogo.jogador, chave = `${PGGlacial.resolvido('profundezas')}|${PGGlacial.resolvido('pico')}|${j && Math.hypot(j.x - PG_LAGO.x, j.y - PG_LAGO.y) < PG_LAGO.ilha + 22}`;
+    if (this._pgEst && this._pgEst.chave === chave && this._pgEst.base === base) return this._pgEst.lista;
+    const extra = [];
+    if (chave.endsWith('true')) extra.push({ id: 'ilha', x: PG_LAGO.x, y: PG_LAGO.y + 6, rotulo: () => 'Tocar o floco eterno', acao: () => this.ler('ilha') });
+    if (PGGlacial.resolvido('profundezas')) { const r = this.reg('profundezas'); extra.push({ id: 'profundezas', x: r.x, y: r.y, rotulo: () => 'Tocar o coração de cristal', acao: () => this.ler('profundezas') }); }
+    if (PGGlacial.resolvido('pico')) { const r = this.reg('pico'); extra.push({ id: 'pico', x: r.x, y: r.y + 10, rotulo: () => 'Contemplar o reino do alto', acao: () => this.ler('pico') }); }
+    this._pgEst = { chave, base, lista: base.concat(extra) };
+    return this._pgEst.lista;
+  };
+  const lerOrig = Glacial.ler;
+  Glacial.ler = function (id) {
+    if (id === 'ilha' && PG.desperta()) PGGlacial.resolver('lago', 120, 'O Floco Eterno', 'Você atravessou a água que nunca congelou.');
+    lerOrig.call(this, id);
+  };
+  // entrar no reino: a Pedra do Gelo fica ativa sozinha (e desperta na primeira visita depois desta etapa)
+  const montOrig = Glacial.montar;
+  Glacial.montar = function () {
+    PGGlacial.aplicarSelos(); PGGlacial.avisado = {};
+    montOrig.call(this);
+    PG.limparMundo(); PG.seguro = null;
+    if (PG.desperta()) { PG.ligar(true, true); PG.noGlacial = true; }
+  };
+  const aposOrig = Glacial.aposEntrar;
+  Glacial.aposEntrar = function () {
+    aposOrig.call(this);
+    if (Gelo.formada() && !PG.dados().desperta) PG.despertarEm = this.tempo + (this.primeira ? 7.5 : 1.2);
+    else if (PG.desperta() && !PG.dados().tutorial) PGGlacial.abrirTutorial(false, 2600);
+  };
+  const sair = () => { if (!PG.noGlacial) return; PG.noGlacial = false; PG.despertarEm = 0; PG.limparMundo(); PG.ligar(false, true); };
+  const desOrig = Glacial.desmontar;
+  Glacial.desmontar = function () { sair(); desOrig.call(this); };
+  const limparOrig = Glacial.limpar;
+  Glacial.limpar = function () { sair(); limparOrig.call(this); };
+  // a água do lago, por cima do chão pintado
+  const terOrig = Glacial.desenharTerreno;
+  Glacial.desenharTerreno = function (c, t) {
+    terOrig.call(this, c, t);
+    const K = CONFIG.K, x = PG_LAGO.x, y = PG_LAGO.y * K, R = PG_LAGO.r, I = PG_LAGO.ilha;
+    c.save();
+    c.beginPath(); c.ellipse(x, y, R + 6, (R + 6) * K, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(235,246,252,0.9)'; c.fill();
+    const g = c.createRadialGradient(x, y, I, x, y, R);
+    g.addColorStop(0, '#2E6A93'); g.addColorStop(0.7, '#1F4E78'); g.addColorStop(1, '#3B7CA8');
+    c.beginPath(); c.ellipse(x, y, R, R * K, 0, 0, Math.PI * 2); c.fillStyle = g; c.fill();
+    c.strokeStyle = 'rgba(170,220,250,0.35)'; c.lineWidth = 1.2;
+    for (let k = 0; k < 3; k++) { const rr = I + 10 + ((t * 14 + k * 17) % (R - I - 12)); c.beginPath(); c.ellipse(x, y, rr, rr * K, 0, 0, Math.PI * 2); c.stroke(); }
+    const brilho = 0.15 + Math.sin(t * 1.3) * 0.07; c.globalCompositeOperation = 'lighter';
+    const gl = c.createRadialGradient(x, y, 0, x, y, R * 0.8); gl.addColorStop(0, `rgba(160,220,255,${brilho.toFixed(3)})`); gl.addColorStop(1, 'rgba(160,220,255,0)');
+    c.fillStyle = gl; c.fillRect(x - R, y - R, R * 2, R * 2); c.globalCompositeOperation = 'source-over';
+    const gi = c.createRadialGradient(x, y - 4, 2, x, y, I); gi.addColorStop(0, '#F4F9FD'); gi.addColorStop(1, '#C9DCEC');
+    c.beginPath(); c.ellipse(x, y, I, I * K, 0, 0, Math.PI * 2); c.fillStyle = gi; c.fill(); c.strokeStyle = 'rgba(90,130,170,0.6)'; c.lineWidth = 1.5; c.stroke();
+    c.restore();
+  };
+  // desenho dos cristais do vento, do floco eterno e das rachaduras na parede de gelo antigo
+  const estDes = Glacial.desenharEstatico;
+  Glacial.desenharEstatico = function (c, s, t) {
+    const K = CONFIG.K, x = s.x, by = s.y * K;
+    if (s.tipo === 'cristalVento') {
+      const preso = s.congelado > 0 || PGGlacial.resolvido('pico');
+      c.save();
+      c.fillStyle = 'rgba(60,90,130,0.35)'; c.beginPath(); c.ellipse(x, by, 16, 6, 0, 0, Math.PI * 2); c.fill();
+      const oy = by - 34 + Math.sin(t * 3 + x) * (preso ? 0 : 3), w = Math.abs(Math.cos(s.giro || 0)) * 9 + 3;
+      const g = c.createLinearGradient(0, oy - 22, 0, oy + 22); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.5, preso ? '#BFE6FF' : '#8FD3FF'); g.addColorStop(1, preso ? '#6FA8D6' : '#3F86C8');
+      c.fillStyle = g; c.strokeStyle = 'rgba(10,30,60,0.8)'; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(x, oy - 22); c.lineTo(x + w, oy); c.lineTo(x, oy + 22); c.lineTo(x - w, oy); c.closePath(); c.fill(); c.stroke();
+      if (preso) {
+        c.globalAlpha = 0.6; c.fillStyle = 'rgba(225,245,255,0.6)'; c.strokeStyle = 'rgba(255,255,255,0.9)';
+        c.beginPath(); c.moveTo(x - 15, by); c.lineTo(x - 13, by - 52); c.lineTo(x + 2, by - 62); c.lineTo(x + 15, by - 48); c.lineTo(x + 14, by); c.closePath(); c.fill(); c.stroke();
+        if (s.congelado < 3 && !PGGlacial.resolvido('pico')) { c.globalAlpha = 0.8; c.strokeStyle = 'rgba(40,80,130,0.8)'; c.beginPath(); c.moveTo(x - 4, by - 50); c.lineTo(x + 3, by - 34); c.lineTo(x - 2, by - 18); c.stroke(); }
+      } else {
+        c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(230,248,255,0.5)'; c.lineWidth = 1.5;
+        for (let k = 0; k < 3; k++) { const a = (s.giro || 0) * 1.4 + (k / 3) * Math.PI * 2; c.beginPath(); c.ellipse(x, oy, 20, 7, 0, a, a + 1.4); c.stroke(); }
+      }
+      c.restore();
+      return;
+    }
+    if (s.tipo === 'flocoEterno') {
+      c.save(); c.globalCompositeOperation = 'lighter';
+      const oy = by - 26 + Math.sin(t * 2) * 4;
+      const g = c.createRadialGradient(x, oy, 0, x, oy, 34); g.addColorStop(0, 'rgba(230,248,255,0.7)'); g.addColorStop(1, 'rgba(160,220,255,0)');
+      c.fillStyle = g; c.fillRect(x - 34, oy - 34, 68, 68);
+      c.restore();
+      flocoGelo(c, x, oy, 9, 0.95, t * 0.6);
+      return;
+    }
+    if (s.tremer > 0) { c.save(); c.translate(Math.sin(t * 70) * 2, 0); }
+    estDes.call(this, c, s, t);
+    if (s.tremer > 0) c.restore();
+    if (s.tipo === 'paredeGelo' && s.golpes) {
+      c.save(); c.strokeStyle = 'rgba(30,60,100,0.85)'; c.lineWidth = 1.6;
+      const linhas = [[[-10, -60], [-2, -40], [-12, -20], [-6, 0]], [[8, -70], [2, -48], [12, -30]], [[-20, -40], [-4, -34], [10, -50], [20, -44]]];
+      for (let k = 0; k < Math.min(3, s.golpes); k++) { c.beginPath(); linhas[k].forEach(([dx, dy], i) => (i ? c.lineTo(x + dx, by + dy) : c.moveTo(x + dx, by + dy))); c.stroke(); }
+      c.restore();
+    }
+  };
+  // a nevasca fica mais fraca na trilha quando os cristais param
+  const atuOrig = Glacial.atualizar;
+  Glacial.atualizar = function (dt) {
+    atuOrig.call(this, dt);
+    if (this.regiaoAtual === 'mirante') { const presos = Mundo.estaticos.filter((q) => q.tipo === 'cristalVento' && q.congelado > 0).length; if (presos || PGGlacial.resolvido('pico')) this.neve = Math.min(this.neve, PGGlacial.resolvido('pico') ? 0.3 : 0.85 - presos * 0.15); }
+  };
+}
+// o texto do portão muda quando a pedra desperta (o portão segue selado: é para uma próxima etapa)
+{
+  const p = GL_LORE.portao, velho = p.texto;
+  Object.defineProperty(p, 'texto', { get: () => (PoderGelo.desperta() ? 'Um portão imenso, selado por camadas de gelo antigo. No centro, um encaixe com o formato exato da Pedra do Gelo. Agora ela responde: o encaixe acende por um instante e se apaga. O portão pede a pedra no auge do seu poder.' : velho), configurable: true });
+}
+
+/* ---------- 27e. HUD, TELAS E TUTORIAL ---------- */
+const HudGelo = {
+  cache: {},
+  def(k, v, fn) { if (this.cache[k] !== v) { this.cache[k] = v; fn(v); } },
+  iniciar() {
+    const bi = document.getElementById('barra-ilusao');
+    bi.insertAdjacentHTML('afterend', '<div class="barra barra--gelo" id="barra-gelo" role="meter" aria-label="Energia da Pedra do Gelo" hidden><i class="barra__tag">❄ <b id="nivel-gelo">1</b></i><div class="barra__trilho"><div class="barra__fill" id="fill-gelo"></div></div><span class="barra__num" id="num-gelo">100</span></div>');
+    document.getElementById('poderes-ilusao').insertAdjacentHTML('afterend', '<div class="poderes" id="poderes-gelo" aria-label="Poderes da Pedra do Gelo"></div>');
+    const box = document.getElementById('poderes-gelo'), acoes = document.querySelector('.acoes');
+    for (const h of PG_HAB) {
+      const s = document.createElement('button');
+      s.className = 'poder poder--gelo poder--bloqueado'; s.dataset.id = h; s.setAttribute('aria-label', ARVORE_INFO[h].nome);
+      s.innerHTML = svgIcone(ARVORE_INFO[h].icone) + `<span class="poder__cadeado">${svgIcone(ICONE_CADEADO)}</span><i class="poder__recarga"></i>`;
+      s.addEventListener('click', () => { Som.iniciar(); Som.tocar('clique'); Hud.toast(PoderGelo.habilidadeLiberada(h) ? `${ARVORE_INFO[h].nome}: ${PG_INFO[h].desc}` : `${ARVORE_INFO[h].nome}: desperta no nível ${CONFIG.geloPoder.libera[h]} da Pedra do Gelo.`); });
+      box.append(s);
+      const b = document.createElement('button');
+      b.className = `acao acao--gelo acao--gl-${h}`; b.id = 'btn-gl-' + h; b.hidden = true; b.setAttribute('aria-label', ARVORE_INFO[h].nome);
+      b.innerHTML = `<svg viewBox="0 0 24 24">${ARVORE_INFO[h].icone}</svg><span>${PG_INFO[h].curto}</span><i class="recarga"></i>`;
+      const usar = () => PoderGelo.usar(h);
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); Som.iniciar(); if (Fluxo.estado !== 'jogando') return; b.classList.add('pressionado'); usar(); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => b.classList.remove('pressionado')));
+      b.addEventListener('click', (e) => { if (e.detail === 0 && Fluxo.estado === 'jogando') usar(); });
+      acoes.append(b);
+    }
+  },
+  atualizar() {
+    const PG = PoderGelo, lib = PG.desperta(), at = PG.ativa, fr = (v, m) => (v > 0 ? Math.round((v / m) * 40) / 40 : 0);
+    this.def('lib', lib, (v) => {
+      document.getElementById('barra-gelo').hidden = !v; document.body.classList.toggle('tem-gelo', v);
+      const tc = document.getElementById('teclas');
+      if (tc && v && !tc.textContent.includes('Gelo:')) tc.textContent = tc.textContent.replace(' · Esc pausa', ' · Poderes: Espaço e 1 a 6 · Esc pausa');
+    });
+    if (!lib) return;
+    const e = Math.floor(PG.energia), m = PG.energiaMax();
+    this.def('en', e + '/' + m, () => { document.getElementById('fill-gelo').style.width = clamp((e / m) * 100, 0, 100) + '%'; document.getElementById('num-gelo').textContent = e; });
+    this.def('nv', PG.nivel(), (v) => { document.getElementById('nivel-gelo').textContent = v; });
+    // o botão de pedra mostra a próxima da troca: Ametista → Ilusão → Gelo
+    this.def('rot', `${Ilusao.ativa}|${at}`, () => {
+      const b = document.getElementById('btn-pedra'), prox = at ? 'Ametista' : Ilusao.ativa ? 'Gelo' : 'Ilusão';
+      b.querySelector('span').textContent = prox;
+      b.setAttribute('aria-label', `Trocar para ${prox === 'Gelo' ? 'a Pedra do Gelo' : prox === 'Ilusão' ? 'a Pedra da Ilusão' : 'a Ametista'}`);
+      document.querySelector('.gema-wrap').setAttribute('aria-label', `${at ? 'Pedra do Gelo' : Ilusao.ativa ? 'Pedra da Ilusão' : 'Ametista'} ativa. Toque para trocar.`);
+    });
+    this.def('troca', fr(Math.max(PG.troca, Ilusao.troca), CONFIG.geloPoder.troca), (v) => document.getElementById('recarga-pedra').style.setProperty('--p', v));
+    for (const h of PG_HAB) {
+      const livre = PG.habilidadeLiberada(h), b = document.getElementById('btn-gl-' + h), slot = document.querySelector(`#poderes-gelo [data-id="${h}"]`);
+      this.def('lib' + h, livre, (v) => { b.hidden = !v; slot.classList.toggle('poder--ativo', v); slot.classList.toggle('poder--bloqueado', !v); });
+      this.def('rec' + h, fr(PG.rec[h], PG.recTotal[h] || 1), (v) => { b.querySelector('.recarga').style.setProperty('--p', v); slot.querySelector('.poder__recarga').style.setProperty('--p', v); b.classList.toggle('em-recarga', v > 0); });
+      this.def('sem' + h, PG.energia < PG.custo(h), (v) => b.classList.toggle('sem-energia', v));
+    }
+    this.def('caminho', !!PG.caminho, (v) => document.getElementById('btn-gl-caminhoGelo').classList.toggle('ligado', v));
+    this.def('carga', !!PG.carga, (v) => document.getElementById('btn-gl-tempestadeGelo').classList.toggle('ligado', v));
+    this.def('nevasca', !!PG.nevasca, (v) => { document.getElementById('btn-gl-nevasca').classList.toggle('ligado', v); document.body.classList.toggle('em-nevasca', v); });
+    // o botão de pontos soma as três pedras
+    const tot = Perfil.pontosLivres() + Perfil.pontosLivres('ilusao') + Perfil.pontosLivres('gelo'), bp = document.getElementById('btn-pontos');
+    const txt = `+${tot} ${tot > 1 ? 'pontos' : 'ponto'}`;
+    if (tot > 0 && (bp.hidden || bp.textContent !== txt)) { bp.hidden = false; bp.textContent = txt; }
+    else if (tot <= 0 && !bp.hidden) bp.hidden = true;
+  },
+};
+{
+  const iniOrig = HudIlusao.iniciar;
+  HudIlusao.iniciar = function () { iniOrig.call(this); HudGelo.iniciar(); };
+  const hudOrig = Hud.atualizar;
+  Hud.atualizar = function (dt) { hudOrig.call(this, dt); HudGelo.atualizar(dt); };
+  const reiniciarOrig = Hud.reiniciar;
+  Hud.reiniciar = function () { reiniciarOrig.call(this); HudGelo.cache = {}; };
+}
+
+// os seis poderes, de forma curta (no cartão do despertar e na aba da Evolução)
+Telas.htmlTutorialGelo = function () {
+  const PG = PoderGelo;
+  const itens = PG_HAB.map((h) => {
+    const lib = PG.habilidadeLiberada(h), I = PG_INFO[h];
+    return `<div class="gelo-tut__item ${lib ? '' : 'gelo-tut__item--trav'}"><span class="gelo-tut__ic">${svgIcone(ARVORE_INFO[h].icone)}</span><div><b>${ARVORE_INFO[h].nome}</b><small>${I.desc}</small><em>${lib ? (ehToque() ? `Botão “${I.curto}”` : `Tecla ${I.tecla} · botão “${I.curto}”`) : `Desperta no nível ${CONFIG.geloPoder.libera[h]} da pedra`}</em></div></div>`;
+  }).join('');
+  return `<div class="gelo-tut">${itens}</div>
+    <p class="secao">Como usar</p>
+    <ul class="gelo-tut__dicas">
+      <li>No Reino Glacial, a Pedra do Gelo fica ativa sozinha.</li>
+      <li>No mundo, troque de pedra com o botão Pedra${ehToque() ? '' : ' ou a tecla I'}: Ametista → Ilusão → Gelo.</li>
+      <li>Ela tem energia própria (a barra branca ❄) e sobe de nível com os mistérios do reino e com os inimigos vencidos pelo gelo.</li>
+      <li>Inimigos diferentes, estratégias diferentes: congele a Couraça para passar pelo escudo, ponha a Muralha entre você e os tiros do Arauto, e use o Campo nas Cinzas, que temem o gelo. Vilões resistem; chefes só ficam lentos.</li>
+    </ul>`;
+};
+Telas.tutorialGelo = function (novo, aoFechar) {
+  this.abrir(`<p class="pre">${novo ? 'A terceira pedra despertou' : 'Pedra do Gelo'}</p>
+    <h2 class="titulo-cartao">Poderes Glaciais</h2>
+    <div class="pedra-gelo-grande">${svgPedraGelo('pgt')}</div>
+    <p class="texto">${novo ? 'O Reino Glacial reconheceu a pedra no seu colar. O primeiro poder já responde; os outros despertam conforme a pedra sobe de nível.' : 'Um resumo dos poderes da Pedra do Gelo.'}</p>
+    ${this.htmlTutorialGelo()}
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-tg-ok" data-foco>${novo ? 'Começar' : 'Voltar'}</button></div>`, (cam) => {
+    const aberto = performance.now();
+    cam.querySelector('#b-tg-ok').addEventListener('click', () => { if (performance.now() - aberto < 450) return; Som.tocar('clique'); aoFechar(); });
+  }, 'cartao--poder cartao--gelo');
+};
+// a aba da Pedra do Gelo na Evolução (com a pedra desperta)
+Telas.montarEvoGelo = function (painel, poder) {
+  const PG = PoderGelo, lista = [...PG_HAB, 'pedraGelo'];
+  poder = lista.includes(poder) ? poder : (this.evoUltimo && lista.includes(this.evoUltimo.gelo) ? this.evoUltimo.gelo : lista[0]);
+  this.evoUltimo = { ...(this.evoUltimo || {}), gelo: poder };
+  const livres = Perfil.pontosLivres('gelo'), nv = PG.nivel(), lib = PG.habilidadeLiberada(poder), I = PG_INFO[poder], A = ARVORE_INFO[poder];
+  const gastos = (id) => (MELHORIAS[id] || []).reduce((s, m) => s + Perfil.grau(id, m.id), 0);
+  const chips = lista.map((id) => `<button class="evo-chip evo-chip--ilusao evo-chip--gelo ${id === poder ? 'sel' : ''} ${PG.habilidadeLiberada(id) ? '' : 'trav'}" data-poder="${id}" aria-pressed="${id === poder}">${svgIcone(ARVORE_INFO[id].icone)}<span>${PG_INFO[id].curto}</span>${gastos(id) ? `<i>${gastos(id)}</i>` : ''}</button>`).join('');
+  const ramos = [];
+  for (const m of MELHORIAS[poder]) { let r = ramos.find((x) => x.nome === m.ramo); if (!r) ramos.push(r = { nome: m.ramo, nos: [] }); r.nos.push(m); }
+  const nos = ramos.map((r) => `<p class="secao">${r.nome}</p>` + r.nos.map((m) => {
+    const g = Perfil.grau(poder, m.id), mot = Perfil.motivo(poder, m.id), custo = m.custo[Math.min(g, m.custo.length - 1)];
+    const efeito = (gg) => (m.passo ? `${pct(m.passo, gg)} · ${m.desc}` : m.efeito(gg));
+    const atual = g ? efeito(g) : (m.passo ? `base · ${m.desc}` : 'ainda não aprendido');
+    const prox = g < m.max ? `Próximo: ${efeito(g + 1)}` : '';
+    const reqs = m.nivel ? `<div class="no__req"><span class="${nv >= m.nivel ? 'ok' : ''}">Pedra nível ${m.nivel}</span></div>` : '';
+    const rot = { max: 'Máx.', bloqueado: 'Bloq.', nivel: `Nível ${m.nivel}`, req: 'Requisito', excl: 'Escolhido o outro', pontos: `${custo} pt`, erro: '—' }[mot] || `+ ${custo} pt`;
+    return `<div class="no ${mot === 'max' ? 'no--max' : ''} ${mot && mot !== 'max' && mot !== 'pontos' ? 'no--trav' : ''}">
+      <div class="no__topo"><b>${m.nome}</b><span class="graus" aria-label="grau ${g} de ${m.max}">${Array.from({ length: m.max }, (_, k) => `<i class="${k < g ? 'on' : ''}"></i>`).join('')}</span></div>
+      <small>${atual}</small>${prox ? `<small class="no__prox">${prox}</small>` : ''}${reqs}
+      <button class="btn-mais" data-attr="${m.id}" ${mot ? 'disabled' : ''} aria-label="${m.nome}: ${rot}">${rot}</button>
+    </div>`;
+  }).join('')).join('');
+  const ficha = poder === 'pedraGelo'
+    ? `<div class="evo-info evo-info--gelo"><span><small>Nível</small><b>${nv} de ${PG.nivelMax()}</b></span><span><small>Energia</small><b>${PG.energiaMax()}</b></span><span><small>Experiência</small><b>${PG.dados().xp}${nv < PG.nivelMax() ? ` / ${CONFIG.geloPoder.niveis[nv + 1]}` : ''}</b></span></div>`
+    : `<p class="gelo-texto"><b>Efeito:</b> ${I.efeito}</p>
+       <div class="evo-info evo-info--gelo"><span><small>Requisito</small><b>${lib ? 'Desperto' : `Pedra nível ${CONFIG.geloPoder.libera[poder]}`}</b></span><span><small>Energia</small><b>${PG.custo(poder)}</b></span><span><small>Recarga</small><b>${PG.recarga(poder).toFixed(1).replace('.', ',')} s</b></span></div>
+       <p class="nota" style="text-align:left">Controle: ${ehToque() ? `botão “${I.curto}”` : `tecla ${I.tecla} · no celular, botão “${I.curto}”`}.</p>`;
+  painel.innerHTML = `${this.abasPedras('gelo')}
+    <div class="saldo saldo--ilusao saldo--gelo"><span>Pontos do Gelo para usar</span><strong>${livres}</strong></div>
+    <div class="evo-chips">${chips}</div>
+    <div class="evo-cab evo-cab--ilusao evo-cab--gelo"><span class="poder ${lib ? 'poder--ativo poder--gelo' : 'poder--bloqueado'}">${svgIcone(A.icone)}</span><div><strong>${A.nome}</strong><span>${lib ? I.desc : `Desperta no nível ${CONFIG.geloPoder.libera[poder]} da Pedra do Gelo. ${I.desc}`}</span></div></div>
+    ${ficha}
+    <div class="evo-nos">${nos}</div>
+    <p class="nota" style="text-align:left">A Pedra do Gelo tem nível próprio (agora ${nv} de ${PG.nivelMax()}): ela cresce resolvendo os mistérios do Reino Glacial e vencendo inimigos com o gelo. 1 ponto por nível da pedra. A Tempestade Glacial desperta no nível ${CONFIG.geloPoder.libera.tempestadeGelo}.</p>
+    <button class="btn btn--secundario btn--pequeno" id="b-tut-gelo">Ver o resumo dos poderes</button>
+    <button class="btn btn--secundario btn--pequeno" id="b-redefinir">Redistribuir pontos do Gelo</button>`;
+  painel.querySelectorAll('.aba[data-pedra]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Som.tocar('clique'); this.montarEvolucao(painel, b.dataset.pedra); }));
+  painel.querySelectorAll('.evo-chip').forEach((b) => b.addEventListener('click', () => { Som.tocar('clique'); this.montarEvoGelo(painel, b.dataset.poder); }));
+  painel.querySelectorAll('.btn-mais').forEach((b) => b.addEventListener('click', () => {
+    const r = Perfil.melhorar(poder, b.dataset.attr);
+    if (r === 'ok') { Som.tocar('melhoria'); vibrar(15); } else Som.tocar('erro');
+    const cart = painel.closest('.cartao'), y = cart ? cart.scrollTop : 0;
+    this.montarEvoGelo(painel, poder);
+    if (cart) cart.scrollTop = y;
+    PoderGelo.energia = Math.min(PoderGelo.energia, PoderGelo.energiaMax());
+  }));
+  painel.querySelector('#b-tut-gelo').addEventListener('click', () => {
+    Som.tocar('clique');
+    painel.innerHTML = `${this.abasPedras('gelo')}<p class="secao">Poderes da Pedra do Gelo</p>${this.htmlTutorialGelo()}<button class="btn btn--secundario btn--pequeno" id="b-tut-volta">Voltar para a evolução</button>`;
+    painel.querySelectorAll('.aba[data-pedra]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Som.tocar('clique'); this.montarEvolucao(painel, b.dataset.pedra); }));
+    painel.querySelector('#b-tut-volta').addEventListener('click', () => { Som.tocar('clique'); this.montarEvoGelo(painel, poder); });
+  });
+  painel.querySelector('#b-redefinir').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.confirma) { b.dataset.confirma = '1'; b.textContent = 'Toque de novo para devolver os pontos desta pedra'; return; }
+    Perfil.redefinirPontos('gelo'); Som.tocar('clique'); this.montarEvoGelo(painel, poder);
+  });
+};
+{
+  const PG = PoderGelo;
+  const evoOrig = Telas.montarEvolucao;
+  Telas.montarEvolucao = function (painel, pedra, poder) {
+    if (!pedra && PG.ativa && PG.desperta()) pedra = 'gelo';
+    if (pedra === 'gelo' && PG.desperta()) { this.montarEvoGelo(painel, poder); return; }
+    evoOrig.call(this, painel, pedra, poder);
+  };
+  const abasOrig = Telas.abasPedras;
+  Telas.abasPedras = function (sel) {
+    let h = abasOrig.call(this, sel);
+    const l = Perfil.pontosLivres('gelo');
+    if (PG.desperta() && l > 0) h = h.replace('>Gelo</button>', `>Gelo<span class="aba__bolha">${l}</span></button>`);
+    return h;
+  };
+  // "Mundos e pedras" e o cartão da pedra mostram que ela despertou
+  const mundosOrig = Telas.montarMundos;
+  Telas.montarMundos = function (painel) {
+    mundosOrig.call(this, painel);
+    if (!PG.desperta()) return;
+    painel.querySelectorAll('.mundo-item').forEach((el) => {
+      const b = el.querySelector('b');
+      if (!b || b.textContent !== 'Pedra do Gelo') return;
+      const sm = el.querySelector('small'), st = el.querySelector('.mundo-item__st');
+      if (sm) sm.textContent = 'Poderes despertos'; if (st) st.textContent = `Nível ${PG.nivel()}`;
+    });
+  };
+  const cartaoOrig = Telas.pedraGelo;
+  Telas.pedraGelo = function (novo, aoFechar) {
+    cartaoOrig.call(this, novo, aoFechar);
+    if (!PG.desperta()) return;
+    const lista = document.querySelector('.recompensas--gelo');
+    if (lista) lista.querySelectorAll('li').forEach((li) => { const s = li.querySelector('span'), b = li.querySelector('b'); if (!s || !b) return; if (s.textContent === 'Estado') b.textContent = 'Desperta'; if (s.textContent === 'Poderes') b.textContent = `${PG_HAB.filter((h) => PG.habilidadeLiberada(h)).length} de ${PG_HAB.length} despertos`; });
+    const ad = document.querySelector('.gelo-adormecido'); if (ad) ad.textContent = '“O frio agora responde a você.”';
+    const nota = ad && ad.nextElementSibling; if (nota && nota.classList.contains('nota')) nota.textContent = 'Os poderes ficam na aba Gelo da Evolução. No mundo, troque de pedra com o botão Pedra.';
+  };
+}
+
+// ---- atalho de teste: as três pedras e o Reino Glacial com todo o avanço possível ----
+const PGTeste = {
+  tudo() {
+    const P = Perfil.dados;
+    Object.assign(P.campanha, { onix: true, vesper: true, soberano: true, ilusionista: true, tempestade: true, colosso: true, guardiao: true, ato9: true, devorador: true, ilusionistaR: true, reflexo: true, pesadelo: true, distorcedor: true });
+    for (const p of ['escudo', 'explosao', 'gravidade', 'supremacia', 'vazio', 'ilusao']) P.poderes[p] = true;
+    const NI = CONFIG.ilusao.niveis; Ilusao.dados().xp = Math.max(Ilusao.dados().xp || 0, NI[NI.length - 1]);
+    Artefatos.verificar();
+    const C = Convergencia.dados();
+    if (!C.concluida) { C.avisada = true; C.colocada = true; Convergencia.sincronizar(); C.concluida = true; C.pedestal = 'energizado'; C.joia = 'adormecida'; C.carregada = null; }
+    Gelo.formar(); Gelo.dados().vista = true; Gelo.dados().estado = 'desperta';
+    const D = PoderGelo.dados(), NG = CONFIG.geloPoder.niveis;
+    D.desperta = true; D.despertaEm = D.despertaEm || Date.now(); D.xp = Math.max(D.xp || 0, NG[NG.length - 1]); D.tutorial = true;
+    for (const id of ['lago', 'profundezas', 'pico']) if (!D.puzzles[id]) D.puzzles[id] = Date.now();
+    PGGlacial.aplicarSelos();
+    const G = Glacial.dados();
+    G.entradas = Math.max(1, G.entradas || 0);
+    G.visitadas = [...new Set([...G.visitadas, ...Glacial.abertas().map((r) => r.id)])];
+    G.lidos = [...new Set([...G.lidos, ...Object.keys(GL_LORE)])];
+    G.selosVistos = [...new Set([...G.selosVistos, 'portao', 'profundezas', 'pico'])];
+    Perfil.gravar();
+    Fluxo.comecar('ilu1', { xp: Math.max(Jogo.jogador.xp, CONFIG.niveis[CONFIG.niveis.length - 1]) });
+    this.levar(performance.now());
+  },
+  // vai sozinho ao Vazio e atravessa o portal de gelo (espera cartões e transições terminarem)
+  levar(t0) {
+    if (Glacial.ativo || performance.now() - t0 > 60000) return;
+    const j = Jogo.jogador, depois = () => setTimeout(() => this.levar(t0), 300);
+    if (!j || Fluxo.estado !== 'jogando' || Cena.atual || Vazio.transicao || Vazio.cartaoAberto) { depois(); return; }
+    if (!Vazio.ativo) { Jogo.inimigos = []; Fluxo.passo = 4; j.recargaVazio = 0; Vazio.entrar(); depois(); return; }
+    Vazio.montarCenario(); j.x = 430; j.y = 400; Glacial.entrar(); depois();
+  },
+};
+{
+  const jogoOrig = Telas.montarJogo;
+  Telas.montarJogo = function (painel) {
+    jogoOrig.call(this, painel);
+    const box = CONFIG.atalhosDeTeste && painel.querySelector('.testes');
+    if (!box) return;
+    box.insertAdjacentHTML('beforeend', '<button class="btn btn--secundario btn--pequeno" id="t-tres-pedras">3 pedras + Reino Glacial (máximo)</button>');
+    box.querySelector('#t-tres-pedras').addEventListener('click', () => { Som.tocar('clique'); PGTeste.tudo(); });
+  };
+}
+
+
+// ---- teclado padrão: Espaço, 1, 2, 3… usam os poderes da pedra ativa (na ordem dos botões); I troca de pedra ----
+{
+  const PG = PoderGelo;
+  const slotDe = (code) => (code === 'Space' ? 0 : /^Digit[1-9]$/.test(code) ? +code.slice(5) : -1);
+  const teclaOrig = Ilusao.tecla;
+  Ilusao.tecla = function (e) {
+    // letras antigas desligadas (F E R G Z B e a Gravidade em V); o Vazio fica no V
+    if (e.code === 'KeyV') { e.preventDefault(); Vazio.alternar(); return true; }
+    if (['KeyF', 'KeyE', 'KeyR', 'KeyG', 'KeyZ', 'KeyB'].includes(e.code)) return true;
+    const n = slotDe(e.code);
+    if (n < 0 || e.ctrlKey || e.metaKey || e.altKey) return teclaOrig.call(this, e);
+    if (PG.ativa && PG.desperta()) {
+      e.preventDefault(); if (PG_HAB[n]) PG.usar(PG_HAB[n]); return true;
+    }
+    if (this.ativa && this.liberada()) {
+      e.preventDefault(); if (PAGINAS_ILUSAO[0][n]) this.usar(PAGINAS_ILUSAO[0][n]); return true;
+    }
+    // Ametista: Espaço telecinese · 1 rajada · 2 escudo · 3 explosão · 4 gravidade · 5 supremacia · 6 vazio
+    const acoes = [() => TK.primario(), () => Rajada.disparar(null), () => Escudo.ativar(), () => Explosao.ativar(), () => Gravidade.ativar(null), () => Supremacia.botao(), () => Vazio.alternar()];
+    if (acoes[n]) { e.preventDefault(); acoes[n](); return true; }
+    return teclaOrig.call(this, e);
+  };
+  const ctrlOrig = Telas.listaControles;
+  Telas.listaControles = function () {
+    const h = ctrlOrig.call(this);
+    if (ehToque()) return h;
+    return `<ul class="lista-controles"><li><b>Andar:</b> WASD ou setas · <b>Correr:</b> Shift · <b>Esquivar:</b> C · <b>Pausa:</b> Esc</li><li><b>Poderes da pedra ativa:</b> Espaço, 1, 2, 3, 4, 5, 6… na ordem dos botões · <b>Trocar de pedra:</b> I</li><li><b>Ametista:</b> Espaço telecinese · 1 rajada · 2 escudo · 3 explosão · 4 gravidade · 5 supremacia · 6 ou V vazio</li><li><b>Telecinese:</b> clique no ponto da tela · <b>secundário:</b> K · <b>modo:</b> Tab</li><li><b>Interagir no Vazio:</b> T ou Enter</li></ul>`;
+  };
+}
+
+{
+  const hudOrig = Hud.atualizar;
+  Hud.atualizar = function (dt) {
+    hudOrig.call(this, dt);
+    if (ehToque()) return;
+    const tc = document.getElementById('teclas'), txt = 'WASD andar · Shift correr · Espaço e 1 a 6 poderes · V vazio · I trocar pedra · Tab modo · K secundário · C esquivar · Esc pausa';
+    if (tc && tc.textContent !== txt) tc.textContent = txt;
+  };
+}
+
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0;
@@ -14408,7 +15940,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Telas.abertura();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 </body>
