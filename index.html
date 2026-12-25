@@ -980,6 +980,30 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 .em-cena .anuncio, .em-cena .anuncio.anuncio--chefe-intro { top: 79%; }
 .em-cena .anuncio__titulo { font-size: clamp(22px, 6vw, 34px); }
 @media (orientation: landscape) and (max-height: 520px) { #cine-faixas i { height: 8.5vh; } .em-cena .anuncio, .em-cena .anuncio.anuncio--chefe-intro { top: 76%; } }
+.em-filme #cine-faixas i { transform: none; }
+.em-filme .controles, .em-filme .hud-topo, .em-filme .chefe, .em-filme .teclas, .em-filme .interagir, .em-filme .aviso { opacity: 0 !important; pointer-events: none; }
+.em-filme .anuncio, .em-filme.com-chefe .anuncio { top: 79%; }
+.em-entrada .anuncio { opacity: 0 !important; }
+#cine-nome { position: fixed; left: 0; right: 0; bottom: 17%; z-index: 6; pointer-events: none; display: grid; justify-items: center; gap: 5px; text-align: center; padding: 0 14px; opacity: 0; transition: opacity .3s; --cn: #B06CFF; --cr: 176,108,255; }
+#cine-nome::before { content: ''; position: absolute; inset: -22px 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(4, 1, 12, .78) 25%, rgba(4, 1, 12, .78) 75%, rgba(0, 0, 0, 0)); z-index: -1; }
+#cine-nome.ve { opacity: 1; }
+#cine-nome i { width: min(78vw, 460px); height: 2px; background: linear-gradient(90deg, transparent, var(--cn), transparent); transform: scaleX(0); }
+#cine-nome small { font: 600 12px/1.2 var(--f-corpo); letter-spacing: .26em; padding-left: .26em; text-transform: uppercase; color: var(--cn); text-shadow: 0 1px 6px #000; }
+#cine-nome b { font: 400 clamp(32px, 10vw, 60px)/1.02 var(--f-titulo); letter-spacing: .06em; color: #fff; text-shadow: 0 0 26px rgba(var(--cr), .95), 0 2px 8px #000; }
+#cine-nome em { font: 500 15px/1.3 var(--f-corpo); color: #EDE4FA; }
+#cine-nome.ve i { animation: cineRisco .6s cubic-bezier(.2, .8, .2, 1) forwards; }
+#cine-nome.ve b { animation: cineNome .55s cubic-bezier(.16, .9, .2, 1) both; }
+#cine-nome.ve small, #cine-nome.ve em { animation: cineSobe .5s .18s ease-out both; }
+#cine-fala { position: fixed; left: 50%; bottom: 13%; transform: translateX(-50%); width: min(90vw, 560px); z-index: 6; pointer-events: none; text-align: center; color: #FFF4FF; font: 400 19px/1.4 var(--f-titulo); text-shadow: 0 0 12px #000, 0 1px 4px #000; opacity: 0; transition: opacity .3s; }
+#cine-fala.ve { opacity: 1; }
+#cine-nome.ve ~ #cine-fala { bottom: 9%; font-size: 16px; }
+#cine-pular { position: fixed; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 2.4vh); z-index: 6; pointer-events: none; font: 500 12px/1 var(--f-corpo); color: rgba(255, 255, 255, .6); opacity: 0; transition: opacity .3s .5s; }
+.em-entrada #cine-pular { opacity: 1; }
+@keyframes cineRisco { to { transform: scaleX(1); } }
+@keyframes cineNome { from { opacity: 0; transform: scale(1.5); letter-spacing: .3em; } to { opacity: 1; transform: none; } }
+@keyframes cineSobe { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (orientation: landscape) and (max-height: 520px) { .em-filme .anuncio, .em-filme.com-chefe .anuncio { top: 77%; gap: 2px; max-width: 80vw; } .em-filme .anuncio__titulo { font-size: 24px; } .em-filme .anuncio__sub { max-width: none; } #cine-nome { bottom: 14%; gap: 3px; } #cine-nome b { font-size: 36px; } #cine-fala { bottom: 12%; } #cine-nome.ve ~ #cine-fala { bottom: 2%; } }
+@media (prefers-reduced-motion: reduce) { #cine-nome.ve i, #cine-nome.ve b, #cine-nome.ve small, #cine-nome.ve em { animation-duration: .01s; } }
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -6688,7 +6712,7 @@ const Render = {
     const retrato = this.h > this.w, comChefe = document.body.classList.contains('com-chefe');
     const mL = 40, mR = 40, mT = retrato && comChefe ? 176 : 112, mB = 60;
     for (const e of Jogo.inimigos) {
-      if (['morrendo', 'derrotado'].includes(e.estado) || e.intocavel) continue;
+      if (['morrendo', 'derrotado'].includes(e.estado) || e.intocavel || Palco.on) continue;
       const sx = (e.x - cam.x) * z + this.w / 2, sy = (e.y * K - 24 - cam.y * K) * z + this.h / 2;
       if (sx > 12 && sx < this.w - 12 && sy > 12 && sy < this.h - 12) continue;
       const cx = this.w / 2, cy = this.h / 2, dx = sx - cx, dy = sy - cy;
@@ -14661,7 +14685,7 @@ Object.assign(Glacial, {
       const ly = r.y * K - r.r * K - (r.selada ? 26 : 10);
       c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,18,40,0.85)';
       c.font = '400 13px "Marcellus SC", Georgia, serif'; c.globalAlpha = 0.9;
-      c.strokeText(r.nome, r.x, ly); c.fillStyle = r.selada ? '#C3D3E6' : '#F2FAFF'; c.fillText(r.nome, r.x, ly);
+      if (!Palco.on) { c.strokeText(r.nome, r.x, ly); c.fillStyle = r.selada ? '#C3D3E6' : '#F2FAFF'; c.fillText(r.nome, r.x, ly); }
       if (r.selada) { c.font = '500 10.5px Sora, system-ui, sans-serif'; const txt = 'Selada · uma região para o futuro'; c.strokeText(txt, r.x, ly + 15); c.fillStyle = '#B5C8DE'; c.fillText(txt, r.x, ly + 15); }
       c.restore();
     }
@@ -20987,7 +21011,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.5.0';
+CONFIG.versao = '2.6.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -24427,7 +24451,7 @@ const Busca = {
     S.t += dt; PerigosBN.atualizar(dt);
     if (S.arena) { const A = S.arena, x = j.x - A.x, y = j.y - A.y, d = Math.hypot(x, y); if (d > A.r - 14) { j.x = A.x + x / d * (A.r - 14); j.y = A.y + y / d * (A.r - 14); j.kx = j.ky = 0; } }
     if (!S.comecou && S.t > S.intro) { S.comecou = true; Ladrao.descansar(e, 0.7); Hud.aviso(S.L.dica, false); Hud.tAviso = 7; }
-    if (e.estado === 'derrotado') { S.fim += dt; if (!S.voou && S.fim > 1.1) { S.voou = true; if (!S.L.vilao) { this.voo.push({ x: e.x, y: e.y, t: 0, cor: S.L.cor }); Som.tocar('portalSair'); } } if (S.fim > 3.4) this.concluir(); }
+    if (e.estado === 'derrotado') { S.fim += dt; if (!S.voou && S.fim > 2) { S.voou = true; if (!S.L.vilao) { this.voo.push({ x: e.x, y: e.y, t: 0, cor: S.L.cor }); Som.tocar('portalSair'); } } if (S.fim > 4) this.concluir(); }
   },
   esperaDoVilao() { return this.fase() === 'meio' && !!this.meio().vilao; },
   vitoria(e) {
@@ -25629,7 +25653,7 @@ const Vento = {
     S.t += dt; PerigosBN.atualizar(dt); const A = S.arena, x = j.x - A.x, y = j.y - A.y, d = Math.hypot(x, y); if (d > A.r - 14) { j.x = A.x + x / d * (A.r - 14); j.y = A.y + y / d * (A.r - 14); j.kx = j.ky = 0; }
     if (!S.comecou && S.t > S.intro) { S.comecou = true; S.es.forEach((e, i) => Ladrao.descansar(e, 0.6 + i * 0.9)); Hud.aviso(S.L.dica, false); Hud.tAviso = 7; }
     if (S.chefe.estado === 'derrotado' && S.es.length > 1) S.chefe = S.es.find((e) => e.estado !== 'derrotado') || S.chefe;
-    if (S.es.every((e) => e.estado === 'derrotado')) { S.fim += dt; if (S.fim > 3.4) this.concluir(S); }
+    if (S.es.every((e) => e.estado === 'derrotado')) { S.fim += dt; if (S.fim > 4) this.concluir(S); }
   },
   vitoria(e) {
     const S = this.luta(), outro = S.es.find((q) => q !== e && q.estado !== 'derrotado'); e.estado = 'derrotado'; e.t = 0; e.intocavel = false; e.alto = 0; e.pose = 'tonto'; e.faixa = null; e.fio = false; this.sopro = null; PerigosBN.l = PerigosBN.l.filter((z) => z.dono !== e); Jogo.projeteisInimigos = [];
@@ -26425,6 +26449,182 @@ const Cinema = {
   document.body.insertAdjacentHTML('beforeend', '<div id="cine-faixas" aria-hidden="true"><i></i><i></i></div>');
 }
 
+
+/* ========== 53. EXPANSÃO 2.6 · OS CHEFES NO CINEMA ==========
+   Entrada e derrota de chefe com planos de câmera, frases, cartão com o nome e explosão de luz.
+   - A luta continua com as regras de sempre: durante a entrada o relógio dela fica parado, e o herói também.
+   - Primeira vez: entrada inteira. Depois (Perfil.dados.entradas): só o cartão com o nome. Um toque pula.
+   - Chefes que já tinham cena própria (Ônix, Vésper, O Soberano, Devorador…) mantêm a cena e ganham a câmera, o cartão e a explosão. */
+const CHEGADAS = {
+  // como cada um chega · altura do rosto · zoom do rosto
+  ametista: ['cai', 92, 2.3], ilusao: ['gira', 88, 2.5], gelo: ['sobe', 88, 2.5], telepatia: ['desce', 90, 2.4], esmeralda: ['gira', 88, 2.4], rasgaVeu: ['corte', 84, 2.5], carcereiro: ['cai', 92, 2.3], supremo: ['desce', 108, 2],
+  tesoura: ['corte', 76, 2.7], ampulheta: ['cai', 70, 2.3], siroco: ['desce', 84, 2.6],
+};
+const Palco = {
+  on: null, t: 0, i: -1, fx: [], abafa: 0, ultimos: [],
+  K: CONFIG.K,
+  rgb(h) { const n = parseInt(String(h || '#C9A6FF').replace('#', '').slice(0, 6), 16); return `${n >> 16 & 255},${n >> 8 & 255},${n & 255}`; },
+  cor(e) { if (e.L && e.L.cor) return e.L.cor; const d = (e.def && e.def.coresDerrota) || ['#FFFFFF', '#B06CFF', '#FFB0E0'], c = d.find((x) => { const v = this.rgb(x).split(',').map(Number); return Math.max(...v) > 120 && Math.max(...v) - Math.min(...v) > 30; }) || d[0]; return ['#FFFFFF', c, d[0], this.rgb(c)]; },
+  rosto(e) { const q = e.L && CHEGADAS[e.L.id]; return q ? q[1] : Math.max(46, (e.raio || 26) * 2.1); },
+  zoom(e) { const q = e.L && CHEGADAS[e.L.id]; return q ? q[2] : (e.raio || 26) > 40 ? 1.7 : 2.1; },
+  // zoom em que os dois cabem na largura da tela
+  caber(es, z) { return Math.min(z, Render.w / ((Math.abs(es[0].x - es[1].x) + 150) * Render.zoom)); },
+  perto(e, z, y) { return { e, y: y || this.rosto(e), z }; },
+  dom() { if (this.el) return this.el; document.body.insertAdjacentHTML('beforeend', '<div id="cine-nome" aria-live="polite"><i></i><small></small><b></b><em></em><i></i></div><div id="cine-fala" aria-live="polite"></div><div id="cine-pular">Toque para pular</div>'); return (this.el = { nome: document.getElementById('cine-nome'), fala: document.getElementById('cine-fala') }); },
+  falar(tx) { const f = this.dom().fala; if (!tx) { f.classList.remove('ve'); return; } f.textContent = `“${tx}”`; f.classList.add('ve'); },
+  cartao(tag, nome, tit, cor, dur) { const n = this.dom().nome, q = n.children; q[1].textContent = tag || ''; q[2].textContent = nome; q[3].textContent = tit || ''; n.style.setProperty('--cn', cor[1]); n.style.setProperty('--cr', cor[3]); n.classList.remove('ve'); void n.offsetWidth; n.classList.add('ve'); clearTimeout(this._n); this._n = setTimeout(() => n.classList.remove('ve'), dur * 1000); },
+
+  // ---- entrada ----
+  entrada(o) {
+    const es = o.es, e = es[0], P = Perfil.dados, vi = P && (P.entradas = P.entradas && typeof P.entradas === 'object' ? P.entradas : {}), curto = !!(vi && vi[o.id]); if (vi && !vi[o.id]) { vi[o.id] = Date.now(); Perfil.marcar(); }
+    const F = o.falas || [], cor = this.cor(e), l = [], alto = (e.z || 0); let t = 0; const por = (d, x) => { l.push({ t, ...x }); t += d; };
+    if (!curto) {
+      por(1.7, { cam: es.length > 1 ? { x: (es[0].x + es[1].x) / 2, y: es[0].y, sobe: 40, z: this.caber(es, 1.45) } : { ...this.perto(e, 1.6, 50) }, seco: 1, pose: 'surpreso', chega: 1 });
+      por(Math.max(1.8, 1 + (F[0] || '').length * 0.032), { cam: this.perto(es[0], this.zoom(es[0])), seco: 1, fala: F[0] });
+      if (es.length > 1) por(Math.max(1.8, 1 + (F[1] || '').length * 0.032), { cam: this.perto(es[1], this.zoom(es[1])), seco: 1, fala: F[1] });
+      por(1.15, { cam: { heroi: 1, z: 2.3 }, seco: 1, pose: 'bravo', frente: 1 });
+      if (es.length < 2 && F[1]) por(Math.max(1.8, 1 + F[1].length * 0.032), { cam: this.perto(e, this.zoom(e) * 0.85, this.rosto(e) * 0.85), seco: 1, fala: F[1] });
+    }
+    por(curto ? 1.9 : 2.1, { cam: es.length > 1 ? { x: (es[0].x + es[1].x) / 2, y: es[0].y, sobe: 48, z: this.caber(es, 1.6) } : this.perto(e, 1.75, 58), seco: 1, cartao: 1, chega: curto ? 1 : 0 });
+    this.on = { tipo: 'entrada', ...o, cor, l, dur: t, curto, alto }; this.t = 0; this.i = -1; this.abafa = Jogo.tempo + 9; this.ligar(true); Hud.esconderAnuncio(); Hud.esconderAviso(); Entrada.limpar();
+    const j = Jogo.jogador; if (j.segurando || j.extras.length) Telecinese.soltar(); if (j.escudo) Escudo.terminar(false); Object.assign(j, { vx: 0, vy: 0, kx: 0, ky: 0 });
+  },
+  // ---- derrota ----
+  queda(e, estoura = 1.9, dur = 3.7) {
+    this.on = { tipo: 'queda', es: [e], cor: this.cor(e), estoura, dur, y0: e.y, z: e.z || 0, l: [{ t: 0, cam: this.perto(e, this.zoom(e) * 0.82, this.rosto(e) * 0.7), seco: 1, pose: 'calmo' }, { t: estoura - 0.15, cam: { e, y: 46, z: 1.25, sobe: 0 }, pose: 'surpreso' }, { t: estoura + 0.7, cam: { e, y: 90, z: 1.35 }, pose: 'calmo' }] };
+    this.t = 0; this.i = -1; this.ligar(true); Jogo.lentidao = 1.3; Entrada.limpar(); const j = Jogo.jogador; Object.assign(j, { vx: 0, vy: 0, kx: 0, ky: 0 });
+  },
+  ligar(v) { document.body.classList.toggle('em-filme', v); if (!v) { this.falar(''); } else this.dom(); document.body.classList.toggle('em-entrada', !!v && !!this.on && this.on.tipo === 'entrada'); },
+  segurar() {
+    const L = this.on.luta; if (!L) return; if (L.intro !== undefined) { L.intro = 1e9; } else L.t = 0;
+    for (const e of this.on.es) { e.t = Math.max(e.t || 0, 1); if (e.L) { const j = Jogo.jogador; e.dir = normalizar(j.x - e.x, j.y - e.y); e.pose = this.passo && this.passo.cartao ? 'erguer' : null; } }
+  },
+  soltar() {
+    const o = this.on; this.on = null; this.passo = null; this.ligar(false); if (!o) return; Jogo.camZoomAlvo = 1; Jogo.camAlvo = null; Busca.cam = { x: 0, y: 0 }; Jogo.lentidao = 0;
+    if (o.tipo === 'entrada') { const L = o.luta; if (L) { if (L.intro !== undefined) L.intro = 0; else L.t = L.fase === 'intro' ? 6 : 2.5; } for (const e of o.es) if (e.L) e.pose = null; clearTimeout(this._n); this.dom().nome.classList.remove('ve'); }
+  },
+  pular() { if (this.on && this.on.tipo === 'entrada' && this.t > 0.5) { Som.tocar('clique'); this.soltar(); } },
+  valido() { const o = this.on; return Fluxo.estado === 'jogando' && !Cena.atual && !Jogo.jogador.morto && (o.tipo === 'queda' || o.es.every((e) => Jogo.inimigos.includes(e) && e.estado === 'chegada')); },
+  atualizar(dt) {
+    for (let i = this.fx.length - 1; i >= 0; i--) { const f = this.fx[i]; f.t += dt; if (f.t > f.dur) this.fx.splice(i, 1); }
+    const V = EcoEsm.luta; if (V && !V._q && !this.on && V.chefe.estado === 'derrotado' && Fluxo.estado === 'jogando' && !Cena.atual) { V._q = true; this.queda(V.chefe, 1.6, 2.75); }
+    const o = this.on; if (!o) return; if (!this.valido()) { this.soltar(); return; } this.t += dt; if (this.t > o.dur) { this.soltar(); return; }
+    let i = 0; o.l.forEach((x, k) => { if (this.t >= x.t) i = k; }); const p = o.l[i], j = Jogo.jogador, novo = i !== this.i; this.i = i; this.passo = p;
+    if (novo) {
+      this.falar(p.fala || ''); if (p.fala) Som.tocar('eco');
+      if (p.cartao) { this.cartao(o.tag, o.nome, o.titulo, o.cor, o.dur - p.t - 0.15); Som.tocar('chefeRugido'); vibrar([70, 40, 110]); Jogo.cam.tremor = 13; Jogo.flashTela = Math.max(Jogo.flashTela, 0.35); for (const e of o.es) for (const r of [150, 260]) this.anel(e.x, e.y, r, o.cor[3], 0.8); }
+      const fr = p.frente ? 1 : o.es[0].y >= j.y ? 1 : 0; Cinema.POSE.palco = [[0, p.pose || 'bravo', fr, 0, o.cor[3], 0.45]];
+    }
+    if (o.tipo === 'entrada') { this.segurar(); if (p.chega) this.chegar(o, dt); } else this.cair(o, dt);
+  },
+  // o que acontece no mundo enquanto o chefe chega
+  chegar(o, dt) {
+    for (const e of o.es) {
+      const m = (e.L && CHEGADAS[e.L.id] || ['brilha'])[0], c = this.cor(e), q = Math.random; o.fez = o.fez || {}; const uma = (n, t, f) => { const k = n + e.id; if (this.t >= t && !o.fez[k]) { o.fez[k] = true; f(); } };
+      if (m === 'cai') { uma('b', 0.62, () => { Jogo.cam.tremor = 20; vibrar([90, 30, 60]); Som.tocar('slam'); this.anel(e.x, e.y, 210, c[3], 0.7); this.anel(e.x, e.y, 120, '255,255,255', 0.5); for (let i = 0; i < 26; i++) { const a = q() * 6.283, v = 90 + q() * 240; Efeitos.particula(e.x, e.y, 6, { vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 110 + q() * 220, cor: i % 3 ? '#4A4360' : c[1], vida: 0.9, tam: 2 + q() * 3.5, gravidade: true, quadrado: true }); } }); uma('a', 0.05, () => Som.tocar('arremesso')); }
+      else if (m === 'sobe') { if (this.t < 1.1) { Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 5); if (q() < dt * 60) Efeitos.particula(e.x + (q() - 0.5) * 90, e.y, 4, { vx: (q() - 0.5) * 120, vy: (q() - 0.5) * 70, vz: 130 + q() * 160, cor: q() < 0.5 ? c[0] : c[1], vida: 0.8, tam: 3, gravidade: true }); } uma('a', 0.05, () => Som.tocar('tremor')); uma('b', 1.1, () => { Som.tocar('escudoQuebra'); this.anel(e.x, e.y, 170, c[3], 0.6); }); }
+      else if (m === 'corte') { uma('a', 0.1, () => { Som.tocar('lanca'); this.fx.push({ tipo: 'corte', x: e.x, y: e.y, rgb: c[3], t: 0, dur: 0.8 }); }); uma('b', 0.5, () => { Som.tocar('vultoAtaque'); Jogo.flashTela = 0.3; this.anel(e.x, e.y, 150, c[3], 0.5); }); }
+      else if (m === 'desce') { uma('a', 0.05, () => Som.tocar('portalEntrar')); if (q() < dt * 50) Efeitos.particula(e.x + (q() - 0.5) * 110, e.y + (q() - 0.5) * 50, q() * 170, { vz: -70, cor: c[1], vida: 0.9, tam: 2.2, aditivo: true }); uma('b', 1.2, () => { this.anel(e.x, e.y, 160, c[3], 0.7); Jogo.cam.tremor = 6; }); }
+      else { uma('a', 0.05, () => Som.tocar('miragem')); if (this.t < 1 && q() < dt * 70) { const a = q() * 6.283, r = 90 + q() * 60; Efeitos.particula(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r * 0.7, 20 + q() * 90, { vx: -Math.cos(a) * r, vy: -Math.sin(a) * r * 0.7, vz: 0, cor: c[1], vida: 0.8, tam: 2.4, aditivo: true }); } uma('b', 1, () => { this.anel(e.x, e.y, 150, c[3], 0.6); Jogo.flashTela = 0.25; }); }
+      uma('luz', 1.18, () => { Jogo.flashTela = Math.max(Jogo.flashTela, 0.3); Som.tocar('revelar'); });
+    }
+  },
+  // rachaduras de luz, explosão e o resto dele subindo em faíscas
+  cair(o, dt) {
+    const e = o.es[0], c = o.cor, q = Math.random, h = this.rosto(e), t = this.t; if (t < o.estoura) { Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 1.5 + t * 2.5); if (q() < dt * (20 + t * 50)) Efeitos.particula(e.x + (q() - 0.5) * 50, e.y, (e.z || 0) + q() * h, { vx: (q() - 0.5) * 160, vy: (q() - 0.5) * 110, vz: 60, cor: q() < 0.4 ? '#FFFFFF' : c[1], vida: 0.6, tam: 2.4, aditivo: true }); return; }
+    if (!o.foi) { o.foi = true; this.explodir(e, c, h); }
+    if (t < o.estoura + 1.2 && q() < dt * 70) Efeitos.particula(e.x + (q() - 0.5) * 70, e.y + (q() - 0.5) * 30, q() * h, { vx: (q() - 0.5) * 40, vy: 0, vz: 90 + q() * 110, cor: q() < 0.5 ? c[0] : c[1], vida: 1.3, tam: 1.8 + q() * 2, aditivo: true });
+  },
+  explodir(e, c, h) {
+    Jogo.flashTela = 0.95; Jogo.cam.tremor = 24; vibrar([140, 50, 200]); Som.tocar('explosao3'); Som.tocar('despertarExplosao'); if (!Cena.atual) Jogo.lentidao = 0.7; for (const [r, d, cor] of [[430, 1.1, c[3]], [300, 0.9, '255,255,255'], [190, 0.7, c[3]]]) this.anel(e.x, e.y, r, cor, d);
+    for (let i = 0; i < 80; i++) { const a = Math.random() * 6.283, v = 120 + Math.random() * 380; Efeitos.particula(e.x, e.y, (e.z || 0) + h * 0.5, { vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.8, vz: (Math.random() - 0.3) * 260, cor: i % 3 ? c[1] : '#FFFFFF', vida: 0.7 + Math.random() * 0.7, tam: 2 + Math.random() * 2.6, aditivo: true }); }
+    this.fx.push({ tipo: 'clarao', x: e.x, y: e.y, h: (e.z || 0) + h * 0.5, rgb: c[3], t: 0, dur: 0.8 });
+  },
+  anel(x, y, raio, rgb, dur) { this.fx.push({ tipo: 'anel', x, y, raio, rgb, t: 0, dur }); },
+
+  // ---- câmera ----
+  camera(dt) {
+    const o = this.on, p = this.passo, c = p && p.cam, j = Jogo.jogador, cam = Jogo.cam; if (!c) return false; let x, y; if (c.heroi) { x = j.x; y = j.y - 27 / this.K; } else if (c.e) { x = c.e.x; y = c.e.y - ((o.tipo === 'entrada' ? o.alto : o.z) + c.y) / this.K; } else { x = c.x; y = c.y - c.sobe / this.K; }
+    const q = this.t - p.t, z = c.z * (1 + q * (p.cartao ? 0.02 : 0.045)); if (p.seco && !p._f) { p._f = true; cam.x = x; cam.y = y; Jogo.camZoom = z * (p.cartao ? 1.12 : 1); } const k = 1 - Math.exp(-4 * dt); cam.x += (x - cam.x) * k; cam.y += (y - cam.y) * k; Jogo.camZoom += (z - Jogo.camZoom) * k; Jogo.camZoomAlvo = z;
+    cam.tremor = Math.max(0, cam.tremor - dt * 30); const s = Math.min(cam.tremor, 16) / Math.max(1, Jogo.camZoom * 0.8); cam.ox = (Math.random() - 0.5) * s; cam.oy = (Math.random() - 0.5) * s; return true;
+  },
+
+  // ---- desenho ----
+  // só os chefes feitos no DesenhoBN: a chegada e a queda têm desenho próprio
+  figura(D, c, e, t) {
+    const o = this.on; if (!o || !o.es.includes(e) || !e.L) return false; const K = this.K, C = this.cor(e), s = e.dir && e.dir.x < 0 ? -1 : 1, T = this.t;
+    if (o.tipo === 'entrada') {
+      if (!this.passo || !this.passo.chega) return false; const m = CHEGADAS[e.L.id][0], ze = e.z || 0; let dy = 0, sx = 1, sy = 1, a = 1, corta = false;
+      if (m === 'cai') { const k = clamp(T / 0.62, 0, 1); dy = -560 * (1 - k * k); if (T > 0.62) { const b = clamp((T - 0.62) / 0.3, 0, 1); sy = 1 - Math.sin(b * Math.PI) * 0.22; sx = 1 + Math.sin(b * Math.PI) * 0.16; } }
+      else if (m === 'desce') { const k = clamp(T / 1.25, 0, 1), q = 1 - Math.pow(1 - k, 3); dy = -300 * (1 - q); a = Math.min(1, T * 2); } else if (m === 'sobe') { const k = clamp(T / 1.1, 0, 1); dy = 130 * (1 - k) * (1 - k); corta = true; }
+      else if (m === 'corte') { const k = clamp((T - 0.45) / 0.3, 0, 1); sx = 0.02 + k * 0.98; a = k > 0 ? 1 : 0; } else { const k = clamp(T / 1, 0, 1), q = 1 - Math.pow(1 - k, 3); sx = Math.cos((1 - q) * 11) * q; sy = q; a = Math.min(1, T * 3); }
+      const negro = T < 1.18; c.save(); c.translate(e.x, e.y * K); c.fillStyle = `rgba(0,0,0,${(0.4 * clamp(1 + dy / 560, 0.2, 1) * a).toFixed(3)})`; elipse(c, 0, 0, e.raio * 1.4 * clamp(1 + dy / 700, 0.3, 1), e.raio * 0.5); c.fill(); if (corta) { c.beginPath(); c.rect(-160, -320, 320, 326); c.clip(); }
+      c.translate(0, dy - ze); c.globalAlpha *= a; c.scale(s * sx, sy); if (negro) { c.shadowColor = `rgb(${C[3]})`; c.shadowBlur = Cinema.leve ? 0 : 16; } D[e.L.id](c, e, t, negro ? '#0A0618' : null, null, 0); c.restore(); return true;
+    }
+    const tb = o.estoura, k = clamp((T - tb) / 0.75, 0, 1); if (k >= 1) return true; const tr = T < tb ? (Math.random() - 0.5) * T * 3 : 0, pisca = T < tb && Math.sin(T * T * 14) > 0.5; c.save(); c.translate(e.x + tr, e.y * K - (e.z || 0)); c.rotate(s * clamp(T / 0.5, 0, 1) * 0.12); c.globalAlpha *= 1 - k; c.scale(s * (1 + k * 0.35), 1 + k * 0.5); if (k > 0) { c.shadowColor = `rgb(${C[3]})`; c.shadowBlur = Cinema.leve ? 0 : 22; } D[e.L.id](c, e, t, k > 0 || pisca ? '#FFFFFF' : null, 'tonto', 0); c.restore(); return true;
+  },
+  // luz no chão e raios atrás dele
+  chao(c, t) {
+    const o = this.on; if (!o) return; const K = this.K, f = o.tipo === 'entrada' ? Math.min(1, this.t * 2, (o.dur - this.t) * 2) : this.t < o.estoura ? Math.min(1, this.t / o.estoura) : Math.max(0, 1 - (this.t - o.estoura) / 1.4); if (f <= 0) return;
+    for (const e of o.es) { const rgb = this.cor(e)[3], x = e.x, y = e.y * K; c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y); const g = c.createRadialGradient(0, 0, 0, 0, 0, 190); g.addColorStop(0, `rgba(${rgb},${(0.42 * f).toFixed(3)})`); g.addColorStop(1, `rgba(${rgb},0)`); c.save(); c.scale(1, K); c.fillStyle = g; circulo(c, 0, 0, 190); c.fill(); c.restore(); c.translate(0, -this.rosto(e) * 0.6 - (e.z || 0)); for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + t * 0.12, l = 210 + Math.sin(t * 1.7 + i * 2) * 50; c.save(); c.rotate(a); const h = c.createLinearGradient(20, 0, l, 0); h.addColorStop(0, `rgba(${rgb},${(0.2 * f).toFixed(3)})`); h.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = h; c.beginPath(); c.moveTo(14, 0); c.lineTo(l, -l * 0.09); c.lineTo(l, l * 0.09); c.closePath(); c.fill(); c.restore(); } c.restore(); }
+  },
+  rachar(c, e, k, cor, h) {
+    if (k <= 0) return; const r = aleatorio((e.id || 1) * 17 + 5), y = e.y * this.K - (e.z || 0) - h * 0.55; c.save(); c.translate(e.x, y); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.lineJoin = 'round';
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + r() * 0.5, l = h * (0.45 + r() * 0.45) * k, p = [[0, 0]]; for (let q = 1; q <= 4; q++) p.push([Math.cos(a + (r() - 0.5) * 0.8) * l * q / 4, Math.sin(a + (r() - 0.5) * 0.8) * l * q / 4]); for (const [w, s] of [[7, `rgba(${cor[3]},${(0.4 * k).toFixed(3)})`], [2.2, `rgba(255,255,255,${(0.95 * k).toFixed(3)})`]]) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); p.forEach((v, n) => (n ? c.lineTo(...v) : c.moveTo(...v))); c.stroke(); } }
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, h * (0.5 + k * 0.9)); g.addColorStop(0, `rgba(255,255,255,${(0.75 * k * k).toFixed(3)})`); g.addColorStop(0.35, `rgba(${cor[3]},${(0.5 * k).toFixed(3)})`); g.addColorStop(1, `rgba(${cor[3]},0)`); c.fillStyle = g; circulo(c, 0, 0, h * (0.5 + k * 0.9)); c.fill(); c.restore();
+  },
+  mundo(c, t) {
+    const o = this.on, K = this.K; if (o && o.tipo === 'queda' && this.t < o.estoura) this.rachar(c, o.es[0], clamp((this.t - 0.25) / (o.estoura - 0.25), 0, 1), o.cor, this.rosto(o.es[0])); if (this.racha) this.rachar(c, this.racha.e, this.racha.k, this.racha.cor, this.rosto(this.racha.e));
+    if (!this.fx.length) return; c.save(); c.globalCompositeOperation = 'lighter';
+    for (const f of this.fx) { const k = clamp(f.t / f.dur, 0, 1), a = 1 - k; if (f.tipo === 'anel') { const r = f.raio * (1 - a * a * a); c.strokeStyle = `rgba(${f.rgb},${(a * 0.9).toFixed(3)})`; c.lineWidth = 11 * a + 1; c.beginPath(); c.ellipse(f.x, f.y * K, r, r * K, 0, 0, 6.2832); c.stroke(); } else if (f.tipo === 'corte') { const l = 230 * Math.min(1, k * 4), w = 9 * Math.sin(Math.min(1, k * 1.2) * Math.PI) + 0.5, y = f.y * K; c.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; c.beginPath(); c.moveTo(f.x + 26, y - l); c.quadraticCurveTo(f.x + w, y - l * 0.45, f.x - 18, y + 14); c.quadraticCurveTo(f.x - w, y - l * 0.45, f.x + 26, y - l); c.fill(); } else { const r = 240 * (0.4 + k); const g = c.createRadialGradient(f.x, f.y * K - f.h, 0, f.x, f.y * K - f.h, r); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(0.4, `rgba(${f.rgb},${(a * 0.6).toFixed(3)})`); g.addColorStop(1, `rgba(${f.rgb},0)`); c.fillStyle = g; circulo(c, f.x, f.y * K - f.h, r); c.fill(); } }
+    c.restore();
+  },
+};
+
+/* ---------- LIGAÇÕES ---------- */
+{
+  const mov = Entrada.movimento; Entrada.movimento = function () { return Palco.on ? { x: 0, y: 0, forca: 0, correr: false } : mov.apply(this, arguments); };
+  window.addEventListener('keydown', (e) => { if (!Palco.on || Fluxo.estado !== 'jogando') return; e.stopImmediatePropagation(); e.preventDefault(); if (['Space', 'Enter', 'Escape'].includes(e.code) && !e.repeat) Palco.pular(); }, true);
+  window.addEventListener('pointerdown', (e) => { if (!Palco.on || Fluxo.estado !== 'jogando') return; e.stopImmediatePropagation(); Palco.pular(); }, true);
+  const camO = atualizarCamera; atualizarCamera = function (dt) { Palco.atualizar(dt); if (Palco.on && Palco.camera(dt)) return; camO(dt); };
+  const noP = Cinema.noParque; Cinema.noParque = function () { return Palco.on && this.POSE.palco ? { tipo: 'palco', t: Palco.t } : noP.call(this); };
+  const anuO = Hud.anunciar;
+  Hud.anunciar = function (pre, titulo, sub, variante, dur) {
+    if (variante === 'chefe-intro') {
+      if (!Cena.atual && (Palco.on || Palco.mudo || Jogo.tempo < Palco.abafa)) return;
+      // cenas antigas de chegada: o nome vira o cartão grande, e a frase vai para a legenda
+      if (Cena.atual && /Intro$/.test(Cena.atual.tipo)) { const e = Cena.atual.chefe, d = Math.min(dur || 2.6, 2.6); Palco.cartao(pre, titulo, '', e ? Palco.cor(e) : ['#FFF', '#FFB27A', '#FFF', '255,178,122'], d); Palco.falar(String(sub || '').replace(/[“”]/g, '')); clearTimeout(Palco._f); Palco._f = setTimeout(() => Palco.falar(''), d * 1000); return; }
+    }
+    return anuO.apply(this, arguments);
+  };
+  const calado = (fn) => { Palco.mudo = true; try { return fn(); } finally { Palco.mudo = false; } };
+  // os cinco ladrões, os vilões e o Supremo
+  const comO = Busca.comecar; Busca.comecar = function (L) { if (this.luta) return comO.apply(this, arguments); const r = calado(() => comO.apply(this, arguments)), S = this.luta; if (S && !S.ar) Palco.entrada({ id: 'bn_' + L.id, luta: S, es: [S.chefe], tag: L.vilao ? (/^a /.test(L.titulo) ? 'Vilã' : 'Vilão') : L.superBoss ? 'Batalha final' : `Boss · ${BUSCA_NOME[L.id]}`, nome: L.nome, titulo: L.titulo, falas: L.falas.inicio }); return r; };
+  // a dupla e Siroco
+  const venO = Vento.comecar; Vento.comecar = function (f) { if (Busca.luta) return venO.apply(this, arguments); const r = calado(() => venO.apply(this, arguments)), S = Busca.luta; if (S && S.ar) Palco.entrada(f === 'dupla' ? { id: 'ar_dupla', luta: S, es: S.es, tag: 'A mando da guardiã', nome: 'Tesoura e Ampulheta', titulo: 'os ladrões de destino', falas: ['Todo destino é um fio. O seu é dos compridos.', 'Ela quer esse fio. E o seu tempo acabou.'] } : { id: 'ar_siroco', luta: S, es: S.es, tag: 'Boss · Pedra do Ar', nome: 'Siroco', titulo: VENTO.siroco.titulo, falas: VENTO.siroco.falas.inicio }); return r; };
+  // Reino Glacial, Reino da Mente e as fendas verdes
+  for (const [obj, tag, k] of [[LG, 'do Reino Glacial', 'gl_'], [LM, 'do Reino da Mente', 'mt_']]) { const desO = obj.desafiar; obj.desafiar = function (id) { const antes = this.luta, r = calado(() => desO.apply(this, arguments)), S = this.luta; if (S && S !== antes && S.chefe) { const d = S.chefe.def, boss = categoria(S.chefe) === 'boss'; Palco.entrada({ id: k + id, luta: S, es: [S.chefe], tag: `${boss ? 'Boss' : obj === LG ? 'Guardião' : 'Vilão'} ${tag}`, nome: d.nome, titulo: '', falas: [d.falas.inicio] }); } return r; }; }
+  const ecoO = EcoEsm.desafiar; EcoEsm.desafiar = function (id) { const antes = this.luta, r = calado(() => ecoO.apply(this, arguments)), S = this.luta; if (S && S !== antes) Palco.entrada({ id: 'eco_' + id, luta: S, es: [S.chefe], tag: S.F.final ? 'Batalha final' : 'Eco do Devorador', nome: S.chefe.def.nome.split(',')[0], titulo: (S.chefe.def.nome.split(',')[1] || '').trim(), falas: S.F.falas }); return r; };
+  // derrotas
+  const vitO = Busca.vitoria; Busca.vitoria = function (e) { const S = this.luta; vitO.call(this, e); if (S && (S.es || [S.chefe]).every((q) => q.estado === 'derrotado')) Palco.queda(e, 1.9, 3.8); };
+  for (const obj of [LG, LM]) { const vO = obj.vitoria; obj.vitoria = function (e) { vO.call(this, e); if (e.estado === 'derrotado') Palco.queda(e, 1.6, 2.75); }; }
+  const iniO = DesenhoBN.inimigo; DesenhoBN.inimigo = function (c, e, t) { if (!Palco.figura(this, c, e, t)) iniO.call(this, c, e, t); };
+  const marO = Render.marcasChao; Render.marcasChao = function (c, t, j) { const r = marO.call(this, c, t, j); Palco.chao(c, t); return r; };
+  const munO = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { munO.call(this, c, t, j); Palco.mundo(c, t); };
+  // cenas antigas: a câmera chega perto do rosto quando o nome aparece, e a derrota racha em luz antes de explodir
+  const cenO = Cena.atualizar;
+  Cena.atualizar = function (dt) {
+    const a = this.atual, ch = a && a.chefe; cenO.call(this, dt); const c = this.atual; Palco.racha = null; if (!c || c !== a) return;
+    if (/Intro$/.test(c.tipo) && (c.chefe || ch)) { const e = c.chefe, q = c._q = (c._q || 0) + dt; if (q > 0.5 && q < 2.1) { Jogo.camAlvo = { x: e.x, y: e.y - ((e.z || 0) + Palco.rosto(e)) / CONFIG.K }; Jogo.camZoomAlvo = Math.min(1.9, Palco.zoom(e)); } }
+    else if (/Derrota$|Colapso$/.test(c.tipo) && c.chefe) {
+      const e = c.chefe, lim = 1.7; if (!c._l) { c._l = true; Jogo.lentidao = Math.max(Jogo.lentidao || 0, 1.2); } if (c.t < lim) { Palco.racha = { e, k: clamp((c.t - 0.2) / (lim - 0.2), 0, 1), cor: Palco.cor(e) }; Jogo.camAlvo = { x: e.x, y: e.y - ((e.z || 0) + Palco.rosto(e) * 0.7) / CONFIG.K }; Jogo.camZoomAlvo = 1.85; } else { Jogo.camZoomAlvo = 1.2; if (!c._e) { c._e = true; Palco.explodir(e, Palco.cor(e), Palco.rosto(e)); } }
+    }
+  };
+  const novO = Perfil.novoJogo; Perfil.novoJogo = function () { novO.apply(this, arguments); this.dados.entradas = {}; this.gravar(); };
+  const flu = Fluxo.comecar; Fluxo.comecar = function () { if (Palco.on) Palco.soltar(); Palco.fx = []; Palco.abafa = 0; Palco.racha = null; return flu.apply(this, arguments); };
+  const irO = TesteModo.ir; TesteModo.ir = function () { if (Palco.on) Palco.soltar(); if (Perfil.dados) Perfil.dados.entradas = {}; return irO.apply(this, arguments); };
+}
+
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -26494,7 +26694,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Seguro, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Seguro, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
