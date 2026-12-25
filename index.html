@@ -947,6 +947,23 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 #ar-tela { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(ellipse at center, rgba(220, 255, 246, 0) 48%, rgba(190, 240, 228, .3) 100%); }
 #ar-tela.on { opacity: 1; }
 @media (orientation: landscape) and (max-height: 520px) { .tem-ar .acao--pedra { left: calc(env(safe-area-inset-left, 0px) + 236px); bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); } }
+.na-caixa-ametista .barra--energia, .na-caixa-ilusao .barra--ilusao, .na-caixa-gelo .barra--gelo, .na-caixa-telepatia .barra--mente, .na-caixa-esmeralda .barra--esm, .na-caixa-obsidiana .barra--obs { display: none !important; }
+.selo-lista { display: grid; gap: 6px; margin: 10px 0; text-align: left; }
+.selo-item { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; width: 100%; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(200, 180, 255, .18); color: inherit; text-align: left; min-height: 48px; }
+.selo-item b { display: block; font: 600 14px/1.2 var(--f-corpo); }
+.selo-item small { display: block; margin-top: 2px; font: 500 12px/1.35 var(--f-corpo); color: var(--nevoa); }
+.selo-item em { font-style: normal; color: #FFE2A0; }
+.selo-item[aria-pressed="true"] { background: rgba(255, 226, 160, .14); box-shadow: inset 0 0 0 2px #FFE2A0; }
+.selo-item--fixo { opacity: .6; }
+.selo-gema { width: 28px; height: 28px; }
+.selo-marca { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(200, 180, 255, .4); }
+.selo-item[aria-pressed="true"] .selo-marca { background: #FFE2A0; box-shadow: inset 0 0 0 5px #3A2A5E, 0 0 0 2px #FFE2A0; }
+.selo-vai { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 8px 0 12px; }
+.selo-vai span { display: grid; justify-items: center; gap: 3px; }
+.selo-vai small { font: 600 11px/1 var(--f-corpo); color: var(--nevoa); }
+.aba--selada { opacity: .55; }
+.aba--selada[aria-selected="true"] { opacity: 1; }
+.selo-nota { grid-column: 1 / -1; margin: 4px 2px 2px; font: 500 12px/1.4 var(--f-corpo); color: #FFE2A0; text-align: left; }
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -20954,7 +20971,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.2.0';
+CONFIG.versao = '2.3.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -25030,10 +25047,12 @@ const MapaG = {
     c.fillStyle = '#3A3154'; c.fillRect(-38, -8, 76, 14); c.strokeRect(-38, -8, 76, 14);
     const g = c.createLinearGradient(-32, 0, 32, 0); g.addColorStop(0, '#2A2148'); g.addColorStop(0.5, '#574A85'); g.addColorStop(1, '#241C40');
     c.fillStyle = g; c.fillRect(-32, -36, 64, 30); c.strokeRect(-32, -36, 64, 30);
-    c.fillStyle = '#6B5C9E'; c.beginPath(); c.moveTo(-34, -36); c.lineTo(-25, -52); c.lineTo(25, -52); c.lineTo(34, -36); c.closePath(); c.fill(); c.stroke();
+    // a tampa sobe quando a caixa abre (2.3)
+    const ab = Selo.tampa || 0; if (ab > 0) { const lz = c.createLinearGradient(0, -36, 0, -120); lz.addColorStop(0, `rgba(255,236,190,${(0.75 * ab).toFixed(3)})`); lz.addColorStop(1, 'rgba(255,226,160,0)'); c.fillStyle = '#120C24'; c.fillRect(-30, -42, 60, 8); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = lz; c.beginPath(); c.moveTo(-28, -38); c.lineTo(28, -38); c.lineTo(46, -120); c.lineTo(-46, -120); c.closePath(); c.fill(); c.restore(); }
+    c.save(); c.translate(0, -ab * 30); c.fillStyle = '#6B5C9E'; c.beginPath(); c.moveTo(-34, -36); c.lineTo(-25, -52); c.lineTo(25, -52); c.lineTo(34, -36); c.closePath(); c.fill(); c.stroke(); c.restore();
     c.fillStyle = '#E3BE6A'; for (const [a, b, w, h] of [[-32, -38, 64, 4], [-32, -10, 64, 4], [-32, -36, 5, 30], [27, -36, 5, 30]]) c.fillRect(a, b, w, h);
-    for (let k = 0; k < 6; k++) { const px = -20 + k * 8; c.fillStyle = '#120C24'; circulo(c, px, -21, 3.2); c.fill(); c.strokeStyle = '#E3BE6A'; c.lineWidth = 1; c.stroke(); c.fillStyle = `rgba(${SIMBOLO_CORES[k][1]},${(0.35 + Math.sin(t * 2 + k) * 0.25).toFixed(3)})`; circulo(c, px, -21, 1.8); c.fill(); }
-    c.save(); c.translate(0, -66 + Math.sin(t * 1.5) * 3); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(255,226,160,${(0.75 + Math.sin(t * 3) * 0.2).toFixed(3)})`; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 22, 9, 0, 0, Math.PI * 2); c.stroke();
+    for (let k = 0; k < 6; k++) { const px = -20 + k * 8; c.fillStyle = '#120C24'; circulo(c, px, -21, 3.2); c.fill(); c.strokeStyle = '#E3BE6A'; c.lineWidth = 1; c.stroke(); const dentro = Selo.feito() || Selo.chegou.length, aqui = dentro && (Cena.atual && Cena.atual.tipo === 'selar' ? Selo.chegou.includes(PEDRAS_ID[k]) : Selo.guardada(PEDRAS_ID[k])); if (dentro && !aqui) continue; c.fillStyle = `rgba(${SIMBOLO_CORES[k][1]},${aqui ? 1 : (0.35 + Math.sin(t * 2 + k) * 0.25).toFixed(3)})`; circulo(c, px, -21, aqui ? 2.8 : 1.8); c.fill(); }
+    c.save(); c.translate(0, -66 - (Selo.tampa || 0) * 34 + Math.sin(t * 1.5) * 3); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(255,226,160,${(0.75 + Math.sin(t * 3) * 0.2).toFixed(3)})`; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 22, 9, 0, 0, Math.PI * 2); c.stroke();
     for (let k = 0; k < 2; k++) { c.beginPath(); for (let q = 0; q <= 3; q++) { const a = t * 0.8 + k * Math.PI / 3 * 1 + q * 2.0944; c.lineTo(Math.cos(a) * 19, Math.sin(a) * 7.8); } c.stroke(); } c.restore(); c.restore();
   },
   perto() { const j = Jogo.jogador; return this.on && !Busca.luta && !Vazio.ativo && !!j && !j.morto && Fluxo.estado === 'jogando' && !Cena.atual && Math.hypot(j.x - MAPA.centro.x, j.y - MAPA.centro.y) < 88; },
@@ -25609,7 +25628,7 @@ const Vento = {
     const f = this.fase(); if (!f || !Ascensao.livre() && !(f === 'fim' && this.podemLufadas())) return;
     if (f === 'dupla' || f === 'siroco') { if (this.viu(f)) return; this.espera += dt; if (this.espera > (f === 'dupla' ? 9 : 10)) { this.espera = 0; this.comecar(f); } return; }
     if (f === 'pedra') { this.espera += dt; if (this.espera > 1) { this.espera = 0; this.nascer(); } return; }
-    if (!Ar.dados().vista) return; if (Jogo.inimigos.length) { this.tinha = true; return; } if (this.tinha) { this.tinha = false; this.lufadas = 16; }
+    if (!Ar.dados().vista) return; if (Jogo.inimigos.length) { this.tinha = true; return; } if (this.tinha) { this.tinha = false; this.lufadas = 16; Ar.dados().ondas = (Ar.dados().ondas || 0) + 1; Perfil.marcar(); }
     if ((this.lufadas -= dt) > 0) return; const j = Jogo.jogador, n = Math.min(5, 3 + Math.floor((Ar.nivel() - 1) / 3)); for (let i = 0; i < n; i++) { const p = pontoLivre(j.x, j.y, 340); Jogo.inimigos.push(novoInimigo('lufada', p.x, p.y)); PoderAr.onda(p.x, p.y, 60, 0.6); } Som.tocar('onda');
     if (!Fluxo.dicas.tipo_lufada) { Fluxo.dicas.tipo_lufada = true; Hud.aviso(`Novo inimigo · ${TIPOS_INIMIGO.lufada.dica}`, false); Hud.tAviso = 6; }
   },
@@ -25812,7 +25831,7 @@ Telas.montarEvoAr = function (painel, poder) {
   const hexO = HudExt.atualizar; HudExt.atualizar = function (dt) { hexO.call(this, dt); if (Ar.tem() && !Ar.dados().vista && Ascensao.livre() && !Vento._c) { Vento._c = true; setTimeout(() => { Vento._c = false; if (Ascensao.livre() && !Ar.dados().vista) Vento.cartao(); }, 1500); } };
   const novO = Perfil.novoJogo; Perfil.novoJogo = function () { novO.apply(this, arguments); this.dados.ar = {}; if (PA.ativa) PA.ligar(false, true); this.gravar(); };
   // a caixa reage às sete pedras
-  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (f) { caiO.call(this, f); if (!Ar.tem()) return; const t = document.querySelectorAll('#camada .texto'); if (t[1]) t[1].textContent = 'O selo gira mais rápido perto das sete pedras, e três encaixes se acenderam. Falta pouco para ela abrir. Continua na próxima atualização.'; };
+  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (f) { caiO.call(this, f); if (!Ar.tem()) return; const t = document.querySelectorAll('#camada .texto'); if (t[1]) t[1].textContent = 'O selo gira mais rápido perto das sete pedras, e três encaixes se acenderam. Falta pouco para ela abrir.'; };
   // modo de teste
   TesteModo.OPCOES.push(['A Pedra do Ar', [['ar_dupla', 'Tesoura e Ampulheta (os dois juntos)'], ['ar_siroco', 'Boss: Siroco'], ['ar_nasce', 'A pedra vem para o herói'], ['ar_tudo', 'Pedra do Ar com todos os poderes'], ['ar_nivel1', 'Pedra do Ar no nível 1']]]);
   const irO = TesteModo.ir;
@@ -25822,6 +25841,229 @@ Telas.montarEvoAr = function (painel, poder) {
     d.tem = d.vista = Date.now(); d.xp = q === 'tudo' ? 1200 : 0; Perfil.redefinirPontos('ar'); PA.reiniciar(); for (const P of [PoderObs, PoderEsm, PoderMente, PoderGelo]) if (P.ativa) P.ligar(false, true); PA.ligar(true, true); Vento.lufadas = 2; Perfil.gravar();
   };
   const tudO = TMTeste.tudo; TMTeste.tudo = function () { Perfil.dados.ar = {}; if (PA.ativa) PA.ligar(false, true); return tudO.apply(this, arguments); };
+}
+
+
+/* ========== 50. EXPANSÃO 2.3 · O PREÇO (parte 2, entrega 3) ==========
+   Sete pedras são demais: o limite de um guardião é quatro. Três ficam na caixa do centro do parque, para sempre.
+   - A do Ar não pode ser guardada. A Ametista guardada deixa o herói sem colar; as que ele carrega giram em volta dele.
+   - Cada pedra guardada continua ajudando com um poder passivo (SELAVEIS[id].passivo).
+   - O selo vale no parque livre e no Reino da Mente (lá a Telepatia também responde). No Vazio, no Reino Glacial e nos
+     atos antigos, que precisam de uma pedra certa, elas respondem como sempre.
+   - Estado: Perfil.dados.selo = { preco, pedras: [3 ids], feito }. Antes de selar, o Seguro guarda uma cópia. */
+const SELAVEIS = {
+  ametista: { nome: 'Ametista', orb: null, cor: ['#B06CFF', '176,108,255'], passivo: 'Força do Colar', desc: '+8% de dano com qualquer pedra.', perde: 'Você fica sem o colar e sem os poderes da Ametista.' },
+  ilusao: { nome: 'Pedra da Ilusão', curto: 'Ilusão', orb: 'ilusao', cor: ['#E6ECFF', '230,236,255'], passivo: 'Vulto', desc: 'A cada 20 s, o primeiro golpe acerta uma cópia no seu lugar.' },
+  gelo: { nome: 'Pedra do Gelo', curto: 'Gelo', orb: 'gelo', cor: ['#9FE3FF', '159,227,255'], passivo: 'Pele de Inverno', desc: 'Quem acerta você de perto fica lento por 2 s.' },
+  telepatia: { nome: 'Pedra da Telepatia', curto: 'Mente', orb: 'tele', cor: ['#FF7AD0', '255,122,208'], passivo: 'Eco do Medo', desc: 'Ao vencer um inimigo, os outros por perto hesitam por 1 s.' },
+  esmeralda: { nome: 'Esmeralda', curto: 'Futuro', orb: 'esm', cor: ['#3FE08F', '63,224,143'], passivo: 'Segunda Chance', desc: 'Uma vez por luta, um golpe fatal traz você de volta com 25% da vida.' },
+  obsidiana: { nome: 'Obsidiana', curto: 'Obsid.', orb: 'obs', cor: ['#8E7CFF', '142,124,255'], passivo: 'Fome', desc: 'Cada inimigo vencido devolve um pouco de vida e de energia.' },
+  ar: { nome: 'Pedra do Ar', curto: 'Ar', orb: 'ar', cor: ['#EAF7F4', '214,250,240'] },
+};
+const descSelo = (id) => { const d = SELAVEIS[id].desc; return d.charAt(0).toLowerCase() + d.slice(1); };
+const Selo = {
+  QTD: 3, espera: 0, tampa: 0, chegou: [], vulto: 0, chance: true, calmo: 0, fx: [], sem: 0,
+  dados() { const P = Perfil.dados; if (!P) return {}; if (!P.selo || typeof P.selo !== 'object') P.selo = {}; return P.selo; },
+  feito() { const d = this.dados(); return !!d.feito && Array.isArray(d.pedras) && d.pedras.length === this.QTD; },
+  pendente() { return !!this.dados().preco && !this.feito() && Ar.tem(); },
+  guardada(id) { return this.feito() && this.dados().pedras.includes(id); },
+  // no parque livre e nos mundos abertos a partir dele
+  vale() { return this.feito() && MapaG.on && !emTreino(); },
+  // a troca só anda pelas quatro que ele carrega
+  regra() { return this.vale() && (!Vazio.ativo || ReinoMente.ativo); },
+  passivo(id) { return this.vale() && this.dados().pedras.includes(id); },
+  comigo() { return Object.keys(SELAVEIS).filter((id) => !this.guardada(id)); },
+  lista() { return Object.keys(SELAVEIS).filter((id) => !this.guardada(id) || (id === 'telepatia' && ReinoMente.ativo)); },
+  poder(id) { return { gelo: PoderGelo, telepatia: PoderMente, esmeralda: PoderEsm, obsidiana: PoderObs, ar: PoderAr }[id]; },
+  atual() { for (const id of ['ar', 'obsidiana', 'esmeralda', 'telepatia', 'gelo']) if (this.poder(id).ativa) return id; return Ilusao.ativa ? 'ilusao' : 'ametista'; },
+  proxima() { const l = this.lista(); return l[(l.indexOf(this.atual()) + 1) % l.length]; },
+  mudar(id, silencioso) {
+    if (this.atual() === 'ametista') PoderGelo.prepararTroca();
+    if (Ilusao.ativa) { Ilusao.ativa = false; document.body.classList.remove('pedra-ilusao'); }
+    for (const k of ['gelo', 'telepatia', 'esmeralda', 'obsidiana', 'ar']) if (this.poder(k).ativa) this.poder(k).ligar(false, true);
+    if (this.poder(id)) this.poder(id).ligar(true, silencioso);
+    else {
+      if (id === 'ilusao') { Ilusao.ativa = true; document.body.classList.add('pedra-ilusao'); }
+      if (!silencioso) { const j = Jogo.jogador, cor = id === 'ilusao' ? '#A8E6FF' : '#D9B8FF'; Som.tocar('trocaPedra'); vibrar([10, 20, 10]); for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; Efeitos.particula(j.x, j.y, 26, { vx: Math.cos(a) * 200, vy: Math.sin(a) * 160, vz: 30, cor, vida: 0.5, tam: 2, aditivo: true }); } Efeitos.texto(j.x, j.y, 90, SELAVEIS[id].nome, cor); }
+    }
+    if (!silencioso) Ilusao.troca = CONFIG.ilusao.troca; Hud.cache = {}; HudExt.cache = {}; for (const H of [HudIlusao, HudGelo, HudMente, HudEsm, HudObs, HudAr]) H.cache = {};
+  },
+  trocar() {
+    const j = Jogo.jogador; if (Fluxo.estado !== 'jogando' || !j || j.morto) return;
+    if (PoderGelo.nevasca || Ilusao.troca > 0 || ['gelo', 'telepatia', 'esmeralda', 'obsidiana', 'ar'].some((k) => this.poder(k).troca > 0)) { Som.tocar('erro'); Entrada.negar('pedra'); return; }
+    this.mudar(this.proxima());
+  },
+  // energia da pedra que está em uso
+  encherAtiva(p) { const P = this.poder(this.atual()) || (Ilusao.ativa ? Ilusao : null), j = Jogo.jogador; if (P) P.energia = Math.min(P.energiaMax(), P.energia + P.energiaMax() * p); else j.energia = Math.min(j.energiaMax, j.energia + j.energiaMax * p); },
+
+  // ---- as cenas ----
+  parar() { const j = Jogo.jogador; if (j.segurando || j.extras.length) Telecinese.soltar(); if (j.inimigoTk) TK.largarInimigo(); if (j.supremo) Supremacia.terminar(); if (j.escudo) Escudo.terminar(false); Object.assign(j, { x: 900, y: 806, vx: 0, vy: 0, kx: 0, ky: 0, z: 0 }); Hud.esconderAviso(); Hud.esconderAnuncio(); },
+  preco() { this.parar(); this.raio = 24; this.giro = 0; this.solta = {}; Cena.iniciar('preco'); },
+  cenaPreco(c, dt, j) {
+    const U = (n, q, f) => Cena.uma(c, n, q, f), t = c.t; j.olhar = { x: 0, y: t < 5.8 ? 1 : -1 }; j.dir = t < 5.8 ? 'baixo' : 'cima'; j.vx = j.vy = 0;
+    Jogo.camAlvo = { x: 900, y: t < 5.8 ? 790 : 745 }; Jogo.camZoomAlvo = t < 5.8 ? 1.4 : 1.2;
+    const alvo = t < 3.4 ? 24 + t * 7 : t < 8.4 ? 118 : Math.max(24, 118 - (t - 8.4) * 40); this.raio = lerp(this.raio, alvo, 1 - Math.exp(-(t < 3.4 ? 3 : 7) * dt)); this.giro += dt * (t < 3.4 ? 1.5 + t * 2.6 : t < 8.4 ? 1.1 : 1.8);
+    if (t < 3.4) { Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 1.5 + t); if (Math.random() < dt * 50) { const q = Object.values(SELAVEIS)[Math.floor(Math.random() * 7)]; Efeitos.particula(j.x, j.y, 20 + Math.random() * 30, { vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.5) * 220, vz: 60, cor: q.cor[0], vida: 0.5, tam: 2.4, aditivo: true }); } }
+    U('a', 0.1, () => { Som.tocar('tremor'); vibrar([40, 60, 40, 60, 60]); Hud.anunciar('', 'As pedras não param', '“Está queimando… todas ao mesmo tempo…”', '', 2.8); });
+    U('b', 3.4, () => { Jogo.flashTela = 0.9; Jogo.cam.tremor = 18; vibrar([100, 50, 160]); Som.tocar('despertarExplosao'); for (const q of Object.values(SELAVEIS)) this.anel(j.x, j.y, 300 + Math.random() * 120, q.cor[1]); Hud.anunciar('', 'Poder demais', '“Eu não consigo segurar todas!”', '', 2.3); });
+    U('c', 5.8, () => { Som.tocar('portalEntrar'); vibrar([30, 40, 60]); }); if (t > 5.8) this.tampa = Math.min(1, this.tampa + dt * 1.1);
+    U('d', 6.2, () => Hud.anunciar('A caixa dos guardiões', '“Quatro.”', '“Um guardião carrega quatro pedras. Nunca sete.”', 'chefe', 3));
+    U('e', 9.4, () => Hud.anunciar('A caixa dos guardiões', '“Três ficam comigo.”', '“O que o meu selo guarda, ninguém rouba.”', 'chefe', 3));
+    if (t > 12.6) { this.dados().preco = this.dados().preco || Date.now(); Perfil.gravar(); Cena.terminar(); Hud.aviso('A caixa abriu. Chegue perto e escolha três pedras para guardar. A do Ar fica com você.', false); Hud.tAviso = 8; }
+  },
+  selar(pedras) {
+    const d = this.dados(); if (this.feito() || pedras.length !== this.QTD) return; Perfil.gravar(); Seguro.copiar('selo');
+    d.preco = d.preco || Date.now(); d.pedras = Object.keys(SELAVEIS).filter((id) => pedras.includes(id) && id !== 'ar'); this.parar(); this.raio = 24; this.giro = 0; this.chegou = []; this.tampa = 1; this.colar = d.pedras.includes('ametista'); d.feito = Date.now(); this.vulto = 0; this.chance = true; Perfil.gravar();
+    this.mudar(this.lista()[0], true); Cena.iniciar('selar');
+  },
+  // onde está a pedra i no voo até a caixa (null antes de sair e depois de chegar)
+  voo(i, t) { const k = (t - 0.9 - i * 1.6) / 1.2; if (k < 0 || k > 1) return null; const j = Jogo.jogador, e = k * k * (3 - 2 * k); return { x: lerp(j.x, 900, e) + Math.sin(k * Math.PI) * [-90, 90, 0][i], y: lerp(j.y, 702, e), z: 28 + Math.sin(k * Math.PI) * 74 }; },
+  cenaSelar(c, dt, j) {
+    const U = (n, q, f) => Cena.uma(c, n, q, f), l = this.dados().pedras, t = c.t; j.olhar = { x: 0, y: -1 }; j.dir = 'cima'; j.vx = j.vy = 0; Jogo.camAlvo = { x: 900, y: 750 }; Jogo.camZoomAlvo = t > 5.8 ? 1.12 : 1.3; this.giro += dt * 1.2;
+    l.forEach((id, i) => {
+      const S = SELAVEIS[id], p = this.voo(i, t); if (p && Math.random() < dt * 60) Efeitos.particula(p.x, p.y, p.z, { vx: (Math.random() - 0.5) * 50, vy: (Math.random() - 0.5) * 50, vz: 10, cor: S.cor[0], vida: 0.7, tam: 2.2, aditivo: true });
+      U('s' + i, 0.9 + i * 1.6, () => { Som.tocar('reliquia'); Hud.anunciar(id === 'ametista' ? 'O colar se solta' : '', S.nome, `${S.passivo}: ${descSelo(id)}`, '', 1.5); });
+      U('k' + i, 2.1 + i * 1.6, () => { this.chegou.push(id); this.anel(900, 700, 130, S.cor[1]); Som.tocar('escudo'); vibrar(30); Jogo.cam.tremor = 5; });
+    });
+    if (t > 5.9) this.tampa = Math.max(0, this.tampa - dt * 3);
+    U('f', 6.25, () => { Jogo.flashTela = 0.7; Jogo.cam.tremor = 16; vibrar([90, 40, 140]); Som.tocar('slam'); Som.tocar('despertarExplosao'); for (const r of [160, 280, 420]) this.anel(900, 700, r, '255,226,160'); Hud.anunciar('A caixa dos guardiões', 'O selo fechou', 'Três pedras com a caixa. Quatro com você.', '', 3); });
+    if (t > 9.6) { this.chegou = []; Cena.terminar(); j.vida = j.vidaMax; Vazio.abrirCartao(() => Telas.seloFeito(() => { Vazio.fecharCartao(); Vento.lufadas = 12; })); }
+  },
+  anel(x, y, raio, rgb) { this.fx.push({ tipo: 'anel', x, y, raio, rgb, t: 0, dur: 0.9 }); },
+
+  // ---- a cada quadro ----
+  atualizar(dt) {
+    for (let i = this.fx.length - 1; i >= 0; i--) { const f = this.fx[i]; f.t += dt; if (f.t > f.dur) this.fx.splice(i, 1); }
+    if (Cena.atual || Fluxo.estado !== 'jogando') return; this.tampa = this.pendente() ? 1 : 0; const j = Jogo.jogador; if (!j) return;
+    if (this.regra() && !this.lista().includes(this.atual())) this.mudar(this.lista()[0], true);
+    this.vulto = Math.max(0, this.vulto - dt);
+    // a Segunda Chance volta quando a luta acaba
+    if (inimigosVivos().length || Busca.luta) this.calmo = 0; else if ((this.calmo += dt) > 3) this.chance = true;
+    const a = Ar.dados(), d = this.dados(); if (!a.vista || d.preco || this.feito() || !(a.ondas > 0) || !Ascensao.livre()) { this.espera = 0; return; }
+    if ((this.espera += dt) > 2.5) { this.espera = 0; this.preco(); }
+  },
+
+  // ---- os passivos ----
+  // Vulto: devolve true quando a cópia leva o golpe
+  enganar(dano, op) {
+    const j = Jogo.jogador; if (!this.passivo('ilusao') || this.vulto > 0 || dano < 6 || j.morto || TesteModo.invencivel || Ilusao.enganando || j.intangivel > 0 || (j.escudo && !op.semEscudo) || (j.invencivel > 0 && !op.ignorarInvencivel)) return false;
+    this.vulto = 20; j.invencivel = Math.max(j.invencivel, 0.7); this.fx.push({ tipo: 'vulto', x: j.x, y: j.y, j: { ...j, z: 0 }, t: 0, dur: 0.9 }); Efeitos.texto(j.x, j.y, 80, 'Vulto!', '#E6ECFF'); Som.tocar('esquivaPerfeita'); vibrar(20);
+    for (let i = 0; i < 16; i++) Efeitos.particula(j.x, j.y, 10 + Math.random() * 40, { vx: (Math.random() - 0.5) * 240, vy: (Math.random() - 0.5) * 200, vz: 50, cor: '#E6ECFF', vida: 0.6, tam: 2.2, aditivo: true }); return true;
+  },
+  // Pele de Inverno
+  gelar(op) {
+    if (!this.passivo('gelo')) return; const j = Jogo.jogador; let e = op.atacante && distancia(op.atacante, j) < 130 ? op.atacante : null, m = 95;
+    if (!e) for (const q of Jogo.inimigos) if (alvejavel(q)) { const d = distancia(q, j) - q.raio; if (d < m) { m = d; e = q; } }
+    if (!e || !alvejavel(e)) return; PoderGelo.desacelerar(e, 2, 0.5); Efeitos.texto(e.x, e.y, 84, 'Pele de Inverno', '#BFE6FF'); this.anel(e.x, e.y, 60, SELAVEIS.gelo.cor[1]);
+  },
+  venceu(e) {
+    if (!e || !e.def || e.tipo === 'boneco') return; const j = Jogo.jogador; if (j.morto) return;
+    if (this.passivo('telepatia')) { let n = 0; for (const q of Jogo.inimigos) if (q !== e && alvejavel(q) && distancia(q, e) < 260) { PoderMente.pausar(q, 1); n++; } if (n) this.anel(e.x, e.y, 260, SELAVEIS.telepatia.cor[1]); }
+    if (this.passivo('obsidiana')) { const v = Math.min(j.vidaMax - j.vida, Math.round(j.vidaMax * 0.05)); if (v > 0) { j.vida += v; Efeitos.texto(j.x, j.y, 64, `+${v}`, '#9FF0B8'); } this.encherAtiva(0.1); }
+  },
+  // Segunda Chance: devolve true quando ele volta
+  voltar() {
+    const j = Jogo.jogador; if (!this.passivo('esmeralda') || !this.chance || !j || !j.morto || j.vida > 0) return false;
+    this.chance = false; this.calmo = 0; j.morto = false; j.vida = Math.max(1, Math.round(j.vidaMax * 0.25)); j.invencivel = 2; j.kx = j.ky = 0; Jogo.flashTela = Math.max(Jogo.flashTela, 0.5); Jogo.cam.tremor = 10; vibrar([60, 40, 120]); Som.tocar('despertar'); this.anel(j.x, j.y, 200, SELAVEIS.esmeralda.cor[1]); this.anel(j.x, j.y, 120, SELAVEIS.esmeralda.cor[1]);
+    Hud.anunciar('Esmeralda', 'Segunda Chance', 'Este não era o seu fim.', '', 1.6); return true;
+  },
+
+  // ---- desenho ----
+  desenhar(c, t) {
+    const K = CONFIG.K, j = Jogo.jogador, ce = Cena.atual, tp = ce && ce.tipo; c.save();
+    for (const f of this.fx) { const k = clamp(f.t / f.dur, 0, 1), a = 1 - k; if (f.tipo === 'anel') { const r = f.raio * (0.2 + 0.8 * (1 - a * a)); c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(${f.rgb},${(a * 0.9).toFixed(3)})`; c.lineWidth = 5 * a + 1; c.beginPath(); c.ellipse(f.x, f.y * K, r, r * K, 0, 0, 6.2832); c.stroke(); c.restore(); } else { c.save(); c.globalAlpha = a * 0.55; c.translate(0, -k * 14); desenharJogador(c, f.j, t); c.restore(); } }
+    if (j && tp === 'preco') { const l = Object.keys(SELAVEIS); l.forEach((id, i) => this.uma(c, id, j.x + Math.cos(this.giro + i / 7 * 6.2832) * this.raio, j.y * K - 30 + Math.sin(this.giro + i / 7 * 6.2832) * this.raio * 0.5, 1.2 + Math.min(1, (this.raio - 24) / 80) * 0.9, t)); }
+    if (j && tp === 'selar') {
+      this.dados().pedras.forEach((id, i) => { const p = this.voo(i, ce.t); if (p) this.uma(c, id, p.x, p.y * K - p.z, 2, t); });
+      const l = this.dados().pedras.filter((id, i) => id !== 'ametista' && ce.t < 0.9 + i * 1.6).concat(this.comigo().filter((id) => id !== 'ametista')); l.forEach((id, i) => { const a = this.giro + i / l.length * 6.2832; this.uma(c, id, j.x + Math.cos(a) * 28, j.y * K - 28 + Math.sin(a) * 10, 1.1, t); });
+    }
+    // a seta até a caixa, enquanto a escolha não foi feita
+    if (this.pendente() && j && !j.morto && !ce && MapaG.on && !Vazio.ativo && !Busca.luta) { const dx = 900 - j.x, dy = (700 - j.y) * K; if (Math.hypot(dx, dy) > 210) { const a = Math.atan2(dy, dx); c.save(); c.translate(j.x + Math.cos(a) * 58, j.y * K - 22 + Math.sin(a) * 58); c.rotate(a); c.translate(Math.sin(t * 5) * 3, 0); DesenhoBN.forma(c, [[12, 0], [-7, -8], [-3, 0], [-7, 8]], '#FFE2A0', '#FFF', 1.5); c.restore(); } }
+    c.restore();
+  },
+  uma(c, id, x, y, s, t) { const S = SELAVEIS[id]; c.save(); c.translate(x, y); c.scale(s, s); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${S.cor[1]},0.22)`; circulo(c, 0, 0, 10 + Math.sin(t * 6) * 1.5); c.fill(); c.globalCompositeOperation = 'source-over'; OrbitaPedras.uma(c, { id: S.orb || 'ametista', x: 0, y: 0, frente: true }, t); c.restore(); },
+};
+Object.assign(Seguro.LIMITE, { selo: 2 }); Object.assign(Seguro.MOTIVO, { selo: 'Antes de selar as pedras' });
+OrbitaPedras.CORES.ametista = ['#F3E4FF', '#B06CFF', '#4A1C90', '176,108,255'];
+
+/* ---------- 50b. TELAS ---------- */
+function svgSelo(id, cls = '') { const [a, b, d] = OrbitaPedras.CORES[SELAVEIS[id].orb || 'ametista']; return `<svg viewBox="0 0 32 32" class="selo-gema ${cls}" aria-hidden="true"><path d="M16 3l9 9-3 11-6 6-6-6-3-11z" fill="${b}" stroke="${id === 'obsidiana' ? '#A58CFF' : d}" stroke-width="1.6"/><path d="M16 5l4.5 7L16 18l-4.5-6z" fill="${a}" fill-opacity=".85"/></svg>`; }
+Telas.escolherSelo = function (fechar, marcadas = []) {
+  const sel = new Set(marcadas), ids = Object.keys(SELAVEIS).filter((id) => id !== 'ar');
+  this.abrir(`<p class="pre">A caixa dos guardiões</p><h2 class="titulo-cartao">Três pedras ficam aqui</h2>
+    <p class="texto">Escolha com calma: depois do selo, não dá para trocar. As que ficam ainda ajudam você com um poder passivo.</p>
+    <div class="selo-lista" role="group" aria-label="Pedras">${ids.map((id) => { const S = SELAVEIS[id]; return `<button class="selo-item" data-id="${id}" aria-pressed="${sel.has(id)}">${svgSelo(id)}<span><b>${S.nome}</b><small><em>${S.passivo}:</em> ${descSelo(id)}</small></span><i class="selo-marca"></i></button>`; }).join('')}
+      <div class="selo-item selo-item--fixo">${svgSelo('ar')}<span><b>Pedra do Ar</b><small>Fica com você.</small></span></div></div>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-selo-ok" disabled></button><button class="btn btn--secundario" id="b-selo-nao">Ainda não</button></div>`, (cam) => {
+    const ok = cam.querySelector('#b-selo-ok'), pinta = () => { cam.querySelectorAll('.selo-item[data-id]').forEach((b) => b.setAttribute('aria-pressed', sel.has(b.dataset.id))); ok.disabled = sel.size !== Selo.QTD; ok.textContent = sel.size === Selo.QTD ? 'Continuar' : `Escolha ${Selo.QTD} (${sel.size} de ${Selo.QTD})`; };
+    cam.querySelectorAll('.selo-item[data-id]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.id; if (sel.has(id)) sel.delete(id); else if (sel.size >= Selo.QTD) { Som.tocar('erro'); return; } else sel.add(id); Som.tocar('clique'); pinta(); }));
+    ok.addEventListener('click', () => { if (sel.size === Selo.QTD) { Som.tocar('clique'); this.confirmarSelo(fechar, [...sel]); } }); cam.querySelector('#b-selo-nao').addEventListener('click', () => { Som.tocar('clique'); fechar(); }); pinta();
+  }, 'cartao--poder cartao--selo');
+};
+Telas.confirmarSelo = function (fechar, l) {
+  const fica = Object.keys(SELAVEIS).filter((id) => l.includes(id)), vai = Object.keys(SELAVEIS).filter((id) => !l.includes(id));
+  this.abrir(`<p class="pre">Tem certeza?</p><h2 class="titulo-cartao">O selo é para sempre</h2>
+    <p class="secao">Ficam na caixa</p><div class="selo-lista">${fica.map((id) => `<div class="selo-item">${svgSelo(id)}<span><b>${SELAVEIS[id].nome}</b><small><em>${SELAVEIS[id].passivo}:</em> ${descSelo(id)}${SELAVEIS[id].perde ? ` ${SELAVEIS[id].perde}` : ''}</small></span></div>`).join('')}</div>
+    <p class="secao">Vão com você</p><div class="selo-vai">${vai.map((id) => `<span>${svgSelo(id)}<small>${SELAVEIS[id].curto || SELAVEIS[id].nome}</small></span>`).join('')}</div>
+    <p class="nota">Os níveis das pedras guardadas não se perdem. No Vazio e no Reino Glacial, que precisam de uma pedra certa, ela ainda responde.</p>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-selo-sim" disabled>Selar para sempre</button><button class="btn btn--secundario" id="b-selo-volta" data-foco>Voltar e escolher de novo</button></div>`, (cam) => {
+    const b = cam.querySelector('#b-selo-sim'); setTimeout(() => { b.disabled = false; }, 1400); let foi = false;
+    b.addEventListener('click', () => { if (foi || b.disabled) return; foi = true; fechar(); Selo.selar(l); }); cam.querySelector('#b-selo-volta').addEventListener('click', () => { Som.tocar('clique'); this.escolherSelo(fechar, l); });
+  }, 'cartao--poder cartao--selo');
+};
+Telas.htmlPassivos = function () { return `<div class="selo-lista">${Selo.dados().pedras.map((id) => `<div class="selo-item">${svgSelo(id)}<span><b>${SELAVEIS[id].passivo}</b><small>${SELAVEIS[id].nome}. ${SELAVEIS[id].desc}</small></span></div>`).join('')}</div>`; };
+Telas.seloFeito = function (fechar) {
+  this.abrir(`<p class="pre">A caixa dos guardiões</p><h2 class="titulo-cartao">Quatro com você, três com ela</h2>
+    <p class="texto">O peso sumiu. ${Selo.guardada('ametista') ? 'O pescoço está leve: o colar ficou na caixa.' : 'A Ametista continua no colar.'} E as pedras guardadas ainda chamam por você:</p>${this.htmlPassivos()}
+    <div class="selo-vai">${Selo.comigo().map((id) => `<span>${svgSelo(id)}<small>${SELAVEIS[id].curto || SELAVEIS[id].nome}</small></span>`).join('')}</div>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-selo-fim" data-foco>Continuar</button></div>`, (cam) => { const ab = performance.now(); cam.querySelector('#b-selo-fim').addEventListener('click', () => { if (performance.now() - ab < 450) return; Som.tocar('clique'); fechar(); }); }, 'cartao--poder cartao--selo');
+};
+
+/* ---------- 50c. LIGAÇÕES ---------- */
+{
+  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (fechar) { if (Selo.pendente()) { this.escolherSelo(fechar); return; } if (Selo.feito()) { this.seloFeito(fechar); const p = document.querySelector('#camada .texto'); if (p) p.textContent = 'O selo gira devagar em cima da tampa. Três encaixes brilham. Ninguém abre, nem você.'; return; } caiO.call(this, fechar); };
+  const defO = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && Selo.pendente() && MapaG.perto()) v = 'Escolher as três pedras'; return defO.call(this, k, v, fn); };
+  const atuO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { atuO.call(this, dt); Selo.atualizar(dt); };
+  const troO = Ilusao.trocar; Ilusao.trocar = function () { if (Selo.regra()) { Selo.trocar(); return; } return troO.apply(this, arguments); };
+  const bloO = Ilusao.bloquearAmetista; Ilusao.bloquearAmetista = function () { if (Selo.regra() && Selo.guardada('ametista')) { Som.tocar('erro'); Hud.toast('A Ametista está selada na caixa dos guardiões.'); return true; } return bloO.call(this); };
+  // passivos
+  const danI = Combate.danoInimigo; Combate.danoInimigo = function (e, dano, ...r) { if (dano > 0 && Selo.passivo('ametista')) dano = Math.floor(dano * 1.08 + Math.random()); return danI.call(this, e, dano, ...r); };
+  const danJ = Combate.danoJogador; Combate.danoJogador = function (dano, dir, op = {}) { if (Selo.enganar(dano, op || {})) return 'nada'; const r = danJ.call(this, dano, dir, op); if (r === 'dano') Selo.gelar(op || {}); return r; };
+  const morO = Combate.morrer; Combate.morrer = function (e) { morO.call(this, e); Selo.venceu(e); };
+  const derO = Fluxo.derrota; Fluxo.derrota = function () { if (Selo.voltar()) return; return derO.apply(this, arguments); };
+  // cenas
+  const cenO = Cena.atualizar; Cena.atualizar = function (dt) { const c = this.atual, f = c && { preco: 'cenaPreco', selar: 'cenaSelar' }[c.tipo]; if (!f) return cenO.call(this, dt); c.t += dt; for (let i = Selo.fx.length - 1; i >= 0; i--) { Selo.fx[i].t += dt; if (Selo.fx[i].t > Selo.fx[i].dur) Selo.fx.splice(i, 1); } Selo[f](c, dt, Jogo.jogador); };
+  const escO = Render.escuridaoCena; Render.escuridaoCena = function () { const c = Cena.atual; return c && c.tipo === 'preco' ? clamp(c.t / 1.5, 0, 1) * 0.5 * clamp((12.6 - c.t) / 0.8, 0, 1) : c && c.tipo === 'selar' ? clamp(c.t, 0, 1) * 0.3 * clamp((9.4 - c.t) / 0.8, 0, 1) : escO.call(this); };
+  const munO = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { munO.call(this, c, t, j); Selo.desenhar(c, t); };
+  // o que gira em volta dele e o que fica no pescoço
+  const mostra = () => Selo.feito() && (MapaG.on || Vazio.ativo) && !emTreino(), naCena = () => { const c = Cena.atual; return !!c && (c.tipo === 'preco' || c.tipo === 'selar'); };
+  const lisO = OrbitaPedras.lista; OrbitaPedras.lista = function () { if (naCena()) return []; const l = lisO.call(this); if (!mostra()) return l; const fora = Selo.dados().pedras.map((id) => SELAVEIS[id].orb); return l.filter((o) => !fora.includes(o)); };
+  const colO = desenharColar; desenharColar = function (c, x, y, e) { if (mostra() && Selo.guardada('ametista') && !(Cena.atual && Cena.atual.tipo === 'selar' && Cena.atual.t < 0.9)) return; return colO(c, x, y, e); };
+  // HUD: some a barra do que está na caixa; o botão mostra a próxima das quatro
+  const hudO = Hud.atualizar;
+  Hud.atualizar = function (dt) {
+    hudO.call(this, dt); const r = Selo.regra(), cl = document.body.classList, k = r ? Selo.dados().pedras.join() + ReinoMente.ativo : '';
+    if (Selo._k !== k) { Selo._k = k; for (const id of Object.keys(SELAVEIS)) cl.toggle('na-caixa-' + id, r && !Selo.lista().includes(id)); }
+    if (!r) return; const p = SELAVEIS[Selo.proxima()], n = p.curto || p.nome, b = document.querySelector('#btn-pedra span'); if (b.textContent !== n) { b.textContent = n; b.parentElement.setAttribute('aria-label', `Trocar para: ${p.nome}`); }
+  };
+  const abaO = Telas.abasPedras;
+  Telas.abasPedras = function (sel) { let h = abaO.call(this, sel); if (!Selo.feito()) return h; for (const id of Selo.dados().pedras) h = h.replace(new RegExp(`<button class="aba([^"]*)"([^>]*data-pedra="${id}")`), '<button class="aba$1 aba--selada"$2'); if (!Selo.guardada(sel)) return h; const S = SELAVEIS[sel], i = h.lastIndexOf('</div>'); return h.slice(0, i) + `<p class="selo-nota"><b>Selada na caixa.</b> ${S.passivo}: ${descSelo(sel)}</p>` + h.slice(i); };
+  const mdsO = Telas.montarMundos; Telas.montarMundos = function (painel) { mdsO.call(this, painel); if (Selo.feito()) painel.insertAdjacentHTML('beforeend', `<p class="secao">Na caixa dos guardiões</p>${this.htmlPassivos()}`); };
+  // história
+  const objO = Vento.objetivo; Vento.objetivo = function () { if (this.fase() !== 'fim' || !Selo.dados().preco) return objO.call(this); return Selo.pendente() ? ['Quatro é o limite', 'Escolha três pedras para guardar na caixa, no centro do parque.'] : ['O selo fechou', 'Três pedras com a caixa, quatro com você. A guardiã ainda acredita no homem sem rosto.']; };
+  const ondO = Fluxo.textoOnda; Fluxo.textoOnda = function () { return Selo.pendente() && MapaG.on && !Vazio.ativo && !Busca.luta && this.estado !== 'abertura' ? 'Vá até a caixa' : ondO.call(this); };
+  const parO = Vento.parque; Vento.parque = function (dt) { if (Selo.pendente()) return; return parO.call(this, dt); };
+  const comO = Fluxo.comecar; Fluxo.comecar = function () { Selo.fx = []; Selo.chance = true; Selo.vulto = 0; Selo.espera = 0; Selo.chegou = []; return comO.apply(this, arguments); };
+  const novO = Perfil.novoJogo; Perfil.novoJogo = function () { novO.apply(this, arguments); this.dados.selo = {}; this.gravar(); };
+  // modo de teste
+  TesteModo.OPCOES.push(['O preço', [['selo_preco', 'O preço (sete pedras são demais)'], ['selo_escolha', 'Escolher as três pedras'], ['selo_colar', 'Quatro pedras, com o colar'], ['selo_semcolar', 'Quatro pedras, sem o colar']]]);
+  const irO = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (!acao.startsWith('selo_')) return irO.apply(this, arguments); irO.call(this, 'ar_tudo'); const q = acao.slice(5); Perfil.dados.selo = {}; const d = Selo.dados(), j = Jogo.jogador; Object.assign(j, { x: 900, y: 806 }); Ar.dados().ondas = 0; Vento.lufadas = 4;
+    if (q === 'preco') { Selo.preco(); return; } d.preco = Date.now(); if (q === 'escolha') return;
+    d.pedras = q === 'colar' ? ['ilusao', 'telepatia', 'obsidiana'] : ['ametista', 'gelo', 'esmeralda']; d.feito = Date.now(); Selo.mudar(Selo.lista()[0], true); Perfil.gravar();
+  };
+  const tudO = TMTeste.tudo; TMTeste.tudo = function () { Perfil.dados.selo = {}; return tudO.apply(this, arguments); };
 }
 
 /* ========== 19. LOOP ========== */
@@ -25893,7 +26135,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Seguro, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Seguro, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
