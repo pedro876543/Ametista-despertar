@@ -974,8 +974,8 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
   .acao--ob-estrela { right: 132px; bottom: 132px; width: 62px; height: 62px; }
 }
 #cine-faixas i { position: fixed; left: 0; right: 0; height: 7.5vh; background: #000; z-index: 3; pointer-events: none; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-#cine-faixas i:first-child { top: 0; transform: translateY(-102%); }
-#cine-faixas i:last-child { bottom: 0; transform: translateY(102%); }
+#cine-faixas i:first-of-type { top: 0; transform: translateY(-102%); }
+#cine-faixas i:last-of-type { bottom: 0; transform: translateY(102%); }
 .em-cena #cine-faixas i { transform: none; }
 .em-cena .anuncio, .em-cena .anuncio.anuncio--chefe-intro { top: 79%; }
 .em-cena .anuncio__titulo { font-size: clamp(22px, 6vw, 34px); }
@@ -1008,6 +1008,50 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 @media (orientation: landscape) and (max-height: 520px) { .em-filme .anuncio, .em-filme.com-chefe .anuncio { top: 77%; gap: 2px; max-width: 80vw; } .em-filme .anuncio__titulo { font-size: 24px; } .em-filme .anuncio__sub { max-width: none; } #cine-nome { bottom: 14%; gap: 3px; } #cine-nome b { font-size: 36px; } #cine-fala { bottom: 12%; } #cine-nome.ve ~ #cine-fala { bottom: 2%; } }
 @media (prefers-reduced-motion: reduce) { #cine-nome.ve i, #cine-nome.ve b, #cine-nome.ve small, #cine-nome.ve em { animation-duration: .01s; } }
 #medidor-fps { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 4px); transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 5px 9px; border-radius: 8px; background: rgba(0, 0, 0, .78); color: #B8FFCB; font: 600 12px/1 ui-monospace, monospace; white-space: nowrap; }
+/* ===== 2.7.0 · pedras novas (cores em --pa claro, --pb escuro, --pr rgb) ===== */
+.barra--nova { grid-template-columns: auto 1fr auto; }
+.barra--nova .barra__fill { background: linear-gradient(90deg, var(--pb), var(--pa)); }
+.barra--nova .barra__trilho { box-shadow: inset 0 0 0 1px rgba(var(--pr), .55); }
+.barra--nova .barra__tag { color: var(--pa); }
+.barra--nova:not(.barra--on), .pedra-nova .barra:not(.barra--vida):not(.barra--supremo):not(.barra--on) { opacity: .45; }
+.poderes--nova:not(.poderes--on), .pedra-nova .poderes:not(.poderes--on) { display: none !important; }
+.poder--nova { box-shadow: inset 0 0 0 1px rgba(var(--pr), .3); }
+.poder--nova.poder--ativo { background: linear-gradient(160deg, rgba(var(--pr), .75), var(--pb)); box-shadow: inset 0 0 0 1px rgba(var(--pr), .9), 0 0 12px rgba(var(--pr), .45); }
+.acao--nova[hidden], body:not(.pedra-nova) .acao--nova { display: none !important; }
+.pedra-nova #btn-tk, .pedra-nova #btn-rajada, .pedra-nova #btn-escudo, .pedra-nova #btn-explosao, .pedra-nova #btn-gravidade, .pedra-nova #btn-supremacia, .pedra-nova #btn-modo, .pedra-nova #btn-empurrar { display: none !important; }
+.acao--nova { background: radial-gradient(circle at 50% 30%, rgba(var(--pr), .85), var(--pb)); box-shadow: inset 0 0 0 2px rgba(var(--pr), .9), 0 0 18px rgba(var(--pr), .4); }
+.acao--nova svg { width: 22px; height: 22px; }
+.acao--nova span { font-size: 7.5px; letter-spacing: 0; }
+.acao--nova.ligado { box-shadow: inset 0 0 0 2px #fff, 0 0 30px rgba(var(--pr), .95); animation: pulsoPoder 1s ease-in-out infinite; }
+.acao--n0 { right: 0; bottom: 0; width: 82px; height: 82px; }
+.acao--n0 svg { width: 30px; height: 30px; }
+.acao--n1 { right: 94px; bottom: 2px; width: 70px; height: 70px; }
+.acao--n1 svg { width: 26px; height: 26px; }
+.acao--n2 { right: 11px; bottom: 96px; width: 60px; height: 60px; }
+.acao--n3 { right: 12px; bottom: 170px; width: 58px; height: 58px; }
+.acao--n4 { right: 99px; bottom: 156px; width: 60px; height: 60px; }
+.acao--n5 { right: 101px; bottom: 224px; width: 56px; height: 56px; }
+.acao--n6 { right: 13px; bottom: 236px; width: 56px; height: 56px; }
+.acao--n7 { right: 10px; bottom: 300px; width: 62px; height: 62px; }
+.acao--suprema-nova { box-shadow: inset 0 0 0 2px rgba(255, 225, 160, .95), 0 0 22px rgba(var(--pr), .6); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .acao--nova { width: 62px; height: 62px; }
+  .acao--nova svg { width: 24px; height: 24px; }
+  .acao--n0 { right: 0; bottom: 0; } .acao--n1 { right: 66px; bottom: 0; } .acao--n2 { right: 132px; bottom: 0; }
+  .acao--n3 { right: 0; bottom: 66px; } .acao--n4 { right: 66px; bottom: 66px; } .acao--n5 { right: 132px; bottom: 66px; }
+  .acao--n6 { right: 0; bottom: 132px; } .acao--n7 { right: 66px; bottom: 132px; }
+  body.pedra-nova #btn-esquiva { right: 202px; bottom: 6px; width: 52px; height: 52px; }
+}
+.aba--nova[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(var(--pr), .95); }
+.evo-chip--nova.sel { box-shadow: inset 0 0 0 1px var(--pa), 0 0 12px rgba(var(--pr), .5); }
+.pedra-som .gema { filter: saturate(0) brightness(1.5) drop-shadow(0 0 10px rgba(205, 212, 226, .95)); }
+.na-caixa-ar .barra--ar, .na-caixa-som .barra--som { display: none !important; }
+.cartao--nova { box-shadow: inset 0 0 0 1px rgba(210, 216, 230, .75), 0 0 60px rgba(180, 190, 215, .3), 0 30px 60px rgba(0, 0, 0, .55); }
+#som-tela { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(ellipse at center, rgba(220, 226, 240, 0) 50%, rgba(190, 200, 225, .3) 100%); }
+#som-tela.on { opacity: 1; }
+#som-tela.pausa { opacity: 1; background: radial-gradient(ellipse at center, rgba(6, 6, 12, 0) 34%, rgba(6, 6, 12, .8) 100%); }
+@media (orientation: landscape) and (max-height: 520px) { .pedra-nova .aviso, .pedra-ar .aviso { left: 45%; max-width: min(40vw, 380px); }
+  body.com-chefe .aviso { top: calc(env(safe-area-inset-top, 0px) + 10px); bottom: auto; left: 60%; max-width: 38vw; } }
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -1619,6 +1663,17 @@ const Som = (() => {
   const acorde = (t, notas, tipo, dur, vol, passo) => notas.forEach((f, i) => osc(tipo, f, null, t + i * passo, dur, vol));
   const SONS = {
     clique: (t) => osc('sine', 700, 950, t, 0.06, 0.05),
+    notaSom1: (t) => { osc('triangle', 392, null, t, 0.34, 0.08); osc('sine', 784, null, t, 0.22, 0.03); },
+    notaSom2: (t) => { osc('triangle', 466, null, t, 0.34, 0.08); osc('sine', 932, null, t, 0.22, 0.03); },
+    notaSom3: (t) => { osc('triangle', 523, null, t, 0.34, 0.08); osc('sine', 1046, null, t, 0.22, 0.03); },
+    notaSom4: (t) => { osc('triangle', 587, null, t, 0.34, 0.08); osc('sine', 1174, null, t, 0.22, 0.03); },
+    notaSom5: (t) => { osc('triangle', 698, null, t, 0.4, 0.08); osc('sine', 1397, null, t, 0.26, 0.03); },
+    batidaSom: (t) => { osc('sine', 130, 62, t, 0.13, 0.17); chiado(t, 0.03, 0.05, 'highpass', 3500, 2500); },
+    ondaSom: (t) => { osc('sawtooth', 330, 165, t, 0.2, 0.035); osc('sine', 660, 330, t, 0.2, 0.06); },
+    graveSom: (t) => { osc('sine', 82, 38, t, 0.8, 0.42); osc('sawtooth', 55, 41, t, 0.6, 0.06); chiado(t, 0.4, 0.14, 'lowpass', 260, 80); },
+    silencioSom: (t) => { osc('sine', 880, 60, t, 0.55, 0.08); chiado(t, 0.5, 0.08, 'lowpass', 2600, 90); },
+    acordeSom: (t) => acorde(t, [196, 294, 392, 466, 587], 'triangle', 1.1, 0.06, 0.025),
+    acordeRuim: (t) => acorde(t, [207, 220, 311, 330], 'sawtooth', 0.7, 0.025, 0.02),
     erguer: (t) => { osc('sine', 220, 660, t, 0.34, 0.12); osc('triangle', 880, 1320, t + 0.05, 0.3, 0.04); },
     arremesso: (t) => { chiado(t, 0.28, 0.25, 'bandpass', 2400, 500); osc('sine', 520, 170, t, 0.2, 0.05); },
     impacto: (t) => { osc('sine', 140, 45, t, 0.2, 0.32); chiado(t, 0.12, 0.22, 'lowpass', 1200, 300); },
@@ -6310,7 +6365,7 @@ const Render = {
     c.globalCompositeOperation = 'lighter';
     const brilho = (x, y, r, cor, a) => {
       if (a <= 0 || r <= 0 || !this.naTela(x - r, y - r, x + r, y + r)) return;
-      Brilho.ponto(c, x, y, r, cor.slice(5, -3), a); // (2.6.1) degradê guardado
+      Brilho.ponto(c, x, y, r, cor.slice(5, -3), a); // (2.7.0) degradê guardado
     };
     for (const s of Mundo.estaticos) {
       if (s.tipo === 'poste') { const tm = TEMAS[Mundo.tema] || TEMAS.parque; brilho(s.x, s.y * K - 90, 70, tm.postes, 0.35); brilho(s.x, s.y * K, 110, tm.chaoPoste, 0.12); }
@@ -21013,7 +21068,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.6.1';
+CONFIG.versao = '2.7.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -25664,9 +25719,10 @@ const Vento = {
     Som.tocar('quedaChefe'); Jogo.flashTela = 0.45; vibrar([100, 50, 100]); Jogo.cam.tremor = 12;
     if (outro) { outro.fase = 2; outro.L = { ...outro.L, golpes: outro.L.golpesRaiva, vel: outro.L.vel * 1.15, pausa: outro.L.pausa * 0.75 }; outro.vida = Math.min(outro.def.vida, outro.vida + Math.round(outro.def.vida * 0.12)); Jogo.jogador.vida = Math.min(Jogo.jogador.vidaMax, Jogo.jogador.vida + 60); Hud.anunciar(`${e.L.nome} caiu`, `${outro.L.nome} ficou com raiva`, e.L.id === 'tesoura' ? '“Você quebrou o meu par! Agora a areia corre mais rápido.”' : '“Ele era o único que sabia esperar. Eu não sei.”', 'chefe', 2.8); return; }
     for (const v of Jogo.inimigos) if (!S.es.includes(v) && v.estado !== 'morrendo') { v.estado = 'morrendo'; v.t = 0; }
-    if (S.id === 'dupla') Hud.anunciar('A dupla caiu', 'Vitória', '“Mas a guardiã disse… que você roubava mundos…”', 'chefe', 3.2); else Hud.anunciar('Siroco caiu', 'Vitória', `“${VENTO.siroco.falas.derrota}”`, 'chefe', 3.2);
+    if (S.id === 'dupla') Hud.anunciar('A dupla caiu', 'Vitória', '“Mas a guardiã disse… que você roubava mundos…”', 'chefe', 3.2); else Hud.anunciar(`${S.L.nome} caiu`, 'Vitória', `“${S.L.falas.derrota}”`, 'chefe', 3.2);
   },
   concluir(S) {
+    if (S.concluir) { S.concluir(S); return; }
     const d = Ar.dados(), e = S.chefe, j = Jogo.jogador; for (const q of S.es) { const i = Jogo.inimigos.indexOf(q); if (i >= 0) Jogo.inimigos.splice(i, 1); } Busca.limpar(); this.espera = 0; j.vida = j.vidaMax;
     if (S.id === 'dupla') { d.dupla = Date.now(); Progressao.ganharXp(500, e.x, e.y); Moedas.chuva(e.x, e.y, 260, 14, true); Perfil.gravar(); setTimeout(() => { if (Fluxo.estado === 'jogando') Hud.anunciar('O vento mudou', 'A guardiã não desistiu', 'O ar está pesado. Alguém está vindo por cima.', '', 3.4); }, 2000); return; }
     d.siroco = Date.now(); this.de = { x: e.x, y: e.y }; Progressao.ganharXp(VENTO.siroco.xp, e.x, e.y); Moedas.chuva(e.x, e.y, VENTO.siroco.moedas, 18, true); Perfil.gravar(); this.espera = 99;
@@ -25851,13 +25907,13 @@ Telas.montarEvoAr = function (painel, poder) {
   const cheO = Hud.atualizarChefe;
   Hud.atualizarChefe = function () {
     cheO.call(this); const S = Vento.luta(); if (!S) return; const e = S.chefe, dupla = S.id === 'dupla', ini = S.comecou && S.es.some((q) => q.estado !== 'derrotado'); this.definir('chefeVis', ini, (v) => { this.el('chefe').hidden = !v; document.body.classList.toggle('com-chefe', v); });
-    const nome = dupla ? 'Tesoura e Ampulheta' : 'Siroco', tit = dupla ? '' : VENTO.siroco.titulo, max = S.es.reduce((s, q) => s + q.def.vida, 0), v = S.es.reduce((s, q) => s + Math.max(0, q.vida), 0), tag = dupla ? `A mando da guardiã · ${S.es.filter((q) => q.estado !== 'derrotado').length} de 2` : `Boss · Pedra do Ar · Etapa ${e.fase} de 2`, exp = S.es.some((q) => q.estado === 'exposto'), rot = exp ? 'Vulnerável · ataque!' : dupla ? S.es.filter((q) => q.estado !== 'derrotado').map((q) => `${q.L.nome} ${Math.ceil(q.vida / q.def.vida * 100)}%`).join(' · ') : 'Pedra do Ar';
+    const nome = dupla ? 'Tesoura e Ampulheta' : S.L.nome, tit = dupla ? '' : S.L.titulo, max = S.es.reduce((s, q) => s + q.def.vida, 0), v = S.es.reduce((s, q) => s + Math.max(0, q.vida), 0), tag = dupla ? `A mando da guardiã · ${S.es.filter((q) => q.estado !== 'derrotado').length} de 2` : `Boss · ${S.L.pedra || 'Pedra do Ar'} · Etapa ${e.fase} de 2`, exp = S.es.some((q) => q.estado === 'exposto'), rot = exp ? 'Vulnerável · ataque!' : dupla ? S.es.filter((q) => q.estado !== 'derrotado').map((q) => `${q.L.nome} ${Math.ceil(q.vida / q.def.vida * 100)}%`).join(' · ') : S.L.pedra || 'Pedra do Ar';
     const pôr = (id, x) => { const n = this.el(id); if (n.textContent !== x) n.textContent = x; }; pôr('chefe-nome', nome); pôr('chefe-titulo', tit); pôr('chefe-tag', tag); pôr('chefe-abalo-rot', rot); this.el('chefe-vida').style.width = clamp(v / max * 100, 0, 100) + '%'; const c = this.el('chefe').classList; c.add('sem-medidor'); c.toggle('chefe--boss', !dupla); c.toggle('chefe--bn', !dupla); c.toggle('chefe--vbn', dupla); this.cache.chefeTipo = null; this.cache.chefeSem = null; this.cache.chefeVida = null;
   };
   const derO = Telas.derrota;
-  Telas.derrota = function () { const S = Vento.luta() || Vento.caiu; derO.apply(this, arguments); if (!S) return; Vento.caiu = S; const cam = document.getElementById('camada'), tx = cam.querySelector('.texto'), ti = cam.querySelector('.titulo-cartao'), b = cam.querySelector('#b-tentar'); if (ti) ti.textContent = S.id === 'dupla' ? 'A dupla venceu desta vez' : 'Siroco venceu desta vez'; if (tx) tx.textContent = `${S.L.dica} A fenda continua aberta ao sul do parque.`; if (b) { const n = b.cloneNode(true); n.textContent = 'Voltar ao parque'; b.replaceWith(n); n.addEventListener('click', () => { Som.tocar('clique'); Vento.caiu = null; Fluxo.comecar('ilu4', { xp: Fluxo.checkpoint.xp }); }); } };
+  Telas.derrota = function () { const S = Vento.luta() || Vento.caiu; derO.apply(this, arguments); if (!S) return; Vento.caiu = S; const cam = document.getElementById('camada'), tx = cam.querySelector('.texto'), ti = cam.querySelector('.titulo-cartao'), b = cam.querySelector('#b-tentar'); if (ti) ti.textContent = S.id === 'dupla' ? 'A dupla venceu desta vez' : `${S.L.nome} venceu desta vez`; if (tx) tx.textContent = `${S.L.dica} A fenda continua aberta ao sul do parque.`; if (b) { const n = b.cloneNode(true); n.textContent = 'Voltar ao parque'; b.replaceWith(n); n.addEventListener('click', () => { Som.tocar('clique'); Vento.caiu = null; Fluxo.comecar('ilu4', { xp: Fluxo.checkpoint.xp }); }); } };
   const pasO = Historia.passo; Historia.passo = function () { return !Roubo.valendo() && Vento.fase() ? Vento.objetivo() : pasO.call(this); };
-  const ondO = Fluxo.textoOnda; Fluxo.textoOnda = function () { if (Vento.luta()) return Vento.luta().id === 'dupla' ? 'A dupla' : 'Siroco'; return Vento.visivel() && this.estado !== 'abertura' ? 'Fenda ao sul' : ondO.call(this); };
+  const ondO = Fluxo.textoOnda; Fluxo.textoOnda = function () { if (Vento.luta()) return Vento.luta().id === 'dupla' ? 'A dupla' : Vento.luta().L.nome; return Vento.visivel() && this.estado !== 'abertura' ? 'Fenda ao sul' : ondO.call(this); };
   // parque: a fenda de quem já apareceu uma vez, a seta e o vento
   const addO = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (lista) { addO.call(this, lista); if (Vento.visivel()) lista.push({ classe: 'estatico', tipo: 'fendaBN', L: { x: Vento.X, y: Vento.Y, cor: Vento.fase() === 'dupla' ? VENTO.tesoura.cor : COR_AR }, x: Vento.X, y: Vento.Y, raio: 16 }); };
   const defO = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && Vento.perto()) v = Vento.rotulo(); return defO.call(this, k, v, fn); };
@@ -25899,6 +25955,8 @@ Telas.montarEvoAr = function (painel, poder) {
    - O selo vale no parque livre e no Reino da Mente (lá a Telepatia também responde). No Vazio, no Reino Glacial e nos
      atos antigos, que precisam de uma pedra certa, elas respondem como sempre.
    - Estado: Perfil.dados.selo = { preco, pedras: [3 ids], feito }. Antes de selar, o Seguro guarda uma cópia. */
+// (2.7) pedras que vêm depois da do Ar: cada uma se registra aqui (seção 55)
+const PEDRAS_NOVAS = {};
 const SELAVEIS = {
   ametista: { nome: 'Ametista', orb: null, cor: ['#B06CFF', '176,108,255'], passivo: 'Força do Colar', desc: '+8% de dano com qualquer pedra.', perde: 'Você fica sem o colar e sem os poderes da Ametista.' },
   ilusao: { nome: 'Pedra da Ilusão', curto: 'Ilusão', orb: 'ilusao', cor: ['#E6ECFF', '230,236,255'], passivo: 'Vulto', desc: 'A cada 20 s, o primeiro golpe acerta uma cópia no seu lugar.' },
@@ -25906,39 +25964,42 @@ const SELAVEIS = {
   telepatia: { nome: 'Pedra da Telepatia', curto: 'Mente', orb: 'tele', cor: ['#FF7AD0', '255,122,208'], passivo: 'Eco do Medo', desc: 'Ao vencer um inimigo, os outros por perto hesitam por 1 s.' },
   esmeralda: { nome: 'Esmeralda', curto: 'Futuro', orb: 'esm', cor: ['#3FE08F', '63,224,143'], passivo: 'Segunda Chance', desc: 'Uma vez por luta, um golpe fatal traz você de volta com 25% da vida.' },
   obsidiana: { nome: 'Obsidiana', curto: 'Obsid.', orb: 'obs', cor: ['#8E7CFF', '142,124,255'], passivo: 'Fome', desc: 'Cada inimigo vencido devolve um pouco de vida e de energia.' },
-  ar: { nome: 'Pedra do Ar', curto: 'Ar', orb: 'ar', cor: ['#EAF7F4', '214,250,240'] },
+  ar: { nome: 'Pedra do Ar', curto: 'Ar', orb: 'ar', cor: ['#EAF7F4', '214,250,240'], passivo: 'Pés Leves', desc: '+10% de velocidade.' },
 };
 const descSelo = (id) => { const d = SELAVEIS[id].desc; return d.charAt(0).toLowerCase() + d.slice(1); };
 const Selo = {
   QTD: 3, espera: 0, tampa: 0, chegou: [], vulto: 0, chance: true, calmo: 0, fx: [], sem: 0,
   dados() { const P = Perfil.dados; if (!P) return {}; if (!P.selo || typeof P.selo !== 'object') P.selo = {}; return P.selo; },
-  feito() { const d = this.dados(); return !!d.feito && Array.isArray(d.pedras) && d.pedras.length === this.QTD; },
+  feito() { const d = this.dados(); return !!d.feito && Array.isArray(d.pedras) && d.pedras.length >= this.QTD; },
   pendente() { return !!this.dados().preco && !this.feito() && Ar.tem(); },
+  // as que ele já ganhou
+  minhas() { return Object.keys(SELAVEIS).filter((id) => !PEDRAS_NOVAS[id] || PEDRAS_NOVAS[id].tem()); },
+  outras() { return [...Object.keys(PEDRAS_NOVAS), 'ar', 'obsidiana', 'esmeralda', 'telepatia', 'gelo']; },
   guardada(id) { return this.feito() && this.dados().pedras.includes(id); },
   // no parque livre e nos mundos abertos a partir dele
   vale() { return this.feito() && MapaG.on && !emTreino(); },
   // a troca só anda pelas quatro que ele carrega
   regra() { return this.vale() && (!Vazio.ativo || ReinoMente.ativo); },
   passivo(id) { return this.vale() && this.dados().pedras.includes(id); },
-  comigo() { return Object.keys(SELAVEIS).filter((id) => !this.guardada(id)); },
-  lista() { return Object.keys(SELAVEIS).filter((id) => !this.guardada(id) || (id === 'telepatia' && ReinoMente.ativo)); },
-  poder(id) { return { gelo: PoderGelo, telepatia: PoderMente, esmeralda: PoderEsm, obsidiana: PoderObs, ar: PoderAr }[id]; },
-  atual() { for (const id of ['ar', 'obsidiana', 'esmeralda', 'telepatia', 'gelo']) if (this.poder(id).ativa) return id; return Ilusao.ativa ? 'ilusao' : 'ametista'; },
+  comigo() { return this.minhas().filter((id) => !this.guardada(id)); },
+  lista() { return this.minhas().filter((id) => !this.guardada(id) || (id === 'telepatia' && ReinoMente.ativo)); },
+  poder(id) { return PEDRAS_NOVAS[id] ? PEDRAS_NOVAS[id].poder : { gelo: PoderGelo, telepatia: PoderMente, esmeralda: PoderEsm, obsidiana: PoderObs, ar: PoderAr }[id]; },
+  atual() { for (const id of this.outras()) if (this.poder(id).ativa) return id; return Ilusao.ativa ? 'ilusao' : 'ametista'; },
   proxima() { const l = this.lista(); return l[(l.indexOf(this.atual()) + 1) % l.length]; },
   mudar(id, silencioso) {
     if (this.atual() === 'ametista') PoderGelo.prepararTroca();
     if (Ilusao.ativa) { Ilusao.ativa = false; document.body.classList.remove('pedra-ilusao'); }
-    for (const k of ['gelo', 'telepatia', 'esmeralda', 'obsidiana', 'ar']) if (this.poder(k).ativa) this.poder(k).ligar(false, true);
+    for (const k of this.outras()) if (this.poder(k).ativa) this.poder(k).ligar(false, true);
     if (this.poder(id)) this.poder(id).ligar(true, silencioso);
     else {
       if (id === 'ilusao') { Ilusao.ativa = true; document.body.classList.add('pedra-ilusao'); }
       if (!silencioso) { const j = Jogo.jogador, cor = id === 'ilusao' ? '#A8E6FF' : '#D9B8FF'; Som.tocar('trocaPedra'); vibrar([10, 20, 10]); for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; Efeitos.particula(j.x, j.y, 26, { vx: Math.cos(a) * 200, vy: Math.sin(a) * 160, vz: 30, cor, vida: 0.5, tam: 2, aditivo: true }); } Efeitos.texto(j.x, j.y, 90, SELAVEIS[id].nome, cor); }
     }
-    if (!silencioso) Ilusao.troca = CONFIG.ilusao.troca; Hud.cache = {}; HudExt.cache = {}; for (const H of [HudIlusao, HudGelo, HudMente, HudEsm, HudObs, HudAr]) H.cache = {};
+    if (!silencioso) Ilusao.troca = CONFIG.ilusao.troca; Hud.cache = {}; HudExt.cache = {}; for (const H of [HudIlusao, HudGelo, HudMente, HudEsm, HudObs, HudAr, ...Object.values(PEDRAS_NOVAS).map((P) => P.hud)]) H.cache = {};
   },
   trocar() {
     const j = Jogo.jogador; if (Fluxo.estado !== 'jogando' || !j || j.morto) return;
-    if (PoderGelo.nevasca || Ilusao.troca > 0 || ['gelo', 'telepatia', 'esmeralda', 'obsidiana', 'ar'].some((k) => this.poder(k).troca > 0)) { Som.tocar('erro'); Entrada.negar('pedra'); return; }
+    if (PoderGelo.nevasca || Ilusao.troca > 0 || this.outras().some((k) => this.poder(k).troca > 0)) { Som.tocar('erro'); Entrada.negar('pedra'); return; }
     this.mudar(this.proxima());
   },
   // energia da pedra que está em uso
@@ -25951,9 +26012,9 @@ const Selo = {
     const U = (n, q, f) => Cena.uma(c, n, q, f), t = c.t; j.olhar = { x: 0, y: t < 5.8 ? 1 : -1 }; j.dir = t < 5.8 ? 'baixo' : 'cima'; j.vx = j.vy = 0;
     Jogo.camAlvo = { x: 900, y: t < 5.8 ? 790 : 745 }; Jogo.camZoomAlvo = t < 5.8 ? 1.4 : 1.2;
     const alvo = t < 3.4 ? 24 + t * 7 : t < 8.4 ? 118 : Math.max(24, 118 - (t - 8.4) * 40); this.raio = lerp(this.raio, alvo, 1 - Math.exp(-(t < 3.4 ? 3 : 7) * dt)); this.giro += dt * (t < 3.4 ? 1.5 + t * 2.6 : t < 8.4 ? 1.1 : 1.8);
-    if (t < 3.4) { Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 1.5 + t); if (Math.random() < dt * 50) { const q = Object.values(SELAVEIS)[Math.floor(Math.random() * 7)]; Efeitos.particula(j.x, j.y, 4 + Math.random() * 18, { vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.5) * 220, vz: 60, cor: q.cor[0], vida: 0.5, tam: 2.4, aditivo: true }); } }
+    if (t < 3.4) { Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 1.5 + t); if (Math.random() < dt * 50) { const l = this.minhas(), q = SELAVEIS[l[Math.floor(Math.random() * l.length)]]; Efeitos.particula(j.x, j.y, 4 + Math.random() * 18, { vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.5) * 220, vz: 60, cor: q.cor[0], vida: 0.5, tam: 2.4, aditivo: true }); } }
     U('a', 0.1, () => { Som.tocar('tremor'); vibrar([40, 60, 40, 60, 60]); Hud.anunciar('', 'As pedras não param', '“Está queimando… todas ao mesmo tempo…”', '', 2.8); });
-    U('b', 3.4, () => { Jogo.flashTela = 0.9; Jogo.cam.tremor = 18; vibrar([100, 50, 160]); Som.tocar('despertarExplosao'); for (const q of Object.values(SELAVEIS)) this.anel(j.x, j.y, 300 + Math.random() * 120, q.cor[1]); Hud.anunciar('', 'Poder demais', '“Eu não consigo segurar todas!”', '', 2.3); });
+    U('b', 3.4, () => { Jogo.flashTela = 0.9; Jogo.cam.tremor = 18; vibrar([100, 50, 160]); Som.tocar('despertarExplosao'); for (const q of this.minhas().map((id) => SELAVEIS[id])) this.anel(j.x, j.y, 300 + Math.random() * 120, q.cor[1]); Hud.anunciar('', 'Poder demais', '“Eu não consigo segurar todas!”', '', 2.3); });
     U('c', 5.8, () => { Som.tocar('portalEntrar'); vibrar([30, 40, 60]); }); if (t > 5.8) this.tampa = Math.min(1, this.tampa + dt * 1.1);
     U('d', 6.2, () => Hud.anunciar('A caixa dos guardiões', '“Quatro.”', '“Um guardião carrega quatro pedras. Nunca sete.”', 'chefe', 3));
     U('e', 9.4, () => Hud.anunciar('A caixa dos guardiões', '“Três ficam comigo.”', '“O que o meu selo guarda, ninguém rouba.”', 'chefe', 3));
@@ -26020,7 +26081,7 @@ const Selo = {
   desenhar(c, t) {
     const K = CONFIG.K, j = Jogo.jogador, ce = Cena.atual, tp = ce && ce.tipo; c.save();
     for (const f of this.fx) { const k = clamp(f.t / f.dur, 0, 1), a = 1 - k; if (f.tipo === 'anel') { const r = f.raio * (0.2 + 0.8 * (1 - a * a)); c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(${f.rgb},${(a * 0.9).toFixed(3)})`; c.lineWidth = 5 * a + 1; c.beginPath(); c.ellipse(f.x, f.y * K, r, r * K, 0, 0, 6.2832); c.stroke(); c.restore(); } else { c.save(); c.globalAlpha = a * 0.55; c.translate(0, -k * 14); desenharJogador(c, f.j, t); c.restore(); } }
-    if (j && tp === 'preco') { const l = Object.keys(SELAVEIS); l.forEach((id, i) => this.uma(c, id, j.x + Math.cos(this.giro + i / 7 * 6.2832) * this.raio, j.y * K - 15 - Math.min(1, (this.raio - 24) / 90) * 15 + Math.sin(this.giro + i / 7 * 6.2832) * this.raio * 0.42, 1.2 + Math.min(1, (this.raio - 24) / 80) * 0.9, t)); }
+    if (j && tp === 'preco') { const l = this.minhas(); l.forEach((id, i) => this.uma(c, id, j.x + Math.cos(this.giro + i / 7 * 6.2832) * this.raio, j.y * K - 15 - Math.min(1, (this.raio - 24) / 90) * 15 + Math.sin(this.giro + i / 7 * 6.2832) * this.raio * 0.42, 1.2 + Math.min(1, (this.raio - 24) / 80) * 0.9, t)); }
     if (j && tp === 'selar') {
       this.dados().pedras.forEach((id, i) => { const p = this.voo(i, ce.t); if (p) this.uma(c, id, p.x, p.y * K - p.z, 2, t); });
       const l = this.dados().pedras.filter((id, i) => id !== 'ametista' && ce.t < 0.9 + i * 1.6).concat(this.comigo().filter((id) => id !== 'ametista')); l.forEach((id, i) => { const a = this.giro + i / l.length * 6.2832; this.uma(c, id, j.x + Math.cos(a) * 28, j.y * K - 17 + Math.sin(a) * 9, 1.1, t); });
@@ -26035,9 +26096,10 @@ Object.assign(Seguro.LIMITE, { selo: 2 }); Object.assign(Seguro.MOTIVO, { selo: 
 OrbitaPedras.CORES.ametista = ['#F3E4FF', '#B06CFF', '#4A1C90', '176,108,255'];
 
 /* ---------- 50b. TELAS ---------- */
+const NUM_PEDRAS = ['nenhuma', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
 function svgSelo(id, cls = '') { const [a, b, d] = OrbitaPedras.CORES[SELAVEIS[id].orb || 'ametista']; return `<svg viewBox="0 0 32 32" class="selo-gema ${cls}" aria-hidden="true"><path d="M16 3l9 9-3 11-6 6-6-6-3-11z" fill="${b}" stroke="${id === 'obsidiana' ? '#A58CFF' : d}" stroke-width="1.6"/><path d="M16 5l4.5 7L16 18l-4.5-6z" fill="${a}" fill-opacity=".85"/></svg>`; }
 Telas.escolherSelo = function (fechar, marcadas = []) {
-  const sel = new Set(marcadas), ids = Object.keys(SELAVEIS).filter((id) => id !== 'ar');
+  const sel = new Set(marcadas), ids = Selo.minhas().filter((id) => id !== 'ar');
   this.abrir(`<p class="pre">A caixa dos guardiões</p><h2 class="titulo-cartao">Três pedras ficam aqui</h2>
     <p class="texto">Escolha com calma: depois do selo, não dá para trocar. As que ficam ainda ajudam você com um poder passivo.</p>
     <div class="selo-lista" role="group" aria-label="Pedras">${ids.map((id) => { const S = SELAVEIS[id]; return `<button class="selo-item" data-id="${id}" aria-pressed="${sel.has(id)}">${svgSelo(id)}<span><b>${S.nome}</b><small><em>${S.passivo}:</em> ${descSelo(id)}</small></span><i class="selo-marca"></i></button>`; }).join('')}
@@ -26049,7 +26111,7 @@ Telas.escolherSelo = function (fechar, marcadas = []) {
   }, 'cartao--poder cartao--selo');
 };
 Telas.confirmarSelo = function (fechar, l) {
-  const fica = Object.keys(SELAVEIS).filter((id) => l.includes(id)), vai = Object.keys(SELAVEIS).filter((id) => !l.includes(id));
+  const fica = Object.keys(SELAVEIS).filter((id) => l.includes(id)), vai = Selo.minhas().filter((id) => !l.includes(id));
   this.abrir(`<p class="pre">Tem certeza?</p><h2 class="titulo-cartao">O selo é para sempre</h2>
     <p class="secao">Ficam na caixa</p><div class="selo-lista">${fica.map((id) => `<div class="selo-item">${svgSelo(id)}<span><b>${SELAVEIS[id].nome}</b><small><em>${SELAVEIS[id].passivo}:</em> ${descSelo(id)}${SELAVEIS[id].perde ? ` ${SELAVEIS[id].perde}` : ''}</small></span></div>`).join('')}</div>
     <p class="secao">Vão com você</p><div class="selo-vai">${vai.map((id) => `<span>${svgSelo(id)}<small>${SELAVEIS[id].curto || SELAVEIS[id].nome}</small></span>`).join('')}</div>
@@ -26061,7 +26123,7 @@ Telas.confirmarSelo = function (fechar, l) {
 };
 Telas.htmlPassivos = function () { return `<div class="selo-lista">${Selo.dados().pedras.map((id) => `<div class="selo-item">${svgSelo(id)}<span><b>${SELAVEIS[id].passivo}</b><small>${SELAVEIS[id].nome}. ${SELAVEIS[id].desc}</small></span></div>`).join('')}</div>`; };
 Telas.seloFeito = function (fechar) {
-  this.abrir(`<p class="pre">A caixa dos guardiões</p><h2 class="titulo-cartao">Quatro com você, três com ela</h2>
+  this.abrir(`<p class="pre">A caixa dos guardiões</p><h2 class="titulo-cartao">Quatro com você, ${NUM_PEDRAS[Selo.dados().pedras.length] || Selo.dados().pedras.length} com ela</h2>
     <p class="texto">O peso sumiu. ${Selo.guardada('ametista') ? 'O pescoço está leve: o colar ficou na caixa.' : 'A Ametista continua no colar.'} E as pedras guardadas ainda chamam por você:</p>${this.htmlPassivos()}
     <div class="selo-vai">${Selo.comigo().map((id) => `<span>${svgSelo(id)}<small>${SELAVEIS[id].curto || SELAVEIS[id].nome}</small></span>`).join('')}</div>
     <div class="acoes-cartao"><button class="btn btn--primario" id="b-selo-fim" data-foco>Continuar</button></div>`, (cam) => { const ab = performance.now(); cam.querySelector('#b-selo-fim').addEventListener('click', () => { if (performance.now() - ab < 450) return; Som.tocar('clique'); fechar(); }); }, 'cartao--poder cartao--selo');
@@ -26069,7 +26131,7 @@ Telas.seloFeito = function (fechar) {
 
 /* ---------- 50c. LIGAÇÕES ---------- */
 {
-  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (fechar) { if (Selo.pendente()) { this.escolherSelo(fechar); return; } if (Selo.feito()) { this.seloFeito(fechar); const p = document.querySelector('#camada .texto'); if (p) p.textContent = 'O selo gira devagar em cima da tampa. Três encaixes brilham. Ninguém abre, nem você.'; return; } caiO.call(this, fechar); };
+  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (fechar) { if (Selo.pendente()) { this.escolherSelo(fechar); return; } if (Selo.feito()) { this.seloFeito(fechar); const p = document.querySelector('#camada .texto'); if (p) { const n = NUM_PEDRAS[Selo.dados().pedras.length] || ''; p.textContent = `O selo gira devagar em cima da tampa. ${n.charAt(0).toUpperCase() + n.slice(1)} encaixes brilham. Ninguém abre, nem você.`; } return; } caiO.call(this, fechar); };
   const defO = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && Selo.pendente() && MapaG.perto()) v = 'Escolher as três pedras'; return defO.call(this, k, v, fn); };
   const atuO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { atuO.call(this, dt); Selo.atualizar(dt); };
   const troO = Ilusao.trocar; Ilusao.trocar = function () { if (Selo.regra()) { Selo.trocar(); return; } return troO.apply(this, arguments); };
@@ -26090,7 +26152,7 @@ Telas.seloFeito = function (fechar) {
   // HUD: some a barra do que está na caixa; o botão mostra a próxima das quatro
   const hudO = Hud.atualizar;
   Hud.atualizar = function (dt) {
-    hudO.call(this, dt); const r = Selo.regra(), cl = document.body.classList, k = r ? Selo.dados().pedras.join() + ReinoMente.ativo : '';
+    hudO.call(this, dt); const r = Selo.regra(), cl = document.body.classList, k = r ? Selo.dados().pedras.join() + ReinoMente.ativo + Selo.minhas().length : '';
     if (Selo._k !== k) { Selo._k = k; for (const id of Object.keys(SELAVEIS)) cl.toggle('na-caixa-' + id, r && !Selo.lista().includes(id)); }
     if (!r) return; const p = SELAVEIS[Selo.proxima()], n = p.curto || p.nome, b = document.querySelector('#btn-pedra span'); if (b.textContent !== n) { b.textContent = n; b.parentElement.setAttribute('aria-label', `Trocar para: ${p.nome}`); }
   };
@@ -26252,6 +26314,28 @@ Object.assign(MELHORIAS, {
 }
 
 
+/* ========== 51b. (2.7) O SUSSURRO: a guardiã entrega a Pedra do Som, enganada pelo homem sem rosto ========== */
+const SussurroCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, 'Do outro lado do mar…'], [4.2, '“Siroco não voltou. O Ar ficou com ele.”'], [8.4, '“Eu avisei. Ele vai vir buscar as outras cinco.”'], [12.8, '“Então que a música o pare.”'], [16.4, '“Réquiem. Leve o Som. E traga silêncio.”']],
+  SONS: [[0.6, 'vento'], [7.4, 'distorcao'], [8.4, 'pressagio'], [12.8, 'reliquia'], [15.6, 'eco'], [16.4, 'notaSom1'], [17, 'notaSom3'], [17.6, 'notaSom5']], DUR: 21,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), ap = this.suave(0.3, 2.4), mar = h * 0.56, chao = h * 0.62, G = GuardiaCena;
+    const g = c.createLinearGradient(0, 0, 0, mar); g.addColorStop(0, '#060B1C'); g.addColorStop(0.7, '#1B2F55'); g.addColorStop(1, '#4A4F7C'); c.fillStyle = g; c.fillRect(0, 0, w, mar); this.estrelas(c, w, h * 0.62, 0.9); this.luz(c, cx - m * 0.26, h * 0.2, m * 0.3, '210,220,255', 0.5); c.fillStyle = '#E8ECFA'; circulo(c, cx - m * 0.26, h * 0.2, m * 0.055); c.fill();
+    c.fillStyle = '#0B1A33'; c.fillRect(0, mar, w, h - mar); for (let i = 0; i < 14; i++) { const y = mar + 6 + i * i * h * 0.0018, l = m * (0.08 + (i % 4) * 0.05); c.fillStyle = `rgba(205,215,255,${(0.3 - i * 0.018).toFixed(3)})`; c.fillRect(cx - m * 0.26 + Math.sin(t * 1.2 + i * 2) * m * 0.1 - l / 2, y, l, 2); }
+    // o templo, perto desta vez
+    c.fillStyle = '#0D1830'; const tx = cx + m * 0.05, ty = chao + 20 * s; for (let k = 0; k < 6; k++) if (k !== 2 && k !== 3) c.fillRect(tx - 170 * s + k * 62 * s, ty - 230 * s, 18 * s, 230 * s); c.fillRect(tx - 190 * s, ty - 246 * s, 370 * s, 18 * s); c.beginPath(); c.moveTo(tx - 196 * s, ty - 246 * s); c.lineTo(tx - 5 * s, ty - 306 * s); c.lineTo(tx + 186 * s, ty - 246 * s); c.closePath(); c.fill();
+    c.fillStyle = '#050A16'; c.beginPath(); c.moveTo(0, h); c.lineTo(0, chao + 46 * s); c.lineTo(w, chao + 46 * s); c.lineTo(w, h); c.closePath(); c.fill(); Cinema.piso(c, w, h, '150,170,230', 0.2);
+    // o homem sem rosto, atrás dela: aparece falhando
+    const v = this.ate(7.3, 7.9) * (1 - this.ate(12.2, 12.7)); if (v > 0) { const r = aleatorio(Math.floor(t * 15) * 31 + 7), fal = v < 1 ? 1 : 0.18, u = s * 2; c.save(); c.translate(cx + m * 0.24, chao + 48 * s); c.scale(-u, u); for (let k = 0; k < 9; k++) { const y = -76 + k * 9, dx = r() < fal ? (r() - 0.5) * 24 * fal : 0; if (fal > 0.8 && r() < 0.25) continue; c.save(); c.globalAlpha = v; c.beginPath(); c.rect(-60, y, 120, 9.2); c.clip(); c.translate(dx, 0); SemRosto.corpo(c); c.restore(); } const cs = ['#00FFE0', '#FF2BD0', '#54FF6A', '#FFFFFF']; for (let i = 0; i < 18; i++) { const a = r() * 6.283, d = Math.pow(r(), 1.7) * 17; c.globalAlpha = v * (1 - d / 24); c.fillStyle = cs[Math.floor(r() * 4)]; c.fillRect(25 + Math.cos(a) * d, -36 + Math.sin(a) * d, 1.5 + r() * 4, 1.5 + r() * 2.5); } c.restore(); }
+    const gx = cx - m * 0.12; G.guardia(c, gx, chao, s * 1.05, t);
+    // cinco pedras em volta dela; a do Som sai para Réquiem
+    const k = this.suave(13, 15.6), rx = cx + m * 0.27; [0, 1, 2, 4, 5].forEach((i, n) => { const P = G.SEIS[i], a = -Math.PI / 2 + n / 5 * 6.283 + t * 0.14, e = this.suave(2.2 + n * 0.25, 3.4 + n * 0.25); let x = gx + Math.cos(a) * m * 0.23 * e, y = chao - (w > h ? 56 : 26) * s + Math.sin(a) * m * (w > h ? 0.2 : 0.27) * e; if (i === 0 && k > 0) { x = lerp(x, rx, k); y = lerp(y, chao - 42 * s, k) - Math.sin(k * Math.PI) * m * 0.12; } this.luz(c, x, y, m * 0.08, P[4], 0.45 * e); if (i === 0 && k > 0) G.elemento(c, 0, x, y, m / 700, t, 1); this.gema(c, x, y, m / 720, e, P); });
+    const q = this.suave(13.6, 15); if (q > 0) { this.luz(c, rx, chao - 20 * s, m * 0.3, '205,211,224', 0.35 * q); c.save(); c.globalAlpha = q; c.translate(rx, chao + 47 * s); c.scale(-s * 0.98, s * 0.98); DesenhoBN.requiem(c, { L: { id: 'requiem', cor: ['#FFFFFF', '#C9CDD6', '#565C6C', '205,211,224'] }, estado: 'andar', id: 1 }, t, null, t > 16.2 ? 'erguer' : null, 0); c.restore(); if (t > 16.4) for (let i = 0; i < 7; i++) { const f = ((t - 16.4) * 0.35 + i / 7) % 1; NotaMus.uma(c, rx + Math.sin(i * 2.3 + t) * 60 * s, chao - 40 * s - f * 170 * s, s * 0.9, `rgba(230,234,244,${(1 - f).toFixed(2)})`, i % 2 === 0); } }
+    if (ap < 1) { c.fillStyle = `rgba(0,0,0,${(1 - ap).toFixed(3)})`; c.fillRect(0, 0, w, h); } this.vinheta(c, w, h, h * 0.5, 0.55);
+  },
+  terminar() { if (this.encerrar()) Arautos.cenaVista(); },
+});
+
 /* ========== 52. EXPANSÃO 2.5 · CINEMA ==========
    As cenas da história com cara de filme. Nada muda no jogo em si: só o que se vê durante as cenas.
    52a. O HERÓI DE PERTO: o mesmo personagem (roupa e cabelo escolhidos), com rosto, braços que se mexem e luz em volta
@@ -26382,6 +26466,7 @@ const Cinema = {
     RouboCena: { pose: [[0, 'sereno', 1, 0], [2.6, 'calmo', 1, 0], [3.6, 'surpreso', 1, 0.9], [7.2, 'bravo', 1, 1], [11, 'estende', 1, 1], [15.1, 'surpreso', 1, 0], [19.2, 'joelhos', 1, 0], [23.4, 'joelhosOlha', 1, 0.5], [25.4, 'recebe', 1, 0], [28, 'bravo', 1, 0]], plano: [[0, 1.5, 0.3, 0.56], [3, 1.05, 0.5, 0.5], [7.2, 1.4, 0.68, 0.5], [10.6, 1.08, 0.5, 0.52], [14.4, 1, 0.5, 0.5], [19.6, 1.55, 0.42, 0.6], [23, 1.25, 0.5, 0.56], [27.8, 1, 0.5, 0.5]], lado: 0.9 },
     SupremoCena: { pose: [[0, 'bravo', 1, 0.9], [4.2, 'surpreso', 1, 0.8], [8, 'surpreso', 1, 0.5], [15, 'bravo', 1, 0.5], [22.4, 'bravo', 1, 0]], plano: [[0, 1.4, 0.72, 0.6], [3.4, 1.12, 0.5, 0.55], [7, 1, 0.5, 0.45], [11, 1.4, 0.5, 0.36], [14.6, 1, 0.5, 0.5], [19.2, 1.45, 0.5, 0.34], [22.4, 1.6, 0.26, 0.58], [25.4, 1.1, 0.5, 0.5]], lado: 0.9 },
     QuedaCena: { pose: [[0, 'joelhos', 1, 0], [13.4, 'joelhosOlha', 1, 0], [16.5, 'recebe', 1, 0], [19, 'surpreso', 1, 0], [21.5, 'maos', 1, 0], [24.4, 'sereno', 1, 0], [28.3, 'gloria', 1, 0], [31, 'sorriso', 1, 0]], plano: [[0, 1.12, 0.5, 0.42], [4, 1, 0.5, 0.5], [7.6, 1.35, 0.5, 0.5], [10.4, 1, 0.5, 0.5], [12.4, 1.5, 0.5, 0.62], [16, 1.1, 0.5, 0.5], [20, 1, 0.5, 0.45], [24.4, 1.4, 0.5, 0.58], [28.2, 1, 0.5, 0.5]] },
+    SussurroCena: { plano: [[0, 1, 0.5, 0.5], [4, 1.45, 0.4, 0.54], [7.2, 1.35, 0.56, 0.55], [12.6, 1, 0.5, 0.52], [15.8, 1.55, 0.72, 0.56]] },
     GuardiaCena: { plano: [[0, 1.3, 0.62, 0.62], [4.4, 1, 0.5, 0.5], [14.2, 1.35, 0.5, 0.56], [18.6, 1, 0.5, 0.5]] },
     FimCena: { pose: [[0, 'calmo', 1, 0], [4.2, 'surpreso', 1, 0], [8.6, 'abre', 1, 0], [12.8, 'sereno', 1, 0], [17, 'calmo', 1, 0], [21, 'gloria', 1, 0], [24, 'sorriso', 1, 0]], plano: [[0, 1.12, 0.5, 0.42], [4.4, 1, 0.5, 0.5], [12.8, 1.35, 0.5, 0.5], [17, 1.12, 0.5, 0.5], [21.4, 1, 0.5, 0.5]] },
     ObsVislumbre: { plano: [[0, 1, 0.5, 0.5], [2, 1.2, 0.5, 0.56]] }, ObsCena: { plano: [[0, 1, 0.5, 0.5], [7, 1.18, 0.5, 0.42], [11, 1, 0.5, 0.5]] },
@@ -26436,7 +26521,7 @@ const Cinema = {
 
 /* ---------- 52d. LIGAÇÕES ---------- */
 {
-  const CEN = { RouboCena, SupremoCena, QuedaCena, GuardiaCena, FimCena, ObsVislumbre, ObsCena }, rgbDe = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ''), n = m ? m[1].split(',').map(Number) : [200, 180, 255, 0.5]; return [n.slice(0, 3).join(','), n[3] === undefined ? 1 : n[3]]; };
+  const CEN = { RouboCena, SupremoCena, QuedaCena, GuardiaCena, SussurroCena, FimCena, ObsVislumbre, ObsCena }, rgbDe = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ''), n = m ? m[1].split(',').map(Number) : [200, 180, 255, 0.5]; return [n.slice(0, 3).join(','), n[3] === undefined ? 1 : n[3]]; };
   // cenas de tela cheia: a câmera entra por dentro do setTransform de cada uma
   for (const [id, S] of Object.entries(CEN)) {
     // em cena de tela cheia, 1,5 ponto por pixel já é nítido e pinta quase metade
@@ -26470,7 +26555,8 @@ const Cinema = {
   // cena de tela cheia por cima: o parque lá atrás não precisa ser desenhado
   const CHEIAS = [EsmCena, ...Object.values(CEN)], renO = Render.desenhar;
   // de perto, em cena, 1,5 ponto por pixel basta: a resolução troca uma vez no começo e uma no fim
-  const dprO = dprLimitado; dprLimitado = function (w, h) { const d = dprO(w, h); return Cinema.filmando ? Math.min(d, 1.5) * Cinema.corte : d; };
+  // (2.7) deitado aparece mais mundo de lado a lado e cada quadro custa uns 20% a mais: o teto de pontos cai de 1,4 para 1,05 milhão
+  const dprO = dprLimitado; dprLimitado = function (w, h) { let d = dprO(w, h); if (w > h && h <= 520) d = Math.min(d, Math.max(0.5, Math.sqrt(1050000 / (w * h)) * Qualidade.fator)); return Cinema.filmando ? Math.min(d, 1.5) * Cinema.corte : d; };
   // o medidor geral não julga o jogo pelo peso de uma cena
   const medQ = Qualidade.medir; Qualidade.medir = function (dt, livre) { if (Cinema.filmando) { this.quadros = 0; this.tempo = 0; return; } return medQ.call(this, dt, livre); };
   Render.desenhar = function () { for (const S of CHEIAS) if (S.rodando && S.t > 1 && S.el && S.el.isConnected) return; const f = !!Cinema.noParque(); if (!f && Cinema.corte < 1 && !CHEIAS.some((S) => S.rodando)) Cinema.corte = 1; if (f !== !!Cinema.filmando || Cinema.refazer) { Cinema.filmando = f; Cinema.refazer = false; this.redimensionar(); } return renO.call(this); };
@@ -26673,6 +26759,557 @@ const MedidorFps = {
   const comO = TesteModo.comecar; TesteModo.comecar = function (acao) { if (acao === 'fps') { MedidorFps.alternar(); return; } return comO.apply(this, arguments); };
 }
 
+
+/* ========== 55. EXPANSÃO 2.7 · MOLDE DAS PEDRAS NOVAS ==========
+   Tudo o que uma pedra da outra guardiã precisa, uma vez só: energia, nível, botões, barra, evolução, troca, tecla e selo.
+   Para criar uma pedra: criarPedra({ id, nome, curto, sinal, raiz, HAB, INFO, cfg, cor, xpTexto }, poder), com ARVORE_INFO,
+   MELHORIAS, SELAVEIS e OrbitaPedras.CORES preenchidos. O poder herda de PoderNovo e traz p_<id>, passo(dt), desenhar(c, t) e limpar().
+   Estado: Perfil.dados.novas[id] = { tem, vista, xp, … }. */
+const PedraNova = {
+  dados() { const P = Perfil.dados; if (!P) return {}; if (!P.novas || typeof P.novas !== 'object') P.novas = {}; if (!P.novas[this.id] || typeof P.novas[this.id] !== 'object') P.novas[this.id] = {}; return P.novas[this.id]; },
+  tem() { return !!this.dados().tem; },
+  xp() { return Number(this.dados().xp) || 0; },
+  nivelPorXp(xp) { const N = this.cfg.niveis; let n = 1; for (let i = 2; i < N.length; i++) if (xp >= N[i]) n = i; return n; },
+  nivel() { return this.nivelPorXp(this.xp()); },
+  nivelMax() { return this.cfg.niveis.length - 1; },
+  liberada(h) { if (!this.tem()) return false; return h === this.raiz || this.nivel() >= (this.cfg.libera[h] || 99); },
+  pontosTotais() { return this.tem() ? this.nivel() + (this.dados().pontosExtra || 0) : 0; },
+};
+const PoderNovo = {
+  ativa: false, energia: 110, troca: 0, esperaRegen: 0, guardado: null, forca: 1,
+  disponivel() { return this.P.tem() && !emTreino(); },
+  energiaMax() { return Math.round((this.P.cfg.energiaBase + (this.P.nivel() - 1) * 8) * Perfil.mult(this.P.raiz, 'reserva')); },
+  custo(h) { return Math.round(this.P.cfg[h].custo * Perfil.mult(this.P.raiz, 'energia')); },
+  recarga(h) { return this.P.cfg[h].recarga * Perfil.mult(h, 'recarga'); },
+  ganharXp(q, x, y) {
+    const P = this.P; if (!P.tem() || q <= 0) return; const antes = P.nivel(); P.dados().xp = P.xp() + Math.round(q); Perfil.marcar();
+    if (x !== undefined) Efeitos.texto(x, y, 96, `+${Math.round(q)} ${P.curto}`, P.cor[0]); const depois = P.nivel();
+    for (let n = antes + 1; n <= depois; n++) { const h = P.HAB.find((k) => P.cfg.libera[k] === n); Hud.anunciar(P.nome, `Nível ${n}`, h ? `Despertou: ${ARVORE_INFO[h].nome}` : 'A pedra ficou mais forte.', '', 2.2); }
+    if (depois > antes) { this.energia = this.energiaMax(); P.hud.cache = {}; }
+  },
+  ligar(v, silencioso) {
+    const P = this.P; this.ativa = !!v; document.body.classList.toggle('pedra-' + P.id, this.ativa); document.body.classList.toggle('pedra-nova', Object.values(PEDRAS_NOVAS).some((q) => q.poder.ativa)); if (!this.ativa) this.limparMundo();
+    for (const H of [HudAr, HudObs, HudEsm, HudIlusao, HudGelo, HudMente, ...Object.values(PEDRAS_NOVAS).map((q) => q.hud)]) H.cache = {};
+    if (silencioso) return; const j = Jogo.jogador, cor = this.ativa ? P.cor[0] : '#D9B8FF'; this.troca = 1.2; Ilusao.troca = 1.2; Som.tocar('trocaPedra'); vibrar([10, 20, 10]);
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; Efeitos.particula(j.x, j.y, 26, { vx: Math.cos(a) * 200, vy: Math.sin(a) * 160, vz: 40, cor, vida: 0.5, tam: 2, aditivo: true }); }
+    Efeitos.texto(j.x, j.y, 90, this.ativa ? P.nome : 'Ametista', cor);
+  },
+  negar(h) { const b = document.getElementById(`btn-${this.P.id}-${h}`); if (!b) return; b.classList.remove('nega'); void b.offsetWidth; b.classList.add('nega'); },
+  // devolve true quando o poder saiu
+  usar(h, ponto) {
+    const P = this.P, j = Jogo.jogador; if (!this.ativa || !j || j.morto || Fluxo.estado !== 'jogando' || Cena.atual) return false;
+    if (!P.liberada(h)) { Som.tocar('erro'); this.negar(h); Hud.toast(`${ARVORE_INFO[h].nome}: desperta no nível ${P.cfg.libera[h]} da ${P.nome}.`); return false; }
+    if (this.rec[h] > 0) { if (h !== P.HAB[0]) Som.tocar('erro'); this.negar(h); return false; }
+    const c = this.custo(h); if (this.energia < c) { Som.tocar('erro'); this.negar(h); Hud.toast(`Energia da ${P.nome} insuficiente para ${P.INFO[h].curto}.`); return false; }
+    if (this['p_' + h](ponto) === false) { this.negar(h); return false; }
+    this.energia -= c; this.esperaRegen = 0.5; this.rec[h] = this.recTotal[h] = this.recarga(h); return true;
+  },
+  leve(e) { return categoria(e) === 'comum'; },
+  onda(x, y, raio, dur = 0.5) { this.fx.push({ tipo: 'onda', x, y, raio, t: 0, dur }); },
+  ferir(e, dano, dir, forca, atordoar, op) { e._nvT = Jogo.tempo + 6; e._nvId = this.P.id; Combate.danoInimigo(e, Math.max(1, Math.round(dano)), dir || normalizar(e.x - Jogo.jogador.x, e.y - Jogo.jogador.y), forca || 0, atordoar || 0, { fonte: this.P.id, cor: this.P.cor[0], ...op }); },
+  perto(r, de) { return PoderAr.perto(r, de); },
+  // apaga os disparos dos inimigos dentro do raio
+  apagarTiros(x, y, R) { const l = Jogo.projeteisInimigos; for (let i = l.length - 1; i >= 0; i--) { const p = l[i]; if (!p.refletido && Math.hypot(p.x - x, p.y - y) < R) { Efeitos.faiscas(p.x, p.y, 28, 5, this.P.cor[0]); l.splice(i, 1); } } },
+  limpar() {},
+  limparMundo() { this.fx = []; this.limpar(); },
+  reiniciar() { this.rec = {}; this.recTotal = {}; for (const h of this.P.HAB) { this.rec[h] = 0; this.recTotal[h] = 1; } this.limparMundo(); this.troca = 0; if (!this.disponivel() && this.ativa) this.ligar(false, true); if (this.disponivel()) this.energia = this.energiaMax(); this.P.hud.cache = {}; },
+  atualizar(dt) {
+    const j = Jogo.jogador; if (!j || !this.disponivel()) return; this.troca = Math.max(0, this.troca - dt); for (const h of this.P.HAB) this.rec[h] = Math.max(0, (this.rec[h] || 0) - dt);
+    this.esperaRegen = Math.max(0, this.esperaRegen - dt); if (this.esperaRegen <= 0) this.energia = Math.min(this.energiaMax(), this.energia + this.P.cfg.regen * dt);
+    for (let i = this.fx.length - 1; i >= 0; i--) { const f = this.fx[i]; f.t += dt; if (f.t > f.dur) this.fx.splice(i, 1); }
+    if (j.morto) { this.limparMundo(); return; } this.passo(dt);
+  },
+  passo() {}, desenhar() {},
+};
+const HudNova = {
+  def(k, v, fn) { if (this.cache[k] !== v) { this.cache[k] = v; fn(v); } },
+  iniciar() {
+    const P = this.P, id = P.id, PO = P.poder, ant = [...document.querySelectorAll('.barra--nova')].pop() || document.getElementById('barra-ar'), antP = [...document.querySelectorAll('.poderes--nova')].pop() || document.getElementById('poderes-ar'), est = `--pa:${P.tema[0]};--pb:${P.tema[1]};--pr:${P.tema[2]}`;
+    ant.insertAdjacentHTML('afterend', `<div class="barra barra--nova barra--${id}" id="barra-${id}" style="${est}" role="meter" aria-label="Energia da ${P.nome}" hidden><i class="barra__tag">${P.sinal} <b id="nivel-${id}">1</b></i><div class="barra__trilho"><div class="barra__fill" id="fill-${id}"></div></div><span class="barra__num" id="num-${id}">110</span></div>`);
+    antP.insertAdjacentHTML('afterend', `<div class="poderes poderes--nova" id="poderes-${id}" style="${est}" aria-label="Poderes da ${P.nome}"></div>`);
+    const box = document.getElementById('poderes-' + id), acoes = document.querySelector('.acoes');
+    P.HAB.forEach((h, i) => {
+      const s = document.createElement('button'); s.className = 'poder poder--nova poder--bloqueado'; s.dataset.id = h; s.setAttribute('aria-label', ARVORE_INFO[h].nome); s.innerHTML = svgIcone(ARVORE_INFO[h].icone) + `<span class="poder__cadeado">${svgIcone(ICONE_CADEADO)}</span><i class="poder__recarga"></i>`;
+      s.addEventListener('click', () => { Som.iniciar(); Som.tocar('clique'); Hud.toast(P.liberada(h) ? `${ARVORE_INFO[h].nome}: ${P.INFO[h].desc}` : `${ARVORE_INFO[h].nome}: desperta no nível ${P.cfg.libera[h]} da ${P.nome}.`); }); box.append(s);
+      const b = document.createElement('button'); b.className = `acao acao--nova acao--n${i}${h === P.suprema ? ' acao--suprema-nova' : ''}`; b.id = `btn-${id}-${h}`; b.style.cssText = est; b.hidden = true; b.setAttribute('aria-label', ARVORE_INFO[h].nome);
+      b.innerHTML = `<svg viewBox="0 0 24 24">${ARVORE_INFO[h].icone}</svg><span>${P.INFO[h].curto}</span><i class="recarga"></i>`;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); Som.iniciar(); if (Fluxo.estado !== 'jogando') return; b.classList.add('pressionado'); PO.usar(h); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => b.classList.remove('pressionado')));
+      b.addEventListener('click', (e) => { if (e.detail === 0 && Fluxo.estado === 'jogando') PO.usar(h); }); acoes.append(b);
+    });
+  },
+  atualizar() {
+    const P = this.P, id = P.id, PO = P.poder, lib = PO.disponivel(), fr = (v, m) => (v > 0 ? Math.round((v / m) * 40) / 40 : 0), el = (x) => document.getElementById(x);
+    this.def('lib', lib, (v) => { el('barra-' + id).hidden = !v; });
+    this.def('on', lib && PO.ativa, (v) => { el('barra-' + id).classList.toggle('barra--on', v); el('poderes-' + id).classList.toggle('poderes--on', v); if (!v) for (const h of P.HAB) { this.cache['vis' + h] = false; el(`btn-${id}-${h}`).hidden = true; } }); if (!lib) return;
+    const e = Math.floor(PO.energia), m = PO.energiaMax(); this.def('en', e + '/' + m, () => { el('fill-' + id).style.width = clamp((e / m) * 100, 0, 100) + '%'; el('num-' + id).textContent = e; }); this.def('nv', P.nivel(), (v) => { el('nivel-' + id).textContent = v; });
+    for (const h of P.HAB) {
+      const livre = P.liberada(h), b = el(`btn-${id}-${h}`), slot = el('poderes-' + id).querySelector(`[data-id="${h}"]`); this.def('vis' + h, livre && PO.ativa, (v) => { b.hidden = !v; }); this.def('lib' + h, livre, (v) => { slot.classList.toggle('poder--ativo', v); slot.classList.toggle('poder--bloqueado', !v); });
+      this.def('rec' + h, fr(PO.rec[h], PO.recTotal[h] || 1), (v) => { b.querySelector('.recarga').style.setProperty('--p', v); slot.querySelector('.poder__recarga').style.setProperty('--p', v); b.classList.toggle('em-recarga', v > 0); });
+      this.def('sem' + h, PO.energia < PO.custo(h), (v) => b.classList.toggle('sem-energia', v)); this.def('lig' + h, !!(PO.ligado && PO.ligado(h)), (v) => b.classList.toggle('ligado', v));
+    }
+  },
+};
+function criarPedra(P, poder) { Object.setPrototypeOf(P, PedraNova); P.poder = Object.setPrototypeOf(poder, PoderNovo); poder.P = P; P.hud = Object.assign(Object.create(HudNova), { P, cache: {} }); PEDRAS_NOVAS[P.id] = P; Object.assign(poder, { ativa: false, energia: P.cfg.energiaBase, fx: [], rec: {}, recTotal: {} }); return P; }
+const novasLista = () => Object.values(PEDRAS_NOVAS), novaAtiva = () => novasLista().find((P) => P.poder.ativa);
+Telas.montarEvoNova = function (painel, P, poder) {
+  const lista = [...P.HAB, P.raiz], PO = P.poder; poder = lista.includes(poder) ? poder : (this.evoUltimo && lista.includes(this.evoUltimo[P.id]) ? this.evoUltimo[P.id] : lista[0]); this.evoUltimo = { ...(this.evoUltimo || {}), [P.id]: poder };
+  const livres = Perfil.pontosLivres(P.id), nv = P.nivel(), lib = P.liberada(poder), I = P.INFO[poder], A = ARVORE_INFO[poder], N = P.cfg.niveis, est = `--pa:${P.tema[0]};--pb:${P.tema[1]};--pr:${P.tema[2]}`;
+  const chips = lista.map((id) => `<button class="evo-chip evo-chip--ilusao evo-chip--nova ${id === poder ? 'sel' : ''} ${P.liberada(id) ? '' : 'trav'}" data-poder="${id}" aria-pressed="${id === poder}">${svgIcone(ARVORE_INFO[id].icone)}<span>${ARVORE_INFO[id].curto}</span></button>`).join(''), ramos = [];
+  for (const m of MELHORIAS[poder]) { let r = ramos.find((x) => x.nome === m.ramo); if (!r) ramos.push(r = { nome: m.ramo, nos: [] }); r.nos.push(m); }
+  const nos = ramos.map((r) => `<p class="secao">${r.nome}</p>` + r.nos.map((m) => {
+    const g = Perfil.grau(poder, m.id), mot = Perfil.motivo(poder, m.id), custo = m.custo[Math.min(g, m.custo.length - 1)], efeito = (gg) => `${pct(m.passo, gg)} · ${m.desc}`, rot = { max: 'Máx.', bloqueado: 'Bloq.', pontos: `${custo} pt`, erro: '—' }[mot] || `+ ${custo} pt`;
+    return `<div class="no ${mot === 'max' ? 'no--max' : ''} ${mot === 'bloqueado' ? 'no--trav' : ''}"><div class="no__topo"><b>${m.nome}</b><span class="graus" aria-label="grau ${g} de ${m.max}">${Array.from({ length: m.max }, (_, k) => `<i class="${k < g ? 'on' : ''}"></i>`).join('')}</span></div>
+      <small>${g ? efeito(g) : `base · ${m.desc}`}</small>${g < m.max ? `<small class="no__prox">Próximo: ${efeito(g + 1)}</small>` : ''}<button class="btn-mais" data-attr="${m.id}" ${mot ? 'disabled' : ''} aria-label="${m.nome}: ${rot}">${rot}</button></div>`;
+  }).join('')).join('');
+  const ficha = poder === P.raiz
+    ? `<div class="evo-info evo-info--gelo"><span><small>Nível</small><b>${nv} de ${P.nivelMax()}</b></span><span><small>Energia</small><b>${PO.energiaMax()}</b></span><span><small>Experiência</small><b>${P.xp()}${nv < P.nivelMax() ? ` / ${N[nv + 1]}` : ''}</b></span></div>`
+    : `<p class="gelo-texto"><b>Efeito:</b> ${I.efeito}</p><div class="evo-info evo-info--gelo"><span><small>Requisito</small><b>${lib ? 'Desperto' : `Pedra nível ${P.cfg.libera[poder]}`}</b></span><span><small>Energia</small><b>${PO.custo(poder)}</b></span><span><small>Recarga</small><b>${PO.recarga(poder).toFixed(1).replace('.', ',')} s</b></span></div><p class="nota" style="text-align:left">Controle: ${ehToque() ? `botão “${I.curto}”` : `tecla ${I.tecla}`}.</p>`;
+  painel.innerHTML = `${this.abasPedras(P.id)}<div style="display:contents;${est}"><div class="saldo saldo--ilusao"><span>Pontos da ${P.nome} para usar</span><strong>${livres}</strong></div><div class="evo-chips">${chips}</div>
+    <div class="evo-cab evo-cab--ilusao"><span class="poder ${lib ? 'poder--ativo poder--nova' : 'poder--bloqueado'}">${svgIcone(A.icone)}</span><div><strong>${A.nome}</strong><span>${lib ? I.desc : `Desperta no nível ${P.cfg.libera[poder]} da ${P.nome}.`}</span></div></div>
+    ${ficha}<div class="evo-nos">${nos}</div><p class="nota" style="text-align:left">A ${P.nome} tem nível próprio (agora ${nv} de ${P.nivelMax()}): 1 ponto por nível.</p><button class="btn btn--secundario btn--pequeno" id="b-redefinir">Redistribuir pontos da ${P.nome}</button></div>`;
+  painel.querySelectorAll('.aba[data-pedra]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Som.tocar('clique'); this.montarEvolucao(painel, b.dataset.pedra); }));
+  painel.querySelectorAll('.evo-chip').forEach((b) => b.addEventListener('click', () => { Som.tocar('clique'); this.montarEvoNova(painel, P, b.dataset.poder); }));
+  painel.querySelectorAll('.btn-mais').forEach((b) => b.addEventListener('click', () => { const r = Perfil.melhorar(poder, b.dataset.attr); if (r === 'ok') { Som.tocar('melhoria'); vibrar(15); } else Som.tocar('erro'); const cart = painel.closest('.cartao'), y = cart ? cart.scrollTop : 0; this.montarEvoNova(painel, P, poder); this.bolhaEvo(); if (cart) cart.scrollTop = y; PO.energia = Math.min(PO.energia, PO.energiaMax()); }));
+  painel.querySelector('#b-redefinir').addEventListener('click', (e) => { const b = e.currentTarget; if (!b.dataset.confirma) { b.dataset.confirma = '1'; b.textContent = 'Toque de novo para devolver os pontos desta pedra'; return; } Perfil.redefinirPontos(P.id); Som.tocar('clique'); this.montarEvoNova(painel, P, poder); this.bolhaEvo(); });
+};
+{
+  const daNova = (h) => PEDRAS_NOVAS[pedraDe(h)], livO = Perfil.pontosLivres, motO = Perfil.motivo;
+  Perfil.pontosLivres = function (pedra = 'ametista') { const P = PEDRAS_NOVAS[pedra]; return P ? P.pontosTotais() - this.pontosGastos(pedra) : livO.call(this, pedra); };
+  Perfil.motivo = function (h, atr) { const P = daNova(h); if (!P) return motO.call(this, h, atr); const n = this.no(h, atr), g = this.grau(h, atr); if (!n) return 'erro'; if (g >= n.max) return 'max'; if (!P.liberada(h)) return 'bloqueado'; return this.pontosLivres(P.id) < n.custo[g] ? 'pontos' : null; };
+  const iniO = HudIlusao.iniciar; HudIlusao.iniciar = function () { iniO.call(this); for (const P of novasLista()) P.hud.iniciar(); };
+  const soma = () => novasLista().reduce((s, P) => s + (P.tem() ? Math.max(0, Perfil.pontosLivres(P.id)) : 0), 0);
+  // cada pedra escreve o seu total no botão de pontos, uma depois da outra: o botão guarda o que mandaram e só muda na tela uma vez, no fim
+  const Pontos = {
+    el: null, tx: '', oc: true,
+    preparar() {
+      const b = document.getElementById('btn-pontos'); if (!b || this.el === b) return; this.el = b; this.tx = this.rTx = b.textContent; this.oc = this.rOc = b.hidden; const T = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent'), H = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'hidden'), eu = this;
+      Object.defineProperty(b, 'textContent', { configurable: true, get: () => eu.tx, set: (v) => { eu.tx = String(v); } }); Object.defineProperty(b, 'hidden', { configurable: true, get: () => eu.oc, set: (v) => { eu.oc = !!v; } });
+      this.pintar = () => { if (eu.tx !== eu.rTx) T.set.call(b, (eu.rTx = eu.tx)); if (eu.oc !== eu.rOc) H.set.call(b, (eu.rOc = eu.oc)); };
+    },
+  };
+  const hudO = Hud.atualizar; Hud.atualizar = function (dt) { Pontos.preparar(); try { this.somarPontos(dt); } finally { if (Pontos.pintar) Pontos.pintar(); } };
+  Hud.somarPontos = function (dt) { hudO.call(this, dt); for (const P of novasLista()) P.hud.atualizar(); const n = soma(); if (n > 0) { const tot = HudAr.pontos() + n, bp = document.getElementById('btn-pontos'), tx = `+${tot} ${tot > 1 ? 'pontos' : 'ponto'}`; bp.hidden = false; if (bp.textContent !== tx) bp.textContent = tx; } };
+  const reiH = Hud.reiniciar; Hud.reiniciar = function () { reiH.call(this); for (const P of novasLista()) P.hud.cache = {}; };
+  const evoO = Telas.montarEvolucao; Telas.montarEvolucao = function (painel, pedra, poder) { const P = PEDRAS_NOVAS[pedra] || (!pedra && novaAtiva()); if (P && P.poder.disponivel()) { this.montarEvoNova(painel, P, poder); return; } evoO.call(this, painel, PEDRAS_NOVAS[pedra] ? undefined : pedra, poder); };
+  const abaO = Telas.abasPedras; Telas.abasPedras = function (sel) { let h = abaO.call(this, sel); const m = '</button>', i = h.indexOf('data-pedra="ar"'); if (i < 0) return h; let k = h.indexOf(m, i) + m.length; for (const P of novasLista()) if (P.poder.disponivel()) { const l = Perfil.pontosLivres(P.id), b = `<button class="aba aba--nova${Selo.guardada(P.id) ? ' aba--selada' : ''}" style="--pr:${P.tema[2]}" data-pedra="${P.id}" aria-selected="${sel === P.id}">${P.curto}${l > 0 ? `<span class="aba__bolha">${l}</span>` : ''}</button>`; h = h.slice(0, k) + b + h.slice(k); k += b.length; } return h; };
+  const bolO = Telas.bolhaEvo; Telas.bolhaEvo = function () { bolO.call(this); const n = soma(); if (n <= 0) return; const a = document.querySelector('.aba[data-aba="evolucao"]'); if (!a) return; let b = a.querySelector('.aba__bolha'); if (!b) { b = document.createElement('span'); b.className = 'aba__bolha'; a.appendChild(b); } b.textContent = HudAr.pontos() + n; };
+  const munO = Telas.montarMundos; Telas.montarMundos = function (painel) { munO.call(this, painel); const L = painel.querySelector('.mundos-lista'); if (L) for (const P of novasLista()) if (P.tem()) L.insertAdjacentHTML('beforeend', `<div class="mundo-item"><div class="mundo-item__icone">${svgSelo(P.id)}</div><div><b>${P.nome}</b><small>Nível ${P.nivel()} · era da outra guardiã</small></div><span class="mundo-item__st">Desperta</span></div>`); };
+  const ctrO = Telas.listaControles; Telas.listaControles = function () { let h = ctrO.call(this); if (!ehToque()) for (const P of novasLista()) if (P.poder.disponivel()) h = h.replace('</ul>', `<li><b>${P.curto}:</b> ${P.HAB.map((k) => `${P.INFO[k].tecla} ${ARVORE_INFO[k].nome.toLowerCase()}`).join(' · ')}</li></ul>`); return h; };
+  // nos atos antigos (sem o selo), a pedra nova entra depois da do Ar; com o selo, quem manda é Selo.trocar
+  const troO = Ilusao.trocar;
+  Ilusao.trocar = function () {
+    if (Selo.regra() || Roubo.valendo() || (Vazio.ativo && !ReinoMente.ativo)) return troO.apply(this, arguments); const l = novasLista().filter((P) => P.poder.disponivel()), a = novaAtiva(), j = Jogo.jogador; if (!l.length || (!a && !PoderAr.ativa)) return troO.apply(this, arguments);
+    if (Fluxo.estado !== 'jogando' || !j || j.morto) return; if (this.troca > 0 || (a ? a.poder.troca : PoderAr.troca) > 0) { Som.tocar('erro'); Entrada.negar('pedra'); return; }
+    const p = l[a ? l.indexOf(a) + 1 : 0]; if (a) a.poder.ligar(false, !!p); else PoderAr.ligar(false, true); if (p) p.poder.ligar(true);
+  };
+  const bloO = Ilusao.bloquearAmetista; Ilusao.bloquearAmetista = function () { const P = novaAtiva(); if (!P) return bloO.call(this); Som.tocar('erro'); Hud.toast(`A Ametista dorme enquanto a ${P.nome} está ativa. ${ehToque() ? 'Toque em Pedra' : 'Aperte I'} para trocar.`); return true; };
+  const tecO = Ilusao.tecla; Ilusao.tecla = function (e) { const P = novaAtiva(), n = e.code === 'Space' ? 0 : /^Digit[1-9]$/.test(e.code) ? +e.code.slice(5) : -1; if (P && n >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (P.HAB[n] && (!e.repeat || n === 0)) P.poder.usar(P.HAB[n]); return true; } return tecO.call(this, e); };
+  const ponO = TK.noPonto; TK.noPonto = function (p, mouse) { const P = novaAtiva(); if (P) { if (mouse) P.poder.usar(P.HAB[0], p); return; } return ponO.call(this, p, mouse); };
+  const morO = Combate.morrer; Combate.morrer = function (e) { morO.call(this, e); if (!e || !e.def || e.tipo === 'boneco' || (Vazio.ativo && !ReinoMente.ativo && !Glacial.ativo)) return; for (const P of novasLista()) if (P.poder.disponivel() && (P.poder.ativa || ((e._nvT || 0) > Jogo.tempo && e._nvId === P.id))) P.poder.ganharXp((e.def.xp || 0) * 0.6, e.x, e.y); };
+  const atuO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { atuO.call(this, dt); for (const P of novasLista()) P.poder.atualizar(dt); const j = Jogo.jogador; if (j && !j.morto && j.esquiva <= 0 && Selo.passivo('ar') && Math.hypot(j.vx, j.vy) > 20) { j.x += j.vx * 0.1 * dt; j.y += j.vy * 0.1 * dt; resolverEstaticos(j); limitar(j); } };
+  const reiO = Ilusao.reiniciar; Ilusao.reiniciar = function () { reiO.call(this); for (const P of novasLista()) P.poder.reiniciar(); document.body.classList.toggle('pedra-nova', !!novaAtiva()); };
+  const vmO = Vazio.montar, vdO = Vazio.desmontar;
+  Vazio.montar = function () { for (const P of novasLista()) { const q = P.poder; q.guardado = q.ativa; if (q.ativa) q.ligar(false, true); q.limparMundo(); } vmO.call(this); };
+  Vazio.desmontar = function () { vdO.call(this); for (const P of novasLista()) { const q = P.poder, g = q.guardado; q.guardado = null; q.limparMundo(); if (g && q.disponivel() && ![PoderEsm, PoderMente, PoderObs, PoderAr].some((x) => x.ativa)) q.ligar(true, true); } };
+  const lisO = OrbitaPedras.lista, atiO = OrbitaPedras.ativa;
+  OrbitaPedras.lista = function () { const l = lisO.call(this); if (!Roubo.valendo() && l.length && !(Cena.atual && ['preco', 'selar', 'trancar', 'novaNasce'].includes(Cena.atual.tipo))) for (const P of novasLista()) if (P.tem() && !(Selo.guardada(P.id) && (MapaG.on || Vazio.ativo) && !emTreino())) l.push(P.id); return l; };
+  OrbitaPedras.ativa = function (id) { return PEDRAS_NOVAS[id] ? PEDRAS_NOVAS[id].poder.ativa : atiO.call(this, id); };
+  const desO = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { desO.call(this, c, t, j); if (Vazio.ativo && !ReinoMente.ativo) return; for (const P of novasLista()) if (j && P.poder.disponivel()) P.poder.desenhar(c, t); };
+  const novO = Perfil.novoJogo; Perfil.novoJogo = function () { novO.apply(this, arguments); this.dados.novas = {}; for (const P of novasLista()) if (P.poder.ativa) P.poder.ligar(false, true); this.gravar(); };
+  const tudO = TMTeste.tudo; TMTeste.tudo = function () { Perfil.dados.novas = {}; for (const P of novasLista()) if (P.poder.ativa) P.poder.ligar(false, true); return tudO.apply(this, arguments); };
+}
+
+/* ========== 56. EXPANSÃO 2.7 · A PEDRA DO SOM (parte 3, entrega 1) ==========
+   56a. DADOS E OS OITO PODERES, com o ritmo: golpe na batida sai mais forte
+   56b. RÉQUIEM, A MAESTRINA
+   56c. A HISTÓRIA (objeto Arautos): a guardiã entrega a pedra → as Dissonâncias → Réquiem → a pedra vem → trancar uma das cinco
+   - Batida: um relógio só para o herói e para o boss (PoderSom.BAT segundos, contado em Jogo.tempo).
+   - Estado: Perfil.dados.novas.som = { cena, bando, viuBoss, boss, tem, vista, xp, ondas, escolha }. A trancada entra em Perfil.dados.selo.pedras. */
+const COR_SOM = ['#FFFFFF', '#C9CDD6', '#565C6C', '205,211,224'];
+CONFIG.somPoder = {
+  energiaBase: 110, regen: 16, niveis: [0, 0, 80, 200, 360, 580, 860, 1200],
+  libera: { ondaSonora: 1, compasso: 1, calar: 2, grave: 3, ressonancia: 4, metronomo: 5, repete: 6, sinfonia: 7 },
+  ritmo: { janela: 0.13, bonus: 0.25, porNota: 0.07, max: 5 },
+  ondaSonora: { custo: 6, recarga: 0.4, dano: 23, alcance: 285, meia: 0.55, vel: 640 },
+  compasso: { custo: 9, recarga: 3.2, forca: 1450, dano: 20, raio: 88, invencivel: 0.32, noRitmo: 0.45 },
+  calar: { custo: 24, recarga: 13, duracao: 4, raio: 150, alcance: 300, pausa: 1.3 },
+  grave: { custo: 26, recarga: 9, dano: 44, raio: 178, atordoa: 1.5 },
+  ressonancia: { custo: 28, recarga: 14, duracao: 6.5, alcance: 390, max: 6, parte: 0.45 },
+  metronomo: { custo: 30, recarga: 16, duracao: 9.2, dano: 17, raio: 165, janela: 0.22 },
+  repete: { custo: 20, recarga: 11, partes: [0.65, 0.45] },
+  sinfonia: { custo: 80, recarga: 55, duracao: 6.1, raio: 345, dano: 30, final: 170 },
+};
+const SOM_HAB = ['ondaSonora', 'compasso', 'calar', 'grave', 'ressonancia', 'metronomo', 'repete', 'sinfonia'];
+const SOM_INFO = {
+  ondaSonora: { curto: 'Onda', tecla: 'Espaço', desc: 'Uma onda de som larga, que acerta todos na frente.', efeito: 'Atravessa inimigos e obstáculos. Use na batida, uma atrás da outra: cada acerto no ritmo deixa a próxima mais forte.' },
+  compasso: { curto: 'Passo', tecla: '1', desc: 'Um avanço com uma batida no fim.', efeito: 'Você avança protegido por um instante e fere quem estiver perto da chegada. No ritmo, o Passo volta quase na hora.' },
+  calar: { curto: 'Silêncio', tecla: '2', desc: 'Um círculo onde nenhum som sai.', efeito: 'Os disparos somem ao entrar, e os inimigos comuns param por um momento e ficam lentos. O golpe que um boss estiver preparando lá dentro é cancelado.' },
+  grave: { curto: 'Grave', tecla: '3', desc: 'Uma nota tão grave que o chão treme.', efeito: 'Fere tudo em volta de você e atordoa os inimigos comuns.' },
+  ressonancia: { curto: 'Resson.', tecla: '4', desc: 'Afina os inimigos na mesma nota.', efeito: 'Bater em um fere também todos os outros marcados. Se houver só um, ele vibra e leva dano extra.' },
+  metronomo: { curto: 'Metrôn.', tecla: '5', desc: 'Um metrônomo que bate sozinho.', efeito: 'Fica no chão e solta uma onda a cada batida. Perto dele, é mais fácil acertar o ritmo.' },
+  repete: { curto: 'Eco', tecla: '6', desc: 'Repete duas vezes o último poder do Som.', efeito: 'As repetições saem mais fracas e não gastam a energia nem a recarga do poder repetido.' },
+  sinfonia: { curto: 'Suprem.', tecla: '7', desc: 'A orquestra inteira toca com você.', efeito: 'A cada batida, uma onda enorme fere tudo em volta e apaga os disparos. Todos os seus golpes contam como no ritmo. No fim, o acorde mais forte. É a supremacia da pedra.' },
+  pedraSom: { curto: 'Pedra', tecla: '', desc: 'A própria Pedra do Som.', efeito: 'Energia e eficiência de todos os poderes do som.' },
+};
+Object.assign(ARVORE_INFO, {
+  ondaSonora: { pedra: 'som', nome: 'Onda Sonora', curto: 'Onda', foco: 'Dano e alcance da onda.', icone: '<circle cx="4.5" cy="12" r="2" fill="currentColor"/><path d="M9 7.5a7 7 0 010 9M13 5a11 11 0 010 14M17 2.5a15 15 0 010 19"/>' },
+  compasso: { pedra: 'som', nome: 'Passo no Compasso', curto: 'Passo', foco: 'Força do avanço e da batida.', icone: '<path d="M3 20l5-8M11 6l7 6-7 6"/><path d="M8 5v9"/><ellipse cx="6" cy="14.5" rx="2.4" ry="1.8" fill="currentColor"/>' },
+  calar: { pedra: 'som', nome: 'Silêncio', curto: 'Silêncio', foco: 'Tamanho e duração do círculo.', icone: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>' },
+  grave: { pedra: 'som', nome: 'Nota Grave', curto: 'Grave', foco: 'Dano, área e atordoamento.', icone: '<ellipse cx="9" cy="13" rx="3.4" ry="2.6" fill="currentColor"/><path d="M12.3 13V3"/><path d="M2 19h5l2-2 3 4 3-4 2 2h5"/>' },
+  ressonancia: { pedra: 'som', nome: 'Ressonância', curto: 'Resson.', foco: 'Dano repetido e duração.', icone: '<circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.6 7.2h6.8M7.4 9.4l3.4 6.2M16.6 10.3l-3.3 5.4"/>' },
+  metronomo: { pedra: 'som', nome: 'Metrônomo', curto: 'Metrôn.', foco: 'Dano, área e duração.', icone: '<path d="M8 3h8l3.5 18h-15z"/><path d="M12 17L18 6"/><path d="M6 16h12"/><circle cx="16" cy="9.6" r="1.5" fill="currentColor"/>' },
+  repete: { pedra: 'som', nome: 'Eco', curto: 'Eco', foco: 'Força das repetições.', icone: '<path d="M4 6v12" stroke-width="2.6"/><path d="M9 7.5v9" stroke-opacity=".8"/><path d="M13.5 9v6" stroke-opacity=".6"/><path d="M17.5 10.3v3.4" stroke-opacity=".45"/><path d="M21 11.4v1.2" stroke-opacity=".35"/>' },
+  sinfonia: { pedra: 'som', nome: 'Última Sinfonia', curto: 'Supremacia', foco: 'Duração e força do acorde final.', icone: '<path d="M2 6h20M2 10h20M2 14h20M2 18h20" stroke-opacity=".5"/><path d="M9 16.5V5l8-2v11.5"/><ellipse cx="7" cy="17" rx="2.3" ry="1.8" fill="currentColor"/><ellipse cx="15" cy="15" rx="2.3" ry="1.8" fill="currentColor"/>' },
+  pedraSom: { pedra: 'som', nome: 'Pedra do Som', curto: 'Pedra', foco: 'Energia e eficiência de todos os poderes do som.', icone: '<path d="M12 2.5l6 6.2-1 9.3-5 3.5-5-3.5-1-9.3z"/><path d="M6 8.7h12M12 2.5v19"/>' },
+});
+{
+  const m = (id, ramo, nome, passo, max, custo, desc) => ({ id, ramo, nome, passo, max, custo, desc });
+  Object.assign(MELHORIAS, {
+    ondaSonora: [m('dano', 'Potência', 'Volume', 0.15, 3, [1, 1, 2], 'dano da onda'), m('alcance', 'Alcance', 'Sala grande', 0.12, 2, [1, 2], 'alcance da onda')],
+    compasso: [m('dano', 'Potência', 'Pisada forte', 0.2, 2, [1, 2], 'dano da batida'), m('recarga', 'Recarga', 'Tempo certo', -0.12, 2, [1, 2], 'recarga')],
+    calar: [m('duracao', 'Duração', 'Pausa longa', 0.2, 2, [1, 2], 'duração'), m('raio', 'Alcance', 'Sala vazia', 0.12, 2, [1, 2], 'tamanho')],
+    grave: [m('dano', 'Potência', 'Oitava abaixo', 0.18, 2, [1, 2], 'dano'), m('raio', 'Alcance', 'Chão oco', 0.12, 2, [1, 2], 'tamanho'), m('atordoa', 'Duração', 'Ouvido zunindo', 0.2, 2, [1, 2], 'tempo atordoado')],
+    ressonancia: [m('parte', 'Potência', 'Afinação', 0.15, 3, [1, 1, 2], 'dano repetido'), m('duracao', 'Duração', 'Nota presa', 0.2, 2, [1, 2], 'duração')],
+    metronomo: [m('dano', 'Potência', 'Batida seca', 0.15, 3, [1, 1, 2], 'dano por batida'), m('raio', 'Alcance', 'Caixa de madeira', 0.12, 2, [1, 2], 'tamanho'), m('duracao', 'Duração', 'Corda inteira', 0.2, 2, [1, 2], 'duração')],
+    repete: [m('forca', 'Potência', 'Parede de pedra', 0.15, 2, [1, 2], 'força das repetições'), m('recarga', 'Recarga', 'Volta rápida', -0.12, 2, [1, 2], 'recarga')],
+    sinfonia: [m('duracao', 'Duração', 'Bis', 0.15, 2, [1, 2], 'duração'), m('final', 'Potência', 'Acorde final', 0.2, 2, [2, 2], 'dano do acorde final')],
+    pedraSom: [m('energia', 'Eficiência', 'Eficiência', -0.1, 3, [1, 1, 2], 'energia gasta pelos poderes do som'), m('reserva', 'Eficiência', 'Fôlego de cantor', 0.15, 2, [1, 2], 'energia máxima da Pedra do Som')],
+  });
+}
+SELAVEIS.som = { nome: 'Pedra do Som', curto: 'Som', orb: 'som', cor: ['#C9CDD6', '205,211,224'], passivo: 'Ouvido Atento', desc: 'Você ouve de onde vem cada tiro, e os disparos chegam mais devagar.' };
+OrbitaPedras.CORES.som = ['#FFFFFF', '#B4BAC8', '#565C6C', '205,211,224'];
+const NotaMus = {
+  // uma nota musical; par = duas notas ligadas
+  uma(c, x, y, s, cor, par, traco) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = cor; c.strokeStyle = cor; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.ellipse(-3, 6, 4.4, 3.2, -0.35, 0, 6.2832); if (par) c.ellipse(9, 4, 4.4, 3.2, -0.35, 0, 6.2832);
+    if (traco) { c.save(); c.strokeStyle = traco; c.lineWidth = 2.4; c.stroke(); c.restore(); } c.fill(); c.beginPath(); c.moveTo(1, 5); c.lineTo(1, -11); if (par) { c.lineTo(13, -13); c.lineTo(13, 3); c.moveTo(1, -8); c.lineTo(13, -10); } else { c.quadraticCurveTo(3, -5, 8, -4); } c.stroke(); c.restore();
+  },
+};
+const PoderSom = {
+  BAT: 0.6, bat: -1, seq: 0, seqT: 0, ondas: [], zonas: [], metros: [], ecos: [], fios: [], ressT: 0, sinT: 0, ultimo: null, mult: 1, ecoando: false, ouvidos: [],
+  fase() { return (Jogo.tempo % this.BAT) / this.BAT; },
+  ateBatida() { return this.BAT - (Jogo.tempo % this.BAT); },
+  noMetronomo() { const j = Jogo.jogador; return this.metros.some((m) => distancia(m, j) < m.raio); },
+  noRitmo() { if (this.sinT > 0) return true; const r = Jogo.tempo % this.BAT, d = Math.min(r, this.BAT - r); return d <= (this.noMetronomo() ? CONFIG.somPoder.metronomo.janela : CONFIG.somPoder.ritmo.janela); },
+  ligado(h) { return h === 'sinfonia' ? this.sinT > 0 : h === 'metronomo' ? this.metros.length > 0 : h === 'ressonancia' ? this.ressT > 0 : h === 'calar' ? this.zonas.length > 0 : false; },
+  usar(h, ponto) {
+    const R = CONFIG.somPoder.ritmo, certo = this.noRitmo(), j = Jogo.jogador; this.mult = certo ? 1 + R.bonus + R.porNota * Math.min(this.seq, R.max) : 1; const foi = PoderNovo.usar.call(this, h, ponto); this.mult = 1; if (!foi) return false;
+    if (!['repete', 'sinfonia', 'compasso'].includes(h)) this.ultimo = h;
+    if (certo) { this.seq++; this.seqT = 2.2; this.fx.push({ tipo: 'certo', x: j.x, y: j.y, t: 0, dur: 0.35 }); if (h === 'compasso') this.rec.compasso = CONFIG.somPoder.compasso.noRitmo; if (this.seq === 1 || this.seq === 3 || this.seq % 6 === 0) Efeitos.texto(j.x, j.y, 88, this.seq > 1 ? `Ritmo ×${this.seq}` : 'No ritmo!', '#FFE9B0'); Som.tocar('notaSom' + (1 + (this.seq - 1) % 5)); }
+    else if (this.seq) { if (this.seq > 2) Efeitos.texto(j.x, j.y, 88, 'Fora do ritmo', '#B9BFCC'); this.seq = 0; }
+    return true;
+  },
+  alvoOuFrente(alc, frente, ponto) { const j = Jogo.jogador, d = PoderGelo.dir(ponto), e = PoderGelo.alvo(alc, d, ponto), p = e ? { x: e.x, y: e.y } : { x: j.x + d.x * frente, y: j.y + d.y * frente }; p.raio = 10; limitar(p); return p; },
+  p_ondaSonora(ponto) {
+    const C = CONFIG.somPoder.ondaSonora, j = Jogo.jogador, alc = C.alcance * Perfil.mult('ondaSonora', 'alcance'), d0 = PoderGelo.dir(ponto), e = PoderGelo.alvo(alc, d0, ponto), d = e ? normalizar(e.x - j.x, e.y - j.y) : d0; j.olhar = { x: d.x, y: d.y }; j.poseRajada = 0.2;
+    this.ondas.push({ x: j.x, y: j.y, a: Math.atan2(d.y, d.x), r: 12, max: alc, ja: new Set(), m: this.mult }); Som.tocar('ondaSom'); vibrar(8);
+  },
+  p_compasso(ponto) {
+    const C = CONFIG.somPoder.compasso, j = Jogo.jogador, d = Math.hypot(j.vx, j.vy) > 40 ? normalizar(j.vx, j.vy) : PoderGelo.dir(ponto); j.kx = d.x * C.forca; j.ky = d.y * C.forca; j.enraizado = 0; j.invencivel = Math.max(j.invencivel, C.invencivel); this.passoT = 0.24; this.passoM = this.mult; this.fx.push({ tipo: 'pegada', x: j.x, y: j.y, t: 0, dur: 0.5 }); Som.tocar('esquiva'); vibrar(12);
+  },
+  p_calar(ponto) {
+    const C = CONFIG.somPoder.calar, p = this.alvoOuFrente(C.alcance, 130, ponto), R = C.raio * Perfil.mult('calar', 'raio'); this.zonas.push({ x: p.x, y: p.y, r: R, t: 0, dur: C.duracao * Perfil.mult('calar', 'duracao') * (0.6 + 0.4 * Math.min(1, this.mult)), tick: 0 }); Som.tocar('silencioSom'); vibrar([15, 30, 15]);
+    for (const e of Jogo.inimigos) if (alvejavel(e) && distancia(e, p) < R + e.raio) {
+      if (this.leve(e)) PoderMente.pausar(e, C.pausa);
+      else if (e.L && e.estado === 'golpe' && !e.intocavel) { PerigosBN.l = PerigosBN.l.filter((z) => z.dono !== e || z.feito); Arautos.pausa = null; Vento.sopro = null; e.alto = 0; Ladrao.descansar(e, 1.4); Efeitos.texto(e.x, e.y, 130, 'Calado!', '#FFE9B0'); }
+    }
+  },
+  p_grave() {
+    const C = CONFIG.somPoder.grave, j = Jogo.jogador, R = C.raio * Perfil.mult('grave', 'raio'), m = this.mult; this.fx.push({ tipo: 'grave', x: j.x, y: j.y, raio: R, t: 0, dur: 0.75 }); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 13); vibrar([50, 30, 70]); Som.tocar('graveSom');
+    for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, j) < R + e.raio) this.ferir(e, C.dano * Perfil.mult('grave', 'dano') * m, null, 140, this.leve(e) ? C.atordoa * Perfil.mult('grave', 'atordoa') : 0);
+  },
+  p_ressonancia() {
+    const C = CONFIG.somPoder.ressonancia, j = Jogo.jogador, l = Jogo.inimigos.filter((e) => alvejavel(e) && distancia(e, j) < C.alcance).sort((a, b) => dist2(a, j) - dist2(b, j)).slice(0, C.max); if (!l.length) { Som.tocar('erro'); return false; }
+    this.ressT = C.duracao * Perfil.mult('ressonancia', 'duracao'); for (const e of l) { e._ress = Jogo.tempo + this.ressT; this.onda(e.x, e.y, 46, 0.5); } Som.tocar('acordeSom'); vibrar(20);
+  },
+  // quem está marcado sente o golpe dos outros
+  ressoar(e, dano, danO) {
+    if (this.ecoando || dano <= 0 || (e._ress || 0) <= Jogo.tempo) return; this.ecoando = true;
+    try {
+      const v = dano * CONFIG.somPoder.ressonancia.parte * Perfil.mult('ressonancia', 'parte'), op = { fonte: 'som', cor: '#DDE2EE' }, l = Jogo.inimigos.filter((q) => q !== e && alvejavel(q) && (q._ress || 0) > Jogo.tempo);
+      if (l.length) for (const q of l) { q._nvT = Jogo.tempo + 6; q._nvId = 'som'; this.fios.push({ a: { x: e.x, y: e.y }, b: { x: q.x, y: q.y }, t: 0 }); danO.call(Combate, q, Math.max(1, Math.round(v)), { x: 0, y: 0 }, 0, 0, op); }
+      else if (alvejavel(e)) danO.call(Combate, e, Math.max(1, Math.round(v * 0.6)), { x: 0, y: 0 }, 0, 0, op);
+    } finally { this.ecoando = false; }
+  },
+  p_metronomo() { const C = CONFIG.somPoder.metronomo, j = Jogo.jogador, d = j.olhar || { x: 0, y: 1 }, p = { x: j.x + d.x * 30, y: j.y + d.y * 30, raio: 12 }; resolverEstaticos(p); limitar(p); this.metros = [{ x: p.x, y: p.y, t: 0, m: this.mult, dur: C.duracao * Perfil.mult('metronomo', 'duracao'), raio: C.raio * Perfil.mult('metronomo', 'raio') }]; Som.tocar('batidaSom'); vibrar(15); },
+  p_repete() {
+    const h = this.ultimo; if (!h) { Som.tocar('erro'); Hud.toast('O Eco repete o último poder do Som. Use outro antes.'); return false; } const C = CONFIG.somPoder.repete, f = Perfil.mult('repete', 'forca'), j = Jogo.jogador; Efeitos.texto(j.x, j.y, 104, `Eco: ${ARVORE_INFO[h].nome}`, '#DDE2EE');
+    C.partes.forEach((q, i) => this.ecos.push({ h, m: q * f * this.mult, t: i * this.BAT + 0.02 })); Som.tocar('eco');
+  },
+  p_sinfonia() { const C = CONFIG.somPoder.sinfonia; this.sinT = C.duracao * Perfil.mult('sinfonia', 'duracao'); Jogo.cam.tremor = 10; vibrar([60, 40, 100]); Som.tocar('golpeSupremo'); Som.tocar('acordeSom'); Hud.anunciar('', 'Última Sinfonia', 'O mundo inteiro toca com você.', 'chefe', 1.6); const t = document.getElementById('som-tela'); if (t) t.classList.add('on'); },
+  limpar() { this.ondas = []; this.zonas = []; this.metros = []; this.ecos = []; this.fios = []; this.ouvidos = []; this.sinT = this.passoT = this.ressT = 0; this.seq = 0; const t = document.getElementById('som-tela'); if (t) t.classList.remove('on'); },
+  // a cada batida
+  bater() {
+    const j = Jogo.jogador, M = CONFIG.somPoder.metronomo, S = CONFIG.somPoder.sinfonia;
+    if (this.ativa && !Cena.atual && (this.sinT > 0 || inimigosVivos().length)) Som.tocar('batidaSom');
+    for (const m of this.metros) { this.fx.push({ tipo: 'onda', x: m.x, y: m.y, raio: m.raio, t: 0, dur: 0.45 }); m.lado = -(m.lado || 1); for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, m) < m.raio + e.raio) this.ferir(e, M.dano * Perfil.mult('metronomo', 'dano') * m.m, normalizar(e.x - m.x || 0.01, e.y - m.y), 60, 0.15); }
+    if (this.sinT > 0) { this.fx.push({ tipo: 'onda', x: j.x, y: j.y, raio: S.raio, t: 0, dur: 0.55 }); this.apagarTiros(j.x, j.y, 220); Som.tocar('notaSom' + (1 + Math.abs(this.bat) % 5)); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 5); for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, j) < S.raio + e.raio) this.ferir(e, S.dano, null, 90, this.leve(e) ? 0.3 : 0); }
+  },
+  passo(dt) {
+    const j = Jogo.jogador, P = CONFIG.somPoder, b = Math.floor(Jogo.tempo / this.BAT); if (b !== this.bat) { this.bat = b; this.bater(); }
+    if (this.seqT > 0 && (this.seqT -= dt) <= 0) this.seq = 0; this.ressT = Math.max(0, this.ressT - dt);
+    if (this.passoT > 0 && (this.passoT -= dt) <= 0) { const C = P.compasso; this.onda(j.x, j.y, C.raio, 0.4); Som.tocar('batidaSom'); for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, j) < C.raio + e.raio) this.ferir(e, C.dano * Perfil.mult('compasso', 'dano') * this.passoM, null, 190, 0.4); }
+    for (let i = this.ecos.length - 1; i >= 0; i--) { const q = this.ecos[i]; if ((q.t -= dt) <= 0) { this.ecos.splice(i, 1); this.mult = q.m; this['p_' + q.h](); this.mult = 1; } }
+    const O = P.ondaSonora, dano = O.dano * Perfil.mult('ondaSonora', 'dano');
+    for (let i = this.ondas.length - 1; i >= 0; i--) { const w = this.ondas[i]; w.r += O.vel * dt; if (w.r > w.max) { this.ondas.splice(i, 1); continue; } for (const e of Jogo.inimigos.slice()) { if (w.ja.has(e.id) || !alvejavel(e)) continue; const dx = e.x - w.x, dy = e.y - w.y, d = Math.hypot(dx, dy); if (d > w.r + e.raio || d < w.r - 80) continue; let a = Math.atan2(dy, dx) - w.a; a = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); if (a > O.meia + e.raio / Math.max(d, 30)) continue; w.ja.add(e.id); this.ferir(e, dano * w.m, { x: dx / (d || 1), y: dy / (d || 1) }, 120, 0.25); } }
+    for (let i = this.zonas.length - 1; i >= 0; i--) { const z = this.zonas[i]; z.t += dt; if (z.t > z.dur) { this.zonas.splice(i, 1); continue; } this.apagarTiros(z.x, z.y, z.r); if ((z.tick -= dt) <= 0) { z.tick = 0.3; for (const e of Jogo.inimigos) if (alvejavel(e) && distancia(e, z) < z.r + e.raio) PoderGelo.desacelerar(e, 0.4, this.leve(e) ? 0.45 : 0.7); } }
+    for (let i = this.metros.length - 1; i >= 0; i--) if ((this.metros[i].t += dt) > this.metros[i].dur) this.metros.splice(i, 1);
+    for (let i = this.fios.length - 1; i >= 0; i--) if ((this.fios[i].t += dt) > 0.3) this.fios.splice(i, 1);
+    if (this.sinT > 0) {
+      const S = P.sinfonia; this.sinT -= dt; j.invencivel = Math.max(j.invencivel, 0);
+      if (this.sinT <= 0) { this.sinT = 0; const t = document.getElementById('som-tela'); if (t) t.classList.remove('on'); for (const [r, d] of [[430, 0.8], [300, 0.6], [180, 0.5]]) this.onda(j.x, j.y, r, d); Jogo.flashTela = Math.max(Jogo.flashTela, 0.45); Jogo.cam.tremor = 16; vibrar([80, 40, 120]); Som.tocar('explosao2'); Som.tocar('acordeSom'); for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, j) < S.raio + e.raio) this.ferir(e, S.final * Perfil.mult('sinfonia', 'final'), null, 420, 1.3, { rotulo: 'Acorde final!' }); }
+    }
+  },
+  // o passivo: vale com a pedra na caixa, sem precisar estar ativa
+  ouvir(dt) {
+    for (let i = this.ouvidos.length - 1; i >= 0; i--) if ((this.ouvidos[i].t += dt) > 0.55) this.ouvidos.splice(i, 1);
+    if (!Selo.passivo('som')) return; const j = Jogo.jogador; if (!j || j.morto) return;
+    for (const p of Jogo.projeteisInimigos) { if (p._ouv || p.refletido) continue; const dx = j.x - p.x, dy = j.y - p.y; if (Math.hypot(dx, dy) > 430 || dx * p.vx + dy * p.vy <= 0) continue; p._ouv = true; p.vx *= 0.8; p.vy *= 0.8; if (this.ouvidos.length < 6) this.ouvidos.push({ a: Math.atan2(-dy, -dx), t: 0 }); }
+  },
+  desenharOuvidos(c) { if (!this.ouvidos.length) return; const j = Jogo.jogador, K = CONFIG.K; c.save(); c.translate(j.x, j.y * K - 8); c.scale(1, K); c.lineCap = 'round'; for (const o of this.ouvidos) { const a = 1 - o.t / 0.55; c.strokeStyle = `rgba(235,239,248,${(a * 0.95).toFixed(3)})`; for (let k = 0; k < 3; k++) { c.lineWidth = 3.4 - k; c.beginPath(); c.arc(0, 0, 46 + k * 8 + o.t * 10, o.a - 0.34 + k * 0.07, o.a + 0.34 - k * 0.07); c.stroke(); } } c.restore(); },
+  desenhar(c, t) {
+    const j = Jogo.jogador, K = CONFIG.K, P = CONFIG.somPoder, rgb = COR_SOM[3]; c.save(); c.lineCap = 'round';
+    for (const z of this.zonas) { const a = Math.min(1, z.t * 5, (z.dur - z.t) * 3); c.save(); c.translate(z.x, z.y * K); c.scale(1, K); c.globalAlpha = a; c.fillStyle = 'rgba(8,9,16,0.5)'; circulo(c, 0, 0, z.r); c.fill(); c.strokeStyle = `rgba(${rgb},0.9)`; c.lineWidth = 3; c.setLineDash([5, 11]); circulo(c, 0, 0, z.r); c.stroke(); c.setLineDash([]); c.strokeStyle = `rgba(${rgb},0.28)`; c.lineWidth = 1.5; for (let i = -2; i <= 2; i++) { const y = i * z.r * 0.2, l = Math.sqrt(z.r * z.r - y * y) - 8; c.beginPath(); c.moveTo(-l, y); c.lineTo(l, y); c.stroke(); } c.restore(); }
+    // o ritmo: o anel fecha nos pés dele na hora da batida
+    if (this.ativa && j && !j.morto && !Cena.atual && !Palco.on) {
+      const f = this.fase(), q = Math.max(0, 1 - f * 5), y = j.y * K, perto = Math.min(f, 1 - f) * this.BAT < P.ritmo.janela; c.strokeStyle = `rgba(${rgb},${(0.25 + f * 0.6).toFixed(3)})`; c.lineWidth = 1.6 + f * 1.4; const r = 30 + 46 * (1 - f); c.beginPath(); c.ellipse(j.x, y, r, r * K, 0, 0, 6.2832); c.stroke();
+      c.strokeStyle = perto ? `rgba(255,233,176,${(0.65 + q * 0.35).toFixed(3)})` : 'rgba(255,255,255,0.32)'; c.lineWidth = perto ? 3.4 : 1.6; c.beginPath(); c.ellipse(j.x, y, 30, 30 * K, 0, 0, 6.2832); c.stroke();
+      for (let i = 0; i < Math.min(this.seq, 5); i++) { const a = -1.57 + (i - 2) * 0.42; NotaMus.uma(c, j.x + Math.cos(a) * 40, y - 58 + Math.sin(a) * 26, 0.62 + q * 0.12, '#FFE9B0', i % 2 === 1); }
+    }
+    for (const m of this.metros) { const a = Math.min(1, m.t * 5, (m.dur - m.t) * 3), y = m.y * K, ang = Math.sin((Jogo.tempo / this.BAT) * Math.PI) * 0.75; c.save(); c.globalAlpha = a; c.strokeStyle = `rgba(${rgb},0.4)`; c.lineWidth = 2; c.beginPath(); c.ellipse(m.x, y, m.raio, m.raio * K, 0, 0, 6.2832); c.stroke(); c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, m.x, y, 18, 7); c.fill(); c.translate(m.x, y); c.strokeStyle = 'rgba(8,6,16,0.95)'; c.lineWidth = 2; c.fillStyle = '#5A4632'; c.beginPath(); c.moveTo(-8, -46); c.lineTo(8, -46); c.lineTo(17, 0); c.lineTo(-17, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#E8E2D2'; c.beginPath(); c.moveTo(-5, -40); c.lineTo(5, -40); c.lineTo(9, -13); c.lineTo(-9, -13); c.closePath(); c.fill(); c.save(); c.translate(0, -12); c.rotate(ang); c.strokeStyle = '#30343F'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -44); c.stroke(); c.fillStyle = '#C9CDD6'; c.fillRect(-4.5, -33, 9, 8); c.restore(); c.fillStyle = '#5A4632'; c.fillRect(-13, -13, 26, 11); c.restore(); }
+    if (this.sinT > 0 && j) { const R = P.sinfonia.raio, a = Math.min(1, this.sinT * 2); c.save(); c.translate(j.x, j.y * K); c.strokeStyle = `rgba(${rgb},${(0.42 * a).toFixed(3)})`; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 5; i++) { const r = R * (0.62 + i * 0.07); c.moveTo(r, 0); c.ellipse(0, 0, r, r * K, 0, 0, 6.2832); } c.stroke(); for (let i = 0; i < 9; i++) { const q = t * 0.9 + i * 0.698, r = R * (0.62 + (i * 2 % 5) * 0.07); NotaMus.uma(c, Math.cos(q) * r, Math.sin(q) * r * K - 8, 1.25, `rgba(255,248,226,${a.toFixed(2)})`, i % 2 === 0); } c.restore(); }
+    c.globalCompositeOperation = 'lighter';
+    if (this.ressT > 0) for (const e of Jogo.inimigos) if ((e._ress || 0) > Jogo.tempo && alvejavel(e)) { const y = e.y * K, r = e.raio + 12 + Math.sin(t * 16 + e.id) * 2.5; c.strokeStyle = `rgba(${rgb},0.85)`; c.lineWidth = 2; c.beginPath(); c.ellipse(e.x, y, r, r * K, 0, 0, 6.2832); c.stroke(); }
+    for (const f of this.fios) { const a = 1 - f.t / 0.3, dx = f.b.x - f.a.x, dy = (f.b.y - f.a.y) * K, n = Math.hypot(dx, dy) || 1; c.strokeStyle = `rgba(${rgb},${a.toFixed(3)})`; c.lineWidth = 2.4; c.beginPath(); for (let i = 0; i <= 12; i++) { const k = i / 12, o = Math.sin(k * 25 + f.t * 60) * 9 * Math.sin(k * Math.PI), x = f.a.x + dx * k - dy / n * o, y = f.a.y * K - 26 + dy * k + dx / n * o; if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+    for (const w of this.ondas) { const a = Math.min(1, (w.max - w.r) / 70), m = P.ondaSonora.meia; c.save(); c.translate(w.x, w.y * K - 20); c.scale(1, K); for (let k = 0; k < 4; k++) { const r = w.r - k * 15; if (r < 6) continue; c.strokeStyle = `rgba(${k ? rgb : '255,255,255'},${(a * (0.95 - k * 0.22)).toFixed(3)})`; c.lineWidth = (w.m > 1 ? 7 : 5) - k * 1.1; c.beginPath(); c.arc(0, 0, r, w.a - m * (1 - k * 0.06), w.a + m * (1 - k * 0.06)); c.stroke(); } c.restore(); }
+    for (const f of this.fx) {
+      const k = clamp(f.t / f.dur, 0, 1), a = 1 - k, y = f.y * K;
+      if (f.tipo === 'onda') { c.strokeStyle = `rgba(${rgb},${(a * 0.9).toFixed(3)})`; for (let i = 0; i < 2; i++) { const r = f.raio * (0.2 + (1 - a * a) * 0.8) - i * 16; if (r < 4) continue; c.lineWidth = (5 - i * 2) * a + 0.8; c.beginPath(); c.ellipse(f.x, y, r, r * K, 0, 0, 6.2832); c.stroke(); } }
+      else if (f.tipo === 'grave') { const r = f.raio * Math.min(1, k * 2.4); c.strokeStyle = `rgba(${rgb},${(a * 0.95).toFixed(3)})`; c.lineWidth = 9 * a + 1; c.beginPath(); for (let i = 0; i <= 48; i++) { const q = i / 48 * 6.2832, o = r + Math.sin(q * 12 + f.t * 40) * 8 * a; if (i) c.lineTo(f.x + Math.cos(q) * o, y + Math.sin(q) * o * K); else c.moveTo(f.x + Math.cos(q) * o, y + Math.sin(q) * o * K); } c.stroke(); Brilho.ponto(c, f.x, y, r * 0.9, rgb, a * 0.4, r * 0.9 * K); }
+      else if (f.tipo === 'certo') { c.strokeStyle = `rgba(255,233,176,${a.toFixed(3)})`; c.lineWidth = 4 * a + 1; const r = 30 + k * 34; c.beginPath(); c.ellipse(f.x, y, r, r * K, 0, 0, 6.2832); c.stroke(); }
+      else if (f.tipo === 'pegada') { c.fillStyle = `rgba(${rgb},${(a * 0.6).toFixed(3)})`; elipse(c, f.x, y, 26 * (1 + k), 26 * (1 + k) * K); c.fill(); }
+    }
+    c.restore();
+  },
+};
+const PedraSom = criarPedra({ id: 'som', nome: 'Pedra do Som', curto: 'Som', sinal: '♪', raiz: 'pedraSom', suprema: 'sinfonia', HAB: SOM_HAB, INFO: SOM_INFO, cfg: CONFIG.somPoder, cor: ['#EEF1F8'], tema: ['#F4F6FB', '#4A5062', COR_SOM[3]] }, PoderSom);
+/* ---------- 56b. RÉQUIEM E AS DISSONÂNCIAS ---------- */
+CHEGADAS.requiem = ['gira', 84, 2.6];
+const REQUIEM = { ar: true, id: 'requiem', tipo: 'bn_requiem', pedra: 'Pedra do Som', cor: COR_SOM, nome: 'Réquiem', titulo: 'a Maestrina', vida: 6000, raio: 23, vel: 125, dist: 215, moedas: 760, xp: 1000, pausa: 0.75,
+  golpes: ['compassoRq', 'pautaRq', 'notasRq', 'valsaRq', 'crescendoRq'], golpes2: ['compassoRq', 'pautaRq', 'notasRq', 'valsaRq', 'crescendoRq', 'pausaRq'],
+  falas: { inicio: ['Shhh… A orquestra já está afinada.', 'Você vai ser a última nota.'], etapa2: 'Mais rápido! Do começo!', derrota: 'Que silêncio… bonito…' },
+  dica: 'Réquiem ataca na batida da música: escute e saia no tempo. Na Pausa, solte tudo e fique parado até o som voltar.' };
+// os ataques dela têm uma cor de aviso: o cinza da pedra some no chão
+const RQ_PERIGO = '255,138,166';
+TIPOS_INIMIGO.bn_requiem = { nome: REQUIEM.nome, titulo: REQUIEM.titulo, categoria: 'boss', personalidade: REQUIEM.titulo, vida: REQUIEM.vida, raio: REQUIEM.raio, velocidade: REQUIEM.vel, xp: 0, moedas: 0, massa: 9, leve: true, falas: REQUIEM.falas };
+IA.bn_requiem = Ladrao; DESENHO_INIMIGO.bn_requiem = (c, e, t) => DesenhoBN.inimigo(c, e, t);
+Object.assign(GolpesBN, {
+  // a primeira batida depois do começo do golpe; tudo cai em cima dela
+  naBatida(e) { if (!e.feitos.has('off')) { e.feitos.add('off'); e.off = PoderSom.ateBatida(); } return e.off; },
+  // 1, 2, 3, QUATRO: um círculo por batida, e o quarto é grande
+  compassoRq(e, dt, j) {
+    const B = PoderSom.BAT, o = this.naBatida(e), n = e.fase >= 2 ? 12 : 8; e.pose = 'reger'; this.mirar(e, j);
+    for (let i = 0; i < n; i++) if (this.vez(e, i, o + i * B)) { const g = i % 4 === 3, k = Math.random() * 6.283, d = g ? 0 : 26; PerigosBN.circulo(e, j.x + j.vx * 0.55 + Math.cos(k) * d, j.y + j.vy * 0.55 + Math.sin(k) * d, g ? 98 : 54, B * 2, g ? 22 : 15, { cor: RQ_PERIGO, som: g ? 'graveSom' : 'notaSom' + (1 + i % 4) }); }
+    return e.t > o + (n + 1) * B;
+  },
+  // as cinco linhas da pauta: primeiro as ímpares, depois as pares
+  pautaRq(e, dt, j) {
+    const B = PoderSom.BAT, o = this.naBatida(e), n = e.fase >= 2 ? 3 : 2, A = Busca.arena(); if (!A) return true; e.pose = 'erguer'; this.mirar(e, j);
+    for (let v = 0; v < n; v++) for (const p of [0, 1]) if (this.vez(e, `${v}${p}`, o + (v * 4 + p * 2) * B)) { if (!p) e.pt = { a: Math.random() * 3.1416, x: j.x, y: j.y }; const { a, x, y } = e.pt, D = Math.hypot(1, 1) * 400; for (let i = -3; i <= 3; i++) if ((i & 1) === p) { const d = i * 74, px = x - Math.sin(a) * d - Math.cos(a) * D, py = y + Math.cos(a) * d - Math.sin(a) * D; PerigosBN.linha(e, px, py, a, D * 2, 58, B * 2, 17, { cor: RQ_PERIGO, som: i < 0 ? 'notaSom2' : 'clique' }); } Som.tocar('acordeSom'); }
+    if (e.t > o + (n * 4 + 0.6) * B) Ladrao.expor(e, 'Virou a página!', 1.8); return false;
+  },
+  notasRq(e, dt, j) {
+    const B = PoderSom.BAT, o = this.naBatida(e), n = e.fase >= 2 ? 7 : 5, q = e.fase >= 2 ? 13 : 10; e.pose = 'reger'; this.mirar(e, j);
+    for (let v = 0; v < n; v++) if (this.vez(e, v, o + v * B)) { for (let i = 0; i < q; i++) this.tiro(e, i / q * 6.283 + v * 0.27, 215, 13, { forma: 'nota', raio: 9, alcance: 700, par: (i + v) % 2 }); Som.tocar('notaSom' + (1 + v % 5)); }
+    return e.t > o + n * B + 0.3;
+  },
+  // três investidas em tempo de valsa
+  valsaRq(e, dt, j) {
+    const B = PoderSom.BAT, o = this.naBatida(e), n = e.fase >= 2 ? 4 : 3, i = Math.floor((e.t - o) / (B * 2)), f = e.t - o - i * B * 2; if (e.t < o) { e.pose = 'erguer'; this.mirar(e, j); return false; }
+    if (i >= n) { Ladrao.expor(e, 'Tonta!', 2.2); return false; } e.pose = f < B ? 'armar' : 'girar';
+    if (this.vez(e, 'a' + i, o + i * B * 2)) { e.angDash = this.mirar(e, j); e.faixa = { comp: 330, larg: 54, ate: e.t + B, de: e.t }; e.tocou = false; Som.tocar('notaSom' + (1 + i)); }
+    if (f >= B && f < B + 0.42) { e.mv = { x: Math.cos(e.angDash) * 760, y: Math.sin(e.angDash) * 760 }; e.fixo = true; if (!e.tocou && !j.morto && distancia(e, j) < e.raio + j.raio + 10) { e.tocou = true; Combate.danoJogador(19, e.dir, { atacante: e, semEscudo: true }); } }
+    if (this.vez(e, 'b' + i, o + i * B * 2 + B)) { Som.tocar('batidaSom'); Som.tocar('esquiva'); }
+    return false;
+  },
+  // ondas que crescem, cada uma com uma passagem em outro lugar
+  crescendoRq(e, dt, j) {
+    const B = PoderSom.BAT, o = this.naBatida(e), n = e.fase >= 2 ? 6 : 4; e.pose = 'erguer'; const a = this.mirar(e, j);
+    if (!e.feitos.has('v')) { e.feitos.add('v'); e.vao = a + 0.5; e.gira = Math.random() < 0.5 ? -1 : 1; }
+    for (let i = 0; i < n; i++) if (this.vez(e, i, o + i * B * 1.5)) { PerigosBN.anel(e, e.x, e.y, 215 + i * 10, 460, 14 + i, { cor: RQ_PERIGO, vao: e.vao + e.gira * i * 0.55, vaoLarg: 1.15 }); Som.tocar('ondaSom'); Som.tocar(i === n - 1 ? 'graveSom' : 'batidaSom'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 3 + i); }
+    return e.t > o + n * B * 1.5 + 0.7;
+  },
+  // Pausa: a música para. Quem se mexer é ouvido
+  pausaRq(e, dt, j) {
+    e.pose = 'quieta'; this.mirar(e, j); const P = Arautos;
+    if (this.vez(e, 0, 0)) { P.pausa = { t: 0, prep: 1.5, dur: 4.4, mexeu: false }; Hud.anunciar('', 'Pausa', 'Solte tudo e fique parado!', 'chefe', 1.7); Som.tocar('silencioSom'); vibrar([20, 60, 20]); }
+    if (P.pausa) { P.pausa.t = e.t; const ouve = e.t > P.pausa.prep; P.pausa.mexeu = Math.hypot(j.vx, j.vy) > 28; if (ouve && !j.morto && P.pausa.mexeu && e.prox2 <= e.t) { e.prox2 = e.t + 0.5; PerigosBN.linha(e, j.x, j.y - 1, -1.5708, 6, 70, 0.02, 0, { cor: RQ_PERIGO, som: 'choque' }); Combate.danoJogador(15, normalizar(j.x - e.x, j.y - e.y), { atacante: e, semEscudo: true }); Efeitos.texto(j.x, j.y, 96, 'Ela ouviu!', '#FFB0B0'); Jogo.cam.tremor = 9; } }
+    if (!e.feitos.has('p2')) { e.feitos.add('p2'); e.prox2 = 0; }
+    if (e.t > 4.4) { P.pausa = null; Som.tocar('acordeSom'); Ladrao.expor(e, 'Perdeu a entrada!', 3); } return false;
+  },
+});
+Object.assign(DesenhoBN, {
+  requiem(c, e, t, f, P, passo) {
+    const o = Math.sin(t * 2.4) * 3, ba = Math.sin((Jogo.tempo || t) / 0.6 * Math.PI), gira = P === 'girar'; if (gira) c.scale(Math.cos(t * 22) * 0.55 + 0.45, 1); const tr = 'rgba(8,8,14,0.95)', dk = f || '#23262F', md = f || '#3A3F4D', pr = f || '#C9CDD6';
+    // caudas do fraque, atrás
+    for (const s of [-1, 1]) { c.fillStyle = dk; c.strokeStyle = tr; c.lineWidth = 1.6; c.beginPath(); c.moveTo(s * 4, -44); c.quadraticCurveTo(s * 22, -24 + o, s * (27 + o), -1); c.quadraticCurveTo(s * 18, -7, s * 13, -14); c.lineTo(s * 2, -34); c.closePath(); c.fill(); c.stroke(); }
+    // saia longa, com as cinco linhas da pauta na barra
+    c.fillStyle = md; c.strokeStyle = tr; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -44); c.lineTo(8, -44); c.quadraticCurveTo(12, -20, 20 + passo * 2, 0); c.quadraticCurveTo(0, 5, -20 + passo * 2, 0); c.quadraticCurveTo(-12, -20, -8, -44); c.closePath(); c.fill(); c.stroke();
+    if (!f) { c.strokeStyle = 'rgba(232,236,246,0.75)'; c.lineWidth = 0.9; for (let k = 0; k < 5; k++) { const y = -3 - k * 3.2, l = 18.5 - k * 1.5; c.beginPath(); c.moveTo(-l, y); c.quadraticCurveTo(0, y + 5, l, y); c.stroke(); } NotaMus.uma(c, -7, -9, 0.5, '#F4F6FB', false); NotaMus.uma(c, 5, -11, 0.5, '#F4F6FB', true); }
+    // casaca
+    this.forma(c, [[-13, -68], [13, -68], [9, -42], [0, -36], [-9, -42]], dk); this.forma(c, [[-5, -68], [5, -68], [0, -48]], f || '#F2F4F9', tr, 1); c.fillStyle = pr; for (const y of [-46, -42]) { circulo(c, -3, y, 1); c.fill(); circulo(c, 3, y, 1); c.fill(); } this.gema(c, 0, -58, 0.8, e.L.cor);
+    // braços: a batuta desenha a batida
+    const er = P === 'erguer' || P === 'relogio', re = P === 'reger', ar = P === 'armar', qu = P === 'quieta', bx = er ? 24 : re ? 32 : ar ? -18 : qu ? 8 : 25, by = er ? -104 : re ? -76 - ba * 18 : ar ? -88 : qu ? -76 : -48, lx = er ? -25 : re ? -30 : ar ? -26 : qu ? -22 : -23, ly = er ? -102 : re ? -70 + ba * 14 : -46;
+    this.braco(c, -12, -64, lx, ly, 5.5, dk); this.braco(c, 12, -64, bx, by, 5.5, dk); c.fillStyle = f || '#F2F4F9'; c.strokeStyle = tr; c.lineWidth = 1.2; for (const [x, y] of [[lx, ly], [bx, by]]) { circulo(c, x, y, 3.6); c.fill(); c.stroke(); }
+    if (!qu) { const a = er ? -1.2 : re ? -0.7 - ba * 0.5 : ar ? -2.4 : -0.5; c.strokeStyle = tr; c.lineWidth = 3.4; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + Math.cos(a) * 26, by + Math.sin(a) * 26); c.stroke(); c.strokeStyle = f || '#FFFFFF'; c.lineWidth = 1.8; c.stroke(); if (!f && (re || er || ar)) { c.fillStyle = 'rgba(255,255,255,0.85)'; circulo(c, bx + Math.cos(a) * 26, by + Math.sin(a) * 26, 2.6); c.fill(); } }
+    // gola, rosto de olhos fechados, cabelo preso com um diapasão
+    this.forma(c, [[-9, -66], [-11, -77], [-4, -69], [4, -69], [11, -77], [9, -66]], dk, tr, 1.4); c.fillStyle = f || '#E9DDDA'; c.strokeStyle = tr; c.lineWidth = 1.8; c.beginPath(); c.ellipse(0, -82, 9, 10.8, 0, 0, 6.2832); c.fill(); c.stroke();
+    if (!f) { c.strokeStyle = '#2A2430'; c.lineWidth = 1.6; for (const x of [-3, 4.5]) { c.beginPath(); c.arc(x, -83, 2.4, 0.25, Math.PI - 0.25); c.stroke(); } c.fillStyle = '#5B2338'; c.beginPath(); c.ellipse(1, -75.8, 2.3, 1.1, 0, 0, 6.2832); c.fill(); }
+    c.fillStyle = f || '#DDE1EA'; c.strokeStyle = tr; c.lineWidth = 1.6; circulo(c, -5, -99, 7.5); c.fill(); c.stroke(); c.beginPath(); c.moveTo(9.5, -83); c.quadraticCurveTo(11, -96, 0, -96.5); c.quadraticCurveTo(-13, -96, -10.5, -76); c.quadraticCurveTo(-8, -88, 2, -90); c.quadraticCurveTo(7, -89, 9.5, -83); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = f || '#F0D48A'; c.lineWidth = 1.7; c.beginPath(); c.moveTo(-10, -96); c.lineTo(3, -106); c.moveTo(3, -106); c.lineTo(5, -113); c.moveTo(3, -106); c.lineTo(10, -108); c.stroke();
+    if (qu && !f) { c.strokeStyle = '#E9DDDA'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(6, -76); c.lineTo(2.5, -79); c.stroke(); }
+  },
+});
+TIPOS_INIMIGO.dissonancia = { ...TIPOS_INIMIGO.espiritoNegro, nome: 'Dissonância', personalidade: 'Uma nota que saiu errada e nunca se perdoou.', dica: 'Dissonâncias: notas soltas que atiram de longe e investem de perto. Vença-as com a Pedra do Som ativa para ela subir de nível.', vida: 165, velocidade: 118, tiro: { vel: 280, dano: 14, recarga: 2.3 }, bote: { vel: 520, dur: 0.3, dano: 16 } };
+IA.dissonancia = IA.espiritoNegro;
+DESENHO_INIMIGO.dissonancia = function (c, e, t) {
+  const K = CONFIG.K, a = GLD.alfa(e), fl = e.flash > 0, z = e.z || 14, bravo = ['preparar', 'mira', 'bote'].includes(e.estado), o = Math.sin(t * 9 + e.id) * 0.12; c.save(); c.translate(e.x, e.y * K); c.globalAlpha *= a; GLD.sombra(c, 0, 0, 13, 0.3); c.translate(0, -z - 16); c.rotate(e.estado === 'atordoado' ? Math.sin(e.t * 18) * 0.25 : o);
+  c.lineJoin = 'round'; c.lineCap = 'round'; for (const [w, s] of [[7.5, 'rgba(10,10,18,0.95)'], [4, fl ? '#FFFFFF' : '#A9AFBE']]) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); c.moveTo(13, -4); c.lineTo(13, -46); c.quadraticCurveTo(16, -34, 27, -30 + Math.sin(t * 8) * 3); c.stroke(); }
+  c.fillStyle = fl ? '#FFFFFF' : bravo ? '#7C3346' : '#4C5262'; c.strokeStyle = 'rgba(10,10,18,0.95)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 17, 13, -0.3, 0, 6.2832); c.fill(); c.stroke();
+  c.fillStyle = bravo ? '#FFD27A' : '#F2F4F9'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 5 - 3.5, -4 + s * 1.2); c.lineTo(s * 5 + 3.5, -2.5 - s * 1.2); c.lineTo(s * 5, 1.5); c.closePath(); c.fill(); } c.strokeStyle = '#F2F4F9'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-6, 6); for (let i = 1; i < 6; i++) c.lineTo(-6 + i * 2.4, 6 + (i % 2 ? 2.2 : 0)); c.stroke();
+  if (e.estado === 'mira') { const p = clamp(e.t / e.def.preparo, 0, 1); c.fillStyle = '#FFF'; circulo(c, 20, 4, 2 + p * 5); c.fill(); } c.restore(); if (e.vida < e.def.vida && e.estado !== 'morrendo') barraInimigo(c, e, e.y * K - z - 72, 28);
+};
+
+/* ---------- 56c. A HISTÓRIA ---------- */
+const Arautos = {
+  X: 900, Y: 1030, espera: 0, pausa: null, pedra: null, trancando: null, fx: [],
+  d() { return PedraSom.dados(); },
+  fase() { if (!Selo.feito()) return null; const d = this.d(); return !d.cena ? 'cena' : !d.bando ? 'bando' : !d.boss ? 'boss' : !d.tem ? 'pedra' : !d.escolha ? 'escolha' : 'fim'; },
+  luta() { return Busca.luta && Busca.luta.id === 'requiem' ? Busca.luta : null; },
+  podeEscolher() { const d = this.d(); return Selo.feito() && !!d.tem && !!d.vista && (d.ondas || 0) > 0 && !d.escolha; },
+  visivel() { return this.fase() === 'boss' && !!this.d().viuBoss && !Busca.luta && MapaG.on && !Vazio.ativo && !emTreino(); },
+  perto() { const j = Jogo.jogador; return this.visivel() && !!j && !j.morto && Fluxo.estado === 'jogando' && !Cena.atual && Math.hypot(j.x - this.X, j.y - this.Y) < 95; },
+  // algo da história está para acontecer: as Lufadas esperam
+  segura() { const f = this.fase(); return f === 'cena' || f === 'bando' || f === 'pedra' || (f === 'boss' && !this.d().viuBoss) || (f === 'escolha' && (!this.d().vista || this.podeEscolher())); },
+  atualizar(dt) {
+    const f = this.fase(), d = this.d(), j = Jogo.jogador; if (!this.luta() || (this.luta().chefe.golpe !== 'pausaRq')) this.pausa = null; const tela = document.getElementById('som-tela'); if (tela) tela.classList.toggle('pausa', !!this.pausa); if (!f || Busca.luta || Cena.atual || !j) return;
+    if (f === 'bando' && d._b !== undefined && MapaG.on && !Vazio.ativo && !Jogo.inimigos.length && this.vindo) { this.vindo = false; d._b++; this.espera = -1.5; if (d._b >= 2) { delete d._b; d.bando = Date.now(); this.espera = 0; Perfil.gravar(); Hud.anunciar('O silêncio voltou', 'Mas só por um momento', 'Alguém está batendo a batuta. Um… dois…', '', 3.2); return; } }
+    if (!Ascensao.livre() || !MapaG.on) return;
+    if (f === 'cena') { if ((this.espera += dt) > 10) { this.espera = 0; SussurroCena.comecar(); } return; }
+    if (f === 'bando') { if ((this.espera += dt) > 3.5) { this.espera = 0; if (d._b === undefined) d._b = 0; this.bando(4 + d._b); if (!d._b) { Hud.aviso('Notas erradas caem no parque. A música está chegando.', false); Hud.tAviso = 5; } } return; }
+    if (f === 'boss') { if (!d.viuBoss && (this.espera += dt) > 8) { this.espera = 0; this.comecar(); } return; }
+    if (f === 'pedra') { if ((this.espera += dt) > 1) { this.espera = 0; this.nascer(); } return; }
+    if (!d.vista && f === 'escolha' && (this.espera += dt) > 1.5) { this.espera = 0; this.cartao(); }
+  },
+  cenaVista() { const d = this.d(); d.cena = d.cena || Date.now(); this.espera = 0; Perfil.gravar(); Hud.anunciar('A guardiã', 'Outra pedra está vindo', 'Dá para ouvir de longe.', '', 3.4); },
+  bando(n) { const j = Jogo.jogador; for (let i = 0; i < n; i++) { const p = pontoLivre(j.x, j.y, 330); Jogo.inimigos.push(novoInimigo('dissonancia', p.x, p.y)); this.anel(p.x, p.y, 70); } this.vindo = true; Som.tocar('onda'); Som.tocar('acordeRuim'); if (!Fluxo.dicas.tipo_dissonancia && this.d().tem) { Fluxo.dicas.tipo_dissonancia = true; Hud.aviso(`Inimigo · ${TIPOS_INIMIGO.dissonancia.dica}`, false); Hud.tAviso = 6; } },
+  anel(x, y, raio, rgb = COR_SOM[3], dur = 0.8) { this.fx.push({ x, y, raio, rgb, t: 0, dur }); },
+  comecar() {
+    const j = Jogo.jogador, d = this.d(); if (Busca.luta) return; if (inimigosVivos().length) { Som.tocar('erro'); Hud.toast('Vença os inimigos por perto antes.'); return; } if (this.podeEscolher()) return;
+    if (j.segurando || j.extras.length) Telecinese.soltar(); Jogo.projeteisInimigos = []; Jogo.perigos = []; PerigosBN.limpar(); d.viuBoss = Date.now(); Perfil.gravar(); this.pausa = null;
+    const A = { ...Vento.A }, e = novoInimigo('bn_requiem', 900, 545); Object.assign(e, { L: REQUIEM, estado: 'chegada', t: 0, fase: 1, prox: 0.6, z: 0, previsoes: 0, dir: { x: 0, y: 1 }, feitos: new Set(), vida: e.def.vida }); Jogo.inimigos.push(e);
+    const S = Busca.luta = { ar: true, id: 'requiem', L: REQUIEM, chefe: e, es: [e], arena: A, t: 0, fim: 0, comecou: false, intro: 5.6, concluir: (q) => this.venceu(q) };
+    if (Math.hypot(j.x - A.x, j.y - A.y) > A.r - 40 || j.y < 740) Object.assign(j, { x: 900, y: 860, kx: 0, ky: 0 }); Entrada.limpar(); Hud.esconderAviso(); Vento.encher(); for (const P of novasLista()) P.poder.energia = P.poder.energiaMax(); Jogo.flashTela = Math.max(Jogo.flashTela, 0.4); Jogo.cam.tremor = 10; vibrar([60, 40, 80]); Som.tocar('acordeRuim');
+    Palco.entrada({ id: 'som_requiem', luta: S, es: [e], tag: 'Boss · Pedra do Som', nome: 'Réquiem', titulo: 'a Maestrina', falas: REQUIEM.falas.inicio });
+  },
+  venceu(S) { const d = this.d(), e = S.chefe, i = Jogo.inimigos.indexOf(e); if (i >= 0) Jogo.inimigos.splice(i, 1); Busca.limpar(); this.pausa = null; this.espera = 0; Jogo.jogador.vida = Jogo.jogador.vidaMax; d.boss = Date.now(); this.de = { x: e.x, y: e.y }; Progressao.ganharXp(REQUIEM.xp, e.x, e.y); Moedas.chuva(e.x, e.y, REQUIEM.moedas, 18, true); Perfil.gravar(); },
+  parar() { const j = Jogo.jogador; if (j.segurando || j.extras.length) Telecinese.soltar(); if (j.supremo) Supremacia.terminar(); if (j.escudo) Escudo.terminar(false); Object.assign(j, { vx: 0, vy: 0, kx: 0, ky: 0 }); Hud.esconderAnuncio(); Hud.esconderAviso(); },
+  nascer() { const j = Jogo.jogador; this.parar(); this.de = this.de || { x: j.x, y: j.y - 200 }; Cena.iniciar('novaNasce'); },
+  // a pedra vem em ondas; quando toca nele, o mundo inteiro soa
+  cenaNasce(c, dt, j) {
+    const U = (n, q, f) => Cena.uma(c, n, q, f), k = clamp((c.t - 1.2) / 3, 0, 1), e = k * k * (3 - 2 * k); this.pedra = c.t < 4.3 ? { x: lerp(this.de.x, j.x, e), y: lerp(this.de.y, j.y, e), z: 56 + Math.sin(k * Math.PI) * 44 + Math.sin(c.t * 5.2) * 5 } : null; Jogo.camAlvo = { x: j.x, y: j.y - 12 }; Jogo.camZoomAlvo = 1.3; j.olhar = { x: 0, y: 1 }; j.dir = 'baixo'; j.vx = j.vy = 0;
+    U('a', 0.1, () => { Som.tocar('silencioSom'); Hud.anunciar('', 'O parque ficou mudo', 'Nem o vento faz barulho.', '', 2.2); });
+    for (let i = 0; i < 5; i++) U('n' + i, 1.3 + i * 0.6, () => { Som.tocar('notaSom' + (i + 1)); if (this.pedra) this.anel(this.pedra.x, this.pedra.y, 90 + i * 34, COR_SOM[3], 0.9); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 1 + i); });
+    if (this.pedra && Math.random() < dt * 50) Efeitos.particula(this.pedra.x, this.pedra.y, this.pedra.z, { vx: (Math.random() - 0.5) * 70, vy: (Math.random() - 0.5) * 70, vz: 20, cor: '#EEF1F8', vida: 0.7, tam: 2.3, aditivo: true }); j.z = lerp(j.z, c.t > 3.6 && c.t < 7 ? 24 : 0, 1 - Math.exp(-4 * dt));
+    U('b', 4.3, () => { const d = this.d(); d.tem = d.tem || Date.now(); d.xp = Number(d.xp) || 0; Perfil.gravar(); PoderSom.reiniciar(); PoderSom.energia = PoderSom.energiaMax(); Jogo.flashTela = 0.9; Jogo.cam.tremor = 18; vibrar([80, 40, 140]); Som.tocar('despertarExplosao'); Som.tocar('acordeSom'); Som.tocar('graveSom'); for (const r of [180, 290, 420]) this.anel(j.x, j.y, r, r === 290 ? '255,255,255' : COR_SOM[3], 1); for (let i = 0; i < 70; i++) { const q = i / 70 * 6.283; Efeitos.particula(j.x, j.y, 34, { vx: Math.cos(q) * 340, vy: Math.sin(q) * 270, vz: 80, cor: i % 2 ? '#FFFFFF' : '#C9CDD6', vida: 1.1, tam: 2.6, aditivo: true }); } Hud.anunciar('A oitava pedra', 'Pedra do Som', 'Agora o mundo ouve você.', '', 2.6); });
+    U('c', 7.3, () => { Som.tocar('tremor'); vibrar([40, 60, 40, 60, 40]); Hud.anunciar('', 'Cinco pedras', '“De novo não… São cinco. A caixa vai me chamar.”', '', 3); }); if (c.t > 7.3 && c.t < 10) Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 2.5);
+    if (c.t > 10.6) { this.pedra = null; Cena.terminar(); j.z = 0; this.cartao(); }
+  },
+  cartao() { Vazio.abrirCartao(() => Telas.pedraNova(PedraSom, 'A oitava pedra', 'Era da outra guardiã. Ela tem um segredo: o anel nos seus pés fecha a cada batida. <b>Ataque na hora em que ele fecha</b> e o golpe sai mais forte.', () => { this.d().vista = Date.now(); Vento.lufadas = 5; Perfil.gravar(); Vazio.fecharCartao(); if (Selo.regra()) Selo.mudar('som'); Hud.aviso('Experimente a Pedra do Som na próxima onda. Depois, a caixa vai pedir uma das cinco.', false); Hud.tAviso = 7; })); },
+  // ---- trancar uma das cinco ----
+  trancar(id) { const d = this.d(), s = Selo.dados(); if (d.escolha || !Selo.comigo().includes(id)) return; Perfil.gravar(); Seguro.copiar('selo'); this.parar(); Object.assign(Jogo.jogador, { x: 900, y: 806 }); d.escolha = id; s.pedras.push(id); this.trancando = id; Perfil.gravar(); if (Selo.guardada(Selo.atual())) Selo.mudar(Selo.lista()[0], true); Selo._k = null; Cena.iniciar('trancar'); },
+  voo(t) { const k = (t - 1) / 1.5; if (k < 0 || k > 1) return null; const j = Jogo.jogador, e = k * k * (3 - 2 * k); return { x: lerp(j.x, 900, e) + Math.sin(k * Math.PI) * 80, y: lerp(j.y, 702, e), z: 28 + Math.sin(k * Math.PI) * 80 }; },
+  cenaTrancar(c, dt, j) {
+    const U = (n, q, f) => Cena.uma(c, n, q, f), t = c.t, S = SELAVEIS[this.trancando]; j.olhar = { x: 0, y: -1 }; j.dir = 'cima'; j.vx = j.vy = 0; Jogo.camAlvo = { x: 900, y: 750 }; Jogo.camZoomAlvo = 1.3; const p = this.voo(t); if (p && Math.random() < dt * 60) Efeitos.particula(p.x, p.y, p.z, { vx: (Math.random() - 0.5) * 50, vy: (Math.random() - 0.5) * 50, vz: 10, cor: S.cor[0], vida: 0.7, tam: 2.2, aditivo: true }); Selo.tampa = t < 2.7 ? Math.min(1, Selo.tampa + dt * 2) : Math.max(0, Selo.tampa - dt * 3);
+    U('a', 0.9, () => { Som.tocar('reliquia'); Hud.anunciar(this.trancando === 'ametista' ? 'O colar se solta' : '', S.nome, `${S.passivo}: ${descSelo(this.trancando)}`, '', 2); }); U('k', 2.5, () => { Selo.anel(900, 700, 150, S.cor[1]); Som.tocar('escudo'); vibrar(30); Jogo.cam.tremor = 5; });
+    U('f', 3.1, () => { Jogo.flashTela = 0.6; Jogo.cam.tremor = 14; vibrar([90, 40, 140]); Som.tocar('slam'); Som.tocar('despertarExplosao'); for (const r of [160, 280, 420]) Selo.anel(900, 700, r, '255,226,160'); Hud.anunciar('A caixa dos guardiões', 'O selo fechou', `${NUM_PEDRAS[Selo.dados().pedras.length].replace(/^./, (x) => x.toUpperCase())} pedras com a caixa. Quatro com você.`, '', 2.8); });
+    if (t > 6) { this.trancando = null; Cena.terminar(); j.vida = j.vidaMax; Vento.lufadas = 12; Hud.aviso('A guardiã ainda tem quatro pedras: Fogo, Terra, Água e Luz.', false); Hud.tAviso = 7; }
+  },
+  objetivo() { const d = this.d(); return { cena: ['O selo fechou', 'A guardiã ainda acredita no homem sem rosto.'], bando: ['Notas erradas', 'A música está chegando ao parque.'], boss: ['Réquiem, a Maestrina', d.viuBoss ? 'Ela espera na fenda ao sul do parque.' : 'Alguém está batendo a batuta.'], pedra: ['Silêncio', 'A pedra está vindo.'], escolha: this.podeEscolher() ? ['Quatro é o limite', 'Escolha na caixa, no centro do parque, qual das cinco pedras fica trancada.'] : ['A oitava pedra', 'Experimente a Pedra do Som na próxima onda.'], fim: ['Faltam quatro', 'A guardiã ainda tem Fogo, Terra, Água e Luz. E o homem sem rosto continua do lado dela.'] }[this.fase()]; },
+  desenhar(c, t) {
+    const K = CONFIG.K, j = Jogo.jogador, ce = Cena.atual; if (this.pedra) DesenhoBN.gema(c, this.pedra.x, this.pedra.y * K - this.pedra.z, 1.9, COR_SOM);
+    if (this.fx.length) { c.save(); c.globalCompositeOperation = 'lighter'; for (const f of this.fx) { const k = clamp(f.t / f.dur, 0, 1), a = 1 - k, r = f.raio * (1 - a * a * a); c.strokeStyle = `rgba(${f.rgb},${(a * 0.9).toFixed(3)})`; c.lineWidth = 7 * a + 1; c.beginPath(); c.ellipse(f.x, f.y * K, r, r * K, 0, 0, 6.2832); c.stroke(); } c.restore(); }
+    if (ce && ce.tipo === 'trancar') { const p = this.voo(ce.t); if (p) Selo.uma(c, this.trancando, p.x, p.y * K - p.z, 2, t); const l = Selo.comigo().filter((id) => id !== 'ametista'); if (ce.t < 1 && this.trancando !== 'ametista') l.push(this.trancando); l.forEach((id, i) => { const a = t * 1.2 + i / l.length * 6.2832; Selo.uma(c, id, j.x + Math.cos(a) * 28, j.y * K - 17 + Math.sin(a) * 9, 1.1, t); }); }
+    // Pausa: o anel mostra se ela está ouvindo
+    if (this.pausa && j) { const P = this.pausa, on = P.t > P.prep, cor = !on ? '255,233,176' : P.mexeu ? '255,96,96' : '150,240,190', r = on ? 34 : 34 + 60 * (1 - P.t / P.prep); c.save(); c.strokeStyle = `rgba(${cor},0.95)`; c.lineWidth = 4; c.beginPath(); c.ellipse(j.x, j.y * K, r, r * K, 0, 0, 6.2832); c.stroke(); c.textAlign = 'center'; c.font = '700 15px system-ui, sans-serif'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,0.85)'; const tx = !on ? 'Vai parar…' : P.mexeu ? 'Pare!' : 'Isso, parado'; c.strokeText(tx, j.x, j.y * K - 72); c.fillStyle = `rgb(${cor})`; c.fillText(tx, j.x, j.y * K - 72); c.restore(); }
+    const seta = (x, y, cor) => { const dx = x - j.x, dy = (y - j.y) * K; if (Math.hypot(dx, dy) < 220) return; const a = Math.atan2(dy, dx); c.save(); c.translate(j.x + Math.cos(a) * 58, j.y * K - 22 + Math.sin(a) * 58); c.rotate(a); c.translate(Math.sin(t * 5) * 3, 0); DesenhoBN.forma(c, [[12, 0], [-7, -8], [-3, 0], [-7, 8]], cor, '#FFF', 1.5); c.restore(); };
+    if (j && !j.morto && !ce && !Vazio.ativo && MapaG.on && !Busca.luta) { if (this.visivel()) seta(this.X, this.Y, '#C9CDD6'); else if (this.podeEscolher()) seta(900, 700, '#FFE2A0'); }
+  },
+};
+Telas.pedraNova = function (P, pre, texto, aoFechar) {
+  const l = P.HAB.map((h) => `<li><b>${ARVORE_INFO[h].nome}</b> (nível ${P.cfg.libera[h]}): ${P.INFO[h].desc.charAt(0).toLowerCase() + P.INFO[h].desc.slice(1)}</li>`).join('');
+  this.abrir(`<div style="display:grid;place-items:center">${svgSelo(P.id).replace('selo-gema', 'pedra-ar-grande')}</div><p class="pre">${pre}</p><h2 class="titulo-cartao">${P.nome}</h2><p class="texto">${texto}</p><ul class="gelo-tut__dicas" style="text-align:left">${l}</ul><p class="nota">Ela tem energia e nível próprios. Cresce com os inimigos vencidos enquanto está ativa.</p><div class="acoes-cartao"><button class="btn btn--primario" id="b-nova-ok" data-foco>Continuar</button></div>`, (cam) => { const ab = performance.now(); cam.querySelector('#b-nova-ok').addEventListener('click', () => { if (performance.now() - ab < 450) return; Som.tocar('clique'); aoFechar(); }); }, 'cartao--poder cartao--nova');
+};
+Telas.trancarUma = function (fechar, marcada) {
+  let sel = marcada || null; const ids = Selo.comigo();
+  this.abrir(`<p class="pre">A caixa dos guardiões</p><h2 class="titulo-cartao">Uma das cinco fica aqui</h2><p class="texto">Quatro é o limite. Escolha qual pedra vai para a caixa. Pode ser a nova. Ela continua ajudando com um poder passivo, mas o selo não abre de novo.</p>
+    <div class="selo-lista" role="group" aria-label="Pedras">${ids.map((id) => { const S = SELAVEIS[id]; return `<button class="selo-item" data-id="${id}" aria-pressed="${sel === id}">${svgSelo(id)}<span><b>${S.nome}${id === 'som' ? ' · nova' : ''}</b><small><em>${S.passivo}:</em> ${descSelo(id)}</small></span><i class="selo-marca"></i></button>`; }).join('')}</div>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-tr-ok" disabled>Escolha uma</button><button class="btn btn--secundario" id="b-tr-nao">Ainda não</button></div>`, (cam) => {
+    const ok = cam.querySelector('#b-tr-ok'), pinta = () => { cam.querySelectorAll('.selo-item').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === sel)); ok.disabled = !sel; ok.textContent = sel ? 'Continuar' : 'Escolha uma'; };
+    cam.querySelectorAll('.selo-item').forEach((b) => b.addEventListener('click', () => { sel = b.dataset.id; Som.tocar('clique'); pinta(); })); ok.addEventListener('click', () => { if (sel) { Som.tocar('clique'); this.confirmarTranca(fechar, sel); } }); cam.querySelector('#b-tr-nao').addEventListener('click', () => { Som.tocar('clique'); fechar(); }); pinta();
+  }, 'cartao--poder cartao--selo');
+};
+Telas.confirmarTranca = function (fechar, id) {
+  const S = SELAVEIS[id], vai = Selo.comigo().filter((x) => x !== id);
+  this.abrir(`<p class="pre">Tem certeza?</p><h2 class="titulo-cartao">O selo é para sempre</h2><p class="secao">Vai para a caixa</p><div class="selo-lista"><div class="selo-item">${svgSelo(id)}<span><b>${S.nome}</b><small><em>${S.passivo}:</em> ${descSelo(id)}${S.perde ? ` ${S.perde}` : ''}</small></span></div></div>
+    <p class="secao">Ficam com você</p><div class="selo-vai">${vai.map((x) => `<span>${svgSelo(x)}<small>${SELAVEIS[x].curto || SELAVEIS[x].nome}</small></span>`).join('')}</div><p class="nota">O nível da pedra guardada não se perde.</p>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-tr-sim" disabled>Trancar para sempre</button><button class="btn btn--secundario" id="b-tr-volta" data-foco>Voltar e escolher de novo</button></div>`, (cam) => {
+    const b = cam.querySelector('#b-tr-sim'); setTimeout(() => { b.disabled = false; }, 1200); let foi = false; b.addEventListener('click', () => { if (foi || b.disabled) return; foi = true; fechar(); Arautos.trancar(id); }); cam.querySelector('#b-tr-volta').addEventListener('click', () => { Som.tocar('clique'); this.trancarUma(fechar, id); });
+  }, 'cartao--poder cartao--selo');
+};
+{
+  const A = Arautos;
+  Object.assign(Cinema.POSE, {
+    novaNasce: [[0, 'surpreso', 1, 0, '205,211,224', 0.35], [2, 'ergue', 1, 0, '205,211,224', 0.7], [4.3, 'explode', 1, 0, '245,247,255', 1], [5.8, 'gloria', 1, 0, '205,211,224', 0.8], [7.2, 'maos', 1, 0, '230,220,255', 0.55], [9, 'dor', 1, 0, '230,200,255', 0.5]],
+    trancar: [[0, 'calmo', 0, 0, '255,226,160', 0.4], [0.9, 'ergue', 0, 0, '255,226,160', 0.6], [2.9, 'calmo', 0, 0, '255,226,160', 0.5], [4.4, 'sereno', 1, 0, '255,226,160', 0.6]],
+  });
+  Object.assign(Cinema.CAMERA, { novaNasce: [[0, null, -16, 1.25], [1.6, null, -26, 1.8], [5.4, null, -16, 1.15], [7.2, null, -26, 2.35, 1], [9.4, null, -20, 1.5]], trancar: [[0, 900, 752, 1.25], [1, 900, 742, 1.5], [2.7, 900, 690, 2, 1], [3.5, 900, 742, 1.05], [4.5, null, -28, 2.2, 1]] });
+  Object.assign(Cinema.LENTO, { novaNasce: [4.32, 1.5] });
+  const danO = Combate.danoInimigo, danBase = danO; Combate.danoInimigo = function (e, dano, ...r) { const x = danO.call(this, e, dano, ...r); if (e && PoderSom.ressT > 0) PoderSom.ressoar(e, dano, danBase); return x; };
+  const cenO = Cena.atualizar; Cena.atualizar = function (dt) { const c = this.atual, f = c && { novaNasce: 'cenaNasce', trancar: 'cenaTrancar' }[c.tipo]; for (let i = A.fx.length - 1; i >= 0; i--) if ((A.fx[i].t += dt) > A.fx[i].dur) A.fx.splice(i, 1); if (!f) return cenO.call(this, dt); c.t += dt; for (let i = Selo.fx.length - 1; i >= 0; i--) { Selo.fx[i].t += dt; if (Selo.fx[i].t > Selo.fx[i].dur) Selo.fx.splice(i, 1); } A[f](c, dt, Jogo.jogador); const q = Cinema.noParque(); if (q) Cinema.filmar(q, dt); };
+  const escO = Render.escuridaoCena; Render.escuridaoCena = function () { const c = Cena.atual; return c && c.tipo === 'novaNasce' ? clamp(c.t / 1.2, 0, 1) * 0.45 * clamp((10.6 - c.t) / 0.8, 0, 1) : c && c.tipo === 'trancar' ? clamp(c.t, 0, 1) * 0.3 * clamp((6 - c.t) / 0.8, 0, 1) : escO.call(this); };
+  const atuO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { atuO.call(this, dt); PoderSom.ouvir(dt); if (Fluxo.estado === 'jogando' && !Roubo.ativo()) A.atualizar(dt); };
+  const seaO = Selo.atualizar; Selo.atualizar = function (dt) { seaO.call(this, dt); if (!Cena.atual && Fluxo.estado === 'jogando' && A.podeEscolher()) this.tampa = 1; };
+  // as Lufadas e as Dissonâncias se revezam depois da pedra
+  const parO = Vento.parque;
+  Vento.parque = function (dt) {
+    if (A.segura()) return; const d = A.d(); if (!d.tem) return parO.call(this, dt); if (!d.vista || !this.podemLufadas()) return;
+    if (Jogo.inimigos.length) { this.tinha = true; return; }
+    if (this.tinha && A.vindo) { A.vindo = this.tinha = false; this.lufadas = 16; d.ondas = (d.ondas || 0) + 1; Perfil.marcar(); if (A.podeEscolher()) { Hud.esconderAviso(); Hud.anunciar('A caixa dos guardiões', '“Cinco é demais.”', '“Escolha uma. Ela fica comigo.”', 'chefe', 3.2); Som.tocar('portalEntrar'); return; } }
+    if (A.turno === false) { parO.call(this, dt); if (Jogo.inimigos.length) A.turno = true; return; }
+    if ((this.lufadas -= dt) > 0) return; A.turno = false; this.lufadas = 16; A.bando(Math.min(6, 4 + Math.floor((PedraSom.nivel() - 1) / 3)));
+  };
+  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (fechar) { if (A.podeEscolher()) { this.trancarUma(fechar); return; } caiO.call(this, fechar); };
+  const defO = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v) { if (A.perto()) v = 'Enfrentar Réquiem'; else if (A.podeEscolher() && MapaG.perto()) v = 'Escolher uma das cinco'; } return defO.call(this, k, v, fn); };
+  const intO = Vazio.interagir; Vazio.interagir = function () { if (!this.ativo && A.perto()) { Som.iniciar(); Som.tocar('clique'); A.comecar(); return; } return intO.apply(this, arguments); };
+  const addO = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (l) { addO.call(this, l); if (A.visivel()) l.push({ classe: 'estatico', tipo: 'fendaBN', L: { x: A.X, y: A.Y, cor: COR_SOM }, x: A.X, y: A.Y, raio: 16 }); };
+  const munO = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { munO.call(this, c, t, j); if (Vazio.ativo && !ReinoMente.ativo) return; A.desenhar(c, t); if (j) PoderSom.desenharOuvidos(c); };
+  const tirO = DesenhoBN.tiro; DesenhoBN.tiro = function (c, p, t) { if (p.forma !== 'nota') return tirO.call(this, c, p, t); c.save(); c.globalCompositeOperation = 'lighter'; Brilho.ponto(c, p.x, p.y * CONFIG.K - p.z, 24, '255,150,170', 0.55); c.restore(); NotaMus.uma(c, p.x, p.y * CONFIG.K - p.z, 1.05, '#FFFFFF', p.par, 'rgba(150,30,60,0.95)'); };
+  const objO = Vento.objetivo; Vento.objetivo = function () { return this.fase() === 'fim' && A.fase() ? A.objetivo() : objO.call(this); };
+  const ondO = Fluxo.textoOnda; Fluxo.textoOnda = function () { if (this.estado !== 'abertura' && !Busca.luta && MapaG.on && !Vazio.ativo) { if (A.visivel()) return 'Fenda ao sul'; if (A.podeEscolher()) return 'Vá até a caixa'; } return ondO.call(this); };
+  const comO = Fluxo.comecar; Fluxo.comecar = function () { A.espera = 0; A.pausa = null; A.pedra = null; A.trancando = null; A.fx = []; A.vindo = false; if (Perfil.dados && Perfil.dados.novas && Perfil.dados.novas.som) delete Perfil.dados.novas.som._b; return comO.apply(this, arguments); };
+  const iniO = HudAr.iniciar; HudAr.iniciar = function () { iniO.call(this); if (!document.getElementById('som-tela')) document.body.insertAdjacentHTML('beforeend', '<div id="som-tela"></div>'); };
+  // modo de teste
+  TesteModo.OPCOES.push(['A Pedra do Som', [['som_boss', 'Boss: Réquiem'], ['som_tudo', 'Pedra do Som com todos os poderes'], ['som_nivel1', 'Pedra do Som no nível 1'], ['som_cena', 'A história desde o começo'], ['som_nasce', 'A pedra vem para o herói'], ['som_escolha', 'Trancar uma das cinco']]]);
+  const irO = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (!acao.startsWith('som_')) { if (Perfil.dados) Perfil.dados.novas = {}; return irO.apply(this, arguments); } Perfil.dados.novas = {}; irO.call(this, 'selo_colar'); const q = acao.slice(4), d = A.d(); A.espera = 0; Vento.lufadas = 4; if (q === 'cena') { A.espera = 9; return; }
+    d.cena = d.bando = Date.now(); if (q === 'boss') { A.comecar(); return; } d.viuBoss = d.boss = Date.now(); if (q === 'nasce') { A.de = { x: 1040, y: 560 }; A.nascer(); return; }
+    d.tem = d.vista = Date.now(); d.xp = q === 'nivel1' ? 0 : 1200; Perfil.redefinirPontos('som'); PoderSom.reiniciar(); Selo.mudar('som', true); PoderSom.energia = PoderSom.energiaMax(); if (q === 'escolha') d.ondas = 1; else { d.ondas = 2; d.escolha = 'esmeralda'; Selo.dados().pedras.push('esmeralda'); Vento.lufadas = 2; } Perfil.gravar();
+  };
+}
+
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -26742,7 +27379,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Seguro, MedidorFps, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Seguro, MedidorFps, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
