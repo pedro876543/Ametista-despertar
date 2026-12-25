@@ -830,6 +830,72 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 .hud-topo .hud-dir { flex-shrink: 0; }
 /* 1.8.1 · modo de teste escondido */
 .menu-inicio .mi-pedra.p-ame { cursor: pointer; pointer-events: auto; }
+/* 1.9.1 · Salvar progresso */
+#save-painel { position: fixed; inset: 0; z-index: 75; background: rgba(6, 3, 16, .78); display: grid; place-items: center; padding: 14px; }
+#save-painel .sv-caixa { width: min(94vw, 480px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 18px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
+#save-painel p { margin: 0; }
+#save-painel .sv-titulo { font: 400 24px Georgia, serif; text-align: center; margin-bottom: 12px; }
+#save-painel .sv-grupo { font-size: 14px; color: #BFA6F2; margin: 16px 0 6px; }
+#save-painel .sv-item { display: grid; gap: 2px; font-size: 15px; min-width: 0; }
+#save-painel .sv-item b { font-weight: 600; }
+#save-painel .sv-item span, #save-painel .sv-nota { font-size: 13px; line-height: 1.45; color: #BFAEE8; }
+#save-painel .sv-nota { margin: 10px 0 0; }
+#save-painel .sv-botoes { display: grid; gap: 8px; margin-top: 14px; }
+#save-painel .sv-copia { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid rgba(190, 150, 255, .2); }
+#save-painel .sv-recado { font-size: 14px; line-height: 1.45; color: #A8F0C6; text-align: center; margin-top: 12px; }
+#save-painel .sv-recado:empty { display: none; }
+#save-painel .sv-recado.sv-erro { color: #FFB3C1; }
+#save-painel .btn:disabled { opacity: .45; }
+/* ===== 1.10.0 · Obsidiana e o roubo das pedras ===== */
+.pedra-obs .gema { filter: saturate(.45) brightness(.42) contrast(1.3) drop-shadow(0 0 9px rgba(165, 140, 255, .95)); }
+.barra--obs { grid-template-columns: auto 1fr auto; }
+.barra--obs .barra__fill { background: linear-gradient(90deg, #2A1C52, #A58CFF); }
+.barra--obs .barra__trilho { box-shadow: inset 0 0 0 1px rgba(175, 155, 255, .55); }
+.barra--obs .barra__tag { color: #D9CEFF; }
+.tem-obs:not(.pedra-obs) .barra--obs, .pedra-obs .barra--energia, .pedra-obs .barra--ilusao, .pedra-obs .barra--gelo, .pedra-obs .barra--mente, .pedra-obs .barra--esm { opacity: .45; }
+#poderes-obs { display: none; }
+.pedra-obs #poderes-obs { display: flex; }
+.pedra-obs #poderes, .pedra-obs #poderes-ilusao, .pedra-obs #poderes-gelo, .pedra-obs #poderes-mente, .pedra-obs #poderes-esm { display: none; }
+.poder--obs { box-shadow: inset 0 0 0 1px rgba(175, 155, 255, .3); }
+.poder--obs.poder--ativo { background: linear-gradient(160deg, rgba(110, 90, 175, .6), rgba(8, 4, 18, .95)); box-shadow: inset 0 0 0 1px rgba(205, 190, 255, .85), 0 0 12px rgba(120, 90, 230, .5); }
+.acao--obs[hidden], body:not(.pedra-obs) .acao--obs { display: none !important; }
+.pedra-obs #btn-tk, .pedra-obs #btn-rajada, .pedra-obs #btn-escudo, .pedra-obs #btn-explosao, .pedra-obs #btn-gravidade, .pedra-obs #btn-supremacia, .pedra-obs #btn-modo, .pedra-obs #btn-empurrar { display: none !important; }
+.acao--obs { background: radial-gradient(circle at 50% 30%, rgba(120, 98, 190, .7), rgba(7, 3, 16, .96)); box-shadow: inset 0 0 0 2px rgba(205, 190, 255, .8), 0 0 18px rgba(110, 80, 220, .45); }
+.acao--obs svg { width: 22px; height: 22px; }
+.acao--obs span { font-size: 7.5px; letter-spacing: .02em; }
+.acao--obs.ligado { box-shadow: inset 0 0 0 2px #fff, 0 0 30px rgba(165, 140, 255, .95); animation: pulsoPoder 1s ease-in-out infinite; }
+.acao--ob-puxao { right: 0; bottom: 0; width: 82px; height: 82px; }
+.acao--ob-puxao svg { width: 30px; height: 30px; }
+.acao--ob-salto { right: 94px; bottom: 2px; width: 70px; height: 70px; }
+.acao--ob-salto svg { width: 26px; height: 26px; }
+.acao--ob-devorar { right: 11px; bottom: 96px; width: 60px; height: 60px; }
+.acao--ob-miniBuraco { right: 12px; bottom: 170px; width: 58px; height: 58px; }
+.acao--ob-orbitaSombria { right: 99px; bottom: 156px; width: 60px; height: 60px; }
+.acao--ob-horizonte { right: 12px; bottom: 236px; width: 62px; height: 62px; box-shadow: inset 0 0 0 2px rgba(255, 225, 160, .9), 0 0 22px rgba(120, 90, 230, .6); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .acao--ob-puxao { right: 0; bottom: 0; width: 62px; height: 62px; }
+  .acao--ob-salto { right: 66px; bottom: 0; width: 62px; height: 62px; }
+  .acao--ob-devorar { right: 132px; bottom: 0; width: 62px; height: 62px; }
+  .acao--ob-miniBuraco { right: 0; bottom: 66px; width: 62px; height: 62px; }
+  .acao--ob-orbitaSombria { right: 66px; bottom: 66px; width: 62px; height: 62px; }
+  .acao--ob-horizonte { right: 132px; bottom: 66px; width: 62px; height: 62px; }
+  .acao--ob-puxao svg, .acao--ob-salto svg { width: 24px; height: 24px; }
+  body.pedra-obs #btn-esquiva { right: 202px; bottom: 6px; width: 52px; height: 52px; }
+}
+.roubadas .barra--energia, .roubadas .barra--ilusao, .roubadas .barra--gelo, .roubadas .barra--mente, .roubadas .barra--esm, .roubadas #btn-pedra, .roubadas #btn-vazio, .roubadas #btn-mente { display: none !important; }
+.pedra-obs-grande { width: 88px; height: 88px; filter: drop-shadow(0 0 16px rgba(130, 100, 240, .75)); }
+.mundo-item__icone .pedra-obs-grande { width: 100%; height: 100%; }
+.cartao--obs { box-shadow: inset 0 0 0 1px rgba(185, 165, 255, .7), 0 0 60px rgba(90, 60, 200, .35), 0 30px 60px rgba(0, 0, 0, .55); }
+.aba--obs[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(185, 165, 255, .85); }
+.abas--6 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.abas--6 .aba { font-size: 12px; }
+.aba--levada { opacity: .4; text-decoration: line-through; }
+.evo-chip--obs.sel { box-shadow: inset 0 0 0 1px #D9CEFF, 0 0 12px rgba(130, 100, 240, .5); }
+#obs-tela { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(8, 2, 24, .72) 100%); }
+#obs-tela.on { opacity: 1; }
+/* 1.11.0 · os cinco ladrões: a marca da barra fica no meio (duas etapas) */
+.chefe--bn .chefe__marca { left: 50% !important; }
+.chefe--vbn .chefe__marca { display: none; }
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -20834,7 +20900,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '1.9.0';
+CONFIG.versao = '2.0.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -22736,6 +22802,2101 @@ const Historia = {
   };
 }
 
+/* ========== 43. AJUSTE 1.9.1 · PROGRESSO SEGURO ==========
+   - Cópias automáticas no aparelho: a cada 10 min de jogo, antes de um jogo novo, antes de restaurar e quando a versão muda.
+   - Se o salvamento principal sumir ou estragar, a cópia mais nova entra no lugar sozinha.
+   - "Salvar progresso" (capa e pausa): baixa o progresso num arquivo e restaura de um arquivo ou de uma cópia.
+   - Avisa quando o navegador não deixa salvar. O salvamento principal (Perfil.CHAVE) não mudou. */
+const Seguro = {
+  LISTA: 'ametista.copias.v1', VERSAO: 'ametista.versao', INTERVALO: 10 * 60 * 1000,
+  LIMITE: { auto: 4, novo: 2, restaurar: 2, versao: 2, teste: 1 },
+  MOTIVO: { auto: 'Automática', novo: 'Antes do jogo novo', restaurar: 'Antes de restaurar', versao: 'Antes da atualização', teste: 'Antes do modo de teste' },
+  travado: false, avisouErro: false, recuperado: false, ultimaAuto: 0, pendente: null,
+  ler(texto) {
+    let d = null;
+    try { d = JSON.parse(texto); } catch (e) { return null; }
+    return d && typeof d === 'object' && !Array.isArray(d) && d.versao === 2 && Number.isFinite(d.xp) && d.xp >= 0 && typeof d.etapa === 'string' ? d : null;
+  },
+  principal() { try { return localStorage.getItem(Perfil.CHAVE); } catch (e) { return null; } },
+  copias() {
+    try { const l = JSON.parse(localStorage.getItem(this.LISTA)); return Array.isArray(l) ? l.filter((c) => c && this.MOTIVO[c.motivo] && this.ler(c.dados)) : []; } catch (e) { return []; }
+  },
+  copiar(motivo, texto = this.principal()) {
+    const d = this.ler(texto);
+    if (!d || !d.iniciado) return;
+    const emTeste = motivo !== 'teste' && TesteModo.temBackup();
+    const conta = {};
+    let l = [{ quando: Date.now(), motivo, emTeste, dados: texto }, ...this.copias()].filter((c) => (conta[c.motivo] = (conta[c.motivo] || 0) + 1) <= this.LIMITE[c.motivo]);
+    // sem espaço: solta as cópias mais antigas e tenta de novo
+    while (l.length) { try { localStorage.setItem(this.LISTA, JSON.stringify(l)); return; } catch (e) { l = l.slice(0, -1); } }
+  },
+  // antes de carregar: conserta o salvamento principal, se for preciso
+  conferir() {
+    const texto = this.principal();
+    if (!this.ler(texto)) {
+      let v1 = null; try { v1 = localStorage.getItem(Perfil.CHAVE_V1); } catch (e) { /* sem armazenamento */ }
+      const c = this.copias().filter((x) => !x.emTeste).sort((a, b) => b.quando - a.quando)[0];
+      if (c && (texto !== null || !v1)) { try { localStorage.setItem(Perfil.CHAVE, c.dados); this.recuperado = true; } catch (e) { /* sem armazenamento */ } }
+    }
+    try {
+      if (localStorage.getItem(this.VERSAO) !== CONFIG.versao) { this.copiar('versao'); localStorage.setItem(this.VERSAO, CONFIG.versao); }
+    } catch (e) { /* sem armazenamento */ }
+    const a = this.copias().find((c) => c.motivo === 'auto');
+    this.ultimaAuto = a ? a.quando : 0;
+  },
+  depoisDeGravar(inicio) {
+    let ok = false;
+    try { const d = this.ler(localStorage.getItem(Perfil.CHAVE)); ok = !!d && d.xp === Perfil.dados.xp && d.quando >= inicio; } catch (e) { ok = false; }
+    if (!ok) {
+      if (!this.avisouErro) { this.avisouErro = true; Hud.toast('Este navegador não está deixando salvar. Baixe seu progresso em Pausa › Salvar progresso.'); }
+      return;
+    }
+    this.avisouErro = false;
+    if (Perfil.dados.iniciado && Math.abs(Date.now() - this.ultimaAuto) >= this.INTERVALO) { this.ultimaAuto = Date.now(); this.copiar('auto'); }
+  },
+  // troca o progresso inteiro e recarrega. A trava impede o jogo aberto de gravar por cima ao fechar.
+  trocar(texto) {
+    if (!this.ler(texto)) return false;
+    this.copiar('restaurar');
+    try {
+      const antes = localStorage.getItem(TesteModo.BACKUP);
+      if (antes !== null) { this.copiar('teste', antes); }
+      localStorage.setItem(Perfil.CHAVE, texto);
+      if (localStorage.getItem(Perfil.CHAVE) !== texto) return false;
+      localStorage.removeItem(TesteModo.BACKUP);
+    } catch (e) { return false; }
+    this.travado = true;
+    location.reload();
+    return true;
+  },
+  /* ---- arquivo ---- */
+  soma(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); },
+  baixar(texto) {
+    const d = this.ler(texto);
+    if (!d) { this.recado('Ainda não há progresso para baixar.', true); return; }
+    const n = new Date(), p2 = (v) => String(v).padStart(2, '0');
+    const arq = JSON.stringify({ jogo: 'ametista', formato: 1, versaoJogo: CONFIG.versao, quando: n.getTime(), soma: this.soma(texto), progresso: texto });
+    const url = URL.createObjectURL(new Blob([arq], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = `Ametista_progresso_${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}_${p2(n.getHours())}h${p2(n.getMinutes())}_nivel${Progressao.nivelPorXp(d.xp)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    this.recado('Arquivo pronto. Guarde num lugar seguro, como o Drive.');
+  },
+  abrirArquivo(texto) {
+    let a = null; try { a = JSON.parse(texto); } catch (e) { a = null; }
+    if (!a || a.jogo !== 'ametista' || typeof a.progresso !== 'string') return { erro: 'Este arquivo não é um progresso do Ametista.' };
+    if (a.soma !== this.soma(a.progresso) || !this.ler(a.progresso)) return { erro: 'O arquivo está incompleto ou foi alterado. Seu progresso atual não mudou.' };
+    return { texto: a.progresso, quando: a.quando };
+  },
+  /* ---- tela ---- */
+  data(ms) {
+    const d = new Date(ms); if (!ms || isNaN(d)) return 'data desconhecida';
+    const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === new Date().toDateString() ? `hoje, ${hora}` : `${d.toLocaleDateString('pt-BR')}, ${hora}`;
+  },
+  resumo(d) { return `Nível ${Progressao.nivelPorXp(d.xp)} · ${NOME_ETAPA[d.etapa] || 'Ato 1'} · ${Math.floor(Number(d.moedas) || 0)} moedas`; },
+  recado(t, erro) { const r = document.querySelector('#save-painel .sv-recado'); if (r) { r.textContent = t; r.classList.toggle('sv-erro', !!erro); r.scrollIntoView({ block: 'nearest' }); } },
+  tecla(e) { if (e.code === 'Escape') { e.preventDefault(); Seguro.fechar(); } e.stopImmediatePropagation(); },
+  abrir() {
+    if (document.getElementById('save-painel')) return;
+    if (Perfil.dados && Perfil.dados.iniciado) Perfil.gravar();
+    const d = document.createElement('div'); d.id = 'save-painel'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Salvar progresso');
+    for (const ev of ['pointerdown', 'touchstart', 'mousedown']) d.addEventListener(ev, (x) => x.stopPropagation(), { passive: true });
+    d.addEventListener('click', (x) => {
+      const b = x.target.closest('[data-s]'); if (!b) { if (x.target === d) this.fechar(); return; }
+      Som.tocar('clique'); this.acao(b);
+    });
+    d.addEventListener('change', (x) => { if (x.target.type === 'file') this.escolheu(x.target); });
+    document.body.appendChild(d);
+    window.addEventListener('keydown', this.tecla, true);
+    this.montar();
+  },
+  fechar() { const d = document.getElementById('save-painel'); if (d) d.remove(); this.pendente = null; window.removeEventListener('keydown', this.tecla, true); },
+  montar() {
+    const d = document.getElementById('save-painel'); if (!d) return;
+    const atual = this.ler(this.principal()), tem = atual && atual.iniciado, teste = TesteModo.temBackup(), copias = this.copias().sort((a, b) => b.quando - a.quando);
+    const P = this.pendente;
+    const corpo = P
+      ? `<p class="sv-grupo">Progresso do arquivo</p><p class="sv-item"><b>${this.resumo(this.ler(P.texto))}</b><span>Baixado: ${this.data(P.quando)}</span></p>
+        <p class="sv-grupo">Progresso de agora</p><p class="sv-item"><b>${tem ? this.resumo(atual) : 'Nenhum progresso'}</b></p>
+        <p class="sv-nota">O progresso de agora será trocado pelo do arquivo. Antes, ele fica guardado nas cópias deste aparelho.</p>
+        <div class="sv-botoes"><button class="btn btn--primario" data-s="confirmar">Usar o do arquivo</button><button class="btn btn--secundario" data-s="cancelar">Cancelar</button></div>`
+      : `<p class="sv-item"><b>${tem ? this.resumo(atual) : 'Nenhum progresso ainda'}</b>${tem ? `<span>Salvo neste aparelho: ${this.data(atual.quando)}</span>` : ''}</p>
+        ${teste ? '<p class="sv-nota">Você usou o modo de teste. O jogo de agora é o do teste; o de antes está guardado.</p>' : ''}
+        <div class="sv-botoes">
+          ${teste && this.ler(this.antesDoTeste()) ? '<button class="btn btn--primario" data-s="baixarAntes">Baixar o jogo de antes do teste</button>' : ''}
+          <button class="btn ${teste ? 'btn--secundario' : 'btn--primario'}" data-s="baixar"${tem ? '' : ' disabled'}>${teste ? 'Baixar o jogo de agora' : 'Baixar meu progresso'}</button>
+          <button class="btn btn--secundario" data-s="arquivo">Restaurar de um arquivo</button>
+        </div>
+        <p class="sv-nota">As cópias abaixo somem se você limpar os dados do navegador. O arquivo baixado não.</p>
+        <p class="sv-grupo">Cópias neste aparelho</p>
+        ${copias.length ? copias.map((c) => `<div class="sv-copia"><p class="sv-item"><b>${this.resumo(this.ler(c.dados))}</b><span>${this.MOTIVO[c.motivo]}${c.emTeste ? ' (modo de teste)' : ''} · ${this.data(c.quando)}</span></p><button class="btn btn--secundario btn--pequeno" data-s="copia" data-q="${Number(c.quando)}" data-m="${c.motivo}">Restaurar</button></div>`).join('') : '<p class="sv-nota">A primeira cópia aparece sozinha enquanto você joga.</p>'}`;
+    d.innerHTML = `<div class="sv-caixa"><p class="sv-titulo">Salvar progresso</p>${corpo}<p class="sv-recado" role="status"></p>
+      <input type="file" hidden><div class="sv-botoes"><button class="btn btn--secundario btn--pequeno" data-s="fechar">Fechar</button></div></div>`;
+  },
+  antesDoTeste() { try { return localStorage.getItem(TesteModo.BACKUP); } catch (e) { return null; } },
+  acao(b) {
+    const s = b.dataset.s, falhou = () => this.recado('Não foi possível restaurar neste navegador. Seu progresso atual continua aqui.', true);
+    if (s === 'fechar') this.fechar();
+    else if (s === 'baixar') this.baixar(this.principal());
+    else if (s === 'baixarAntes') this.baixar(this.antesDoTeste());
+    else if (s === 'arquivo') document.querySelector('#save-painel input[type=file]').click();
+    else if (s === 'cancelar') { this.pendente = null; this.montar(); }
+    else if (s === 'confirmar') { if (this.pendente && !this.trocar(this.pendente.texto)) falhou(); }
+    else if (s === 'copia') {
+      if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = 'Toque de novo'; return; }
+      const c = this.copias().find((x) => x.quando === Number(b.dataset.q) && x.motivo === b.dataset.m);
+      if (!c || !this.trocar(c.dados)) falhou();
+    }
+  },
+  escolheu(campo) {
+    const f = campo.files && campo.files[0]; campo.value = '';
+    if (!f) return;
+    if (f.size > 5e6) { this.recado('Este arquivo não é um progresso do Ametista.', true); return; }
+    const l = new FileReader();
+    l.onerror = () => this.recado('Não foi possível ler o arquivo. Tente de novo.', true);
+    l.onload = () => { const r = this.abrirArquivo(String(l.result)); if (r.erro) { this.recado(r.erro, true); return; } this.pendente = r; this.montar(); };
+    l.readAsText(f);
+  },
+};
+{
+  const carOrig = Perfil.carregar;
+  Perfil.carregar = function () { Seguro.conferir(); return carOrig.apply(this, arguments); };
+  const graOrig = Perfil.gravar;
+  Perfil.gravar = function () {
+    if (Seguro.travado) return;
+    const inicio = Date.now(), r = graOrig.apply(this, arguments);
+    if (this.dados && !Treino.ativo) Seguro.depoisDeGravar(inicio);
+    return r;
+  };
+  const novoOrig = Perfil.novoJogo;
+  Perfil.novoJogo = function () { Seguro.copiar('novo'); return novoOrig.apply(this, arguments); };
+  const resOrig = TesteModo.restaurar;
+  TesteModo.restaurar = function () { Seguro.travado = true; const r = resOrig.apply(this, arguments); if (this.temBackup()) Seguro.travado = false; return r; };
+  const montarOrig = MenuInicio.montar;
+  MenuInicio.montar = function (cam) {
+    montarOrig.apply(this, arguments);
+    const ex = cam && cam.querySelector('.mi-extras');
+    if (ex && !ex.querySelector('#b-salvar')) {
+      ex.insertAdjacentHTML('beforeend', '<button class="btn btn--secundario btn--pequeno" id="b-salvar">Salvar progresso</button>');
+      ex.querySelector('#b-salvar').addEventListener('click', () => { Som.iniciar(); Som.tocar('clique'); Seguro.abrir(); });
+    }
+    if (Seguro.recuperado) { Seguro.recuperado = false; Seguro.abrir(); Seguro.recado('O salvamento principal estava com problema. O jogo voltou sozinho para a cópia mais recente.'); }
+  };
+  const jogoOrig = Telas.montarJogo;
+  Telas.montarJogo = function (painel) {
+    const r = jogoOrig.apply(this, arguments), som = painel.querySelector('#b-som');
+    if (som && !Treino.ativo && !painel.querySelector('#b-salvar')) {
+      som.insertAdjacentHTML('beforebegin', '<button class="btn btn--secundario" id="b-salvar">Salvar progresso</button>');
+      painel.querySelector('#b-salvar').addEventListener('click', () => { Som.tocar('clique'); Seguro.abrir(); });
+    }
+    return r;
+  };
+  // pede ao navegador para não apagar o progresso quando faltar espaço
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* sem suporte */ }
+}
+
+/* ========== 44. EXPANSÃO 1.10 · O ROUBO DAS PEDRAS E A OBSIDIANA ==========
+   44a. DADOS, NÍVEIS E ÁRVORE DA OBSIDIANA
+   44b. O ROUBO: a sombra no centro do parque (depois do final), a cena e os portais fechados
+   44c. OS SEIS PODERES
+   44d. ESPÍRITOS DO BURACO NEGRO (vagam pelo parque enquanto as pedras não voltam)
+   44e. HUD, EVOLUÇÃO E LIGAÇÕES
+   - Nada das outras pedras é apagado: níveis, pontos e melhorias ficam guardados. Só não respondem durante o roubo.
+   - Para devolver as pedras no futuro: Roubo.devolver().
+   - Estado: Perfil.dados.obsidiana (achada, roubo, devolvidas, vista, sombraVista, xp, pontosExtra). */
+CONFIG.obsPoder = {
+  energiaBase: 110, regen: 15, troca: 1.2,
+  niveis: [0, 0, 80, 200, 360, 580, 860, 1200],
+  libera: { puxao: 1, salto: 1, devorar: 2, miniBuraco: 3, orbitaSombria: 4, horizonte: 6 },
+  puxao: { custo: 8, recarga: 0.85, alcance: 330, dano: 34, perto: 52, raio: 80, area: 0.5 },
+  salto: { custo: 18, recarga: 4, distancia: 210, dano: 26, raio: 90, invencivel: 0.4 },
+  devorar: { custo: 20, recarga: 7, duracao: 1.4, raio: 150, dano: 30, mult: 1.5 },
+  miniBuraco: { custo: 34, recarga: 10, alcance: 300, duracao: 3.2, raio: 150, dano: 9, final: 45, puxa: 190 },
+  orbitaSombria: { custo: 30, recarga: 14, duracao: 9, cargas: 3, dano: 16, raio: 46 },
+  horizonte: { custo: 80, recarga: 55, duracao: 5, raio: 330, dano: 13, final: 150, puxa: 120, comum: 0.35, chefe: 0.65, bonus: 1.5 },
+};
+const OB_HAB = ['puxao', 'salto', 'devorar', 'miniBuraco', 'orbitaSombria', 'horizonte'];
+const OB_INFO = {
+  puxao: { curto: 'Puxão', tecla: 'Espaço', desc: 'Puxa o inimigo à frente até você e o esmaga no caminho.', efeito: 'Inimigos comuns são arrastados e ficam atordoados; quem estiver perto do alvo leva metade do dano. Vilões e chefes só cedem um pouco, mas levam o dano inteiro.' },
+  salto: { curto: 'Salto', tecla: '1', desc: 'Some num ponto e reaparece adiante.', efeito: 'Você pula na direção em que está andando e fica protegido por um instante. O lugar de onde saiu se fecha e fere quem estava perto.' },
+  devorar: { curto: 'Devorar', tecla: '2', desc: 'Engole os disparos e devolve tudo.', efeito: 'Por um instante, todo disparo que chega perto é engolido. No fim, cada um volta contra os inimigos, mais forte. Se nada for engolido, a recarga cai pela metade.' },
+  miniBuraco: { curto: 'Buraco', tecla: '3', desc: 'Abre um pequeno buraco negro no alvo.', efeito: 'Ele puxa os inimigos, engole disparos, fere sem parar e se fecha com um golpe forte. Vilões e chefes resistem à força, não ao dano.' },
+  orbitaSombria: { curto: 'Órbita', tecla: '4', desc: 'Três fragmentos negros giram em volta de você.', efeito: 'Cada fragmento recebe um golpe no seu lugar e se desfaz. Enquanto giram, ferem quem encosta.' },
+  horizonte: { curto: 'Suprem.', tecla: '5', desc: 'A luz inteira cai para dentro da Obsidiana.', efeito: 'Tudo em volta fica lento e é puxado para você, os disparos somem e seus golpes ficam mais fortes. No fim, uma implosão enorme. É o poder mais forte da pedra.' },
+  pedraObs: { curto: 'Pedra', tecla: '', desc: 'A própria Obsidiana.', efeito: 'Energia e eficiência de todos os poderes do buraco negro.' },
+};
+Object.assign(ARVORE_INFO, {
+  puxao: { pedra: 'obsidiana', nome: 'Puxão Gravitacional', curto: 'Puxão', foco: 'Dano e alcance do puxão.', icone: '<path d="M21 5c-6 0-7 7-13 7"/><path d="M21 19c-6 0-7-7-13-7"/><path d="M11 8.5L7 12l4 3.5"/><circle cx="4" cy="12" r="1.8"/>' },
+  salto: { pedra: 'obsidiana', nome: 'Salto pelo Vazio', curto: 'Salto', foco: 'Distância e recarga do salto.', icone: '<ellipse cx="6" cy="17" rx="3.6" ry="2"/><ellipse cx="18" cy="7" rx="3.6" ry="2"/><path d="M8 14c1-5 4-8 7-7" stroke-dasharray="2.4 2.4"/>' },
+  devorar: { pedra: 'obsidiana', nome: 'Devorar', curto: 'Devorar', foco: 'Duração e força do que volta.', icone: '<path d="M19.5 6.5A9 9 0 1019.5 17.5L12 12z"/><circle cx="20" cy="12" r="1.3"/><circle cx="12" cy="7.5" r="1"/>' },
+  miniBuraco: { pedra: 'obsidiana', nome: 'Mini Buraco Negro', curto: 'Buraco', foco: 'Tamanho, duração e dano.', icone: '<circle cx="12" cy="12" r="3.6" fill="currentColor"/><path d="M3 14c3 4 15 4 18-3M21 10C18 6 6 6 3 13"/>' },
+  orbitaSombria: { pedra: 'obsidiana', nome: 'Órbita Sombria', curto: 'Órbita', foco: 'Duração e dano dos fragmentos.', icone: '<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><path d="M12 1.5l2.2 3-2.2 3-2.2-3zM20.5 14.5l1 3.4-3.6.4-.8-3.4zM3.5 14.5l-1 3.4 3.6.4.8-3.4z"/>' },
+  horizonte: { pedra: 'obsidiana', nome: 'Horizonte de Eventos', curto: 'Supremacia', foco: 'Duração e força da implosão.', icone: '<circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="8"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M19.8 4.2l-1.5 1.5M5.7 18.3l-1.5 1.5"/>' },
+  pedraObs: { pedra: 'obsidiana', nome: 'Obsidiana', curto: 'Pedra', foco: 'Energia e eficiência de todos os poderes do buraco negro.', icone: '<path d="M12 2.5l6 6.2-1 9.3-5 3.5-5-3.5-1-9.3z"/><path d="M6 8.7h12M12 2.5v19"/>' },
+});
+Object.assign(MELHORIAS, {
+  puxao: [
+    { id: 'dano', ramo: 'Potência', nome: 'Peso maior', passo: 0.15, max: 3, custo: [1, 1, 2], desc: 'dano do puxão' },
+    { id: 'alcance', ramo: 'Alcance', nome: 'Mão longa', passo: 0.12, max: 2, custo: [1, 2], desc: 'alcance do puxão' },
+  ],
+  salto: [
+    { id: 'distancia', ramo: 'Alcance', nome: 'Salto longo', passo: 0.15, max: 2, custo: [1, 2], desc: 'distância do salto' },
+    { id: 'recarga', ramo: 'Recarga', nome: 'Passo rápido', passo: -0.12, max: 2, custo: [1, 2], desc: 'recarga' },
+  ],
+  devorar: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Fome', passo: 0.2, max: 2, custo: [1, 2], desc: 'duração' },
+    { id: 'dano', ramo: 'Potência', nome: 'De volta', passo: 0.2, max: 2, custo: [1, 2], desc: 'dano do que volta' },
+  ],
+  miniBuraco: [
+    { id: 'dano', ramo: 'Potência', nome: 'Núcleo denso', passo: 0.15, max: 3, custo: [1, 1, 2], desc: 'dano do buraco negro' },
+    { id: 'raio', ramo: 'Alcance', nome: 'Borda larga', passo: 0.12, max: 2, custo: [1, 2], desc: 'tamanho' },
+    { id: 'duracao', ramo: 'Duração', nome: 'Colapso lento', passo: 0.15, max: 2, custo: [1, 2], desc: 'duração' },
+  ],
+  orbitaSombria: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Giro longo', passo: 0.2, max: 2, custo: [1, 2], desc: 'duração' },
+    { id: 'dano', ramo: 'Potência', nome: 'Bordas afiadas', passo: 0.2, max: 2, custo: [1, 2], desc: 'dano dos fragmentos' },
+  ],
+  horizonte: [
+    { id: 'duracao', ramo: 'Duração', nome: 'Noite longa', passo: 0.15, max: 2, custo: [1, 2], desc: 'duração' },
+    { id: 'final', ramo: 'Potência', nome: 'Implosão', passo: 0.2, max: 2, custo: [2, 2], desc: 'dano da implosão' },
+  ],
+  pedraObs: [
+    { id: 'energia', ramo: 'Eficiência', nome: 'Eficiência', passo: -0.1, max: 3, custo: [1, 1, 2], desc: 'energia gasta pelos poderes do buraco negro' },
+    { id: 'reserva', ramo: 'Eficiência', nome: 'Reserva escura', passo: 0.15, max: 2, custo: [1, 2], desc: 'energia máxima da Obsidiana' },
+  ],
+});
+Object.assign(Obs, {
+  // só ganha poderes depois do roubo; achar a pedra antes continua sendo o segredo de sempre
+  desperta() { return !!this.dados().roubo; },
+  xp() { return Number(this.dados().xp) || 0; },
+  nivelPorXp(xp) { const N = CONFIG.obsPoder.niveis; let n = 1; for (let i = 2; i < N.length; i++) if (xp >= N[i]) n = i; return n; },
+  nivel() { return this.nivelPorXp(this.xp()); },
+  nivelMax() { return CONFIG.obsPoder.niveis.length - 1; },
+  habilidadeLiberada(id) { if (!this.desperta()) return false; if (id === 'pedraObs') return true; return this.nivel() >= (CONFIG.obsPoder.libera[id] || 99); },
+  pontosTotais() { return this.desperta() ? this.nivel() + (this.dados().pontosExtra || 0) : 0; },
+});
+
+/* ---------- 44b. O ROUBO ---------- */
+const emTreino = () => typeof Treino !== 'undefined' && Treino.ativo;
+const Roubo = {
+  X: 900, Y: 600, noParque: false, avisoT: 0,
+  ativo() { const d = Obs.dados(); return !!d.roubo && !d.devolvidas; },
+  // enquanto dura, as pedras não respondem (no treino da capa tudo continua normal)
+  valendo() { return this.ativo() && !emTreino(); },
+  disponivel() {
+    return Esm.formada() && !!Esm.dados().final && !Obs.dados().roubo && !Vazio.ativo && !EcoEsm.luta && !emTreino() && Fluxo.etapa !== 'arena' && Fluxo.passo !== 3;
+  },
+  perto() {
+    const j = Jogo.jogador;
+    return !!j && !j.morto && Fluxo.estado === 'jogando' && !Cena.atual && this.disponivel() && Math.hypot(j.x - this.X, j.y - this.Y) < 95;
+  },
+  abrir() {
+    if (!this.perto()) return;
+    if (inimigosVivos().length) { Som.tocar('erro'); Hud.toast('Vença os inimigos por perto antes.'); return; }
+    Vazio.abrirCartao(() => Telas.sombraNoParque(() => { Vazio.fecharCartao(); RouboCena.comecar(); }, () => Vazio.fecharCartao()));
+  },
+  consumar() {
+    const d = Obs.dados();
+    if (d.roubo) return;
+    Perfil.gravar(); Seguro.copiar('roubo');
+    Object.assign(d, { achada: d.achada || Date.now(), roubo: Date.now(), devolvidas: null, vista: false, xp: Number(d.xp) || 0 });
+    this.noParque = true; Espiritos.espera = 5; Espiritos.primeira = true;
+    this.aplicar(); PoderObs.energia = PoderObs.energiaMax();
+    Perfil.gravar();
+  },
+  devolver() { const d = Obs.dados(); d.devolvidas = Date.now(); this.aplicar(); Perfil.gravar(); },
+  // deixa só a Obsidiana ligada (ou desfaz isso)
+  aplicar() {
+    const v = this.valendo(), j = Jogo.jogador;
+    document.body.classList.toggle('roubadas', v);
+    if (!v) return;
+    if (j) {
+      if (j.segurando || (j.extras && j.extras.length)) Telecinese.soltar();
+      if (j.inimigoTk) TK.largarInimigo();
+      if (j.supremo) Supremacia.terminar();
+      if (j.escudo) Escudo.terminar(false);
+      j.cargaRajada = 0; j.disparos = 0; j.cargaExplosao = 0; j.segundaOnda = 0;
+    }
+    if (Ilusao.ativa) { Ilusao.ativa = false; document.body.classList.remove('pedra-ilusao'); }
+    if (PoderGelo.ativa) PoderGelo.ligar(false, true);
+    if (PoderMente.ativa) PoderMente.ligar(false, true);
+    if (PoderEsm.ativa) PoderEsm.ligar(false, true);
+    if (!PoderObs.ativa) PoderObs.ligar(true, true);
+  },
+  fechado(nome) { Som.tocar('erro'); Hud.toast(`${nome} se fechou quando as pedras foram levadas.`); },
+  // a sombra no chão do parque, puxando cinco fios de luz
+  desenharChao(c, t) {
+    const K = CONFIG.K;
+    c.save(); c.translate(this.X, this.Y * K);
+    c.save(); c.scale(1, K);
+    const g = c.createRadialGradient(0, 0, 6, 0, 0, 78); g.addColorStop(0, 'rgba(0,0,0,0.92)'); g.addColorStop(0.6, 'rgba(14,6,34,0.6)'); g.addColorStop(1, 'rgba(14,6,34,0)');
+    c.fillStyle = g; circulo(c, 0, 0, 78); c.fill();
+    c.strokeStyle = `rgba(150,120,255,${(0.35 + Math.sin(t * 2) * 0.12).toFixed(3)})`; c.lineWidth = 2; c.setLineDash([10, 14]); c.lineDashOffset = -t * 22; circulo(c, 0, 0, 50); c.stroke(); c.setLineDash([]);
+    c.restore();
+    FimCena.PEDRAS.forEach((P, i) => {
+      for (let q = 0; q < 3; q++) { const f = (t * 0.32 + i / 5 + q / 3) % 1, a = i * 1.257 + f * 2.2, r = 84 * (1 - f); c.globalAlpha = 0.85 * Math.sin(f * Math.PI); c.fillStyle = P[2]; circulo(c, Math.cos(a) * r, Math.sin(a) * r * K - 4, 2.2); c.fill(); }
+    });
+    c.restore();
+  },
+};
+Seguro.LIMITE.roubo = 1; Seguro.MOTIVO.roubo = 'Antes do roubo das pedras';
+Telas.sombraNoParque = function (sim, nao) {
+  this.abrir(`<p class="pre">A história continua</p><h2 class="titulo-cartao">Uma sombra no parque</h2>
+    <p class="texto">As cinco pedras tremem quando você chega perto. Tem alguém do outro lado, esperando.</p>
+    <p class="nota" style="text-align:left">Se você seguir, vai perder as cinco pedras, e o Vazio, o Reino Glacial e o Reino da Mente vão se fechar até você conseguir as pedras de volta. Uma cópia do seu jogo de agora fica guardada em Salvar progresso.</p>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-sombra-sim" data-foco>Chegar mais perto</button><button class="btn btn--secundario" id="b-sombra-nao">Agora não</button></div>`, (cam) => {
+    const aberto = performance.now();
+    cam.querySelector('#b-sombra-sim').addEventListener('click', () => { if (performance.now() - aberto < 450) return; Som.tocar('clique'); sim(); });
+    cam.querySelector('#b-sombra-nao').addEventListener('click', () => { Som.tocar('clique'); nao(); });
+  }, 'cartao--poder cartao--obs');
+};
+const RouboCena = Object.assign(Object.create(ObsBase), {
+  DUR: 32.5,
+  SONS: [[0.6, 'vazio'], [3.6, 'tremor'], [7.2, 'gravidade'], [11, 'trocaPedra'], [12, 'trocaPedra'], [13, 'trocaPedra'], [15, 'golpeSupremo'], [16.6, 'portalSair'], [17.8, 'portalSair'], [19, 'quedaChefe'], [23.2, 'gravidade'], [27.4, 'golpeSupremo']],
+  comecar() {
+    this.FALAS = [[0.6, 'As pedras ficaram frias.'], [3.6, 'Tem alguém aqui.'], [7.2, '“Cinco pedras para uma pessoa só? Que desperdício.”'], [11, 'Não! Elas não vão com você!'],
+      [15, 'Cinco luzes, cada uma para um lado. E os portais…'], [19.4, 'O Vazio, o gelo, a mente. Tudo se fechou.'],
+      [23.2, Obs.achada() ? 'Sobrou uma. Ninguém consegue roubar um buraco negro.' : 'No chão, uma pedra preta. Ela veio até mim.'], [27.4, '“Elas brilhavam. Eu engulo.”']];
+    // a base toca a música de vitória ao abrir: aqui não combina
+    const tocar = Som.tocar; Som.tocar = () => {};
+    try { return ObsBase.comecar.call(this); } finally { Som.tocar = tocar; }
+  },
+  heroi(c, x, y, s, luz) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#05030C'; c.strokeStyle = luz; c.lineWidth = 2;
+    c.beginPath(); c.ellipse(0, -66, 16, 18, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-20, -46); c.lineTo(20, -46); c.lineTo(26, 6); c.lineTo(14, 8); c.lineTo(12, 50); c.lineTo(2, 50); c.lineTo(0, 12); c.lineTo(-2, 50); c.lineTo(-12, 50); c.lineTo(-14, 8); c.lineTo(-26, 6); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  },
+  // capa comprida, capuz e dois olhos: não dá para ver quem é
+  ladrao(c, x, y, s, a, mao, t) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha *= a;
+    const g = c.createLinearGradient(0, -110, 0, 60); g.addColorStop(0, '#1B1130'); g.addColorStop(1, '#020104');
+    c.fillStyle = g; c.strokeStyle = 'rgba(170,140,255,0.55)'; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(0, -112); c.quadraticCurveTo(26, -104, 24, -72); c.quadraticCurveTo(44, -50, 40, 10);
+    for (let k = 0; k <= 6; k++) c.lineTo(46 - k * 15.3, 56 + (k % 2 ? 0 : 12) + Math.sin(t * 3 + k) * 4);
+    c.quadraticCurveTo(-46, -40, -24, -72); c.quadraticCurveTo(-26, -104, 0, -112); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#000'; c.beginPath(); c.ellipse(-2, -82, 14, 17, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#EDE4FF'; c.shadowColor = '#A98CFF'; c.shadowBlur = 12;
+    for (const ox of [-8, 3]) { c.beginPath(); c.ellipse(ox, -83, 2.8, 1.6, 0.2, 0, Math.PI * 2); c.fill(); }
+    c.shadowBlur = 0;
+    if (mao > 0) { c.lineCap = 'round'; c.beginPath(); c.moveTo(-18, -46); c.lineTo(-20 - 40 * mao, -48 - 16 * mao); c.strokeStyle = 'rgba(150,122,230,1)'; c.lineWidth = 15; c.stroke(); c.strokeStyle = '#150D27'; c.lineWidth = 12; c.stroke(); c.fillStyle = '#150D27'; circulo(c, -11, -44, 11); c.fill(); }
+    c.restore();
+  },
+  desenhar() {
+    const c = this.ctx, w = this.w, h = this.h, t = this.t, m = Math.min(w, h), cx = w / 2, chao = h * 0.6, s = Math.min(m / 330, h / 520), TAU = Math.PI * 2;
+    const lim = (a, b) => clamp((t - a) / (b - a), 0, 1), suave = (k) => k * k * (3 - 2 * k);
+    const some = suave(lim(16, 17.4)), escuro = lim(19.2, 21), nasce = suave(lim(23, 26.4)), hx = cx - m * 0.24 * (1 - suave(lim(19.6, 22.4))), hy = chao, lx = cx + m * 0.25;
+    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#070414'); g.addColorStop(0.62, '#1A1038'); g.addColorStop(1, '#0A0618');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 50; i++) { const x = Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1 * w, y = Math.abs(Math.sin(i * 78.233) * 12543.1) % 1 * h * 0.5; c.fillStyle = `rgba(220,210,255,${((0.2 + (i % 4) * 0.12) * (1 - escuro)).toFixed(3)})`; c.fillRect(x, y, 1.6, 1.6); }
+    c.fillStyle = '#0B0719'; c.beginPath(); c.ellipse(cx, h * 1.06, w * 0.95, h * 0.46, 0, 0, TAU); c.fill();
+    // os três portais: abertos, depois se fecham um a um
+    [['110,95,255', -0.3, 16.6], ['150,225,255', 0, 17.8], ['255,120,210', 0.3, 19]].forEach(([cor, dx, fim]) => {
+      const ab = lim(14.4, 15.4), fe = suave(lim(fim, fim + 0.9)), k = ab * (1 - fe); if (k <= 0) return;
+      const px = cx + dx * m, py = h * 0.24;
+      c.save(); c.globalCompositeOperation = 'lighter';
+      const gp = c.createRadialGradient(px, py, 0, px, py, m * 0.16); gp.addColorStop(0, `rgba(${cor},${(0.5 * k).toFixed(3)})`); gp.addColorStop(1, `rgba(${cor},0)`); c.fillStyle = gp; c.fillRect(px - m * 0.16, py - m * 0.16, m * 0.32, m * 0.32);
+      for (let q = 0; q < 3; q++) { c.strokeStyle = `rgba(${cor},${(0.9 - q * 0.25).toFixed(2)})`; c.lineWidth = 3 - q * 0.8; c.beginPath(); c.ellipse(px, py, m * (0.085 - q * 0.02) * k, m * (0.12 - q * 0.025) * (0.3 + k * 0.7), Math.sin(t * 2 + q) * 0.15, 0, TAU); c.stroke(); }
+      c.restore();
+    });
+    // a sombra no chão e o ladrão
+    const sobe = suave(lim(3.4, 6.2)), so = sobe * (1 - some);
+    if (so > 0) {
+      const gs = c.createRadialGradient(lx, chao + 50 * s, 0, lx, chao + 50 * s, m * 0.22); gs.addColorStop(0, `rgba(0,0,0,${(0.9 * so).toFixed(3)})`); gs.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gs; c.fillRect(lx - m * 0.22, chao - m * 0.1, m * 0.44, m * 0.44);
+      c.save(); c.beginPath(); c.rect(0, 0, w, chao + 64 * s); c.clip(); this.ladrao(c, lx, chao + (1 - sobe) * 170 * s, s, 1 - some, suave(lim(9.6, 11)) * (1 - lim(15, 15.6)), t); c.restore();
+    }
+    const luz = nasce > 0 ? `rgba(165,140,255,${(0.35 + nasce * 0.5).toFixed(3)})` : `rgba(200,180,240,${(0.5 - escuro * 0.35).toFixed(3)})`;
+    this.heroi(c, hx, hy, s, luz);
+    // as cinco pedras: em volta do herói → mão do ladrão → uma para cada lado
+    const mx = lx - 62 * s, my = chao - 66 * s;
+    this.PEDRAS.forEach((P, i) => {
+      const a = t * (0.5 - lim(0, 3) * 0.35) + (i / 5) * TAU, medo = lim(5, 7) * (1 - lim(11, 11.3)) * 2.5;
+      let x = hx + Math.cos(a) * m * 0.14 + Math.sin(t * 47 + i * 9) * medo, y = hy - 20 * s + Math.sin(a) * m * 0.075 + Math.cos(t * 51 + i * 5) * medo;
+      const vai = suave(lim(11 + i * 0.5, 12.3 + i * 0.5)), voa = lim(15, 16.4), al = 1 - lim(15.7, 16.4);
+      const b = i * TAU / 5 + t * 3, qx = mx + Math.cos(b) * 20 * s, qy = my + Math.sin(b) * 12 * s;
+      x += (qx - x) * vai; y += (qy - y) * vai - Math.sin(vai * Math.PI) * m * 0.12;
+      if (voa > 0) { const d = -Math.PI / 2 + (i - 2) * 0.62, r = voa * voa * Math.max(w, h) * 0.75; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = al * 0.7; c.strokeStyle = P[2]; c.lineWidth = 4 * s; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(d) * r, y + Math.sin(d) * r); c.stroke(); c.restore(); x += Math.cos(d) * r; y += Math.sin(d) * r; }
+      if (al <= 0) return;
+      const br = m * 0.05; c.save(); c.globalCompositeOperation = 'lighter'; const gb = c.createRadialGradient(x, y, 0, x, y, br); gb.addColorStop(0, P[2] + '77'); gb.addColorStop(1, P[2] + '00'); c.fillStyle = gb; c.globalAlpha = al * (1 - lim(1, 4) * 0.4); c.fillRect(x - br, y - br, br * 2, br * 2); c.restore();
+      this.gema(c, x, y, m / 800, al, P);
+    });
+    if (escuro > 0) { c.fillStyle = `rgba(0,0,0,${(0.72 * escuro * (1 - nasce * 0.35)).toFixed(3)})`; c.fillRect(0, 0, w, h); this.heroi(c, hx, hy, s, luz); }
+    // a Obsidiana sobe do chão até o herói e a luz cai para dentro dela
+    if (t > 23) {
+      const ox = cx, oy = hy + 40 * s - nasce * 175 * s, giro = lim(25, 27);
+      for (let i = 0; i < 60; i++) { const f = (t * 0.3 + i * 0.0713) % 1, a = i * 2.399 + f * 3.2, r = m * 0.55 * (1 - f); c.fillStyle = `rgba(210,195,255,${(0.75 * nasce * Math.sin(f * Math.PI)).toFixed(3)})`; circulo(c, ox + Math.cos(a) * r, oy + Math.sin(a) * r * 0.7, 1 + (i % 3) * 0.5); c.fill(); }
+      c.save(); c.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 3; k++) { c.strokeStyle = `rgba(${k === 1 ? '255,205,240' : '150,120,255'},${(0.6 * giro).toFixed(3)})`; c.lineWidth = 2.6 - k * 0.6; c.beginPath(); c.ellipse(ox, oy, m * (0.11 + k * 0.02) * giro, m * (0.034 + k * 0.008) * giro, 0.2 + Math.sin(t * 0.6) * 0.1, 0, TAU); c.stroke(); }
+      c.restore();
+      this.negra(c, ox, oy, (m / 620) * (0.5 + nasce * 0.5), clamp((t - 23) * 1.5, 0, 1));
+    }
+    if (t > 28.6) {
+      c.globalAlpha = lim(28.6, 29.8); c.textAlign = 'center'; c.fillStyle = '#EFE8FF'; c.font = `400 ${Math.round(clamp(m / 13, 24, 48))}px Georgia, serif`; c.fillText('Obsidiana', cx, h * 0.15);
+      c.fillStyle = 'rgba(205,190,248,0.95)'; c.font = `400 ${Math.round(clamp(m / 30, 13, 20))}px Georgia, serif`; c.fillText('A Pedra do Buraco Negro despertou', cx, h * 0.15 + clamp(m / 17, 22, 36)); c.globalAlpha = 1;
+    }
+    const fl = Math.max(0, 1 - Math.abs(t - 15.1) / 0.35); if (fl > 0) { c.fillStyle = `rgba(245,238,255,${(fl * 0.8).toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    const gv = c.createRadialGradient(cx, chao, m * 0.35, cx, chao, Math.max(w, h) * 0.75); gv.addColorStop(0, 'rgba(0,0,0,0)'); gv.addColorStop(1, 'rgba(0,0,0,0.75)'); c.fillStyle = gv; c.fillRect(0, 0, w, h);
+  },
+  terminar() { if (this.encerrar()) Roubo.consumar(); },
+});
+function svgPedraObs(id) {
+  return `<svg viewBox="0 0 64 64" class="pedra-obs-grande"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5CA8"/><stop offset=".45" stop-color="#1B1430"/><stop offset="1" stop-color="#050309"/></linearGradient></defs><path d="M32 6l18 17-5 26-13 10-13-10-5-26z" fill="url(#${id})" stroke="#A58CFF" stroke-width="2"/><path d="M14 23h36M32 6v53M19 49l13-26 13 26" fill="none" stroke="#CDBEFF" stroke-opacity=".45" stroke-width="1.2"/></svg>`;
+}
+Telas.pedraObs = function (aoFechar) {
+  const lista = OB_HAB.map((h) => `<li><b>${ARVORE_INFO[h].nome}</b> (nível ${CONFIG.obsPoder.libera[h]}): ${OB_INFO[h].desc.charAt(0).toLowerCase() + OB_INFO[h].desc.slice(1)}</li>`).join('');
+  this.abrir(`<div style="display:grid;place-items:center">${svgPedraObs('po-cart')}</div>
+    <p class="pre">A única que ficou</p><h2 class="titulo-cartao">Obsidiana</h2>
+    <p class="texto">A Pedra do Buraco Negro não brilha: ela puxa, engole e devolve. As outras cinco foram levadas, cada uma para um lado. Os níveis e as melhorias delas estão guardados.</p>
+    <ul class="gelo-tut__dicas" style="text-align:left">${lista}</ul>
+    <p class="nota">Ela tem energia e nível próprios. Vença os espíritos que vieram com o buraco negro para despertar o resto.</p>
+    <div class="acoes-cartao"><button class="btn btn--primario" id="b-obs-ok" data-foco>Continuar</button></div>`, (cam) => {
+    const aberto = performance.now();
+    cam.querySelector('#b-obs-ok').addEventListener('click', () => { if (performance.now() - aberto < 450) return; Som.tocar('clique'); aoFechar(); });
+  }, 'cartao--poder cartao--obs');
+};
+
+/* ---------- 44c. OS PODERES ---------- */
+const PoderObs = {
+  ativa: false, energia: 110, troca: 0, esperaRegen: 0, guardado: null,
+  rec: {}, recTotal: {}, fx: [], buracos: [],
+  devorarT: 0, engolidos: [], orbitaT: 0, orbitaCargas: 0, orbitaHit: null, horizonteT: 0, horizonteTick: 0,
+  disponivel() { return Obs.desperta() && !emTreino(); },
+  energiaMax() { return Math.round((CONFIG.obsPoder.energiaBase + (Obs.nivel() - 1) * 8) * Perfil.mult('pedraObs', 'reserva')); },
+  custo(id) { return Math.round(CONFIG.obsPoder[id].custo * Perfil.mult('pedraObs', 'energia')); },
+  recarga(id) { return CONFIG.obsPoder[id].recarga * Perfil.mult(id, 'recarga'); },
+  ganharXp(q, x, y) {
+    if (!Obs.desperta() || q <= 0) return;
+    const antes = Obs.nivel();
+    Obs.dados().xp = Obs.xp() + Math.round(q); Perfil.marcar();
+    if (x !== undefined) Efeitos.texto(x, y, 96, `+${Math.round(q)} Obsidiana`, '#CDBEFF');
+    const depois = Obs.nivel();
+    for (let n = antes + 1; n <= depois; n++) {
+      const h = OB_HAB.find((k) => CONFIG.obsPoder.libera[k] === n);
+      Hud.anunciar('Obsidiana', `Nível ${n}`, h ? `Despertou: ${ARVORE_INFO[h].nome}` : 'O peso dela aumentou.', '', 2.2);
+    }
+    if (depois > antes) { this.energia = this.energiaMax(); HudObs.cache = {}; }
+  },
+  ligar(v, silencioso) {
+    this.ativa = !!v;
+    document.body.classList.toggle('pedra-obs', this.ativa);
+    if (!this.ativa) this.limparMundo();
+    // todos os marcadores se refazem, para o botão Pedra mostrar a próxima pedra certa
+    HudObs.cache = {}; HudEsm.cache = {}; HudIlusao.cache = {}; HudGelo.cache = {}; HudMente.cache = {};
+    if (silencioso) return;
+    const j = Jogo.jogador, cor = this.ativa ? '#A58CFF' : '#D9B8FF';
+    this.troca = CONFIG.obsPoder.troca; Ilusao.troca = CONFIG.obsPoder.troca;
+    Som.tocar('trocaPedra'); vibrar([10, 20, 10]);
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; Efeitos.particula(j.x + Math.cos(a) * 80, j.y + Math.sin(a) * 64, 26, { vx: -Math.cos(a) * 160, vy: -Math.sin(a) * 130, vz: 0, cor, vida: 0.5, tam: 2, aditivo: true }); }
+    Efeitos.texto(j.x, j.y, 90, this.ativa ? 'Obsidiana' : 'Ametista', cor);
+  },
+  negar(id) { const b = document.getElementById('btn-ob-' + id); if (!b) return; b.classList.remove('nega'); void b.offsetWidth; b.classList.add('nega'); },
+  usar(id, ponto) {
+    const j = Jogo.jogador;
+    if (!this.ativa || !j || j.morto || Fluxo.estado !== 'jogando') return;
+    if (!Obs.habilidadeLiberada(id)) { Som.tocar('erro'); this.negar(id); Hud.toast(`${ARVORE_INFO[id].nome}: desperta no nível ${CONFIG.obsPoder.libera[id]} da Obsidiana.`); return; }
+    if (this.rec[id] > 0) { Som.tocar('erro'); this.negar(id); return; }
+    const c = this.custo(id);
+    if (this.energia < c) { Som.tocar('erro'); this.negar(id); Hud.toast(`Energia da Obsidiana insuficiente para ${OB_INFO[id].curto}.`); return; }
+    if (this['p_' + id](ponto) === false) { this.negar(id); return; }
+    this.energia -= c; this.esperaRegen = 0.6;
+    this.rec[id] = this.recTotal[id] = this.recarga(id);
+  },
+  leve(e) { return categoria(e) === 'comum'; },
+  onda(x, y, raio, dur = 0.5, dentro = true) { this.fx.push({ tipo: 'onda', x, y, raio, t: 0, dur, dentro }); },
+  ferir(e, dano, forca, atordoar, op) {
+    const j = Jogo.jogador, n = normalizar(j.x - e.x, j.y - e.y), f = this.horizonteT > 0 ? CONFIG.obsPoder.horizonte.bonus : 1;
+    e._obsT = Jogo.tempo + 6;
+    Combate.danoInimigo(e, Math.max(1, Math.round(dano * f)), n, forca, atordoar, { fonte: 'obsidiana', cor: '#CDBEFF', ...op });
+  },
+  // empurra o inimigo na direção do centro, sem passar dele nem atravessar pedras
+  puxar(e, x, y, v) {
+    const d = Math.hypot(x - e.x, y - e.y); if (d < 6) return;
+    const p = Math.min(v, d - 4), n = normalizar(x - e.x, y - e.y);
+    e.x += n.x * p; e.y += n.y * p; resolverEstaticos(e); limitar(e);
+  },
+  // ---- 1. Puxão Gravitacional ----
+  p_puxao(ponto) {
+    const C = CONFIG.obsPoder.puxao, j = Jogo.jogador, d = PoderGelo.dir(ponto), e = PoderGelo.alvo(C.alcance * Perfil.mult('puxao', 'alcance'), d, ponto);
+    if (!e) { Som.tocar('erro'); return false; }
+    const dano = C.dano * Perfil.mult('puxao', 'dano'), n = normalizar(e.x - j.x, e.y - j.y);
+    j.olhar = { x: n.x, y: n.y }; j.poseRajada = 0.25;
+    this.fx.push({ tipo: 'fio', de: { x: e.x, y: e.y }, t: 0, dur: 0.35 });
+    const perto = Jogo.inimigos.filter((o) => o !== e && alvejavel(o) && distancia(o, e) < C.raio + o.raio);
+    if (this.leve(e)) { const q = Math.max(0, distancia(e, j) - C.perto - e.raio); this.puxar(e, j.x, j.y, q); this.onda(e.x, e.y, 40, 0.35); }
+    else this.puxar(e, j.x, j.y, categoria(e) === 'boss' ? 8 : 26);
+    Som.tocar('gravidade'); vibrar(15);
+    this.ferir(e, dano, 0, 0.7, { puxao: true });
+    for (const o of perto) if (alvejavel(o)) this.ferir(o, dano * C.area, 120, 0.4);
+  },
+  // ---- 2. Salto pelo Vazio ----
+  p_salto(ponto) {
+    const C = CONFIG.obsPoder.salto, j = Jogo.jogador, de = { x: j.x, y: j.y };
+    const d = Math.hypot(j.vx, j.vy) > 40 ? normalizar(j.vx, j.vy) : PoderGelo.dir(ponto);
+    let alvo = null;
+    for (let q = C.distancia * Perfil.mult('salto', 'distancia'); q >= 40; q -= 14) {
+      const p = { x: j.x + d.x * q, y: j.y + d.y * q, raio: j.raio }; limitar(p);
+      if (!tocaEstatico(p) && Math.hypot(p.x - j.x, p.y - j.y) > 30) { alvo = p; break; }
+    }
+    if (!alvo) { Som.tocar('erro'); Hud.toast('Não há espaço para saltar nessa direção.'); return false; }
+    Object.assign(j, { x: alvo.x, y: alvo.y, kx: 0, ky: 0, enraizado: 0 });
+    j.invencivel = Math.max(j.invencivel, C.invencivel);
+    this.onda(de.x, de.y, C.raio, 0.45); this.onda(alvo.x, alvo.y, 60, 0.4, false);
+    this.fx.push({ tipo: 'salto', de, para: { x: alvo.x, y: alvo.y }, t: 0, dur: 0.35 });
+    Som.tocar('portalSair'); vibrar([15, 20, 15]);
+    for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, de) < C.raio + e.raio) this.ferir(e, C.dano, 0, 0.5);
+  },
+  // ---- 3. Devorar ----
+  p_devorar() {
+    const C = CONFIG.obsPoder.devorar;
+    this.devorarT = C.duracao * Perfil.mult('devorar', 'duracao'); this.engolidos = [];
+    Som.tocar('vazio'); vibrar(20);
+  },
+  engolir(raio, x, y, guardar) {
+    const L = Jogo.projeteisInimigos;
+    for (let i = L.length - 1; i >= 0; i--) {
+      const p = L[i]; if (p.refletido || Math.hypot(p.x - x, p.y - y) > raio) continue;
+      L.splice(i, 1); this.fx.push({ tipo: 'engole', x: p.x, y: p.y, z: p.z || 24, px: x, py: y, t: 0, dur: 0.3 });
+      if (guardar) this.engolidos.push(p.dano || 0);
+    }
+  },
+  devolver() {
+    const C = CONFIG.obsPoder.devorar, j = Jogo.jogador, l = this.engolidos; this.engolidos = [];
+    if (!l.length) { this.rec.devorar *= 0.5; return; }
+    const alvos = Jogo.inimigos.filter((e) => alvejavel(e) && distancia(e, j) < 520).sort((a, b) => distancia(a, j) - distancia(b, j));
+    Efeitos.texto(j.x, j.y, 84, `Devorou ${l.length}`, '#CDBEFF'); Som.tocar('explosao1'); this.onda(j.x, j.y, C.raio, 0.5, false);
+    if (!alvos.length) return;
+    const soma = new Map();
+    l.forEach((d, i) => { const e = alvos[i % alvos.length]; soma.set(e, (soma.get(e) || 0) + (C.dano + d * C.mult) * Perfil.mult('devorar', 'dano')); });
+    for (const [e, d] of soma) { this.fx.push({ tipo: 'fio', de: { x: e.x, y: e.y }, t: 0, dur: 0.4 }); if (alvejavel(e)) this.ferir(e, d, -260, 0.8, { rotulo: 'Devolvido!' }); }
+    this.ganharXp(3 * l.length);
+  },
+  // ---- 4. Mini Buraco Negro ----
+  p_miniBuraco(ponto) {
+    const C = CONFIG.obsPoder.miniBuraco, j = Jogo.jogador, d = PoderGelo.dir(ponto), e = PoderGelo.alvo(C.alcance, d, ponto);
+    const p = e ? { x: e.x, y: e.y } : { x: j.x + d.x * 170, y: j.y + d.y * 170 };
+    p.raio = 10; limitar(p);
+    const dur = C.duracao * Perfil.mult('miniBuraco', 'duracao');
+    this.buracos.push({ x: p.x, y: p.y, raio: C.raio * Perfil.mult('miniBuraco', 'raio'), t: 0, dur, tick: 0.3 });
+    Som.tocar('gravidade'); vibrar([20, 30, 40]);
+  },
+  // ---- 5. Órbita Sombria ----
+  p_orbitaSombria() {
+    const C = CONFIG.obsPoder.orbitaSombria;
+    this.orbitaT = C.duracao * Perfil.mult('orbitaSombria', 'duracao'); this.orbitaCargas = C.cargas; this.orbitaHit = new Map();
+    Som.tocar('escudo');
+  },
+  // ---- 6. Horizonte de Eventos ----
+  p_horizonte() {
+    const C = CONFIG.obsPoder.horizonte;
+    this.horizonteT = C.duracao * Perfil.mult('horizonte', 'duracao'); this.horizonteTick = 0;
+    Jogo.cam.tremor = 12; vibrar([60, 40, 100]); Som.tocar('golpeSupremo');
+    Hud.anunciar('', 'Horizonte de Eventos', 'Nada escapa daqui.', 'chefe', 1.6);
+    const tela = document.getElementById('obs-tela'); if (tela) tela.classList.add('on');
+  },
+  implodir() {
+    const C = CONFIG.obsPoder.horizonte, j = Jogo.jogador;
+    this.telaFim();
+    this.onda(j.x, j.y, C.raio, 0.8, false); this.onda(j.x, j.y, C.raio * 0.6, 0.6, false);
+    Jogo.flashTela = Math.max(Jogo.flashTela, 0.5); Jogo.cam.tremor = 16; vibrar([80, 40, 120]); Som.tocar('explosao1');
+    for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, j) < C.raio + e.raio) this.ferir(e, C.final * Perfil.mult('horizonte', 'final'), -380, 1.2, { rotulo: 'Implosão!' });
+  },
+  telaFim() { const t = document.getElementById('obs-tela'); if (t) t.classList.remove('on'); },
+  // a Órbita recebe o golpe no lugar do herói
+  interceptar(dano, op) {
+    const j = Jogo.jogador;
+    if (!this.ativa || this.orbitaT <= 0 || this.orbitaCargas <= 0 || !j || j.morto || dano <= 0) return null;
+    if (j.intangivel > 0 || (j.invencivel > 0 && !(op && op.ignorarInvencivel))) return null;
+    this.orbitaCargas--; if (this.orbitaCargas <= 0) this.orbitaT = 0;
+    j.invencivel = Math.max(j.invencivel, 0.4);
+    Efeitos.texto(j.x, j.y, 70, 'Absorvido!', '#CDBEFF'); Efeitos.faiscas(j.x, j.y, 26, 12, '#A58CFF'); Som.tocar('bloqueado'); vibrar(20);
+    return 'esquivou';
+  },
+  limparMundo() { this.fx = []; this.buracos = []; this.engolidos = []; this.devorarT = this.orbitaT = this.horizonteT = 0; this.orbitaCargas = 0; this.telaFim(); },
+  reiniciar() {
+    this.limparMundo();
+    for (const h of OB_HAB) { this.rec[h] = 0; this.recTotal[h] = 1; }
+    this.troca = 0;
+    if (!this.disponivel() && this.ativa) this.ligar(false, true);
+    if (this.disponivel()) this.energia = this.energiaMax();
+    Roubo.aplicar();
+    document.body.classList.toggle('pedra-obs', this.ativa);
+    HudObs.cache = {};
+  },
+  atualizar(dt) {
+    const j = Jogo.jogador;
+    if (!j || !this.disponivel()) return;
+    this.troca = Math.max(0, this.troca - dt);
+    for (const h of OB_HAB) this.rec[h] = Math.max(0, (this.rec[h] || 0) - dt);
+    this.esperaRegen = Math.max(0, this.esperaRegen - dt);
+    if (this.esperaRegen <= 0) this.energia = Math.min(this.energiaMax(), this.energia + CONFIG.obsPoder.regen * dt);
+    for (let i = this.fx.length - 1; i >= 0; i--) { const f = this.fx[i]; f.t += dt; if (f.t > f.dur) this.fx.splice(i, 1); }
+    if (j.morto) { if (this.horizonteT > 0 || this.buracos.length || this.orbitaT > 0) this.limparMundo(); return; }
+    if (this.devorarT > 0) {
+      const C = CONFIG.obsPoder.devorar;
+      this.devorarT -= dt; this.engolir(C.raio, j.x, j.y, true);
+      if (this.devorarT <= 0) { this.devorarT = 0; this.devolver(); }
+    }
+    for (let i = this.buracos.length - 1; i >= 0; i--) {
+      const b = this.buracos[i], C = CONFIG.obsPoder.miniBuraco, f = Perfil.mult('miniBuraco', 'dano');
+      b.t += dt; b.tick -= dt; const bate = b.tick <= 0; if (bate) b.tick += 0.4;
+      this.engolir(b.raio * 0.55, b.x, b.y, false);
+      const dentro = Jogo.inimigos.filter((e) => alvejavel(e) && distancia(e, b) < b.raio + e.raio);
+      for (const e of dentro) {
+        const k = this.leve(e) ? 1 : categoria(e) === 'boss' ? 0.08 : 0.25;
+        this.puxar(e, b.x, b.y, C.puxa * k * dt);
+        if (bate) this.ferir(e, C.dano * f, 0, this.leve(e) ? 0.45 : 0);
+      }
+      if (b.t >= b.dur) {
+        this.buracos.splice(i, 1); this.onda(b.x, b.y, b.raio, 0.5, false); Som.tocar('explosao1'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 7);
+        for (const e of dentro) if (alvejavel(e)) this.ferir(e, C.final * f, -260, 0.8, { rotulo: 'Colapso!' });
+      }
+    }
+    if (this.orbitaT > 0) {
+      const C = CONFIG.obsPoder.orbitaSombria; this.orbitaT = Math.max(0, this.orbitaT - dt);
+      for (const e of Jogo.inimigos.slice()) {
+        if (!alvejavel(e) || distancia(e, j) > C.raio + e.raio || (this.orbitaHit.get(e.id) || 0) > Jogo.tempo) continue;
+        this.orbitaHit.set(e.id, Jogo.tempo + 0.6); this.ferir(e, C.dano * Perfil.mult('orbitaSombria', 'dano'), -180, this.leve(e) ? 0.25 : 0);
+      }
+    }
+    if (this.horizonteT > 0) {
+      const C = CONFIG.obsPoder.horizonte; this.horizonteT -= dt; this.horizonteTick -= dt;
+      const bate = this.horizonteTick <= 0; if (bate) this.horizonteTick += 0.5;
+      this.engolir(C.raio, j.x, j.y, false);
+      for (const e of Jogo.inimigos.slice()) {
+        if (!alvejavel(e) || distancia(e, j) > C.raio + e.raio) continue;
+        const leve = this.leve(e);
+        e.lentoGelo = Math.max(e.lentoGelo || 0, 0.2); e.fatorGelo = Math.min(e.fatorGelo || 1, leve ? C.comum : C.chefe);
+        if (distancia(e, j) > 70 + e.raio) this.puxar(e, j.x, j.y, C.puxa * (leve ? 1 : categoria(e) === 'boss' ? 0.08 : 0.25) * dt);
+        if (bate) this.ferir(e, C.dano, 0, 0);
+      }
+      if (this.horizonteT <= 0) { this.horizonteT = 0; this.implodir(); }
+    }
+  },
+  // um buraco negro: disco preto, anel de luz dobrada e fios caindo para dentro
+  buraco(c, x, y, r, t, a) {
+    const K = CONFIG.K;
+    c.save(); c.translate(x, y); c.globalAlpha *= a;
+    c.save(); c.scale(1, K); const g = c.createRadialGradient(0, 0, r * 0.15, 0, 0, r); g.addColorStop(0, 'rgba(0,0,0,0.85)'); g.addColorStop(0.5, 'rgba(26,12,60,0.5)'); g.addColorStop(1, 'rgba(26,12,60,0)'); c.fillStyle = g; circulo(c, 0, 0, r); c.fill();
+    for (let i = 0; i < 12; i++) { const f = (t * 0.9 + i / 12) % 1, q = i * 2.4 + f * 4, d = r * (1 - f); c.fillStyle = `rgba(205,190,255,${(0.8 * Math.sin(f * Math.PI)).toFixed(3)})`; circulo(c, Math.cos(q) * d, Math.sin(q) * d, 2); c.fill(); }
+    c.restore();
+    const n = r * 0.2; c.translate(0, -n * 0.9);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(165,135,255,0.75)'; c.lineWidth = 5; circulo(c, 0, 0, n + 2); c.stroke(); c.restore();
+    c.fillStyle = '#000'; circulo(c, 0, 0, n); c.fill();
+    c.save(); c.globalCompositeOperation = 'lighter'; c.rotate(-0.22);
+    for (let k = 0; k < 2; k++) { c.strokeStyle = k ? 'rgba(255,215,245,0.95)' : 'rgba(150,110,255,0.6)'; c.lineWidth = k ? 2 : 6; c.beginPath(); c.ellipse(0, 0, n * 2.1, n * 0.5, 0, -0.35 + Math.sin(t * 5) * 0.05, Math.PI + 0.35); c.stroke(); }
+    c.restore(); c.restore();
+  },
+  desenhar(c, t) {
+    const j = Jogo.jogador, K = CONFIG.K;
+    if (!j || !this.disponivel()) return;
+    c.save();
+    for (const b of this.buracos) { const k = Math.min(1, b.t / 0.3, (b.dur - b.t) / 0.2 + 0.2); this.buraco(c, b.x, b.y * K, b.raio * clamp(k, 0.1, 1), t, 1); }
+    const cx = j.x, cy = j.y * K - j.z - 24;
+    if (this.horizonteT > 0) {
+      const C = CONFIG.obsPoder.horizonte;
+      c.save(); c.translate(j.x, j.y * K); c.scale(1, K);
+      const g = c.createRadialGradient(0, 0, 20, 0, 0, C.raio); g.addColorStop(0, 'rgba(0,0,0,0.12)'); g.addColorStop(0.8, 'rgba(10,4,26,0.5)'); g.addColorStop(1, 'rgba(10,4,26,0)'); c.fillStyle = g; circulo(c, 0, 0, C.raio); c.fill();
+      c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(190,165,255,0.7)'; c.lineWidth = 3; circulo(c, 0, 0, C.raio * (0.96 + Math.sin(t * 6) * 0.02)); c.stroke();
+      for (let i = 0; i < 26; i++) { const f = (t * 0.6 + i / 26) % 1, q = i * 2.4 + f * 3, d = C.raio * (1 - f); c.strokeStyle = `rgba(205,190,255,${(0.6 * Math.sin(f * Math.PI)).toFixed(3)})`; c.lineWidth = 1.6; c.beginPath(); c.moveTo(Math.cos(q) * d, Math.sin(q) * d); c.lineTo(Math.cos(q + 0.12) * (d - 22), Math.sin(q + 0.12) * (d - 22)); c.stroke(); }
+      c.restore();
+    }
+    if (this.devorarT > 0) {
+      const R = CONFIG.obsPoder.devorar.raio; c.strokeStyle = 'rgba(175,150,255,0.75)'; c.lineWidth = 2;
+      for (let q = 0; q < 3; q++) { const f = 1 - ((t * 1.6 + q / 3) % 1); c.globalAlpha = 1 - f; c.beginPath(); c.ellipse(j.x, j.y * K, R * f, R * f * K, 0, 0, Math.PI * 2); c.stroke(); }
+      c.globalAlpha = 1; c.fillStyle = 'rgba(0,0,0,0.35)'; circulo(c, cx, cy, 30); c.fill(); c.stroke();
+    }
+    if (this.orbitaT > 0) {
+      const pisca = this.orbitaT < 1.5 ? 0.5 + Math.sin(t * 18) * 0.4 : 1;
+      for (let i = 0; i < this.orbitaCargas; i++) {
+        const a = t * 3.2 + (i / this.orbitaCargas) * Math.PI * 2; c.save(); c.globalAlpha = pisca; c.translate(cx + Math.cos(a) * 42, cy + 8 + Math.sin(a) * 18); c.rotate(a);
+        c.fillStyle = '#0B0713'; c.strokeStyle = '#A58CFF'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, -10); c.lineTo(6, 0); c.lineTo(0, 11); c.lineTo(-6, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
+      }
+    }
+    for (const f of this.fx) {
+      const k = clamp(f.t / f.dur, 0, 1), a = 1 - k;
+      if (f.tipo === 'onda') { const r = f.raio * (f.dentro ? 1 - k * 0.85 : 0.2 + k * 0.8); c.strokeStyle = `rgba(185,160,255,${(a * 0.9).toFixed(3)})`; c.lineWidth = 3.5; c.beginPath(); c.ellipse(f.x, f.y * K, r, r * K, 0, 0, Math.PI * 2); c.stroke(); if (f.dentro) { c.fillStyle = `rgba(6,2,16,${(a * 0.45).toFixed(3)})`; c.fill(); } }
+      else if (f.tipo === 'fio') { c.lineCap = 'round'; for (let q = 0; q < 2; q++) { c.strokeStyle = q ? `rgba(225,210,255,${a.toFixed(3)})` : `rgba(20,8,48,${(a * 0.85).toFixed(3)})`; c.lineWidth = q ? 2 : 9; c.beginPath(); c.moveTo(cx, cy); c.quadraticCurveTo((cx + f.de.x) / 2, (cy + f.de.y * K - 22) / 2 + Math.sin(k * 9) * 14, f.de.x, f.de.y * K - 22); c.stroke(); } }
+      else if (f.tipo === 'salto') { c.strokeStyle = `rgba(185,160,255,${(a * 0.7).toFixed(3)})`; c.lineWidth = 3; c.setLineDash([3, 9]); c.beginPath(); c.moveTo(f.de.x, f.de.y * K - 20); c.lineTo(f.para.x, f.para.y * K - 20); c.stroke(); c.setLineDash([]); }
+      else if (f.tipo === 'engole') { const x = f.x + (f.px - f.x) * k, y = (f.y + (f.py - f.y) * k) * K - f.z; c.fillStyle = `rgba(205,190,255,${a.toFixed(3)})`; circulo(c, x, y, 5 * a + 1); c.fill(); }
+    }
+    c.restore();
+  },
+};
+
+/* ---------- 44d. ESPÍRITOS DO BURACO NEGRO ---------- */
+TIPOS_INIMIGO.espiritoNegro = {
+  nome: 'Espírito do Buraco Negro', categoria: 'comum', personalidade: 'Veio junto com a escuridão. Tem fome de luz.',
+  dica: 'Espíritos do Buraco Negro: atiram esferas de longe e investem de perto. Use o Puxão para trazê-los até você e o Salto para sair da frente.',
+  vida: 95, raio: 15, velocidade: 95, preparo: 0.65, tiro: { vel: 260, dano: 13, recarga: 2.6 }, bote: { vel: 480, dur: 0.3, dano: 15 }, xp: 40, moedas: 5, massa: 0.8, leve: true,
+};
+IA.espiritoNegro = {
+  atualizar(e, dt) {
+    const j = Jogo.jogador, d = e.def, dx = j.x - e.x, dy = j.y - e.y, dj = Math.hypot(dx, dy) || 1, n = { x: dx / dj, y: dy / dj };
+    let mv = { x: 0, y: 0 };
+    e.anim += dt; e.z = 14 + Math.sin(e.anim * 2.6 + e.id) * 5;
+    if (e.prox === undefined) e.prox = 1 + Math.random() * 1.6;
+    switch (e.estado) {
+      case 'surgindo': if (e.t > 0.8) { e.estado = 'vagar'; e.t = 0; } break;
+      case 'vagar': {
+        if (j.morto) break;
+        const s = dj > 250 ? 1 : dj < 150 ? -0.5 : 0, lat = Math.sin(e.anim * 0.7 + e.id * 2) * 0.9;
+        const r = desviarObstaculos(e, normalizar(n.x * s - n.y * lat, n.y * s + n.x * lat), false); mv = { x: r.x * d.velocidade, y: r.y * d.velocidade };
+        e.dir = n; e.prox -= dt;
+        if (e.prox <= 0 && dj < 420) { e.estado = dj < 190 ? 'preparar' : 'mira'; e.t = 0; Som.tocar('arautoCarga'); }
+        break;
+      }
+      case 'mira':
+        e.dir = n;
+        if (e.t > d.preparo) {
+          Jogo.projeteisInimigos.push({ tipo: 'orbe', x: e.x + n.x * 16, y: e.y + n.y * 12, z: 34, vx: n.x * d.tiro.vel, vy: n.y * d.tiro.vel, raio: 7, dano: d.tiro.dano, dist: 0, alcance: 560, t: 0, dono: e });
+          e.estado = 'vagar'; e.t = 0; e.prox = d.tiro.recarga + Math.random();
+        }
+        break;
+      case 'preparar':
+        if (e.t < d.preparo * 0.6) e.dir = n;
+        if (e.t > d.preparo) { e.estado = 'bote'; e.t = 0; e.acertou = false; Som.tocar('vultoAtaque'); }
+        break;
+      case 'bote':
+        mv = { x: e.dir.x * d.bote.vel, y: e.dir.y * d.bote.vel };
+        if (!e.acertou && !j.morto && dj < e.raio + j.raio + 7) { e.acertou = true; Combate.danoJogador(d.bote.dano, e.dir, { atacante: e }); }
+        if (e.t > d.bote.dur) { e.estado = 'vagar'; e.t = 0; e.prox = 2 + Math.random(); }
+        break;
+      case 'atordoado': if (e.t > e.atordoTempo) { e.estado = 'vagar'; e.t = 0; e.derrubado = false; e.prox = Math.max(e.prox, 0.6); } break;
+    }
+    moverInimigo(e, mv.x, mv.y, dt, e.estado === 'bote');
+  },
+  telegrafar(c, e) {
+    if (e.estado !== 'preparar') return;
+    const K = CONFIG.K, p = clamp(e.t / e.def.preparo, 0, 1), L = e.def.bote.vel * e.def.bote.dur;
+    c.save(); c.strokeStyle = `rgba(170,140,255,${(0.2 + p * 0.55).toFixed(3)})`; c.lineWidth = 12; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(e.x, e.y * K); c.lineTo(e.x + e.dir.x * L, (e.y + e.dir.y * L) * K); c.stroke(); c.restore();
+  },
+};
+DESENHO_INIMIGO.espiritoNegro = function (c, e, t) {
+  const K = CONFIG.K, a = GLD.alfa(e), fl = e.flash > 0, z = e.z || 14, bravo = ['preparar', 'mira', 'bote'].includes(e.estado);
+  c.save(); c.translate(e.x, e.y * K); c.globalAlpha *= a;
+  GLD.sombra(c, 0, 0, 14, 0.35); c.translate(0, -z);
+  if (e.estado === 'atordoado') c.rotate(Math.sin(e.t * 18) * 0.14);
+  c.fillStyle = fl ? '#E9E0FF' : '#0A0614'; c.strokeStyle = fl ? '#FFF' : 'rgba(165,140,255,0.9)'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(0, -52); c.bezierCurveTo(19, -52, 20, -26, 14, -8);
+  for (let k = 0; k < 4; k++) { const px = 14 - k * 8, o = Math.sin(t * 6 + k + e.id) * 3; c.lineTo(px - 4 + o, 6); c.lineTo(px - 8, -6); }
+  c.bezierCurveTo(-20, -26, -19, -52, 0, -52); c.closePath(); c.fill(); c.stroke();
+  // o buraco no peito
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = bravo ? 'rgba(255,205,240,0.95)' : 'rgba(150,120,255,0.8)'; c.lineWidth = bravo ? 2.4 : 1.5;
+  c.beginPath(); c.ellipse(0, -17, 9, 3.4, -0.2, 0, Math.PI * 2); c.stroke(); c.restore(); c.fillStyle = '#000'; circulo(c, 0, -17, 3); c.fill();
+  const ox = (e.dir ? e.dir.x : 0) * 3;
+  c.fillStyle = fl ? '#2A1A50' : '#F0E8FF'; for (const s of [-5, 5]) { c.beginPath(); c.ellipse(s + ox, -38, 2.4, bravo ? 1.6 : 3.4, 0, 0, Math.PI * 2); c.fill(); }
+  if (e.estado === 'mira') { const p = clamp(e.t / e.def.preparo, 0, 1); c.fillStyle = '#000'; c.strokeStyle = '#CDBEFF'; c.lineWidth = 1.5; circulo(c, ox * 6, -24, 3 + p * 5); c.fill(); c.stroke(); }
+  c.restore();
+  if (e.vida < e.def.vida && e.estado !== 'morrendo') barraInimigo(c, e, e.y * K - z - 60, 28);
+};
+const Espiritos = {
+  espera: 8, primeira: false, tinha: false,
+  podem() {
+    return Roubo.valendo() && !!Obs.dados().vista && (Historia.livre || Roubo.noParque) && Fluxo.etapa !== 'arena' && Fluxo.passo !== 3 && !Vazio.ativo && !EcoEsm.luta && Fluxo.estado === 'jogando' && !Cena.atual && !Jogo.jogador.morto;
+  },
+  atualizar(dt) {
+    if (!this.podem()) return;
+    if (Jogo.inimigos.length) { this.tinha = true; return; }
+    if (this.tinha) { this.tinha = false; this.espera = 16; }
+    this.espera -= dt;
+    if (this.espera > 0) return;
+    const j = Jogo.jogador, qtd = this.primeira ? 2 : Math.min(5, 3 + Math.floor((Obs.nivel() - 1) / 3)); this.primeira = false;
+    for (let i = 0; i < qtd; i++) { const p = pontoLivre(j.x, j.y, 330); Jogo.inimigos.push(novoInimigo('espiritoNegro', p.x, p.y)); this.surgir(p); }
+    Som.tocar('onda');
+    if (!Fluxo.dicas.tipo_espiritoNegro) { Fluxo.dicas.tipo_espiritoNegro = true; Hud.aviso(`Novo inimigo · ${TIPOS_INIMIGO.espiritoNegro.dica}`, false); Hud.tAviso = 6; }
+  },
+  surgir(p) { PoderObs.onda(p.x, p.y, 60, 0.7); },
+};
+
+/* ---------- 44e. HUD, EVOLUÇÃO E LIGAÇÕES ---------- */
+const HudObs = {
+  cache: {},
+  def(k, v, fn) { if (this.cache[k] !== v) { this.cache[k] = v; fn(v); } },
+  iniciar() {
+    document.getElementById('barra-esm').insertAdjacentHTML('afterend', '<div class="barra barra--obs" id="barra-obs" role="meter" aria-label="Energia da Obsidiana" hidden><i class="barra__tag">● <b id="nivel-obs">1</b></i><div class="barra__trilho"><div class="barra__fill" id="fill-obs"></div></div><span class="barra__num" id="num-obs">110</span></div>');
+    document.getElementById('poderes-esm').insertAdjacentHTML('afterend', '<div class="poderes" id="poderes-obs" aria-label="Poderes da Obsidiana"></div>');
+    if (!document.getElementById('obs-tela')) document.body.insertAdjacentHTML('beforeend', '<div id="obs-tela"></div>');
+    const box = document.getElementById('poderes-obs'), acoes = document.querySelector('.acoes');
+    for (const h of OB_HAB) {
+      const s = document.createElement('button');
+      s.className = 'poder poder--obs poder--bloqueado'; s.dataset.id = h; s.setAttribute('aria-label', ARVORE_INFO[h].nome);
+      s.innerHTML = svgIcone(ARVORE_INFO[h].icone) + `<span class="poder__cadeado">${svgIcone(ICONE_CADEADO)}</span><i class="poder__recarga"></i>`;
+      s.addEventListener('click', () => { Som.iniciar(); Som.tocar('clique'); Hud.toast(Obs.habilidadeLiberada(h) ? `${ARVORE_INFO[h].nome}: ${OB_INFO[h].desc}` : `${ARVORE_INFO[h].nome}: desperta no nível ${CONFIG.obsPoder.libera[h]} da Obsidiana.`); });
+      box.append(s);
+      const b = document.createElement('button');
+      b.className = `acao acao--obs acao--ob-${h}`; b.id = 'btn-ob-' + h; b.hidden = true; b.setAttribute('aria-label', ARVORE_INFO[h].nome);
+      b.innerHTML = `<svg viewBox="0 0 24 24">${ARVORE_INFO[h].icone}</svg><span>${OB_INFO[h].curto}</span><i class="recarga"></i>`;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); Som.iniciar(); if (Fluxo.estado !== 'jogando') return; b.classList.add('pressionado'); PoderObs.usar(h); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => b.classList.remove('pressionado')));
+      b.addEventListener('click', (e) => { if (e.detail === 0 && Fluxo.estado === 'jogando') PoderObs.usar(h); });
+      acoes.append(b);
+    }
+  },
+  atualizar() {
+    const PO = PoderObs, lib = PO.disponivel(), fr = (v, m) => (v > 0 ? Math.round((v / m) * 40) / 40 : 0);
+    this.def('lib', lib, (v) => { document.getElementById('barra-obs').hidden = !v; document.body.classList.toggle('tem-obs', v); });
+    this.def('roubo', Roubo.valendo(), (v) => document.body.classList.toggle('roubadas', v));
+    if (!lib) return;
+    const e = Math.floor(PO.energia), m = PO.energiaMax();
+    this.def('en', e + '/' + m, () => { document.getElementById('fill-obs').style.width = clamp((e / m) * 100, 0, 100) + '%'; document.getElementById('num-obs').textContent = e; });
+    this.def('nv', Obs.nivel(), (v) => { document.getElementById('nivel-obs').textContent = v; });
+    this.def('rot', `${PO.ativa}|${PoderEsm.ativa}`, () => {
+      const b = document.getElementById('btn-pedra');
+      if (PO.ativa) { b.querySelector('span').textContent = 'Ametista'; b.setAttribute('aria-label', 'Trocar para a Ametista'); }
+      else if (PoderEsm.ativa) { b.querySelector('span').textContent = 'Obsid.'; b.setAttribute('aria-label', 'Trocar para a Obsidiana'); }
+    });
+    for (const h of OB_HAB) {
+      const livre = Obs.habilidadeLiberada(h), b = document.getElementById('btn-ob-' + h), slot = document.querySelector(`#poderes-obs [data-id="${h}"]`);
+      this.def('lib' + h, livre, (v) => { b.hidden = !v; slot.classList.toggle('poder--ativo', v); slot.classList.toggle('poder--bloqueado', !v); });
+      this.def('rec' + h, fr(PO.rec[h], PO.recTotal[h] || 1), (v) => { b.querySelector('.recarga').style.setProperty('--p', v); slot.querySelector('.poder__recarga').style.setProperty('--p', v); b.classList.toggle('em-recarga', v > 0); });
+      this.def('sem' + h, PO.energia < PO.custo(h), (v) => b.classList.toggle('sem-energia', v));
+    }
+    this.def('lig', `${PO.devorarT > 0}|${PO.orbitaT > 0}|${PO.horizonteT > 0}`, () => {
+      document.getElementById('btn-ob-devorar').classList.toggle('ligado', PO.devorarT > 0);
+      document.getElementById('btn-ob-orbitaSombria').classList.toggle('ligado', PO.orbitaT > 0);
+      document.getElementById('btn-ob-horizonte').classList.toggle('ligado', PO.horizonteT > 0);
+    });
+    // pontos para usar: durante o roubo, só os da Obsidiana
+    const l = Perfil.pontosLivres('obsidiana'), tot = this.pontos(), bp = document.getElementById('btn-pontos');
+    if (l > 0 || Roubo.valendo()) { const txt = `+${tot} ${tot > 1 ? 'pontos' : 'ponto'}`; if (tot > 0) { bp.hidden = false; if (bp.textContent !== txt) bp.textContent = txt; } else bp.hidden = true; }
+  },
+  pontos() {
+    const o = Perfil.pontosLivres('obsidiana');
+    return Roubo.valendo() ? o : o + Perfil.pontosLivres() + ['ilusao', 'gelo', 'telepatia', 'esmeralda'].reduce((s, p) => s + Perfil.pontosLivres(p), 0);
+  },
+};
+Telas.htmlTutorialObs = function () {
+  return `<div class="gelo-tut">${OB_HAB.map((h) => {
+    const lib = Obs.habilidadeLiberada(h), I = OB_INFO[h];
+    return `<div class="gelo-tut__item ${lib ? '' : 'gelo-tut__item--trav'}"><span class="gelo-tut__ic">${svgIcone(ARVORE_INFO[h].icone)}</span><div><b>${ARVORE_INFO[h].nome}</b><small>${I.desc}</small><em>${lib ? (ehToque() ? `Botão “${I.curto}”` : `Tecla ${I.tecla}`) : `Desperta no nível ${CONFIG.obsPoder.libera[h]}`}</em></div></div>`;
+  }).join('')}</div>`;
+};
+Telas.montarEvoObs = function (painel, poder) {
+  const lista = [...OB_HAB, 'pedraObs'];
+  poder = lista.includes(poder) ? poder : (this.evoUltimo && lista.includes(this.evoUltimo.obsidiana) ? this.evoUltimo.obsidiana : lista[0]);
+  this.evoUltimo = { ...(this.evoUltimo || {}), obsidiana: poder };
+  const livres = Perfil.pontosLivres('obsidiana'), nv = Obs.nivel(), lib = Obs.habilidadeLiberada(poder), I = OB_INFO[poder], A = ARVORE_INFO[poder], N = CONFIG.obsPoder.niveis;
+  const chips = lista.map((id) => `<button class="evo-chip evo-chip--ilusao evo-chip--obs ${id === poder ? 'sel' : ''} ${Obs.habilidadeLiberada(id) ? '' : 'trav'}" data-poder="${id}" aria-pressed="${id === poder}">${svgIcone(ARVORE_INFO[id].icone)}<span>${ARVORE_INFO[id].curto}</span></button>`).join('');
+  const ramos = [];
+  for (const m of MELHORIAS[poder]) { let r = ramos.find((x) => x.nome === m.ramo); if (!r) ramos.push(r = { nome: m.ramo, nos: [] }); r.nos.push(m); }
+  const nos = ramos.map((r) => `<p class="secao">${r.nome}</p>` + r.nos.map((m) => {
+    const g = Perfil.grau(poder, m.id), mot = Perfil.motivo(poder, m.id), custo = m.custo[Math.min(g, m.custo.length - 1)], efeito = (gg) => `${pct(m.passo, gg)} · ${m.desc}`;
+    const rot = { max: 'Máx.', bloqueado: 'Bloq.', pontos: `${custo} pt`, erro: '—' }[mot] || `+ ${custo} pt`;
+    return `<div class="no ${mot === 'max' ? 'no--max' : ''} ${mot === 'bloqueado' ? 'no--trav' : ''}">
+      <div class="no__topo"><b>${m.nome}</b><span class="graus" aria-label="grau ${g} de ${m.max}">${Array.from({ length: m.max }, (_, k) => `<i class="${k < g ? 'on' : ''}"></i>`).join('')}</span></div>
+      <small>${g ? efeito(g) : `base · ${m.desc}`}</small>${g < m.max ? `<small class="no__prox">Próximo: ${efeito(g + 1)}</small>` : ''}
+      <button class="btn-mais" data-attr="${m.id}" ${mot ? 'disabled' : ''} aria-label="${m.nome}: ${rot}">${rot}</button>
+    </div>`;
+  }).join('')).join('');
+  const ficha = poder === 'pedraObs'
+    ? `<div class="evo-info evo-info--gelo"><span><small>Nível</small><b>${nv} de ${Obs.nivelMax()}</b></span><span><small>Energia</small><b>${PoderObs.energiaMax()}</b></span><span><small>Experiência</small><b>${Obs.xp()}${nv < Obs.nivelMax() ? ` / ${N[nv + 1]}` : ''}</b></span></div>`
+    : `<p class="gelo-texto"><b>Efeito:</b> ${I.efeito}</p>
+       <div class="evo-info evo-info--gelo"><span><small>Requisito</small><b>${lib ? 'Desperto' : `Pedra nível ${CONFIG.obsPoder.libera[poder]}`}</b></span><span><small>Energia</small><b>${PoderObs.custo(poder)}</b></span><span><small>Recarga</small><b>${PoderObs.recarga(poder).toFixed(1).replace('.', ',')} s</b></span></div>
+       <p class="nota" style="text-align:left">Controle: ${ehToque() ? `botão “${I.curto}”` : `tecla ${I.tecla}`}.</p>`;
+  painel.innerHTML = `${this.abasPedras('obsidiana')}
+    <div class="saldo saldo--ilusao"><span>Pontos da Obsidiana para usar</span><strong>${livres}</strong></div>
+    <div class="evo-chips">${chips}</div>
+    <div class="evo-cab evo-cab--ilusao"><span class="poder ${lib ? 'poder--ativo poder--obs' : 'poder--bloqueado'}">${svgIcone(A.icone)}</span><div><strong>${A.nome}</strong><span>${lib ? I.desc : `Desperta no nível ${CONFIG.obsPoder.libera[poder]} da Obsidiana.`}</span></div></div>
+    ${ficha}<div class="evo-nos">${nos}</div>
+    <p class="nota" style="text-align:left">${Roubo.valendo() ? 'As outras pedras foram levadas. Os níveis e as melhorias delas estão guardados. ' : ''}A Obsidiana tem nível próprio (agora ${nv} de ${Obs.nivelMax()}): 1 ponto por nível.</p>
+    <button class="btn btn--secundario btn--pequeno" id="b-redefinir">Redistribuir pontos da Obsidiana</button>`;
+  painel.querySelectorAll('.aba[data-pedra]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Som.tocar('clique'); this.montarEvolucao(painel, b.dataset.pedra); }));
+  painel.querySelectorAll('.evo-chip').forEach((b) => b.addEventListener('click', () => { Som.tocar('clique'); this.montarEvoObs(painel, b.dataset.poder); }));
+  painel.querySelectorAll('.btn-mais').forEach((b) => b.addEventListener('click', () => {
+    const r = Perfil.melhorar(poder, b.dataset.attr);
+    if (r === 'ok') { Som.tocar('melhoria'); vibrar(15); } else Som.tocar('erro');
+    const cart = painel.closest('.cartao'), y = cart ? cart.scrollTop : 0;
+    this.montarEvoObs(painel, poder); this.bolhaEvo();
+    if (cart) cart.scrollTop = y;
+    PoderObs.energia = Math.min(PoderObs.energia, PoderObs.energiaMax());
+  }));
+  painel.querySelector('#b-redefinir').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.confirma) { b.dataset.confirma = '1'; b.textContent = 'Toque de novo para devolver os pontos desta pedra'; return; }
+    Perfil.redefinirPontos('obsidiana'); Som.tocar('clique'); this.montarEvoObs(painel, poder); this.bolhaEvo();
+  });
+};
+// o número na aba Evolução da pausa
+Telas.bolhaEvo = function () {
+  const a = document.querySelector('.aba[data-aba="evolucao"]'); if (!a || !PoderObs.disponivel()) return;
+  const n = HudObs.pontos(); let b = a.querySelector('.aba__bolha');
+  if (n <= 0) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('span'); b.className = 'aba__bolha'; a.appendChild(b); }
+  b.textContent = n;
+};
+{
+  const PO = PoderObs;
+  // pontos próprios da Obsidiana
+  const livresOrig = Perfil.pontosLivres;
+  Perfil.pontosLivres = function (pedra = 'ametista') { return pedra === 'obsidiana' ? Obs.pontosTotais() - this.pontosGastos('obsidiana') : livresOrig.call(this, pedra); };
+  const motivoOrig = Perfil.motivo;
+  Perfil.motivo = function (poder, atr) {
+    if (pedraDe(poder) !== 'obsidiana') return motivoOrig.call(this, poder, atr);
+    const n = this.no(poder, atr), g = this.grau(poder, atr);
+    if (!n) return 'erro';
+    if (g >= n.max) return 'max';
+    if (!Obs.habilidadeLiberada(poder)) return 'bloqueado';
+    return this.pontosLivres('obsidiana') < n.custo[g] ? 'pontos' : null;
+  };
+  // HUD
+  const iniOrig = HudIlusao.iniciar; HudIlusao.iniciar = function () { iniOrig.call(this); HudObs.iniciar(); };
+  const hudOrig = Hud.atualizar; Hud.atualizar = function (dt) { hudOrig.call(this, dt); HudObs.atualizar(); };
+  const reiHud = Hud.reiniciar; Hud.reiniciar = function () { reiHud.call(this); HudObs.cache = {}; };
+  // evolução: sexta aba; durante o roubo, só ela abre
+  const evoOrig = Telas.montarEvolucao;
+  Telas.montarEvolucao = function (painel, pedra, poder) {
+    if (PO.disponivel() && (Roubo.valendo() || pedra === 'obsidiana' || (!pedra && PO.ativa))) { this.montarEvoObs(painel, poder); return; }
+    evoOrig.call(this, painel, pedra === 'obsidiana' ? undefined : pedra, poder);
+  };
+  const abasOrig = Telas.abasPedras;
+  Telas.abasPedras = function (sel) {
+    let h = abasOrig.call(this, sel);
+    if (!PO.disponivel()) return h;
+    h = h.replace('abas--5', 'abas--5 abas--6');
+    if (Roubo.valendo()) h = h.replace(/<button class="aba([^"]*)"/g, '<button class="aba$1 aba--levada" disabled title="Levada"').replace(/<span class="aba__bolha">\d+<\/span>/g, '');
+    const l = Perfil.pontosLivres('obsidiana'), i = h.lastIndexOf('</div>');
+    return h.slice(0, i) + `<button class="aba aba--obs" data-pedra="obsidiana" aria-selected="${sel === 'obsidiana'}">Obsidiana${l > 0 ? `<span class="aba__bolha">${l}</span>` : ''}</button>` + h.slice(i);
+  };
+  const pausaOrig = Telas.pausa;
+  Telas.pausa = function () { const r = pausaOrig.apply(this, arguments); this.bolhaEvo(); return r; };
+  // "Mundos e pedras"
+  const mundosOrig = Telas.montarMundos;
+  Telas.montarMundos = function (painel) {
+    mundosOrig.call(this, painel);
+    if (!PO.disponivel()) return;
+    const L = painel.querySelectorAll('.mundos-lista'), v = Roubo.valendo();
+    if (v) {
+      L[0].querySelectorAll('.mundo-item').forEach((x) => { x.classList.add('mundo-item--trav'); x.querySelector('.mundo-item__st').textContent = 'Levada'; });
+      if (L[1]) L[1].querySelectorAll('.mundo-item').forEach((x) => { if (/Vazio|Altar|Glacial|Mente/.test(x.querySelector('b').textContent)) { x.classList.add('mundo-item--trav'); x.querySelector('.mundo-item__st').textContent = 'Fechado'; } });
+      painel.querySelectorAll('.nota').forEach((x) => x.remove());
+    }
+    L[0].insertAdjacentHTML('beforeend', `<div class="mundo-item"><div class="mundo-item__icone">${svgPedraObs('pow')}</div><div><b>Obsidiana</b><small>Nível ${Obs.nivel()} · a Pedra do Buraco Negro</small></div><span class="mundo-item__st">Desperta</span></div>`);
+  };
+  const habOrig = Telas.listaHabilidades;
+  Telas.listaHabilidades = function () { return Roubo.valendo() ? `<p class="secao">Obsidiana · nível ${Obs.nivel()} de ${Obs.nivelMax()}</p>${this.htmlTutorialObs()}` : habOrig.call(this); };
+  const ctrlOrig = Telas.listaControles;
+  Telas.listaControles = function () {
+    if (!PO.disponivel()) return ctrlOrig.call(this);
+    if (Roubo.valendo()) return ehToque()
+      ? '<ul class="lista-controles"><li><b>Andar:</b> arraste no lado esquerdo. Até o fim, você corre.</li><li><b>Obsidiana:</b> os botões escuros à direita. O maior é o Puxão, que mira sozinho no inimigo à frente.</li><li><b>Esquiva:</b> botão Esquiva.</li></ul>'
+      : '<ul class="lista-controles"><li><b>Andar:</b> WASD ou setas · <b>Correr:</b> Shift</li><li><b>Obsidiana:</b> Espaço ou clique puxão · 1 salto · 2 devorar · 3 buraco negro · 4 órbita · 5 horizonte de eventos</li><li><b>Interagir:</b> T · <b>Pausa:</b> Esc</li></ul>';
+    const h = ctrlOrig.call(this);
+    return ehToque() ? h : h.replace('</ul>', '<li><b>Obsidiana:</b> Espaço puxão · 1 salto · 2 devorar · 3 buraco negro · 4 órbita · 5 horizonte de eventos</li></ul>');
+  };
+  // troca de pedra: ... → Esmeralda → Obsidiana → Ametista (parada durante o roubo)
+  const trocarOrig = Ilusao.trocar;
+  Ilusao.trocar = function () {
+    if (!PO.disponivel()) return trocarOrig.apply(this, arguments);
+    const j = Jogo.jogador;
+    if (Fluxo.estado !== 'jogando' || !j || j.morto) return;
+    if (Roubo.valendo()) { Som.tocar('erro'); Hud.toast('As outras pedras foram levadas. Só a Obsidiana responde.'); return; }
+    if (Vazio.ativo && !ReinoMente.ativo) return trocarOrig.apply(this, arguments);
+    if (PO.ativa || PoderEsm.ativa) {
+      if (PO.troca > 0 || PoderEsm.troca > 0 || this.troca > 0) { Som.tocar('erro'); Entrada.negar('pedra'); return; }
+      if (PO.ativa) { PO.ligar(false); return; }
+      PoderEsm.ligar(false, true); PO.ligar(true); return;
+    }
+    return trocarOrig.apply(this, arguments);
+  };
+  const bloquearOrig = Ilusao.bloquearAmetista;
+  Ilusao.bloquearAmetista = function () {
+    if (!PO.ativa) return bloquearOrig.call(this);
+    Som.tocar('erro'); Hud.toast(Roubo.valendo() ? 'A Ametista foi levada. Use os poderes da Obsidiana.' : `A Ametista dorme enquanto a Obsidiana está ativa. ${ehToque() ? 'Toque em Pedra' : 'Aperte I'} para trocar.`);
+    return true;
+  };
+  const teclaOrig = Ilusao.tecla;
+  Ilusao.tecla = function (e) {
+    const n = e.code === 'Space' ? 0 : /^Digit[1-9]$/.test(e.code) ? +e.code.slice(5) : -1;
+    if (PO.ativa && n >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (!e.repeat && OB_HAB[n]) PO.usar(OB_HAB[n]); return true; }
+    return teclaOrig.call(this, e);
+  };
+  const noPontoOrig = TK.noPonto;
+  TK.noPonto = function (p, mouse) { if (PO.ativa) { if (mouse) PO.usar('puxao', p); return; } return noPontoOrig.call(this, p, mouse); };
+  const danoJ = Combate.danoJogador;
+  Combate.danoJogador = function (dano, dir, op = {}) { return PO.interceptar(dano, op) || danoJ.call(this, dano, dir, op); };
+  const morrerOrig = Combate.morrer;
+  Combate.morrer = function (e) {
+    morrerOrig.call(this, e);
+    if (e && e.def && e.tipo !== 'boneco' && PO.disponivel() && (PO.ativa || (e._obsT || 0) > Jogo.tempo)) PO.ganharXp((e.def.xp || 0) * 0.6, e.x, e.y);
+  };
+  const atuOrig = Ilusao.atualizar; Ilusao.atualizar = function (dt) { atuOrig.call(this, dt); PO.atualizar(dt); Espiritos.atualizar(dt); };
+  const reiOrig = Ilusao.reiniciar; Ilusao.reiniciar = function () { reiOrig.call(this); PO.reiniciar(); };
+  const comOrig = Fluxo.comecar;
+  Fluxo.comecar = function () { Roubo.noParque = false; Espiritos.espera = 8; Espiritos.tinha = false; const r = comOrig.apply(this, arguments); Roubo.aplicar(); return r; };
+  // o Vazio guarda a pedra ativa do mundo (vale depois que as pedras voltarem)
+  const vmOrig = Vazio.montar, vdOrig = Vazio.desmontar;
+  Vazio.montar = function () { PO.guardado = PO.ativa; if (PO.ativa) PO.ligar(false, true); PO.limparMundo(); vmOrig.call(this); };
+  Vazio.desmontar = function () { vdOrig.call(this); const g = PO.guardado; PO.guardado = null; PO.limparMundo(); if (g && PO.disponivel() && !PoderEsm.ativa && !PoderMente.ativa) PO.ligar(true, true); };
+  // portais fechados
+  const vzOrig = Vazio.entrar;
+  Vazio.entrar = function () { if (Roubo.valendo() && !this.ativo) { Roubo.fechado('O Vazio'); return; } return vzOrig.apply(this, arguments); };
+  const visOrig = FendaMundo.visivel; FendaMundo.visivel = function () { return !Roubo.valendo() && visOrig.call(this); };
+  const menteOrig = MenteInterior.abrir;
+  MenteInterior.abrir = function () { if (Roubo.valendo()) { Roubo.fechado('A Mente'); return; } return menteOrig.apply(this, arguments); };
+  // no parque: a sombra e a cena
+  const addOrig = Ilusao.adicionarDesenho;
+  Ilusao.adicionarDesenho = function (lista) { addOrig.call(this, lista); if (Roubo.disponivel()) lista.push({ classe: 'estatico', tipo: 'sombraRoubo', x: Roubo.X, y: Roubo.Y - 60, raio: 8 }); };
+  const estOrig = Vazio.desenharEstatico;
+  Vazio.desenharEstatico = function (c, st, t) { if (st.tipo === 'sombraRoubo') { Roubo.desenharChao(c, t); return; } estOrig.call(this, c, st, t); };
+  const defOrig = HudExt.def;
+  HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && Roubo.perto()) v = 'Olhar a sombra'; return defOrig.call(this, k, v, fn); };
+  const intOrig = Vazio.interagir;
+  Vazio.interagir = function () { if (!this.ativo && Roubo.perto()) { Som.iniciar(); Som.tocar('clique'); Roubo.abrir(); return; } return intOrig.apply(this, arguments); };
+  const hudEx = HudExt.atualizar;
+  HudExt.atualizar = function (dt) {
+    hudEx.call(this, dt);
+    if (Fluxo.estado !== 'jogando' || Cena.atual || Vazio.cartaoAberto) return;
+    const d = Obs.dados();
+    // um aviso, uma vez só, algum tempo depois do final
+    if (!d.sombraVista && Roubo.disponivel()) {
+      Roubo.avisoT += dt;
+      if (Roubo.avisoT > 9) { d.sombraVista = Date.now(); Perfil.marcar(); Hud.anunciar('A história continua', 'Uma sombra no parque', 'Alguma coisa apareceu no centro do parque e está puxando a luz.', '', 3.8); Som.tocar('vazio'); }
+    }
+    if (Roubo.valendo() && !d.vista && !RouboCena.rodando && !Roubo.cartao) {
+      Roubo.cartao = true;
+      setTimeout(() => {
+        if (Fluxo.estado !== 'jogando' || Cena.atual || Vazio.cartaoAberto) { Roubo.cartao = false; return; }
+        Vazio.abrirCartao(() => Telas.pedraObs(() => { d.vista = Date.now(); Perfil.gravar(); Roubo.cartao = false; Vazio.fecharCartao(); Hud.aviso('Só a Obsidiana responde agora. O Puxão traz o inimigo até você; o Salto tira você do perigo.', false); Hud.tAviso = 7; }));
+      }, 900);
+    }
+  };
+  const passoOrig = Historia.passo;
+  Historia.passo = function () {
+    if (Roubo.valendo()) return ['As pedras levadas', 'Os espíritos do buraco negro vagam pelo parque. Vença-os para fortalecer a Obsidiana.'];
+    if (Esm.formada() && Esm.dados().final && !Obs.dados().roubo) return ['Uma sombra no parque', 'Alguma coisa no centro do parque está puxando a luz.'];
+    return passoOrig.call(this);
+  };
+  // no colar fica a Obsidiana, sozinha, enquanto as outras não voltam
+  OrbitaPedras.CORES.obs = OrbitaPedras.CORES.obs || ['#8E7CC4', '#1B1430', '#A58CFF', '120,90,220'];
+  const listaOrig = OrbitaPedras.lista, ativaOrig = OrbitaPedras.ativa;
+  OrbitaPedras.lista = function () { return Roubo.valendo() ? [] : listaOrig.call(this); };
+  OrbitaPedras.ativa = function (id) { return id === 'obs' ? PO.ativa : ativaOrig.call(this, id); };
+  const colarOrig = desenharColar;
+  desenharColar = function (c, x, y, escala) {
+    if (!Roubo.valendo()) return colarOrig(c, x, y, escala);
+    c.save(); c.translate(x, y); c.scale(escala, escala);
+    c.strokeStyle = 'rgba(228,218,242,0.9)'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-6.5, -8); c.quadraticCurveTo(-4, -1.5, 0, -1.6); c.quadraticCurveTo(4, -1.5, 6.5, -8); c.stroke();
+    c.fillStyle = '#0B0713'; c.strokeStyle = '#A58CFF'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, -1.2); c.lineTo(3.6, 2.1); c.lineTo(2.3, 6.4); c.lineTo(0, 8); c.lineTo(-2.3, 6.4); c.lineTo(-3.6, 2.1); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  };
+  const mundoOrig = Ext.desenharMundo;
+  Ext.desenharMundo = function (c, t, j) { mundoOrig.call(this, c, t, j); PO.desenhar(c, t); };
+  // jogo novo: do segredo antigo fica só a pedra achada
+  const novoOrig = Perfil.novoJogo;
+  Perfil.novoJogo = function () { novoOrig.apply(this, arguments); this.dados.obsidiana = { achada: Obs.dados().achada }; if (PO.ativa) PO.ligar(false, true); Roubo.aplicar(); this.gravar(); };
+  // modo de teste
+  TesteModo.OPCOES.push(['O roubo das pedras', [['sombra', 'A sombra no parque (antes do roubo)'], ['roubo', 'Cena do roubo'], ['obsTudo', 'Obsidiana com todos os poderes'], ['obsNivel1', 'Obsidiana no nível 1, com espíritos']]]);
+  const tudoOrig = TMTeste.tudo;
+  TMTeste.tudo = function () {
+    const d = Obs.dados(); delete d.roubo; delete d.devolvidas; delete d.vista;
+    if (PO.ativa) PO.ligar(false, true); Roubo.aplicar();
+    return tudoOrig.apply(this, arguments);
+  };
+  const irOrig = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (!['sombra', 'roubo', 'obsTudo', 'obsNivel1'].includes(acao)) return irOrig.apply(this, arguments);
+    const d = Obs.dados(); Esm.dados().final = Esm.dados().final || Date.now(); d.sombraVista = Date.now(); d.xp = 0; Perfil.redefinirPontos('obsidiana');
+    const D = EcoEsm.dados(); D.ecosAviso = true; D.ecosFim = D.ecosFim || Date.now(); for (const k of [...ECO_ORDEM, 'devorador']) D.ecos[k] = D.ecos[k] || Date.now();
+    this.irPara(Roubo.X, Roubo.Y + 80);
+    if (acao === 'roubo') { RouboCena.comecar(); return; }
+    if (acao === 'sombra') return;
+    d.xp = acao === 'obsTudo' ? CONFIG.obsPoder.niveis[CONFIG.obsPoder.niveis.length - 1] : 0;
+    Roubo.consumar(); d.vista = Date.now(); Espiritos.espera = 2; Perfil.gravar();
+  };
+}
+
+/* ========== 45. EXPANSÃO 1.11 · OS CINCO QUE LEVARAM AS PEDRAS ==========
+   45a. OS CINCO BOSSES E OS DOIS VILÕES (dados, falas e golpes de cada um)
+   45b. PERIGOS DA ARENA (círculos, linhas, anéis, campos e feixes que giram)
+   45c. INTELIGÊNCIA (uma só para todos; cada um escolhe entre os próprios golpes)
+   45d. A BUSCA (espíritos/vilão → rastro no parque → boss, cinco vezes)
+   45e. DESENHO, HUD E LIGAÇÕES
+   - Ordem: Ametista, Ilusão, Gelo, Telepatia, Esmeralda. Ao cair, cada boss manda a pedra para o Supremo: ela não volta.
+   - Estado: Perfil.dados.obsidiana.busca = { vencidos: {pedra: data}, meio, bandos }.
+   - Com os cinco vencidos, a seção 46 assume (Supremo). */
+const BUSCA_ORDEM = ['ametista', 'ilusao', 'gelo', 'telepatia', 'esmeralda'];
+const BUSCA_NOME = { ametista: 'Ametista', ilusao: 'Pedra da Ilusão', gelo: 'Pedra do Gelo', telepatia: 'Pedra da Telepatia', esmeralda: 'Esmeralda' };
+const LADROES = {
+  ametista: { x: 420, y: 700, r: 280, lado: 'a oeste', cor: ['#F1E2FF', '#B06CFF', '#5A1FB8', '176,108,255'], nome: 'Bastião', titulo: 'o Quebra-Ruínas', vida: 1200, raio: 32, vel: 80, dist: 110, moedas: 160, xp: 260, xpObs: 120,
+    golpes: ['pedradas', 'leque', 'punho'], golpes2: ['pedradas', 'leque', 'punho', 'agarrar'], pausa: 1.2,
+    falas: { inicio: ['Uma pedra que levanta montanhas… e você usava para carregar caixote.', 'Venha buscar. Eu quebro você e as ruínas junto.'], etapa2: 'Chega de pedrinha. Agora eu puxo você!', derrota: 'Fique com o parque… A pedra vai para o Supremo.' },
+    dica: 'Bastião joga pedras onde você vai estar: mude de direção. No soco, faça ele bater numa coluna e ele fica tonto.' },
+  ilusao: { x: 1380, y: 700, r: 280, lado: 'a leste', cor: ['#FFFFFF', '#C9D3F2', '#6E78B8', '200,212,250'], nome: 'Mirela', titulo: 'a Mil Faces', vida: 1350, raio: 21, vel: 135, dist: 200, voa: true, moedas: 190, xp: 320, xpObs: 140,
+    golpes: ['plateia', 'facas', 'mascaras'], golpes2: ['plateia', 'facas', 'mascaras'], pausa: 1,
+    falas: { inicio: ['Que gracinha! Veio sozinho? Eu nunca venho sozinha.', 'Adivinhe qual de mim é de verdade. Quem errar, sangra.'], etapa2: 'Ainda de pé? Então vou chamar mais de mim!', derrota: 'Bela dança… mas a pedra já tem dono: o Supremo.' },
+    dica: 'Quando Mirela se multiplica, só a de olhos dourados é real. Acerte a verdadeira e todas se quebram.' },
+  gelo: { x: 900, y: 1010, r: 270, lado: 'ao sul', cor: ['#FFFFFF', '#9FE3FF', '#2F7FC8', '159,227,255'], nome: 'Hiberna', titulo: 'a Caçadora do Frio', vida: 1600, raio: 23, vel: 115, dist: 250, moedas: 220, xp: 380, xpObs: 160,
+    golpes: ['lancas', 'estacas', 'aneis'], golpes2: ['lancas', 'estacas', 'aneis', 'geada'], pausa: 1,
+    falas: { inicio: ['Não se mexa. Fica mais fácil.', 'Eu caço há cem invernos. Você é só mais um rastro na neve.'], etapa2: 'Bom. Presa que corre tem mais valor.', derrota: 'Você ganhou de mim. Dele, ninguém ganha. A pedra vai para o Supremo.' },
+    dica: 'A linha azul mostra onde a flecha vai passar: saia dela. Os anéis de gelo têm uma abertura; passe por ela.' },
+  telepatia: { x: 900, y: 370, r: 260, lado: 'ao norte', cor: ['#FFE6F7', '#FF7AD0', '#A41C86', '255,122,208'], nome: 'Sussurro', titulo: 'o Titereiro', vida: 1800, raio: 24, vel: 85, dist: 210, voa: true, moedas: 260, xp: 440, xpObs: 180,
+    golpes: ['pensamentos', 'ondaMente', 'marionetes'], golpes2: ['pensamentos', 'ondaMente', 'marionetes', 'fios'], pausa: 1.1,
+    falas: { inicio: ['Shhh. Eu já estava dentro da sua cabeça quando você chegou.', 'Todo mundo tem fios. Eu só puxo.'], etapa2: 'Você pensa alto demais. Deixe que eu penso por você.', derrota: 'O Supremo já sabe o seu nome… e agora terá mais esta pedra.' },
+    dica: 'As ondas rosa confundem os seus passos: atravesse pela abertura ou com o Salto. O Devorar engole os pensamentos que perseguem você.' },
+  esmeralda: { x: 900, y: 600, ax: 900, ay: 690, r: 330, lado: 'no centro', cor: ['#E4FFF0', '#3FE08F', '#075A38', '80,235,150'], nome: 'Áugure', titulo: 'o que Já Viu Tudo', vida: 2000, raio: 24, vel: 95, dist: 190, voa: true, moedas: 340, xp: 560, xpObs: 220,
+    golpes: ['jaVi', 'ponteiros', 'raios'], golpes2: ['jaVi', 'ponteiros', 'raios', 'jaVi'], pausa: 1,
+    falas: { inicio: ['Eu já vi esta luta. Sete mil vezes.', 'Em nenhuma delas você sai daqui com a pedra.'], etapa2: 'Interessante. Esta parte… eu não tinha visto.', rebobina: 'Eu já caí aqui. Então eu volto.', derrota: 'Este final eu vi. A última pedra é do Supremo… e ele está vindo.' },
+    dica: 'As luzes verdes em volta de Áugure são previsões: cada uma desvia de um Puxão. Gaste as luzes ou use os outros poderes, que ele não prevê.' },
+};
+const VILOES_BN = {
+  rasgaVeu: { vilao: true, cor: ['#FFE3D6', '#FF8A5C', '#8E2A12', '255,138,92'], nome: 'Rasga-Véu', titulo: 'a Rastreadora do Supremo', vida: 600, raio: 20, vel: 150, dist: 180, moedas: 70, xp: 140, xpObs: 80,
+    golpes: ['facas', 'leque'], pausa: 1.1, falas: { inicio: ['Achei o rastro. Cheiro de pedra preta.'], derrota: 'Os outros… vão terminar isso…' }, dica: 'Rasga-Véu avisa cada corte com uma linha: espere a linha e saia dela.' },
+  carcereiro: { vilao: true, cor: ['#FFF3C9', '#E8B83E', '#6A4508', '232,184,62'], nome: 'Carcereiro', titulo: 'a Chave do Supremo', vida: 820, raio: 30, vel: 72, dist: 110, moedas: 90, xp: 180, xpObs: 100,
+    golpes: ['correntes', 'pancada', 'punho'], pausa: 1.2, falas: { inicio: ['Tem uma cela com o seu nome. Eu mesmo escrevi.'], derrota: 'A cela… continua… aberta…' }, dica: 'As correntes do Carcereiro prendem quem fica dentro do círculo. Não pare de andar.' },
+};
+for (const [id, L] of [...Object.entries(LADROES), ...Object.entries(VILOES_BN)]) {
+  L.id = id; L.tipo = 'bn_' + id;
+  TIPOS_INIMIGO[L.tipo] = { nome: L.nome, titulo: L.titulo, categoria: L.vilao ? 'especial' : 'boss', personalidade: L.titulo, vida: L.vida, raio: L.raio, velocidade: L.vel, xp: 0, moedas: 0, massa: 8, leve: true, falas: L.falas };
+}
+TIPOS_INIMIGO.bn_copia = { nome: 'Cópia', categoria: 'especial', personalidade: 'Uma cópia de Mirela.', vida: 1, raio: 21, velocidade: 0, xp: 0, moedas: 0, massa: 2, leve: true };
+
+/* ---------- 45b. PERIGOS DA ARENA ---------- */
+const PerigosBN = {
+  l: [],
+  limpar() { this.l = []; },
+  por(z) { this.l.push({ t: 0, prox: 0, ...z }); return z; },
+  circulo(e, x, y, r, preparo, dano, op = {}) { const A = Busca.arena(); if (A) { const d = Math.hypot(x - A.x, y - A.y), lim = A.r - 20; if (d > lim) { x = A.x + (x - A.x) / d * lim; y = A.y + (y - A.y) / d * lim; } } this.por({ tipo: 'circulo', dono: e, x, y, r, preparo, dano, ...op, t: -(op.atraso || 0) }); },
+  linha(e, x, y, ang, comp, larg, preparo, dano, op = {}) { this.por({ tipo: 'linha', dono: e, x, y, ang, comp, larg, preparo, dano, ...op, t: -(op.atraso || 0) }); },
+  anel(e, x, y, vel, rMax, dano, op = {}) { this.por({ tipo: 'anel', dono: e, x, y, vel, rMax, dano, r: 20, ...op, t: -(op.atraso || 0) }); },
+  acertar(z, j, extra) {
+    const e = z.dono, r = Combate.danoJogador(z.dano, normalizar(j.x - z.x || 0.01, j.y - z.y), { atacante: e, semEscudo: true });
+    if (r === 'dano') {
+      if (z.prende) { j.enraizado = Math.max(j.enraizado, z.prende); Efeitos.texto(j.x, j.y, 84, 'Preso!', '#FFE1A8'); }
+      if (z.confunde) { j.confuso = Math.max(j.confuso, z.confunde); Efeitos.texto(j.x, j.y, 84, 'Confuso!', '#FFB6E6'); Som.tocar('confuso'); }
+    }
+    return r;
+  },
+  // distância do herói até um segmento
+  noSegmento(j, x, y, ang, comp, larg) {
+    const dx = j.x - x, dy = j.y - y, f = dx * Math.cos(ang) + dy * Math.sin(ang), l = Math.abs(-dx * Math.sin(ang) + dy * Math.cos(ang));
+    return f > -j.raio && f < comp + j.raio && l < larg / 2 + j.raio * 0.6;
+  },
+  atualizar(dt) {
+    const j = Jogo.jogador;
+    for (let i = this.l.length - 1; i >= 0; i--) {
+      const z = this.l[i]; if (!z) continue;
+      z.t += dt; z.prox = Math.max(0, z.prox - dt);
+      if (z.t < 0) continue;
+      if (z.tipo === 'circulo' || z.tipo === 'linha') {
+        if (!z.feito && z.t >= z.preparo) {
+          z.feito = true;
+          const dentro = z.tipo === 'circulo' ? distancia(j, z) < z.r + j.raio * 0.4 : this.noSegmento(j, z.x, z.y, z.ang, z.comp, z.larg);
+          if (dentro && !j.morto) this.acertar(z, j);
+          Som.tocar(z.som || 'impacto'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, z.tipo === 'circulo' ? 5 : 3);
+          if (z.tipo === 'circulo') Efeitos.poeira(z.x, z.y, 6);
+        }
+        if (z.t > z.preparo + 0.35) this.l.splice(i, 1);
+      } else if (z.tipo === 'anel') {
+        z.r += z.vel * dt;
+        if (!z.acertou && !j.morto) {
+          const d = distancia(j, z);
+          if (Math.abs(d - z.r) < 10 + j.raio * 0.5) {
+            let da = Math.atan2(j.y - z.y, j.x - z.x) - (z.vao ?? 0); while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2;
+            if (z.vao === undefined || Math.abs(da) > z.vaoLarg / 2) { const r = this.acertar(z, j); if (r !== 'nada') z.acertou = true; }
+          }
+        }
+        if (z.r > z.rMax) this.l.splice(i, 1);
+      } else if (z.tipo === 'campo') {
+        if (z.t > z.preparo && distancia(j, z) < z.r && !j.morto) {
+          j.fatorLento = Math.min(j.fatorLento == null ? 1 : j.fatorLento, z.fator);
+          if (z.prox <= 0) { z.prox = 1; Combate.danoJogador(z.dano, normalizar(j.x - z.x || 0.01, j.y - z.y), { semEscudo: true }); }
+        }
+        if (z.t > z.preparo + z.dur) this.l.splice(i, 1);
+      } else if (z.tipo === 'ponteiro') {
+        if (!z.dono || z.dono.estado === 'derrotado') { this.l.splice(i, 1); continue; }
+        z.x = z.dono.x; z.y = z.dono.y;
+        if (z.t > z.preparo) { z.ang += z.vel * dt; if (z.prox <= 0 && !j.morto && this.noSegmento(j, z.x, z.y, z.ang, z.comp, z.larg)) { z.prox = 0.7; this.acertar(z, j); } }
+        if (z.t > z.preparo + z.dur) this.l.splice(i, 1);
+      }
+    }
+  },
+  desenhar(c, t) {
+    const K = CONFIG.K, TAU = Math.PI * 2;
+    for (const z of this.l) {
+      if (z.t < 0) continue;
+      const cor = z.cor || '255,120,120', p = clamp(z.t / (z.preparo || 0.01), 0, 1), dep = z.preparo ? clamp((z.t - z.preparo) / 0.35, 0, 1) : 0;
+      c.save(); c.translate(z.x, z.y * K); c.scale(1, K);
+      if (z.tipo === 'circulo') {
+        if (!z.feito) {
+          c.fillStyle = `rgba(${cor},0.14)`; circulo(c, 0, 0, z.r); c.fill(); c.fillStyle = `rgba(${cor},0.32)`; circulo(c, 0, 0, z.r * p); c.fill();
+          c.strokeStyle = `rgba(${cor},0.95)`; c.lineWidth = 2.5; circulo(c, 0, 0, z.r); c.stroke();
+        } else { c.fillStyle = `rgba(255,255,255,${((1 - dep) * 0.6).toFixed(3)})`; circulo(c, 0, 0, z.r * (0.9 + dep * 0.2)); c.fill(); }
+      } else if (z.tipo === 'linha') {
+        c.rotate(z.ang);
+        if (!z.feito) { c.fillStyle = `rgba(${cor},${(0.14 + p * 0.22).toFixed(3)})`; c.fillRect(0, -z.larg / 2, z.comp, z.larg); c.fillStyle = `rgba(${cor},0.9)`; c.fillRect(0, -z.larg / 2, z.comp, 2); c.fillRect(0, z.larg / 2 - 2, z.comp, 2); c.fillRect(0, -1, z.comp * p, 2); }
+        else { c.globalAlpha = 1 - dep; c.fillStyle = `rgba(${cor},0.9)`; c.fillRect(0, -z.larg / 2, z.comp, z.larg); c.fillStyle = '#FFF'; c.fillRect(0, -z.larg / 5, z.comp, z.larg / 2.5); }
+      } else if (z.tipo === 'anel') {
+        const a = z.vao === undefined ? 0 : z.vao + z.vaoLarg / 2, b = z.vao === undefined ? TAU : z.vao + TAU - z.vaoLarg / 2, f = clamp((z.rMax - z.r) / 50, 0, 1);
+        c.strokeStyle = `rgba(${cor},${(0.35 * f).toFixed(3)})`; c.lineWidth = 22; c.beginPath(); c.arc(0, 0, z.r, a, b); c.stroke();
+        c.strokeStyle = `rgba(255,255,255,${(0.9 * f).toFixed(3)})`; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, z.r, a, b); c.stroke();
+      } else if (z.tipo === 'campo') {
+        const f = Math.min(1, p, (z.preparo + z.dur - z.t) / 0.5 + 0.01);
+        c.globalAlpha = clamp(f, 0, 1); c.fillStyle = `rgba(${cor},0.3)`; circulo(c, 0, 0, z.r * p); c.fill(); c.strokeStyle = `rgba(${cor},0.9)`; c.lineWidth = 2; c.setLineDash([9, 8]); c.lineDashOffset = -t * 14; circulo(c, 0, 0, z.r); c.stroke(); c.setLineDash([]);
+      } else if (z.tipo === 'ponteiro') {
+        const liga = z.t > z.preparo, f = clamp((z.preparo + z.dur - z.t) / 0.3, 0, 1);
+        c.rotate(z.ang); c.globalAlpha = f;
+        if (!liga) { c.fillStyle = `rgba(${cor},${(0.15 + p * 0.3).toFixed(3)})`; c.fillRect(0, -z.larg / 2, z.comp, z.larg); }
+        else { c.fillStyle = `rgba(${cor},0.35)`; c.fillRect(0, -z.larg / 2, z.comp, z.larg); c.fillStyle = `rgba(${cor},0.95)`; c.beginPath(); c.moveTo(0, -z.larg * 0.35); c.lineTo(z.comp - 26, -z.larg * 0.16); c.lineTo(z.comp - 26, -z.larg * 0.5); c.lineTo(z.comp, 0); c.lineTo(z.comp - 26, z.larg * 0.5); c.lineTo(z.comp - 26, z.larg * 0.16); c.lineTo(0, z.larg * 0.35); c.closePath(); c.fill(); }
+      }
+      c.restore();
+      // o que cai do alto: pedra, estaca de gelo ou corrente
+      if (z.queda && !z.feito) { const h = (1 - p * p) * 240; c.save(); c.translate(z.x, z.y * K - h); c.globalAlpha = clamp(p * 3, 0, 1); this.queda(c, z.queda, z.r, t); c.restore(); }
+      else if (z.queda === 'gelo' && z.feito) { c.save(); c.translate(z.x, z.y * K); c.globalAlpha = 1 - dep; this.queda(c, 'gelo', z.r, t); c.restore(); }
+    }
+  },
+  queda(c, tipo, r, t) {
+    const s = r * 0.55;
+    if (tipo === 'pedra') { c.rotate(t * 3); c.fillStyle = '#6E6480'; c.strokeStyle = '#C9A2FF'; c.lineWidth = 2; c.beginPath(); for (let k = 0; k < 7; k++) { const a = k * 0.9, q = s * (0.8 + (k % 3) * 0.14); c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath(); c.fill(); c.stroke(); }
+    else if (tipo === 'gelo') { c.fillStyle = '#CDEFFF'; c.strokeStyle = '#2F7FC8'; c.lineWidth = 1.6; for (const [x, h] of [[-s * 0.5, 34], [s * 0.5, 38], [0, 56]]) { c.beginPath(); c.moveTo(x - 8, 0); c.lineTo(x, -h); c.lineTo(x + 8, 0); c.closePath(); c.fill(); c.stroke(); } }
+    else { c.strokeStyle = '#E8B83E'; c.lineWidth = 3; for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(0, -k * 13, k % 2 ? 3 : 6, 8, 0, 0, Math.PI * 2); c.stroke(); } }
+  },
+};
+
+/* ---------- 45a. GOLPES: devolvem true quando acabam ---------- */
+const GolpesBN = {
+  mirar(e, j) { e.dir = normalizar(j.x - e.x, j.y - e.y); if (!e.dir.x && !e.dir.y) e.dir = { x: 0, y: 1 }; return Math.atan2(e.dir.y, e.dir.x); },
+  tiro(e, ang, vel, dano, op = {}) {
+    const x = Math.cos(ang), y = Math.sin(ang);
+    Jogo.projeteisInimigos.push({ tipo: 'bn', bn: e.L.cor, forma: op.forma || 'pedra', x: e.x + x * (e.raio + 6), y: e.y + y * (e.raio + 2), z: 36, vx: x * vel, vy: y * vel, raio: 8, dano, dist: 0, alcance: 640, t: 0, dono: e, ...op });
+  },
+  vez(e, k, quando) { if (e.t < quando || e.feitos.has(k)) return false; e.feitos.add(k); return true; },
+  // ---- Bastião ----
+  pedradas(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j); const n = e.fase >= 2 ? 5 : 3;
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.6 + i * 0.42)) { PerigosBN.circulo(e, j.x + j.vx * 0.5, j.y + j.vy * 0.5, 60, 0.75, 20, { cor: e.L.cor[3], queda: 'pedra', som: 'slam' }); Som.tocar('erguer'); }
+    return e.t > 0.6 + n * 0.42 + 0.4;
+  },
+  leque(e, dt, j) {
+    e.pose = 'mirar'; if (e.t < 0.45) this.mirar(e, j);
+    for (let v = 0; v < (e.fase >= 2 ? 2 : 1); v++) if (this.vez(e, v, 0.65 + v * 0.55)) { const a = this.mirar(e, j) + (v ? 0.12 : 0), q = e.fase >= 2 ? 7 : 5; for (let i = 0; i < q; i++) this.tiro(e, a + (i - (q - 1) / 2) * 0.22, 290, 13, { forma: e.L.vilao ? 'faca' : 'pedra' }); Som.tocar('arautoTiro'); }
+    return e.t > (e.fase >= 2 ? 1.7 : 1.1);
+  },
+  punho(e, dt, j) {
+    e.pose = e.t < 0.75 ? 'armar' : 'investir';
+    if (e.t < 0.5) { const a = this.mirar(e, j); e.angDash = a; }
+    if (this.vez(e, 'l', 0)) this.linhaDono(e, 300, 50, 0.75);
+    if (e.t >= 0.75 && e.t < 1.2) {
+      e.mv = { x: Math.cos(e.angDash) * 640, y: Math.sin(e.angDash) * 640 }; e.fixo = true;
+      if (!e.acertou && !j.morto && distancia(e, j) < e.raio + j.raio + 8) { e.acertou = true; Combate.danoJogador(22, e.dir, { atacante: e, semEscudo: true }); }
+      if (e.bateu && e.t > 0.85) { Jogo.cam.tremor = 14; Som.tocar('quebraPedra'); Efeitos.poeira(e.x, e.y, 16); Ladrao.expor(e, 'Tonto!', 2.4); return false; }
+    }
+    if (this.vez(e, 'a', 1.2)) { PerigosBN.anel(e, e.x, e.y, 320, 230, 15, { cor: e.L.cor[3] }); Som.tocar('slam'); Jogo.cam.tremor = 10; }
+    return e.t > 1.7;
+  },
+  // faixa que acompanha o dono até a investida
+  linhaDono(e, comp, larg, dur) { e.faixa = { comp, larg, ate: e.t + dur, de: e.t }; },
+  agarrar(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j);
+    if (this.vez(e, 's', 0)) { Som.tocar('ergueInimigo'); Hud.anunciar('', 'Domínio', 'Ele está puxando você: corra para longe ou use o Salto!', 'chefe', 1.3); PerigosBN.circulo(e, e.x, e.y, 120, 1.9, 26, { cor: e.L.cor[3], som: 'slam' }); }
+    if (e.t < 1.8 && !j.morto && j.intangivel <= 0) { const n = normalizar(e.x - j.x, e.y - j.y); if (distancia(e, j) > 40) { j.x += n.x * 105 * dt; j.y += n.y * 105 * dt; } e.fio = true; } else e.fio = false;
+    if (e.t > 2) { Ladrao.expor(e, 'Ofegante!', 2.2); return false; }
+    return false;
+  },
+  // ---- Mirela (e Rasga-Véu) ----
+  plateia(e, dt, j) {
+    e.pose = 'danca';
+    if (this.vez(e, 'some', 0)) { e.intocavel = true; Som.tocar('invisivel'); Efeitos.faiscas(e.x, e.y, 30, 14, '#E6ECFF'); }
+    if (this.vez(e, 'volta', 0.55)) {
+      const n = e.fase >= 2 ? 5 : 4, ini = Math.random() * 6.28, eu = Math.floor(Math.random() * n);
+      for (let i = 0; i < n; i++) {
+        const p = Busca.ponto(j.x + Math.cos(ini + i / n * 6.283) * 165, j.y + Math.sin(ini + i / n * 6.283) * 165, 22);
+        if (i === eu) { e.x = p.x; e.y = p.y; } else { const q = novoInimigo('bn_copia', p.x, p.y); Object.assign(q, { L: e.L, mae: e, estado: 'andar', dir: { x: 0, y: 1 }, z: 12, id0: i }); Jogo.inimigos.push(q); }
+        Efeitos.faiscas(p.x, p.y, 30, 10, '#E6ECFF');
+      }
+      e.intocavel = false; Som.tocar('copias');
+    }
+    if (e.t > 0.55) { this.mirar(e, j); for (const q of Busca.copias(e)) q.dir = normalizar(j.x - q.x, j.y - q.y); }
+    e.carga = clamp((e.t - 1.6) / 1.9, 0, 1);
+    if (this.vez(e, 'atira', 3.5)) {
+      for (const q of [e, ...Busca.copias(e)]) { const a = Math.atan2(j.y - q.y, j.x - q.x); for (let i = -1; i <= 1; i++) this.tiro(q, a + i * 0.24, 260, 12, { forma: 'mascara' }); }
+      Som.tocar('carta'); Busca.quebrarCopias(e);
+    }
+    return e.t > 4;
+  },
+  facas(e, dt, j) {
+    const n = e.L.vilao ? 3 : e.fase >= 2 ? 5 : 4, ciclo = 0.92, i = Math.floor(e.t / ciclo), f = e.t - i * ciclo;
+    if (i >= n) { e.intocavel = false; return true; }
+    if (this.vez(e, 'p' + i, i * ciclo)) {
+      const a = Math.random() * 6.283, p = Busca.ponto(j.x + Math.cos(a) * 190, j.y + Math.sin(a) * 190, 22);
+      Efeitos.faiscas(e.x, e.y, 30, 8, e.L.cor[1]); e.x = p.x; e.y = p.y; e.acertou = false; Som.tocar('piscar');
+      e.angDash = this.mirar(e, j); this.linhaDono(e, 400, 34, 0.55);
+    }
+    e.pose = f < 0.55 ? 'armar' : 'investir';
+    if (f >= 0.55 && f < 0.86) { e.mv = { x: Math.cos(e.angDash) * 1250, y: Math.sin(e.angDash) * 1250 }; e.fixo = true; if (!e.acertou && !j.morto && distancia(e, j) < e.raio + j.raio + 6) { e.acertou = true; Combate.danoJogador(e.L.vilao ? 14 : 16, e.dir, { atacante: e, semEscudo: true }); } if (this.vez(e, 's' + i, 0)) Som.tocar('vultoAtaque'); }
+    return false;
+  },
+  mascaras(e, dt, j) {
+    e.pose = 'danca'; this.mirar(e, j);
+    if (e.t > 0.6 && e.t < 3) { e.ritmo = (e.ritmo || 0) - dt; if (e.ritmo <= 0) { e.ritmo = 0.13; const a = e.t * 2.6, b = e.fase >= 2 ? 3 : 2; for (let k = 0; k < b; k++) this.tiro(e, a + k / b * 6.283, 185, 11, { forma: 'mascara', alcance: 480 }); Som.tocar('carta'); } }
+    return e.t > 3.3;
+  },
+  // ---- Hiberna ----
+  lancas(e, dt, j) {
+    e.pose = 'mirar'; this.mirar(e, j); const n = e.fase >= 2 ? 5 : 3;
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.3 + i * 0.62)) { const T = 0.35, a = Math.atan2(j.y + j.vy * T - e.y, j.x + j.vx * T - e.x); PerigosBN.linha(e, e.x, e.y, a, 640, 30, 0.7, 19, { cor: e.L.cor[3], som: 'lancaGelo' }); Som.tocar('cargaGelo'); }
+    return e.t > 0.3 + n * 0.62 + 0.6;
+  },
+  estacas(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j);
+    for (let v = 0; v < (e.fase >= 2 ? 2 : 1); v++) if (this.vez(e, v, 0.3 + v * 1.1)) { PerigosBN.circulo(e, j.x, j.y, 46, 0.95, 16, { cor: e.L.cor[3], queda: 'gelo', prende: 0.8, som: 'geloCristal' }); for (let i = 0; i < 6; i++) PerigosBN.circulo(e, j.x + Math.cos(i * 1.047 + v * 0.5) * 128, j.y + Math.sin(i * 1.047 + v * 0.5) * 128, 42, 1.05, 16, { cor: e.L.cor[3], queda: 'gelo', prende: 0.8, som: 'geloCristal' }); Som.tocar('geloNasce'); }
+    return e.t > (e.fase >= 2 ? 2.7 : 1.7);
+  },
+  aneis(e, dt, j) {
+    e.pose = 'erguer'; const n = e.fase >= 2 ? 4 : 3;
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.5 + i * 0.85)) { PerigosBN.anel(e, e.x, e.y, 200, 420, 15, { cor: e.L.cor[3], vao: this.mirar(e, j) + (i % 2 ? 0.55 : -0.55), vaoLarg: 1 }); Som.tocar('ventoForte'); }
+    return e.t > 0.5 + n * 0.85 + 0.7;
+  },
+  geada(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j);
+    if (this.vez(e, 0, 0.4)) { for (let i = 0; i < 3; i++) { const a = Math.random() * 6.283, p = Busca.ponto(j.x + (i ? Math.cos(a) * 150 : 0), j.y + (i ? Math.sin(a) * 150 : 0), 10); PerigosBN.por({ tipo: 'campo', dono: e, x: p.x, y: p.y, r: 84, preparo: 1, dur: 7, fator: 0.5, dano: 5, cor: e.L.cor[3] }); } Som.tocar('campoGelo'); }
+    return e.t > 1;
+  },
+  // ---- Sussurro ----
+  pensamentos(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j); const n = e.fase >= 2 ? 6 : 4;
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.5 + i * 0.24)) { this.tiro(e, Math.atan2(e.dir.y, e.dir.x) + (i - (n - 1) / 2) * 0.55, 175, 12, { forma: 'mente', guiado: true, giro: 1.7, duracao: 3.4, alcance: 900 }); Som.tocar('eco'); }
+    return e.t > 0.5 + n * 0.24 + 0.6;
+  },
+  ondaMente(e, dt, j) {
+    e.pose = 'erguer'; const n = e.fase >= 2 ? 3 : 2;
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.6 + i * 1.1)) { PerigosBN.anel(e, e.x, e.y, 180, 400, 10, { cor: e.L.cor[3], vao: this.mirar(e, j) + (Math.random() < 0.5 ? 0.9 : -0.9), vaoLarg: 1.1, confunde: 1.6 }); Som.tocar('miragem'); }
+    return e.t > 0.6 + n * 1.1 + 0.4;
+  },
+  marionetes(e, dt, j) {
+    e.pose = 'puxar'; this.mirar(e, j);
+    if (Jogo.inimigos.filter((x) => x.fio0 === e && x.estado !== 'morrendo').length >= 2) return true;
+    if (this.vez(e, 0, 0.7)) { for (const s of [-1, 1]) { const p = Busca.ponto(e.x + s * 100, e.y + 40, 18), q = novoInimigo('espiritoNegro', p.x, p.y); q.vida = 50; q.fio0 = e; Jogo.inimigos.push(q); Espiritos.surgir(p); } Som.tocar('duplicacao'); }
+    return e.t > 1.3;
+  },
+  fios(e, dt, j) {
+    e.pose = 'puxar'; this.mirar(e, j); const A = Busca.arena(); if (!A) return true;
+    for (let v = 0; v < 2; v++) if (this.vez(e, v, 0.3 + v * 1.25)) {
+      const a = v ? Math.PI / 2 : 0, off = Math.random() * 80;
+      for (let k = -3; k <= 3; k++) { const d = k * 92 + off - 40; PerigosBN.linha(e, A.x - Math.cos(a) * A.r - Math.sin(a) * d, A.y - Math.sin(a) * A.r + Math.cos(a) * d, a, A.r * 2, 28, 1, 15, { cor: e.L.cor[3], som: 'laco' }); }
+      Som.tocar('laco');
+    }
+    return e.t > 2.8;
+  },
+  // ---- Áugure ----
+  jaVi(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j); const n = e.fase >= 2 ? 8 : 6;
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.35 + i * 0.32)) { PerigosBN.circulo(e, j.x + j.vx * 0.8, j.y + j.vy * 0.8, 56, 0.75, 18, { cor: e.L.cor[3], som: 'impactoRajada' }); Som.tocar('pressagio'); }
+    return e.t > 0.35 + n * 0.32 + 0.7;
+  },
+  ponteiros(e, dt, j) {
+    e.pose = 'relogio';
+    if (this.vez(e, 0, 0)) { const n = e.fase >= 2 ? 3 : 2, a = this.mirar(e, j) + 0.7, s = Math.random() < 0.5 ? 1 : -1; for (let i = 0; i < n; i++) PerigosBN.por({ tipo: 'ponteiro', dono: e, x: e.x, y: e.y, ang: a + i / n * 6.283, vel: s * (i ? 0.95 : 0.95), comp: 340, larg: 24, preparo: 0.9, dur: 4, dano: 17, cor: e.L.cor[3] }); Som.tocar('coroa'); }
+    if (e.t > 5) { Ladrao.expor(e, 'O relógio parou!', 1.8); return false; }
+    return false;
+  },
+  raios(e, dt, j) {
+    e.pose = 'relogio'; const n = e.fase >= 2 ? 3 : 2;
+    for (let v = 0; v < n; v++) if (this.vez(e, v, 0.3 + v * 0.85)) { const a = this.mirar(e, j) + (v % 2 ? 0.39 : 0); for (let i = 0; i < 8; i++) PerigosBN.linha(e, e.x, e.y, a + i * 0.785, 420, 26, 0.8, 15, { cor: e.L.cor[3], som: i ? 'clique' : 'feixe' }); Som.tocar('cargaRaio'); }
+    return e.t > 0.3 + n * 0.85 + 0.6;
+  },
+  // ---- Carcereiro ----
+  correntes(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j);
+    for (let i = 0; i < 3; i++) if (this.vez(e, i, 0.4 + i * 0.5)) { PerigosBN.circulo(e, j.x + j.vx * 0.3, j.y + j.vy * 0.3, 58, 0.85, 12, { cor: e.L.cor[3], queda: 'corrente', prende: 1.1, som: 'laco' }); }
+    return e.t > 2.4;
+  },
+  pancada(e, dt, j) {
+    e.pose = 'armar'; this.mirar(e, j);
+    if (this.vez(e, 0, 0.7)) { PerigosBN.anel(e, e.x, e.y, 270, 320, 15, { cor: e.L.cor[3], vao: Math.atan2(e.dir.y, e.dir.x) + 1.1, vaoLarg: 1 }); Som.tocar('pisao'); Jogo.cam.tremor = 9; }
+    return e.t > 1.3;
+  },
+};
+
+/* ---------- 45c. INTELIGÊNCIA ---------- */
+const Ladrao = {
+  descansar(e, dur) { e.estado = 'andar'; e.t = 0; e.prox = dur ?? e.L.pausa; e.pose = null; e.golpe = null; e.faixa = null; e.fio = false; e.carga = 0; },
+  expor(e, txt, dur) {
+    this.descansar(e, 0); e.estado = 'exposto'; e.t = 0; e.dExposto = dur; e.intocavel = false; e.pose = 'tonto';
+    PerigosBN.l = PerigosBN.l.filter((z) => z.tipo !== 'ponteiro');
+    Efeitos.texto(e.x, e.y, 140, txt, '#FFE08A'); Som.tocar('queda');
+  },
+  escolher(e) {
+    const l = (e.fase === 2 && e.L.golpes2) || e.L.golpes, op = l.filter((g) => g !== e.ultimo), g = op[Math.floor(Math.random() * op.length)] || l[0];
+    Object.assign(e, { estado: 'golpe', golpe: g, ultimo: g, t: 0, feitos: new Set(), acertou: false, faixa: null, bateu: null, ritmo: 0 });
+  },
+  atualizar(e, dt) {
+    const j = Jogo.jogador, L = e.L; if (!L) return;
+    e.anim += dt; e.mv = { x: 0, y: 0 }; e.fixo = false;
+    e.z = lerp(e.z || 0, L.voa && e.estado !== 'exposto' && e.estado !== 'derrotado' ? 16 + Math.sin(e.anim * 2.4) * 5 : 0, 1 - Math.exp(-6 * dt));
+    if (L.id === 'esmeralda' && e.estado !== 'derrotado') { if (e.previsoes < 3) { e.tPrev = (e.tPrev || 0) + dt; if (e.tPrev > 7) { e.tPrev = 0; e.previsoes = 3; Som.tocar('revelar'); } } }
+    switch (e.estado) {
+      case 'andar': {
+        if (j.morto) break;
+        const dx = j.x - e.x, dy = j.y - e.y, dj = Math.hypot(dx, dy) || 1, n = { x: dx / dj, y: dy / dj }; e.dir = n;
+        const s = dj > L.dist + 30 ? 1 : dj < L.dist - 40 ? -0.7 : 0, lat = Math.sin(e.anim * 0.6 + e.id) * 0.8, r = desviarObstaculos(e, normalizar(n.x * s - n.y * lat, n.y * s + n.x * lat), false), v = L.vel * (e.fase >= 2 ? 1.2 : 1);
+        e.mv = { x: r.x * v, y: r.y * v }; e.prox -= dt;
+        if (e.prox <= 0) this.escolher(e);
+        break;
+      }
+      case 'golpe': if (j.morto) { this.descansar(e); break; } if (GolpesBN[e.golpe].call(GolpesBN, e, dt, j) === true) this.descansar(e, L.pausa * (e.fase >= 2 ? 0.75 : 1)); break;
+      case 'exposto': if (e.t > e.dExposto) this.descansar(e, 0.4); break;
+      case 'transicao': if (e.t > 1.7) { e.intocavel = false; this.descansar(e, 0.3); } break;
+    }
+    if (e.estado === 'chegada' || e.estado === 'derrotado') return;
+    const r = moverInimigo(e, e.mv.x, e.mv.y, dt, e.fixo); e.bateu = r.bateu;
+    const A = Busca.arena();
+    if (A) { const x = e.x - A.x, y = e.y - A.y, d = Math.hypot(x, y); if (d > A.r - 10) { e.x = A.x + x / d * (A.r - 10); e.y = A.y + y / d * (A.r - 10); } }
+  },
+  receber(e, dano, dir, forca, atordoar, op = {}) {
+    if (['chegada', 'transicao', 'derrotado'].includes(e.estado) || e.intocavel) return;
+    const j = Jogo.jogador;
+    if (e.L.id === 'esmeralda' && op.puxao && e.previsoes > 0 && e.estado !== 'exposto') { e.previsoes--; e.tPrev = 0; Efeitos.texto(e.x, e.y, 120, 'Previsto!', '#9CFFC8'); Som.tocar('esquivaPerfeita'); PoderObs.onda(e.x, e.y, 50, 0.35, false); return; }
+    const exp = e.estado === 'exposto', final = Math.max(1, Math.round(dano * (exp ? 1.6 : 1)));
+    e.vida -= final; e.flash = 0.12; e.reacao = 0.12;
+    Efeitos.texto(e.x, e.y, 90, String(final), exp ? '#FFE08A' : op.cor || '#FFE1A8'); if (op.rotulo) Efeitos.texto(e.x, e.y, 112, op.rotulo, op.cor || '#FFE1A8');
+    Efeitos.faiscas(e.x, e.y, 34, 8, e.L.cor[1]); Jogo.hitstop = Math.max(Jogo.hitstop, final > 20 ? 0.045 : 0.012); Som.tocar(final > 20 ? 'chefeDano' : 'vultoDano');
+    // acertou a Mirela verdadeira no meio das cópias
+    if (e.golpe === 'plateia' && e.estado === 'golpe' && e.t > 0.55 && Busca.copias(e).length) { Busca.quebrarCopias(e); this.expor(e, 'Achou!', 2.6); }
+    const V = e.def.vida;
+    if (e.L.falas.rebobina && !e.rebobinou && e.vida <= V * 0.2) { e.rebobinou = true; e.vida = Math.round(V * 0.4); e.previsoes = 3; this.mudar(e, 'Rebobinar', e.L.falas.rebobina); return; }
+    if (e.L.golpes2 && e.fase === 1 && e.vida <= V * 0.5) { e.vida = Math.round(V * 0.5); e.fase = 2; e.previsoes = 3; this.mudar(e, 'Etapa 2', e.L.falas.etapa2); return; }
+    if (e.vida <= 0) { e.vida = 0; Busca.vitoria(e); }
+    void j;
+  },
+  mudar(e, tag, fala) {
+    this.descansar(e, 0); e.estado = 'transicao'; e.t = 0; e.intocavel = true; Busca.quebrarCopias(e); PerigosBN.limpar(); Jogo.projeteisInimigos = [];
+    Jogo.flashTela = Math.max(Jogo.flashTela, 0.5); Jogo.cam.tremor = 14; vibrar([60, 40, 80]); Som.tocar('chefeRugido');
+    Hud.anunciar(tag, e.def.nome, `“${fala}”`, 'chefe', 2.4);
+  },
+};
+for (const L of [...Object.values(LADROES), ...Object.values(VILOES_BN)]) IA[L.tipo] = Ladrao;
+IA.bn_copia = {
+  atualizar(e, dt) { e.anim += dt; e.z = 14 + Math.sin(e.anim * 2.4 + e.id0) * 5; if (!e.mae || e.mae.estado === 'derrotado' || Jogo.inimigos.indexOf(e.mae) < 0) this.quebrar(e); },
+  receber(e) { const j = Jogo.jogador; if (e.quebrou) return; this.quebrar(e); if (e.mae) { const a = Math.atan2(j.y - e.y, j.x - e.x); for (const o of [-0.2, 0.2]) GolpesBN.tiro(e, a + o, 240, 9, { forma: 'mascara', dono: e.mae }); } Efeitos.texto(e.x, e.y, 90, 'Falsa!', '#C9D3F2'); },
+  quebrar(e) { if (e.quebrou) return; e.quebrou = true; e.estado = 'morrendo'; e.t = 0.35; e.vida = 0; Som.tocar('quebraEspelho'); Efeitos.faiscas(e.x, e.y, 34, 14, '#E6ECFF'); },
+};
+
+/* ---------- 45d. A BUSCA ---------- */
+const MEIOS_BN = [{ bandos: 2 }, { vilao: 'rasgaVeu' }, { bandos: 3 }, { vilao: 'carcereiro' }, { bandos: 3 }];
+const Busca = {
+  luta: null, esperaVilao: 12, voo: [],
+  dados() { const d = Obs.dados(); if (!d.busca || typeof d.busca !== 'object') d.busca = { vencidos: {}, meio: 0, bandos: 0 }; if (!d.busca.vencidos) d.busca.vencidos = {}; return d.busca; },
+  idx() { const v = this.dados().vencidos; let n = 0; while (n < 5 && v[BUSCA_ORDEM[n]]) n++; return n; },
+  acabou() { return this.idx() >= 5; },
+  // 'meio' (espíritos ou vilão), 'boss' (rastro aberto) ou 'fim'
+  fase() { return this.acabou() ? 'fim' : this.dados().meio > this.idx() ? 'boss' : 'meio'; },
+  alvo() { return LADROES[BUSCA_ORDEM[this.idx()]]; },
+  meio() { return MEIOS_BN[this.idx()] || {}; },
+  arena() { return this.luta && this.luta.arena; },
+  copias(e) { return Jogo.inimigos.filter((x) => x.tipo === 'bn_copia' && x.mae === e && !x.quebrou); },
+  quebrarCopias(e) { for (const q of this.copias(e)) IA.bn_copia.quebrar(q); },
+  // ponto livre, dentro do mapa e da arena
+  ponto(x, y, raio) {
+    const A = this.arena(), p = { x, y, raio };
+    for (let k = 0; k < 8; k++) {
+      if (A) { const d = Math.hypot(p.x - A.x, p.y - A.y), m = A.r - 30; if (d > m) { p.x = A.x + (p.x - A.x) / d * m; p.y = A.y + (p.y - A.y) / d * m; } }
+      limitar(p); if (!tocaEstatico(p)) break;
+      const a = Math.random() * 6.283; p.x = x + Math.cos(a) * (30 + k * 14); p.y = y + Math.sin(a) * (30 + k * 14);
+    }
+    return p;
+  },
+  visivel() { return Roubo.valendo() && !!Obs.dados().vista && !this.luta && this.fase() === 'boss' && !Vazio.ativo && Fluxo.etapa !== 'arena' && Fluxo.passo !== 3; },
+  perto() { const j = Jogo.jogador, L = this.visivel() && this.alvo(); return !!L && j && !j.morto && Fluxo.estado === 'jogando' && !Cena.atual && Math.hypot(j.x - L.x, j.y - L.y) < 95; },
+  bandoVencido() {
+    if (!Roubo.valendo() || this.fase() !== 'meio' || !this.meio().bandos) return;
+    const b = this.dados(); b.bandos++;
+    if (b.bandos >= this.meio().bandos) { this.fecharMeio(); return; }
+    Perfil.marcar(); const f = this.meio().bandos - b.bandos; Hud.aviso(`Os espíritos estão escondendo um rastro. ${f === 1 ? 'Falta 1 bando' : `Faltam ${f} bandos`}.`, false);
+  },
+  fecharMeio() {
+    const b = this.dados(), L = this.alvo(), id = BUSCA_ORDEM[this.idx()]; b.meio = this.idx() + 1; b.bandos = 0; Perfil.gravar();
+    setTimeout(() => { if (this.visivel()) { Hud.anunciar('Rastro encontrado', BUSCA_NOME[id], `Uma fenda se abriu ${L.lado} do parque. Quem levou a pedra está lá.`, '', 3.6); Som.tocar('portalEntrar'); } }, 2200);
+  },
+  comecar(L) {
+    const j = Jogo.jogador; if (this.luta) return;
+    if (!L.vilao && inimigosVivos().length) { Som.tocar('erro'); Hud.toast('Vença os inimigos por perto antes de entrar na fenda.'); return; }
+    Jogo.projeteisInimigos = []; Jogo.perigos = []; PerigosBN.limpar();
+    const A = L.vilao ? null : { x: L.ax ?? L.x, y: L.ay ?? L.y, r: L.r }, p = L.vilao ? pontoLivre(j.x, j.y, 260) : { x: A.x, y: A.y - 70 };
+    const e = novoInimigo(L.tipo, p.x, p.y);
+    Object.assign(e, { L, estado: 'chegada', t: 0, fase: 1, prox: 0.6, z: 0, previsoes: 3, dir: normalizar(j.x - p.x, j.y - p.y), feitos: new Set() });
+    this.luta = { id: L.id, L, chefe: e, arena: A, t: 0, fim: 0, comecou: false }; e.vida = e.def.vida;
+    if (A) { const q = this.ponto(A.x, A.y + 110, j.raio); if (Math.hypot(j.x - A.x, j.y - A.y) > A.r - 40 || distancia(j, e) < 90) Object.assign(j, { x: q.x, y: q.y, kx: 0, ky: 0 }); }
+    Jogo.inimigos.push(e); Entrada.limpar(); Hud.esconderAviso();
+    PoderObs.energia = PoderObs.energiaMax(); if (A) { j.vida = j.vidaMax; for (const h of OB_HAB) PoderObs.rec[h] = 0; }
+    Jogo.flashTela = Math.max(Jogo.flashTela, 0.45); Jogo.cam.tremor = 12; vibrar([60, 40, 80]); Som.tocar('portalEntrar'); PoderObs.onda(e.x, e.y, 110, 0.8);
+    const tag = L.vilao ? 'Vilão' : `Boss · ${BUSCA_NOME[L.id]}`, F = L.falas.inicio;
+    Hud.anunciar(tag, L.nome, `“${F[0]}”`, 'chefe-intro', 2.8);
+    if (F[1]) setTimeout(() => { if (this.luta && this.luta.chefe === e) { Hud.anunciar(tag, `${L.nome}, ${L.titulo}`, `“${F[1]}”`, 'chefe-intro', 2.6); Som.tocar('chefeRugido'); } }, 2900);
+    this.luta.intro = F[1] ? 5.4 : 2.8;
+  },
+  atualizar(dt) {
+    for (let i = this.voo.length - 1; i >= 0; i--) { this.voo[i].t += dt; if (this.voo[i].t > 2.6) this.voo.splice(i, 1); }
+    const S = this.luta, j = Jogo.jogador;
+    if (!S) {
+      if (this.esperaDoVilao() && Espiritos.livre() && !Jogo.inimigos.length) { this.esperaVilao -= dt; if (this.esperaVilao <= 0) this.comecar(VILOES_BN[this.meio().vilao]); }
+      return;
+    }
+    const e = S.chefe; if (Jogo.inimigos.indexOf(e) < 0 || Vazio.ativo) { this.limpar(); return; }
+    S.t += dt; PerigosBN.atualizar(dt);
+    if (S.arena) { const A = S.arena, x = j.x - A.x, y = j.y - A.y, d = Math.hypot(x, y); if (d > A.r - 14) { j.x = A.x + x / d * (A.r - 14); j.y = A.y + y / d * (A.r - 14); j.kx = j.ky = 0; } }
+    if (!S.comecou && S.t > S.intro) { S.comecou = true; Ladrao.descansar(e, 0.7); Hud.aviso(S.L.dica, false); Hud.tAviso = 7; }
+    if (e.estado === 'derrotado') { S.fim += dt; if (!S.voou && S.fim > 1.1) { S.voou = true; if (!S.L.vilao) { this.voo.push({ x: e.x, y: e.y, t: 0, cor: S.L.cor }); Som.tocar('portalSair'); } } if (S.fim > 3.4) this.concluir(); }
+  },
+  esperaDoVilao() { return this.fase() === 'meio' && !!this.meio().vilao; },
+  vitoria(e) {
+    e.estado = 'derrotado'; e.t = 0; e.intocavel = false; e.pose = 'tonto'; e.faixa = null; e.fio = false;
+    for (const v of Jogo.inimigos) if (v !== e && v.estado !== 'morrendo') { v.estado = 'morrendo'; v.t = 0; }
+    Jogo.projeteisInimigos = []; Jogo.perigos = []; PerigosBN.limpar();
+    Som.tocar('quedaChefe'); Jogo.flashTela = 0.5; vibrar([100, 50, 100]); Jogo.cam.tremor = 12;
+    Hud.anunciar(`${e.L.nome} caiu`, 'Vitória', `“${e.L.falas.derrota}”`, 'chefe', 3.2);
+  },
+  concluir() {
+    const S = this.luta, e = S.chefe, L = S.L, b = this.dados(), j = Jogo.jogador, i = Jogo.inimigos.indexOf(e); if (i >= 0) Jogo.inimigos.splice(i, 1);
+    this.limpar(); Espiritos.tinha = false; Espiritos.espera = 14;
+    PoderObs.onda(e.x, e.y, 90, 0.7); Efeitos.faiscas(e.x, e.y, 30, 22, '#A58CFF');
+    Progressao.ganharXp(L.xp, e.x, e.y); PoderObs.ganharXp(L.xpObs, e.x, e.y); Moedas.chuva(e.x, e.y, L.moedas, 14, true); j.vida = j.vidaMax;
+    if (L.vilao) { this.fecharMeio(); return; }
+    b.vencidos[L.id] = Date.now(); this.esperaVilao = 14; Perfil.gravar();
+    const f = 5 - this.idx();
+    setTimeout(() => {
+      if (Fluxo.estado !== 'jogando') return;
+      if (f) Hud.anunciar('A pedra não voltou', `${BUSCA_NOME[L.id]} foi para o Supremo`, `${f === 1 ? 'Falta 1 ladrão' : `Faltam ${f} ladrões`}. ${this.meio().vilao ? 'Alguém está seguindo você.' : 'Os espíritos estão se juntando de novo.'}`, '', 4);
+    }, 2600);
+  },
+  limpar() { this.luta = null; PerigosBN.limpar(); for (const q of Jogo.inimigos.slice()) if (q.tipo === 'bn_copia') Jogo.inimigos.splice(Jogo.inimigos.indexOf(q), 1); },
+  objetivo() {
+        const L = this.alvo(), id = BUSCA_ORDEM[this.idx()];
+    if (this.fase() === 'boss') return ['Rastro encontrado', `A fenda da ${BUSCA_NOME[id]} está aberta ${L.lado} do parque.`];
+    if (this.meio().vilao) return ['Alguém segue você', 'Um caçador do Supremo está no parque. Vença-o para achar o próximo rastro.'];
+    const f = this.meio().bandos - this.dados().bandos; return ['As pedras levadas', `Os espíritos escondem o próximo rastro. ${f === 1 ? 'Falta vencer 1 bando' : `Faltam vencer ${f} bandos`}.`];
+  },
+  textoHud() {
+    if (this.luta) return this.luta.L.vilao ? 'Vilão' : `Ladrão ${this.idx() + 1}/5`;
+    if (this.acabou()) return 'Céu escuro'; const L = this.alvo();
+    if (this.fase() === 'boss') return `Rastro ${L.lado}`;
+    return this.meio().vilao ? 'Alguém segue você' : `Bandos ${this.dados().bandos}/${this.meio().bandos}`;
+  },
+};
+
+/* ---------- 45e. DESENHO, HUD E LIGAÇÕES ---------- */
+const DesenhoBN = {
+  gema(c, x, y, s, cor) {
+    c.save(); c.translate(x, y); c.scale(s, s); const g = c.createLinearGradient(0, -9, 0, 9); g.addColorStop(0, cor[0]); g.addColorStop(0.5, cor[1]); g.addColorStop(1, cor[2]);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${cor[3]},0.35)`; circulo(c, 0, 0, 13); c.fill(); c.restore();
+    c.fillStyle = g; c.strokeStyle = 'rgba(10,5,24,0.9)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, -9); c.lineTo(6.5, -3); c.lineTo(4.5, 6); c.lineTo(0, 9); c.lineTo(-4.5, 6); c.lineTo(-6.5, -3); c.closePath(); c.fill(); c.stroke(); c.restore();
+  },
+  forma(c, pts, cor, traco = 'rgba(8,5,18,0.95)', w = 1.8) { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = cor; c.fill(); c.strokeStyle = traco; c.lineWidth = w; c.stroke(); },
+  braco(c, x0, y0, x1, y1, w, cor) { c.lineCap = 'round'; c.strokeStyle = 'rgba(8,5,18,0.95)'; c.lineWidth = w + 3; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.strokeStyle = cor; c.lineWidth = w; c.stroke(); },
+  // pernas, corpo e braços de cada um; f = brilho branco do golpe recebido
+  ametista(c, e, t, f, P, passo) {
+    const M = f || '#77708F', m2 = f || '#A29BBE', up = P === 'erguer' ? 1 : 0, arm = P === 'armar' ? 1 : 0, inv = P === 'investir' ? 1 : 0;
+    this.forma(c, [[-20, -30], [-5, -30], [-6, 0 - Math.max(0, passo) * 5], [-24, 0 - Math.max(0, passo) * 5]], f || '#544C70'); this.forma(c, [[5, -30], [20, -30], [24, 0 + Math.min(0, passo) * 5], [6, 0 + Math.min(0, passo) * 5]], f || '#544C70');
+    this.braco(c, -30, -72, -40, up ? -112 : -42, 13, m2);
+    this.forma(c, [[-32, -84], [32, -84], [26, -46], [20, -26], [-20, -26], [-26, -46]], M); this.forma(c, [[-16, -78], [16, -78], [12, -52], [-12, -52]], m2);
+    c.fillStyle = '#C9A26A'; for (const [x, y] of [[-26, -78], [26, -78], [-21, -34], [21, -34]]) { circulo(c, x, y, 2.4); c.fill(); }
+    this.forma(c, [[-38, -90], [-18, -94], [-20, -72], [-36, -70]], m2); this.forma(c, [[38, -90], [18, -94], [20, -72], [36, -70]], m2);
+    this.forma(c, [[-13, -112], [0, -118], [13, -112], [12, -88], [-12, -88]], m2); c.fillStyle = '#0A0614'; c.fillRect(-9, -104, 18, 5); c.fillStyle = '#E2B8FF'; c.fillRect(-7, -103, 5, 3); c.fillRect(2, -103, 5, 3);
+    const hx = inv ? 58 : arm ? -10 : 42, hy = up ? -122 : arm ? -84 : inv ? -58 : -40; this.braco(c, 30, -72, hx, hy, 15, m2);
+    c.fillStyle = f || '#8A83A6'; c.strokeStyle = 'rgba(8,5,18,0.95)'; c.lineWidth = 2; rr(c, hx - 15, hy - 14, 30, 28, 6); c.fill(); c.stroke(); this.gema(c, hx, hy, 1.1, e.L.cor);
+    if (e.golpe === 'pedradas' && e.estado === 'golpe') for (let i = 0; i < 3; i++) { const a = t * 2 + i * 2.1; c.save(); c.translate(Math.cos(a) * 46, -138 + Math.sin(a) * 12); c.scale(0.4, 0.4); PerigosBN.queda(c, 'pedra', 50, t); c.restore(); }
+  },
+  ilusao(c, e, t, f, P) {
+    const falsa = e.tipo === 'bn_copia', o = Math.sin(t * 3 + e.id), up = P === 'danca' ? 1 : 0;
+    c.strokeStyle = f || '#8E9BD8'; c.lineWidth = 4; c.lineCap = 'round'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, -46); c.quadraticCurveTo(s * 34, -50 + o * 8, s * 40, -18 + o * 10 * s); c.stroke(); }
+    const g = c.createLinearGradient(0, -60, 0, 0); g.addColorStop(0, f || '#F4F6FF'); g.addColorStop(1, f || '#5C67A8');
+    c.fillStyle = g; c.strokeStyle = 'rgba(20,18,50,0.95)'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-9, -60); c.lineTo(9, -60); c.quadraticCurveTo(12, -34, 26 + o * 3, -6); for (let k = 0; k <= 4; k++) c.lineTo(26 - k * 13 + o * 2, k % 2 ? 2 : -7); c.quadraticCurveTo(-12, -34, -9, -60); c.closePath(); c.fill(); c.stroke();
+    this.braco(c, -8, -56, -24, up ? -84 : -40 + o * 3, 4.5, f || '#F0E4EC'); this.braco(c, 8, -56, 26, up ? -84 : -42 - o * 3, 4.5, f || '#F0E4EC');
+    c.fillStyle = f || '#262A52'; c.beginPath(); c.arc(0, -74, 14, Math.PI, 0); c.quadraticCurveTo(18, -56, 11, -52); c.lineTo(-11, -52); c.quadraticCurveTo(-18, -56, -14, -74); c.fill();
+    c.fillStyle = '#FFFFFF'; c.beginPath(); c.ellipse(0, -72, 10, 12, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = '#2B2F58'; c.beginPath(); c.ellipse(0, -72, 10, 12, 0, -Math.PI / 2, Math.PI / 2); c.fill();
+    c.fillStyle = falsa ? '#B9C2E0' : '#FFC83E'; for (const x of [-4.4, 4.4]) { c.beginPath(); c.ellipse(x, -74, 2.6, 1.9, 0, 0, Math.PI * 2); c.fill(); }
+    if (!falsa) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,200,62,0.35)'; circulo(c, -4.4, -74, 6); c.fill(); circulo(c, 4.4, -74, 6); c.fill(); c.restore(); }
+    c.strokeStyle = '#B5243C'; c.lineWidth = 1.6; c.beginPath(); c.arc(0, -68, 4.5, 0.3, Math.PI - 0.3); c.stroke(); this.gema(c, 0, -48, 0.7, e.L.cor);
+  },
+  gelo(c, e, t, f, P, passo) {
+    const o = Math.sin(t * 2.2) * 3, mira = P === 'mirar', up = P === 'erguer';
+    this.forma(c, [[-10, -26], [-2, -26], [-3, -Math.max(0, passo) * 4], [-12, -Math.max(0, passo) * 4]], f || '#243A5C'); this.forma(c, [[2, -26], [10, -26], [12, Math.min(0, passo) * 4], [3, Math.min(0, passo) * 4]], f || '#243A5C');
+    this.forma(c, [[-12, -66], [12, -66], [24 + o, -8], [10, -14], [0, -6], [-10, -14], [-24 + o, -8]], f || '#3E6C9E', 'rgba(10,20,44,0.95)');
+    this.forma(c, [[-10, -64], [10, -64], [8, -30], [-8, -30]], f || '#E9F6FF', 'rgba(10,20,44,0.9)');
+    c.strokeStyle = f || '#F7FCFF'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(-8, -72); c.quadraticCurveTo(-24, -58, -18 + o, -34); c.stroke();
+    c.fillStyle = f || '#F1D9CC'; c.strokeStyle = 'rgba(10,20,44,0.95)'; c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, -76, 9, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.lineWidth = 8; c.strokeStyle = f || '#DCEBFA'; c.beginPath(); c.arc(0, -77, 13, Math.PI * 0.85, Math.PI * 2.15); c.stroke(); for (const s of [-1, 1]) this.forma(c, [[s * 7, -87], [s * 17, -101], [s * 15, -84]], f || '#3E6C9E', 'rgba(10,20,44,0.95)');
+    c.fillStyle = '#5FD0FF'; for (const x of [-3, 5]) { c.beginPath(); c.ellipse(x, -76, 1.8, 2.2, 0, 0, Math.PI * 2); c.fill(); }
+    const bx = up ? 14 : 24, by = up ? -100 : -52; this.braco(c, 9, -58, bx, by, 6, f || '#3E6C9E'); this.braco(c, -9, -58, up ? -16 : mira ? 14 : -18, up ? -96 : mira ? -50 : -36, 6, f || '#3E6C9E');
+    c.save(); c.translate(bx + 4, by); c.rotate(up ? -1.4 : 0); c.strokeStyle = '#1B2C4A'; c.lineWidth = 6; c.beginPath(); c.moveTo(-10, 0); c.lineTo(22, 0); c.stroke(); c.strokeStyle = '#BFEAFF'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(12, -18); c.quadraticCurveTo(26, 0, 12, 18); c.stroke(); c.lineWidth = 1; c.beginPath(); c.moveTo(12, -18); c.lineTo(mira ? -4 : 8, 0); c.lineTo(12, 18); c.stroke(); c.restore(); this.gema(c, bx + 6, by, 0.7, e.L.cor);
+  },
+  telepatia(c, e, t, f, P) {
+    const o = Math.sin(t * 2) * 3, up = P === 'erguer' || P === 'puxar', g = c.createLinearGradient(0, -80, 0, 4); g.addColorStop(0, f || '#7A2E76'); g.addColorStop(1, f || '#32123E');
+    c.fillStyle = g; c.strokeStyle = 'rgba(255,140,215,0.7)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-14, -74); c.lineTo(14, -74); c.quadraticCurveTo(20, -36, 16 + o, 0); c.lineTo(5 + o, -12); c.lineTo(0, 4); c.lineTo(-7 + o, -12); c.lineTo(-17 + o, 0); c.quadraticCurveTo(-20, -36, -14, -74); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = f || '#F7D7EE'; for (let k = 0; k < 3; k++) { circulo(c, 0, -60 + k * 11, 1.8); c.fill(); }
+    const m = [[-34, up ? -104 : -50 + o], [34, up ? -104 : -50 - o]]; m.forEach(([x, y], i) => { this.braco(c, i ? 12 : -12, -68, x, y, 5, f || '#7A2E76'); c.strokeStyle = 'rgba(255,170,225,0.75)'; c.lineWidth = 1; for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(x + k * 3, y); c.quadraticCurveTo(x + k * 9, y + 26, x + k * 12 + Math.sin(t * 4 + k) * 4, y + 52); c.stroke(); } c.fillStyle = f || '#F1E2EC'; circulo(c, x, y, 4.5); c.fill(); });
+    c.fillStyle = f || '#F1E2EC'; c.strokeStyle = 'rgba(30,6,34,0.95)'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -72); c.bezierCurveTo(-15, -78, -21, -112, 0, -114); c.bezierCurveTo(21, -112, 15, -78, 0, -72); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = '#3A0F38'; c.lineWidth = 1.8; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 6, -90, 3.4, 0.2, Math.PI - 0.2); c.stroke(); } c.lineWidth = 1.2; c.beginPath(); c.moveTo(-5, -80); c.lineTo(5, -80); for (let k = -4; k <= 4; k += 4) { c.moveTo(k, -82.5); c.lineTo(k, -77.5); } c.stroke();
+    this.gema(c, 0, -102, 0.8, e.L.cor);
+  },
+  esmeralda(c, e, t, f, P) {
+    const o = Math.sin(t * 1.8) * 3, up = P === 'erguer' || P === 'relogio';
+    // o relógio atrás da cabeça
+    c.save(); c.translate(0, -86); c.strokeStyle = 'rgba(120,255,180,0.85)'; c.lineWidth = 2; circulo(c, 0, 0, 30); c.stroke(); for (let k = 0; k < 12; k++) { const a = k * 0.5236; c.beginPath(); c.moveTo(Math.cos(a) * 25, Math.sin(a) * 25); c.lineTo(Math.cos(a) * 30, Math.sin(a) * 30); c.stroke(); } const v = P === 'relogio' ? 5 : 0.8; c.lineWidth = 2.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(t * v) * 27, Math.sin(t * v) * 27); c.moveTo(0, 0); c.lineTo(Math.cos(t * v * 0.2) * 22, Math.sin(t * v * 0.2) * 22); c.stroke(); c.restore();
+    const g = c.createLinearGradient(0, -74, 0, 2); g.addColorStop(0, f || '#2F9468'); g.addColorStop(1, f || '#10503A');
+    c.fillStyle = g; c.strokeStyle = 'rgba(4,18,12,0.95)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-15, -70); c.lineTo(15, -70); c.quadraticCurveTo(18, -30, 28 + o, -2); c.lineTo(12, -8); c.lineTo(0, 0); c.lineTo(-12, -8); c.lineTo(-28 + o, -2); c.quadraticCurveTo(-18, -30, -15, -70); c.closePath(); c.fill(); c.stroke();
+    this.forma(c, [[-5, -68], [5, -68], [6, -12], [0, -6], [-6, -12]], f || '#D8C27A', 'rgba(4,18,12,0.8)', 1.2);
+    this.braco(c, -14, -64, -30, up ? -96 : -42 + o, 7, f || '#2F9468'); this.braco(c, 14, -64, 30, up ? -96 : -44 - o, 7, f || '#2F9468');
+    c.fillStyle = f || '#D9C3A6'; c.strokeStyle = 'rgba(4,18,12,0.95)'; c.lineWidth = 1.8; c.beginPath(); c.ellipse(0, -84, 10, 12, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    this.forma(c, [[-7, -76], [7, -76], [3, -54], [0, -48], [-3, -54]], f || '#E8EFEA', 'rgba(4,18,12,0.7)', 1.2); c.fillStyle = f || '#0C2E22'; c.fillRect(-11, -90, 22, 7); c.strokeStyle = '#7CF0B4'; c.lineWidth = 1; c.beginPath(); c.moveTo(-6, -86.5); c.lineTo(6, -86.5); c.stroke(); this.gema(c, 0, -99, 0.8, e.L.cor);
+    if (e.estado !== 'derrotado') for (let i = 0; i < (e.previsoes || 0); i++) { const a = t * 2 + i * 2.094; c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(120,255,180,0.4)'; circulo(c, Math.cos(a) * 40, -46 + Math.sin(a) * 14, 9); c.fill(); c.fillStyle = '#EFFFF5'; circulo(c, Math.cos(a) * 40, -46 + Math.sin(a) * 14, 3.6); c.fill(); c.restore(); }
+  },
+  rasgaVeu(c, e, t, f, P, passo) {
+    const inv = P === 'investir', o = Math.sin(t * 9) * 4; if (inv) c.rotate(0.35);
+    this.forma(c, [[-9, -28], [0, -28], [-4 + passo * 7, 0], [-10 + passo * 7, 0]], f || '#2A1A20'); this.forma(c, [[0, -28], [9, -28], [10 - passo * 7, 0], [4 - passo * 7, 0]], f || '#2A1A20');
+    this.forma(c, [[-8, -62], [-14, -58], [-38, -44 + o], [-30, -36 + o], [-42, -26 + o], [-10, -34]], f || '#B2401F'); this.forma(c, [[-12, -62], [12, -62], [9, -26], [-9, -26]], f || '#7A4650');
+    this.forma(c, [[-11, -66], [-9, -84], [4, -92], [16, -78], [10, -64]], f || '#5C3542'); c.fillStyle = '#FFB38A'; this.forma(c, [[3, -80], [13, -77], [4, -74]], '#FFB38A', 'rgba(8,5,18,0.6)', 1);
+    for (const s of [-1, 1]) { const x = s * 20, y = P === 'armar' ? -70 : -40; this.braco(c, s * 9, -56, x, y, 5, f || '#4A2A30'); this.forma(c, [[x - 2, y + 3], [x + 24, y - 16], [x + 3, y - 5]], '#FFE3D6'); }
+  },
+  carcereiro(c, e, t, f, P, passo) {
+    const up = P === 'erguer', arm = P === 'armar', b = Math.sin(t * 3) * 3;
+    this.forma(c, [[-19, -26], [-4, -26], [-5, -Math.max(0, passo) * 4], [-22, -Math.max(0, passo) * 4]], f || '#2C2620'); this.forma(c, [[4, -26], [19, -26], [22, Math.min(0, passo) * 4], [5, Math.min(0, passo) * 4]], f || '#2C2620');
+    this.forma(c, [[-28, -76], [28, -76], [30, -40], [22, -22], [-22, -22], [-30, -40]], f || '#4B4034'); c.strokeStyle = '#E8B83E'; c.lineWidth = 3; c.beginPath(); c.moveTo(-26, -70); c.lineTo(22, -30); c.moveTo(26, -70); c.lineTo(-22, -30); c.stroke();
+    this.forma(c, [[-15, -104], [15, -104], [17, -74], [-17, -74]], f || '#2A241C'); c.strokeStyle = '#8E7A4A'; c.lineWidth = 2.4; for (let k = -10; k <= 10; k += 5) { c.beginPath(); c.moveTo(k, -102); c.lineTo(k, -76); c.stroke(); } c.fillStyle = '#FFD76A'; circulo(c, -6, -90, 2.6); c.fill(); circulo(c, 7, -90, 2.6); c.fill();
+    this.braco(c, -28, -66, -40, up ? -108 : -38, 12, f || '#5F5242'); const x = 42, y = up ? -110 : arm ? -96 : -44; this.braco(c, 28, -66, x, y, 12, f || '#5F5242');
+    c.save(); c.translate(x, y); c.strokeStyle = '#E8B83E'; c.lineWidth = 5; circulo(c, 0, -14, 9); c.stroke(); c.beginPath(); c.moveTo(0, -5); c.lineTo(0, 32); c.moveTo(0, 24); c.lineTo(11, 24); c.moveTo(0, 32); c.lineTo(11, 32); c.stroke(); c.restore();
+    c.strokeStyle = '#8E7A4A'; c.lineWidth = 2; for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(-41 + b * k * 0.4, (up ? -100 : -30) + k * 9, k % 2 ? 2 : 4, 5, 0, 0, Math.PI * 2); c.stroke(); }
+  },
+  inimigo(c, e, t) {
+    const L = e.L, K = CONFIG.K; if (!L) return;
+    const s = (e.dir && e.dir.x < 0) ? -1 : 1, anda = Math.hypot(e.vx, e.vy) > 20 && !L.voa ? Math.sin(t * 9) : 0, cai = e.estado === 'derrotado', a = e.estado === 'chegada' ? clamp(e.t / 0.9, 0, 1) : cai ? clamp(1 - (e.t - 2.2) / 1, 0, 1) : e.intocavel && e.estado === 'golpe' ? 0.15 : e.estado === 'morrendo' ? 0 : 1;
+    c.save(); c.translate(e.x, e.y * K); c.globalAlpha *= a;
+    c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, 0, 0, e.raio * 1.3, e.raio * 0.5); c.fill();
+    if (!cai && e.tipo !== 'bn_copia') { c.save(); c.scale(1, K); c.strokeStyle = `rgba(${L.cor[3]},${(0.5 + Math.sin(t * 3) * 0.2).toFixed(3)})`; c.lineWidth = 2.4; circulo(c, 0, 0, e.raio + 14); c.stroke(); c.restore(); }
+    // faixa da investida: acompanha o dono
+    if (e.faixa && e.t < e.faixa.ate) { const q = clamp((e.t - e.faixa.de) / (e.faixa.ate - e.faixa.de), 0, 1); c.save(); c.scale(1, K); c.rotate(e.angDash || 0); c.fillStyle = `rgba(${L.cor[3]},${(0.16 + q * 0.3).toFixed(3)})`; c.fillRect(0, -e.faixa.larg / 2, e.faixa.comp, e.faixa.larg); c.fillStyle = `rgba(${L.cor[3]},0.9)`; c.fillRect(0, -1.5, e.faixa.comp * q, 3); c.restore(); }
+    c.translate(0, -(e.z || 0)); if (cai) c.rotate(s * clamp(e.t / 0.5, 0, 1) * 0.22);
+    if (e.pose === 'tonto' && !cai) c.rotate(Math.sin(e.t * 9) * 0.06);
+    c.scale(s, 1); const f = e.flash > 0 ? '#FFFFFF' : null;
+    this[L.id](c, e, t, f, e.pose, anda); c.restore();
+    if (e.estado === 'exposto') estrelasTontas(c, e, e.y * K - (e.z || 0) - 118, t);
+    if (e.fio) { const j = Jogo.jogador; c.save(); c.strokeStyle = `rgba(${L.cor[3]},0.8)`; c.lineWidth = 4; c.setLineDash([10, 8]); c.lineDashOffset = t * 80; c.beginPath(); c.moveTo(e.x, e.y * K - 90); c.lineTo(j.x, j.y * K - 24); c.stroke(); c.restore(); }
+  },
+  tiro(c, p, t) {
+    const K = CONFIG.K, C = p.bn; c.save(); c.translate(p.x, p.y * K - p.z);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${C[3]},0.28)`; circulo(c, 0, 0, p.raio * 2); c.fill(); c.restore();
+    c.fillStyle = C[1]; c.strokeStyle = 'rgba(10,5,24,0.9)'; c.lineWidth = 1.4;
+    if (p.forma === 'faca') { c.rotate(Math.atan2(p.vy * K, p.vx)); c.fillStyle = C[0]; c.beginPath(); c.moveTo(13, 0); c.lineTo(-7, -4); c.lineTo(-7, 4); c.closePath(); c.fill(); c.stroke(); }
+    else if (p.forma === 'mascara') { c.rotate(Math.sin(t * 8 + p.x * 0.02) * 0.5); c.fillStyle = '#FFF'; c.beginPath(); c.ellipse(0, 0, 7, 9, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = '#262A52'; circulo(c, -2.6, -2, 1.5); c.fill(); circulo(c, 2.6, -2, 1.5); c.fill(); c.beginPath(); c.arc(0, 2, 2.6, 0.2, Math.PI - 0.2); c.stroke(); }
+    else if (p.forma === 'mente') { circulo(c, 0, 0, p.raio); c.fill(); c.stroke(); c.fillStyle = '#FFF'; c.beginPath(); c.ellipse(0, 0, 5, 3, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = C[2]; circulo(c, 0, 0, 1.8); c.fill(); }
+    else { c.rotate(t * 7); c.beginPath(); c.moveTo(0, -10); c.lineTo(7, -2); c.lineTo(3, 9); c.lineTo(-6, 6); c.lineTo(-7, -4); c.closePath(); c.fill(); c.stroke(); }
+    c.restore();
+  },
+  // o rasgo colorido no parque
+  fenda(c, L, t) {
+    const K = CONFIG.K, p = 0.5 + Math.sin(t * 2.2) * 0.5, h = 112 + p * 8, w = 22 + p * 4;
+    c.save(); c.translate(L.x, L.y * K); c.save(); c.scale(1, K); const g = c.createRadialGradient(0, 0, 4, 0, 0, 92); g.addColorStop(0, `rgba(${L.cor[3]},0.55)`); g.addColorStop(1, `rgba(${L.cor[3]},0)`); c.fillStyle = g; circulo(c, 0, 0, 92); c.fill();
+    c.strokeStyle = `rgba(${L.cor[3]},0.7)`; c.lineWidth = 2; c.setLineDash([8, 10]); c.lineDashOffset = -t * 20; circulo(c, 0, 0, 64); c.stroke(); c.restore();
+    c.translate(0, -h * 0.55); const l = c.createLinearGradient(0, -h / 2, 0, h / 2); l.addColorStop(0, L.cor[1]); l.addColorStop(0.5, '#05020C'); l.addColorStop(1, L.cor[2]);
+    c.beginPath(); c.moveTo(0, -h / 2); c.quadraticCurveTo(w, -h * 0.1, w * 0.4, h * 0.2); c.lineTo(0, h / 2); c.lineTo(-w * 0.5, h * 0.15); c.quadraticCurveTo(-w, -h * 0.15, 0, -h / 2); c.closePath(); c.fillStyle = l; c.fill(); c.strokeStyle = L.cor[0]; c.lineWidth = 2; c.stroke();
+    this.gema(c, 0, -4 + Math.sin(t * 2) * 4, 1.1, L.cor); c.restore();
+  },
+  chao(c, t) {
+    const A = Busca.arena(), K = CONFIG.K, L = Busca.luta.L;
+    if (A) { c.save(); c.translate(A.x, A.y * K); c.scale(1, K); c.strokeStyle = `rgba(${L.cor[3]},0.55)`; c.lineWidth = 4; c.setLineDash([16, 12]); c.lineDashOffset = -t * 30; circulo(c, 0, 0, A.r); c.stroke(); c.restore(); }
+    PerigosBN.desenhar(c, t);
+  },
+  mundo(c, t) {
+    const K = CONFIG.K, j = Jogo.jogador;
+    // os fios de Sussurro
+    for (const q of Jogo.inimigos) if (q.fio0 && q.estado !== 'morrendo') { const m = q.fio0; c.save(); c.strokeStyle = 'rgba(255,160,220,0.55)'; c.lineWidth = 1.2; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(m.x + s * 34, m.y * K - (m.z || 0) - 60); c.quadraticCurveTo((m.x + q.x) / 2, Math.min(m.y, q.y) * K - 120, q.x + s * 6, q.y * K - 60); c.stroke(); } c.restore(); }
+    // a pedra indo embora
+    for (const v of Busca.voo) { const k = v.t / 2.6, y = v.y * K - 60 - Math.pow(k, 2.2) * 900; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, y, 0, v.y * K - 40); g.addColorStop(0, `rgba(${v.cor[3]},0.7)`); g.addColorStop(1, `rgba(${v.cor[3]},0)`); c.fillStyle = g; c.fillRect(v.x - 4, y, 8, v.y * K - 40 - y); c.restore(); this.gema(c, v.x, y, 1.9, v.cor); }
+    // seta para o rastro, quando ele está longe
+    if (j && !j.morto && Busca.visivel()) { const L = Busca.alvo(), dx = L.x - j.x, dy = (L.y - j.y) * K, d = Math.hypot(dx, dy); if (d > 230) { const a = Math.atan2(dy, dx); c.save(); c.translate(j.x + Math.cos(a) * 58, j.y * K - 22 + Math.sin(a) * 58); c.rotate(a); c.translate(Math.sin(t * 5) * 3, 0); this.forma(c, [[12, 0], [-7, -8], [-3, 0], [-7, 8]], L.cor[1], '#FFF', 1.5); c.restore(); } }
+  },
+};
+for (const L of [...Object.values(LADROES), ...Object.values(VILOES_BN), { tipo: 'bn_copia' }]) DESENHO_INIMIGO[L.tipo] = (c, e, t) => DesenhoBN.inimigo(c, e, t);
+{
+  const tiroOrig = desenharProjetilInimigo;
+  desenharProjetilInimigo = function (c, p, t) { if (p.tipo === 'bn' && !p.refletido) { DesenhoBN.tiro(c, p, t); return; } return tiroOrig(c, p, t); };
+  const atuOrig = Ilusao.atualizar; Ilusao.atualizar = function (dt) { atuOrig.call(this, dt); if (Roubo.valendo() && Fluxo.estado === 'jogando') Busca.atualizar(dt); };
+  const chaoOrig = Render.marcasChao; Render.marcasChao = function (c, t, j) { if (Busca.luta && !Vazio.ativo) DesenhoBN.chao(c, t); return chaoOrig.call(this, c, t, j); };
+  const mundoOrig = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { mundoOrig.call(this, c, t, j); if (Roubo.valendo() && !Vazio.ativo) DesenhoBN.mundo(c, t); };
+  const addOrig = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (lista) { addOrig.call(this, lista); if (Busca.visivel()) { const L = Busca.alvo(); lista.push({ classe: 'estatico', tipo: 'fendaBN', L, x: L.x, y: L.y, raio: 16 }); } };
+  const estOrig = Vazio.desenharEstatico; Vazio.desenharEstatico = function (c, st, t) { if (st.tipo === 'fendaBN') { DesenhoBN.fenda(c, st.L, t); return; } estOrig.call(this, c, st, t); };
+  const defOrig = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && Busca.perto()) v = `Enfrentar ${Busca.alvo().nome}`; return defOrig.call(this, k, v, fn); };
+  const intOrig = Vazio.interagir; Vazio.interagir = function () { if (!this.ativo && Busca.perto()) { Som.iniciar(); Som.tocar('clique'); Busca.comecar(Busca.alvo()); return; } return intOrig.apply(this, arguments); };
+  // os espíritos esperam durante as lutas e quando é a vez do vilão; perto de um rastro aberto, dão espaço
+  Espiritos.livre = Espiritos.podem;
+  Espiritos.podem = function () {
+    if (!this.livre() || Busca.luta || Busca.esperaDoVilao()) return false;
+    if (Busca.visivel()) { const L = Busca.alvo(), j = Jogo.jogador; if (!Jogo.inimigos.length && Math.hypot(j.x - L.x, j.y - L.y) < 330) return false; }
+    return true;
+  };
+  const espOrig = Espiritos.atualizar;
+  Espiritos.atualizar = function (dt) { const antes = this.tinha; espOrig.call(this, dt); if (antes && !this.tinha && !Jogo.inimigos.length) { Busca.bandoVencido(); if (Busca.fase() === 'boss') this.espera = 40; else if (Busca.fase() === 'meio') this.espera = 8; } };
+  const comOrig = Fluxo.comecar; Fluxo.comecar = function () { Busca.limpar(); Busca.voo = []; Busca.cam = null; Busca.esperaVilao = 10; return comOrig.apply(this, arguments); };
+  // a câmera olha para os dois: a luta não fica escondida atrás da barra do boss
+  const camOrig = atualizarCamera;
+  atualizarCamera = function (dt) {
+    const cam = Jogo.cam, o = Busca.cam || (Busca.cam = { x: 0, y: 0 });
+    cam.x -= o.x; cam.y -= o.y; camOrig(dt);
+    const S = Busca.luta, j = Jogo.jogador, z = Render.zoomAtual(), mw = Render.w / (2 * z), mh = Render.h / (2 * z * CONFIG.K), W = CONFIG.mundo.largura, H = CONFIG.mundo.altura;
+    const a = S ? { x: clamp((S.chefe.x - j.x) * 0.45, -mw * 0.45, mw * 0.45), y: clamp((S.chefe.y - j.y) * 0.45, -mh * 0.35, mh * 0.35) - mh * 0.12 } : { x: 0, y: 0 }, k = 1 - Math.exp(-3 * dt);
+    o.x += (a.x - o.x) * k; o.y += (a.y - o.y) * k; if (!S && Math.abs(o.x) + Math.abs(o.y) < 0.5) o.x = o.y = 0;
+    // o deslocamento respeita os lados do mapa; em cima, pode passar um pouco
+    if (mw * 2 < W) o.x = clamp(cam.x + o.x, mw, W - mw) - cam.x; else o.x = 0;
+    if (mh * 2 < H) o.y = clamp(cam.y + o.y, mh - 270, H - mh) - cam.y;
+    cam.x += o.x; cam.y += o.y;
+  };
+  // barra do boss
+  const chefeOrig = Hud.atualizarChefe;
+  Hud.atualizarChefe = function () {
+    const S = Busca.luta; if (!S) { this.definir('chefeBN', false, () => this.el('chefe').classList.remove('chefe--bn', 'chefe--vbn')); chefeOrig.call(this); return; }
+    this.definir('chefeBN', true, () => {});
+    const e = S.chefe, L = S.L, mostrar = e.estado !== 'derrotado' && e.estado !== 'chegada';
+    this.definir('chefeVis', mostrar, (v) => { this.el('chefe').hidden = !v; document.body.classList.toggle('com-chefe', v); });
+    if (!mostrar) return;
+    this.definir('chefeTipo', e.tipo, () => { this.el('chefe-nome').textContent = L.nome; this.el('chefe-titulo').textContent = L.titulo; this.el('chefe').classList.toggle('chefe--boss', !L.vilao); this.el('chefe').classList.toggle('chefe--bn', !L.vilao); this.el('chefe').classList.toggle('chefe--vbn', !!L.vilao); });
+    this.definir('chefeVida', Math.ceil(e.vida), (v) => { this.el('chefe-vida').style.width = clamp((v / e.def.vida) * 100, 0, 100) + '%'; });
+    const exp = e.estado === 'exposto', rot = exp ? 'Vulnerável · ataque!' : L.id === 'esmeralda' ? 'Previsões' : BUSCA_NOME[L.id] || 'Caçador do Supremo', med = exp ? 100 * (1 - e.t / (e.dExposto || 1)) : L.id === 'esmeralda' ? (e.previsoes / 3) * 100 : -1;
+    this.definir('chefeTag', L.vilao ? 'Vilão' : `Boss ${Busca.idx() + 1} de 5 · Etapa ${e.fase} de 2`, (v) => { this.el('chefe-tag').textContent = v; });
+    this.definir('chefeRot', rot, (v) => { this.el('chefe-abalo-rot').textContent = v; });
+    this.definir('chefeSem', med < 0, (v) => this.el('chefe').classList.toggle('sem-medidor', v));
+    this.definir('chefeAb', Math.round(Math.max(0, med)), (v) => { this.el('chefe-abalo').style.width = v + '%'; });
+    this.definir('chefeExp', exp, (v) => this.el('chefe').classList.toggle('exposto', v));
+  };
+  const ondaOrig = Fluxo.textoOnda; Fluxo.textoOnda = function () { return Roubo.valendo() && !!Obs.dados().vista && this.estado !== 'abertura' && (Historia.livre || Roubo.noParque) && this.etapa !== 'arena' ? Busca.textoHud() : ondaOrig.call(this); };
+  const passoOrig = Historia.passo; Historia.passo = function () { return Roubo.valendo() ? Busca.objetivo() : passoOrig.call(this); };
+  // tela de derrota: dica da luta em que você caiu
+  const derOrig = Telas.derrota;
+  Telas.derrota = function () {
+    const S = Busca.luta || Busca.caiu, livre = Historia.livre || Roubo.noParque; derOrig.apply(this, arguments);
+    if (!Roubo.valendo()) return; Busca.caiu = S; const cam = document.getElementById('camada'), tx = cam.querySelector('.texto'), ti = cam.querySelector('.titulo-cartao'), b = cam.querySelector('#b-tentar'), ev = cam.querySelector('#b-evo');
+    if (ti) ti.textContent = S ? `${S.L.nome} venceu desta vez` : 'A escuridão venceu desta vez';
+    if (tx) tx.textContent = S ? `${S.L.dica} O rastro continua aberto.` : 'Use o Salto para sair do cerco e o Puxão para trazer um inimigo de cada vez.';
+    if (S && S.L.vilao && tx) tx.textContent = `${S.L.dica} Ele ainda está no parque.`;
+    if (b) b.textContent = 'Voltar ao parque'; if (ev) ev.textContent = `Pontos da Obsidiana (${Perfil.pontosLivres('obsidiana')})`;
+    if (b) {
+      // volta sempre ao parque aberto, e não às ondas do ato salvo
+      const n = b.cloneNode(true); b.replaceWith(n);
+      n.addEventListener('click', () => { Som.tocar('clique'); Busca.caiu = null; Fluxo.comecar(livre && Historia.pronta() ? 'ilu4' : Fluxo.checkpoint.etapa, { xp: Fluxo.checkpoint.xp }); });
+    }
+  };
+  const devOrig = Roubo.devolver; Roubo.devolver = function () { Busca.limpar(); return devOrig.call(this); };
+  // modo de teste: só a parte da Obsidiana na cena, e cada boss direto
+  const G = TesteModo.OPCOES.find((g) => g[0] === 'O roubo das pedras');
+  G[1].splice(2, 0, ['obsVer', 'Só ele encontrando a Obsidiana']);
+  TesteModo.OPCOES.push(['Os cinco ladrões', [...BUSCA_ORDEM.map((id) => ['bn_' + id, `${LADROES[id].nome} (${BUSCA_NOME[id]})`]), ['bn_rasgaVeu', 'Vilã: Rasga-Véu'], ['bn_carcereiro', 'Vilão: Carcereiro']]]);
+  const irOrig = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (acao === 'obsVer') { Obs.dados().achada = null; delete Obs.dados().busca; irOrig.call(this, 'roubo'); if (RouboCena.rodando) RouboCena.pularPara(22.6); return; }
+    if (!acao.startsWith('bn_')) { if (['sombra', 'roubo', 'obsTudo', 'obsNivel1'].includes(acao)) delete Obs.dados().busca; return irOrig.apply(this, arguments); }
+    const id = acao.slice(3); irOrig.call(this, 'obsTudo'); const b = Busca.dados(), n = id === 'fim' ? 5 : id === 'rasgaVeu' ? 1 : id === 'carcereiro' ? 3 : BUSCA_ORDEM.indexOf(id);
+    b.vencidos = {}; for (let i = 0; i < n; i++) b.vencidos[BUSCA_ORDEM[i]] = Date.now(); b.bandos = 0; b.meio = VILOES_BN[id] || id === 'fim' ? n : n + 1; Jogo.inimigos = [];
+    if (id === 'fim') { const p = Busca.objetivo(); Hud.anunciar('A história continua', p[0], p[1], 'chefe', 5); return; }
+    if (VILOES_BN[id]) { Busca.esperaVilao = 0.5; return; }
+    const L = LADROES[id]; this.irPara(L.x, L.y + 70); Busca.comecar(L);
+  };
+  RouboCena.pularPara = function (t) { this.t = t; for (const [q] of this.SONS) if (q < t) this.tocou[q] = true; };
+}
+
+/* ========== 46. EXPANSÃO 2.0 · O SUPREMO E O NOVO GUARDIÃO ==========
+   46a. O SUPREMO: três etapas, os golpes das cinco pedras e três golpes só dele
+   46b. AS CENAS: Áugure joga a pedra → o Supremo aparece; a queda no buraco negro → o novo guardião; depois dos créditos, a outra guardiã
+   46c. LIGAÇÕES
+   - Estado: Perfil.dados.obsidiana.busca (supremoVisto, supremoCaiu) e .guardiao. No fim, Roubo.devolver() reabre tudo. */
+const COR_OURO = ['#FFF6D8', '#FFD678', '#8A5A12', '255,214,120'];
+const SUPREMO = {
+  id: 'supremo', tipo: 'bn_supremo', superBoss: true, x: 900, y: 600, ax: 900, ay: 690, r: 345, lado: 'no centro', cor: COR_OURO, nome: 'Supremo', titulo: 'o Senhor das Cinco Pedras', vida: 3600, raio: 34, vel: 90, dist: 190, voa: true, moedas: 1200, xp: 1500, xpObs: 400, pausa: 0.95,
+  etapas: [null,
+    [['pedradas', 'ametista'], ['leque', 'ametista'], ['lancas', 'gelo'], ['aneis', 'gelo'], ['estacas', 'gelo']],
+    [['plateia', 'ilusao'], ['mascaras', 'ilusao'], ['ondaMente', 'telepatia'], ['pensamentos', 'telepatia'], ['agarrar', 'ametista'], ['estrela', null]],
+    [['jaVi', 'esmeralda'], ['ponteiros', 'esmeralda'], ['ceu', null], ['cinco', null], ['estrela', null], ['lancas', 'gelo'], ['pensamentos', 'telepatia']]],
+  nomes: ['', 'Força e gelo', 'Mente e mentira', 'As cinco de uma vez'],
+  falas: { inicio: ['Mostre o que uma pedra só consegue fazer.'], etapa2: 'Bonito. Agora tente lutar com a cabeça cheia de mentiras.', etapa3: 'Chega! As cinco, de uma vez!', derrota: 'Não… Eu sou… o Supremo…' },
+  dica: 'Olhe a pedra que brilha na coroa dele: ela mostra qual golpe vem. Quando ele ficar sem fôlego, ataque com tudo.',
+};
+TIPOS_INIMIGO.bn_supremo = { nome: SUPREMO.nome, titulo: SUPREMO.titulo, categoria: 'boss', personalidade: SUPREMO.titulo, vida: SUPREMO.vida, raio: SUPREMO.raio, velocidade: SUPREMO.vel, xp: 0, moedas: 0, massa: 12, leve: true, falas: SUPREMO.falas };
+IA.bn_supremo = Ladrao;
+Object.assign(GolpesBN, {
+  // uma estrela de cinco pontas, um raio de cada cor
+  estrela(e, dt, j) {
+    e.pose = 'relogio'; this.mirar(e, j); const A = Busca.arena(), n = e.fase === 3 ? 3 : 2; if (!A) return true;
+    for (let v = 0; v < n; v++) if (this.vez(e, v, 0.3 + v * 1.05)) {
+      const g = Math.random() * 6.283, R = 270, P = (k) => ({ x: A.x + Math.cos(g + k * 1.2566) * R, y: A.y + Math.sin(g + k * 1.2566) * R });
+      for (let k = 0; k < 5; k++) { const a = P(k), b = P(k + 2); PerigosBN.linha(e, a.x, a.y, Math.atan2(b.y - a.y, b.x - a.x), Math.hypot(b.x - a.x, b.y - a.y), 30, 1, 18, { cor: LADROES[BUSCA_ORDEM[k]].cor[3], som: k ? 'clique' : 'feixe' }); }
+      Som.tocar('cargaRaio');
+    }
+    return e.t > 0.3 + n * 1.05 + 0.5;
+  },
+  // o céu inteiro cai: só o círculo claro é seguro
+  ceu(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j); const A = Busca.arena(); if (!A) return true;
+    if (this.vez(e, 'aviso', 0)) Hud.anunciar('', 'O céu vai cair', 'Corra para o círculo claro!', 'chefe', 1.5);
+    for (let v = 0; v < 3; v++) if (this.vez(e, v, 0.4 + v * 2)) {
+      const a = Math.random() * 6.283, p = Busca.ponto(j.x + Math.cos(a) * 165, j.y + Math.sin(a) * 165, 30);
+      PerigosBN.por({ tipo: 'ceu', dono: e, x: A.x, y: A.y, r: A.r, sx: p.x, sy: p.y, sr: 78 - v * 6, preparo: 1.75, dano: 30 }); Som.tocar('julgamentoCarga');
+    }
+    if (e.t > 6.6) Ladrao.expor(e, 'Sem fôlego!', 2.8);
+    return false;
+  },
+  // rodas de disparos, uma cor por raio
+  cinco(e, dt, j) {
+    e.pose = 'relogio'; this.mirar(e, j);
+    if (e.t > 0.5 && e.t < 3.6) { e.ritmo = (e.ritmo || 0) - dt; if (e.ritmo <= 0) { e.ritmo = 0.24; for (let k = 0; k < 5; k++) this.tiro(e, e.t * 1.15 + k * 1.2566, 195, 13, { bn: LADROES[BUSCA_ORDEM[k]].cor, alcance: 560 }); Som.tocar('soberanoOrbe'); } }
+    if (e.t > 4) Ladrao.expor(e, 'Sem fôlego!', 2.2);
+    return false;
+  },
+});
+{
+  // perigo novo: "ceu"
+  const atuOrig = PerigosBN.atualizar;
+  PerigosBN.atualizar = function (dt) {
+    const j = Jogo.jogador;
+    for (const z of this.l) if (z.tipo === 'ceu' && !z.feito && z.t + dt >= z.preparo) { z.feito = true; if (!j.morto && Math.hypot(j.x - z.sx, j.y - z.sy) > z.sr) this.acertar(z, j); Jogo.flashTela = Math.max(Jogo.flashTela, 0.35); Jogo.cam.tremor = 13; vibrar(40); Som.tocar('explosao1'); }
+    this.l = this.l.filter((z) => z.tipo !== 'ceu' || z.t < z.preparo + 0.4);
+    atuOrig.call(this, dt);
+  };
+  const desOrig = PerigosBN.desenhar;
+  PerigosBN.desenhar = function (c, t) {
+    const K = CONFIG.K;
+    for (const z of this.l) if (z.tipo === 'ceu') {
+      const p = clamp(z.t / z.preparo, 0, 1), dep = clamp((z.t - z.preparo) / 0.4, 0, 1);
+      c.save(); c.scale(1, K); c.beginPath(); c.arc(z.x, z.y, z.r, 0, Math.PI * 2); c.arc(z.sx, z.sy, z.sr, 0, Math.PI * 2, true);
+      c.fillStyle = z.feito ? `rgba(255,244,214,${(0.75 * (1 - dep)).toFixed(3)})` : `rgba(255,110,90,${(0.1 + p * 0.28).toFixed(3)})`; c.fill('evenodd');
+      if (!z.feito) { c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4; circulo(c, z.sx, z.sy, z.sr); c.stroke(); c.fillStyle = 'rgba(255,255,255,0.2)'; c.fill(); c.lineWidth = 2; circulo(c, z.sx, z.sy, z.sr * (1 + (1 - p) * 0.9)); c.stroke(); }
+      c.restore();
+    }
+    desOrig.call(this, c, t);
+  };
+  // o Supremo escolhe a pedra junto com o golpe e passa por três etapas
+  const escOrig = Ladrao.escolher;
+  Ladrao.escolher = function (e) {
+    if (!e.L.superBoss) return escOrig.call(this, e);
+    const op = e.L.etapas[e.fase].filter((g) => g[0] !== e.ultimo), [g, pedra] = op[Math.floor(Math.random() * op.length)];
+    e.pedra = pedra; e.L.cor = pedra ? LADROES[pedra].cor : COR_OURO;
+    Object.assign(e, { estado: 'golpe', golpe: g, ultimo: g, t: 0, feitos: new Set(), acertou: false, faixa: null, bateu: null, ritmo: 0 });
+  };
+  const recOrig = Ladrao.receber;
+  Ladrao.receber = function (e, dano, dir, forca, atordoar, op) {
+    if (!e.L.superBoss) return recOrig.apply(this, arguments);
+    const V = e.def.vida, alvo = e.fase === 1 ? V * 2 / 3 : e.fase === 2 ? V / 3 : 0, antes = e.vida;
+    recOrig.apply(this, arguments);
+    if (alvo && e.vida < antes && e.vida <= alvo && e.estado !== 'transicao') {
+      const j = Jogo.jogador; e.vida = Math.round(alvo); e.fase++; this.mudar(e, `Etapa ${e.fase} de 3 · ${e.L.nomes[e.fase]}`, e.L.falas['etapa' + e.fase]); e.L.cor = COR_OURO; e.pedra = null;
+      j.vida = Math.min(j.vidaMax, j.vida + 80); PoderObs.energia = PoderObs.energiaMax(); Efeitos.texto(j.x, j.y, 90, 'A Obsidiana bebeu a luz dele: +80', '#CDBEFF');
+    }
+  };
+}
+
+/* ---------- desenho do Supremo ---------- */
+// capa de noite, máscara dourada com uma fenda e uma coroa em que as cinco pedras flutuam
+DesenhoBN.supremo = function (c, e, t, f, P) {
+  const falsa = e.tipo === 'bn_copia', o = Math.sin(t * 1.7) * 4, up = P === 'erguer' || P === 'relogio' || P === 'danca';
+  c.save(); c.scale(1.18, 1.18);
+  const g = c.createLinearGradient(0, -90, 0, 4); g.addColorStop(0, f || '#3A2C6E'); g.addColorStop(0.6, f || '#1C1442'); g.addColorStop(1, f || '#0C0820');
+  c.fillStyle = g; c.strokeStyle = '#E8BE62'; c.lineWidth = 2; c.beginPath(); c.moveTo(-20, -84); c.quadraticCurveTo(-46, -46, -44 + o, 2); for (let k = 1; k <= 8; k++) c.lineTo(-44 + k * 11 + o * (1 - k / 4), k % 2 ? -9 : 3); c.quadraticCurveTo(46, -46, 20, -84); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,240,200,0.8)'; for (let i = 0; i < 14; i++) { const x = Math.sin(i * 7.3) * 30, y = -14 - ((i * 23) % 52); circulo(c, x, y, 0.7 + (i % 3) * 0.35); c.fill(); }
+  this.forma(c, [[-14, -82], [14, -82], [10, -34], [0, -22], [-10, -34]], f || '#5A4A2A', '#E8BE62', 1.6); c.strokeStyle = '#E8BE62'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, -80); c.lineTo(0, -28); c.moveTo(-11, -62); c.lineTo(11, -62); c.moveTo(-10, -46); c.lineTo(10, -46); c.stroke();
+  for (const s of [-1, 1]) { this.forma(c, [[s * 12, -90], [s * 36, -94], [s * 30, -72], [s * 14, -74]], f || '#D9A94A', 'rgba(20,10,4,0.95)'); this.braco(c, s * 24, -76, s * (up ? 46 : 38), up ? -116 : -44 + o * s, 8, f || '#4A3A86'); c.fillStyle = f || '#F4D48A'; circulo(c, s * (up ? 46 : 38), up ? -116 : -44 + o * s, 5.5); c.fill(); }
+  c.fillStyle = f || '#F0C767'; c.strokeStyle = 'rgba(30,16,4,0.95)'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -84); c.lineTo(-13, -96); c.lineTo(-13, -116); c.lineTo(13, -116); c.lineTo(13, -96); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#120A04'; c.beginPath(); c.moveTo(-10, -108); c.lineTo(10, -108); c.lineTo(3, -103); c.lineTo(2, -90); c.lineTo(-2, -90); c.lineTo(-3, -103); c.closePath(); c.fill();
+  c.fillStyle = falsa ? '#B9C2E0' : '#FFC83E'; for (const x of [-5.5, 5.5]) { c.beginPath(); c.ellipse(x, -106.4, 2.4, 1.2, 0, 0, Math.PI * 2); c.fill(); }
+  this.forma(c, [[-15, -114], [-19, -130], [-9, -122], [0, -136], [9, -122], [19, -130], [15, -114]], f || '#D9A94A', 'rgba(30,16,4,0.95)');
+  if (!falsa && e.estado !== 'derrotado') BUSCA_ORDEM.forEach((id, i) => { const on = e.estado === 'golpe' && (e.pedra === id || !e.pedra), a = -Math.PI / 2 + (i - 2) * 0.52, r = 66 + (on ? 5 : 0); this.gema(c, Math.cos(a) * r, -96 + Math.sin(a) * r + Math.sin(t * 2.2 + i) * 2.5, on ? 1.35 + Math.sin(t * 10) * 0.12 : 0.85, LADROES[id].cor); });
+  c.restore();
+};
+DESENHO_INIMIGO.bn_supremo = (c, e, t) => DesenhoBN.inimigo(c, e, t);
+
+/* ---------- 46b. AS CENAS ---------- */
+const CenaSup = Object.assign(Object.create(ObsBase), {
+  // sem a música de vitória que a base toca ao abrir
+  semMusica() { const t = Som.tocar; Som.tocar = () => {}; try { return ObsBase.comecar.call(this); } finally { Som.tocar = t; } },
+  comecar() { return this.semMusica(); },
+  ate(a, b) { return clamp((this.t - a) / (b - a), 0, 1); },
+  suave(a, b) { const k = this.ate(a, b); return k * k * (3 - 2 * k); },
+  estrelas(c, w, h, a) { for (let i = 0; i < 60; i++) { const x = Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1 * w, y = Math.abs(Math.sin(i * 78.233) * 12543.1) % 1 * h * 0.6; c.fillStyle = `rgba(225,215,255,${((0.25 + (i % 4) * 0.14) * a).toFixed(3)})`; c.fillRect(x, y, 1.6, 1.6); } },
+  luz(c, x, y, r, rgb, a) { if (a <= 0 || r <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a.toFixed(3)})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); },
+  boneco(c, id, x, y, s, e, pose) { c.save(); c.translate(x, y); c.scale(s, s); DesenhoBN[id](c, { L: LADROES[id] || SUPREMO, estado: 'andar', id: 1, previsoes: 0, ...e }, this.t, null, pose, 0); c.restore(); },
+  titulo(c, a, b, y, k) { const m = Math.min(this.w, this.h), cx = this.w / 2; if (k <= 0) return; c.globalAlpha = k; c.textAlign = 'center'; c.fillStyle = '#FFF6E4'; let px = Math.round(clamp(m / 13, 24, 46)); c.font = `400 ${px}px Georgia, serif`; const l = c.measureText(a).width, lim = this.w * 0.92; if (l > lim) { px = Math.floor(px * lim / l); c.font = `400 ${px}px Georgia, serif`; } c.fillText(a, cx, y); c.fillStyle = 'rgba(255,240,225,0.88)'; c.font = `400 ${Math.round(clamp(m / 30, 13, 20))}px Georgia, serif`; c.fillText(b, cx, y + clamp(m / 16, 24, 38)); c.globalAlpha = 1; },
+  vinheta(c, w, h, cy, a) { const m = Math.min(w, h), g = c.createRadialGradient(w / 2, cy, m * 0.35, w / 2, cy, Math.max(w, h) * 0.8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${a})`); c.fillStyle = g; c.fillRect(0, 0, w, h); },
+  preparar() { const c = this.ctx; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); return { c, w: this.w, h: this.h, t: this.t, m: Math.min(this.w, this.h), cx: this.w / 2, s: Math.min(Math.min(this.w, this.h) / 330, this.h / 540) }; },
+});
+// 1. Áugure joga a última pedra e o Supremo aparece
+const SupremoCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.6, 'Áugure ainda segura a última pedra.'], [3.6, '“Supremo! Ela é sua!”'], [7.4, 'Alguém pega a pedra no ar.'], [11, '“Lembra do capuz, no parque? Era eu.”'], [15, '“Cinco pedras. Cinco mundos. Todos na minha mão.”'], [19.2, '“E você me trouxe a sexta.”'], [22.6, 'Ele tem as cinco. Eu tenho uma. Vai ter que bastar.']],
+  SONS: [[0.6, 'tremor'], [4.4, 'arremesso'], [7.2, 'golpeSupremo'], [8, 'chefeRugido'], [15, 'supremacia'], [19.2, 'gravidade'], [22.6, 'despertar']], DUR: 26.5,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), chao = h * 0.64, chega = this.suave(7.2, 10), hx = cx - m * 0.27, ax = cx + m * 0.27, sx = cx, sy = h * 0.4 - (1 - chega) * h * 0.5 + Math.sin(t * 1.6) * 5;
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, chega > 0 ? '#1A0F05' : '#070414'); g.addColorStop(0.6, '#241545'); g.addColorStop(1, '#0A0618'); c.fillStyle = g; c.fillRect(0, 0, w, h); this.estrelas(c, w, h, 1 - chega * 0.6);
+    this.luz(c, sx, sy - 60 * s, m * 0.75, '255,205,110', 0.4 * chega);
+    if (chega > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.translate(sx, sy - 90 * s); for (let i = 0; i < 12; i++) { c.rotate(0.5236); c.fillStyle = `rgba(255,214,120,${(0.07 * chega).toFixed(3)})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(-m * 0.05, -m * 0.9); c.lineTo(m * 0.05, -m * 0.9); c.closePath(); c.fill(); } c.restore(); }
+    c.fillStyle = '#0B0719'; c.beginPath(); c.ellipse(cx, h * 1.08, w * 0.95, h * 0.44, 0, 0, Math.PI * 2); c.fill();
+    RouboCena.heroi(c, hx, chao, s * 0.9, 'rgba(165,140,255,0.85)'); this.negra(c, hx, chao - 32 * s, m / 1500, 1);
+    const ag = 1 - this.ate(9, 11.4); if (ag > 0) { c.save(); c.globalAlpha = ag; c.translate(ax, chao + 44 * s); c.rotate(t < 4.2 ? 0.16 : 0); c.scale(-1, 1); this.boneco(c, 'esmeralda', 0, 0, s * 0.95, {}, t > 3.8 && t < 6.5 ? 'erguer' : null); c.restore(); }
+    // a Esmeralda em arco, até a mão dele
+    const k = this.suave(4.4, 7.4);
+    if (t < 7.6) { const x = ax - 30 * s + (sx - ax + 30 * s) * k, y = chao - 60 * s + (h * 0.22 - chao + 60 * s) * k - Math.sin(k * Math.PI) * m * 0.12; if (k > 0) for (let i = 1; i < 9; i++) { const q = Math.max(0, k - i * 0.022); this.luz(c, ax - 30 * s + (sx - ax + 30 * s) * q, chao - 60 * s + (h * 0.22 - chao + 60 * s) * q - Math.sin(q * Math.PI) * m * 0.12, m * 0.03, '80,235,150', 0.4 * (1 - i / 9)); } this.gema(c, x, y, m / 700, 1, this.PEDRAS[4]); }
+    if (chega > 0) this.boneco(c, 'supremo', sx, sy + 40 * s, s * 1.15 * (0.7 + chega * 0.3), { estado: t > 15 && t < 19 ? 'golpe' : 'andar' }, (t > 8.4 && t < 11) || (t > 15 && t < 19) ? 'erguer' : null);
+    const fl = Math.max(0, 1 - Math.abs(t - 7.5) / 0.45); if (fl > 0) { c.fillStyle = `rgba(255,246,220,${(fl * 0.9).toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    if (t > 11.6 && t < 24) this.titulo(c, 'Supremo', 'o Senhor das Cinco Pedras', h * 0.555, Math.min(this.ate(15, 16), 1 - this.ate(18.4, 19.2)));
+    this.vinheta(c, w, h, h * 0.5, 0.65);
+  },
+  terminar() { if (!this.encerrar()) return; const b = Busca.dados(), j = Jogo.jogador; b.supremoVisto = b.supremoVisto || Date.now(); Perfil.gravar(); if (Busca.acabou() && !b.supremoCaiu) { Object.assign(j, { x: SUPREMO.x, y: SUPREMO.y + 190, kx: 0, ky: 0 }); Jogo.inimigos = []; Busca.comecar(SUPREMO); } },
+});
+// 2. a queda, as seis pedras e o novo guardião
+const QuedaCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.6, '“Não… Isto não estava escrito!”'], [4.2, 'Um buraco negro não escolhe. Ele puxa.'], [7.6, '“Eu sou o Supremo! Eu sou…”'], [11.6, 'Silêncio.'], [14, 'E então, uma por uma, elas voltam.'], [20, 'O Vazio, o gelo e a mente se abrem de novo.'], [24.6, 'Seis pedras. E ninguém mais para cuidar delas.'], [28.6, '“Então cuido eu.”']],
+  SONS: [[0.4, 'gravidade'], [4.2, 'vazio'], [7.6, 'chefeRugido'], [10.4, 'implosao'], [14.4, 'orbe'], [15.4, 'orbe'], [16.4, 'orbe'], [17.4, 'orbe'], [18.4, 'orbe'], [20.4, 'portalEntrar'], [28.6, 'vitoria']], DUR: 37,
+  PORTAIS: [['110,95,255', -0.31, 20], ['150,225,255', 0, 20.8], ['255,120,210', 0.31, 21.6]],
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), TAU = Math.PI * 2, am = this.suave(24, 28.5), cai = this.ate(1.5, 10.4), chao = h * 0.62, mis = (a, b) => Math.round(a + (b - a) * am);
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, `rgb(${mis(6, 74)},${mis(3, 52)},${mis(18, 128)})`); g.addColorStop(0.62, `rgb(${mis(20, 246)},${mis(10, 164)},${mis(46, 150)})`); g.addColorStop(1, `rgb(${mis(8, 255)},${mis(4, 206)},${mis(20, 160)})`); c.fillStyle = g; c.fillRect(0, 0, w, h); this.estrelas(c, w, h, 1 - am);
+    if (t < 13) {
+      // o buraco negro e a queda em espiral
+      const by = h * 0.56, R = m * 0.3 * this.suave(0, 2) * (1 - this.suave(10.6, 12.4));
+      this.luz(c, cx, by, R * 2.6, '120,90,240', 0.5); for (let i = 0; i < 80; i++) { const f = (t * 0.34 + i * 0.0537) % 1, a = i * 2.399 + f * 4.5, r = Math.max(w, h) * 0.6 * (1 - f); c.fillStyle = `rgba(215,200,255,${(0.75 * Math.sin(f * Math.PI) * (R > 4 ? 1 : 0)).toFixed(3)})`; circulo(c, cx + Math.cos(a) * r, by + Math.sin(a) * r * 0.75, 1 + (i % 3) * 0.6); c.fill(); }
+      if (R > 1) { c.fillStyle = '#000'; circulo(c, cx, by, R); c.fill(); c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(170,140,255,0.8)'; c.lineWidth = 5; circulo(c, cx, by, R + 3); c.stroke(); c.translate(cx, by); c.rotate(-0.2); for (let k = 0; k < 4; k++) { c.strokeStyle = `rgba(${k % 2 ? '255,214,245' : '150,115,255'},${(0.85 - k * 0.16).toFixed(2)})`; c.lineWidth = 7 - k * 1.5; c.beginPath(); c.ellipse(0, 0, R * (1.35 + k * 0.17), R * (0.3 + k * 0.05), 0, 0, TAU); c.stroke(); } c.restore(); }
+      if (cai < 1) { const q = cai * cai, a = -1.57 + q * 9, r = m * 0.42 * (1 - q), z = s * 1.05 * (1 - q * 0.94); c.save(); c.translate(cx + Math.cos(a) * r, by - m * 0.12 * (1 - q) + Math.sin(a) * r * 0.75); c.rotate(q * 7); c.scale(1 - q * 0.35, 1 + q * 0.8); this.boneco(c, 'supremo', 0, 60 * z, z, { estado: 'derrotado' }, 'erguer'); c.restore(); }
+    } else {
+      // colinas do parque
+      c.fillStyle = `rgb(${mis(10, 58)},${mis(6, 34)},${mis(24, 78)})`; c.beginPath(); c.moveTo(0, h); for (let i = 0; i <= 14; i++) c.lineTo(i / 14 * w, chao + 40 * s - Math.sin(i * 0.9) * h * 0.03 - Math.cos(i * 1.7) * h * 0.015); c.lineTo(w, h); c.closePath(); c.fill(); this.luz(c, cx, chao, m * 0.8, '255,226,170', 0.5 * am);
+    }
+    for (const [cor, dx, ini] of this.PORTAIS) { const k = this.suave(ini, ini + 1); if (k <= 0) continue; const px = cx + dx * m, py = Math.max(h * 0.22, h * 0.075 + clamp(m / 16, 24, 38) + m * 0.14); this.luz(c, px, py, m * 0.17, cor, 0.5 * k); c.save(); c.globalCompositeOperation = 'lighter'; for (let q = 0; q < 3; q++) { c.strokeStyle = `rgba(${cor},${(0.9 - q * 0.25).toFixed(2)})`; c.lineWidth = 3 - q * 0.8; c.beginPath(); c.ellipse(px, py, m * (0.08 - q * 0.02) * k, m * (0.115 - q * 0.025) * k, Math.sin(t * 2 + q) * 0.15, 0, TAU); c.stroke(); } c.restore(); }
+    if (t > 11.4) {
+      const ap = this.ate(11.4, 12.8), sobe = this.suave(28.4, 31) * 34 * s, hy = chao - sobe, liga = this.suave(26, 29), giro = t * (0.35 + liga * 0.25), R = m * 0.27;
+      this.luz(c, cx, hy - 20 * s, m * 0.45, '225,205,255', 0.35 * liga);
+      const pos = [...this.PEDRAS, Obs.COR].map((P, i) => { const e = i === 5 ? 1 : this.suave(14 + i, 15.6 + i), a = giro + i / 6 * TAU - Math.PI / 2; return { P, e, x: cx + Math.cos(a) * R * e + (1 - e) * (i - 2) * w * 0.34, y: hy - 18 * s + Math.sin(a) * R * 0.78 * e - (1 - e) * h * 0.62 }; });
+      if (liga > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(255,244,255,${(0.45 * liga).toFixed(3)})`; c.lineWidth = 2; for (const o of [0, 1]) { c.beginPath(); for (let k = 0; k < 3; k++) { const p = pos[o + k * 2]; if (k) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); } c.closePath(); c.stroke(); } c.restore(); }
+      // a capa do guardião aparece com o amanhecer
+      if (liga > 0) { c.save(); c.globalAlpha = liga; c.translate(cx, hy); c.scale(s, s); const o = Math.sin(t * 2) * 5, gc = c.createLinearGradient(0, -46, 0, 60); gc.addColorStop(0, '#8E5BE0'); gc.addColorStop(1, '#2C1560'); c.fillStyle = gc; c.strokeStyle = '#E9D6FF'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-18, -46); c.quadraticCurveTo(-40, 0, -46 + o, 58); c.quadraticCurveTo(-16, 46, 0, 58); c.quadraticCurveTo(20, 46, 46 + o, 58); c.quadraticCurveTo(40, 0, 18, -46); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+      c.save(); c.globalAlpha = ap; RouboCena.heroi(c, cx, hy, s, `rgba(${am > 0.4 ? '255,240,255' : '185,165,255'},0.9)`); c.restore();
+      for (const p of pos) { if (p.e <= 0) continue; this.luz(c, p.x, p.y, m * 0.075, p.P === Obs.COR ? '150,120,255' : '255,240,255', 0.32 * p.e * ap); if (p.P === Obs.COR) this.negra(c, p.x, p.y, m / 640, ap); else this.gema(c, p.x, p.y, m / 600, p.e, p.P); }
+      this.titulo(c, 'O Novo Guardião', 'das seis pedras', h * 0.075, this.ate(31, 32.4));
+    }
+    const fl = Math.max(0, 1 - Math.abs(t - 10.6) / 0.5, 0.8 * (1 - Math.abs(t - 28.4) / 0.5)); if (fl > 0) { c.fillStyle = `rgba(255,250,255,${fl.toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    this.vinheta(c, w, h, h * 0.5, (0.65 - am * 0.45).toFixed(3));
+  },
+  terminar() {
+    if (!this.encerrar()) return;
+    const d = Obs.dados(); d.guardiao = d.guardiao || Date.now(); Jogo.inimigos = []; Roubo.noParque = false; Roubo.devolver(); PoderObs.ligar(false, true); Hud.reiniciar(); Jogo.jogador.vida = Jogo.jogador.vidaMax;
+    Fluxo.estado = 'pausa'; Creditos.aposGuardiao = true; Creditos.abrir();
+  },
+});
+// 3. depois dos créditos: em outro lugar, outra guardiã
+const GuardiaCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[1, 'Muito longe dali…'], [4.8, '…outra luz acordou.'], [9, 'Som. Fogo. Terra. Ar. Água. Luz.'], [14.4, '“Então as outras seis também têm um guardião.”'], [19, '“Está na hora de a gente se conhecer.”']],
+  SONS: [[0.6, 'vento'], [4.8, 'reliquia'], [9, 'orbe'], [10, 'orbe'], [11, 'orbe'], [19, 'despertar']], DUR: 26,
+  SEIS: [['Som', '#F6F7FA', '#A9ADB5', '#50545D', '190,196,206'], ['Fogo', '#FFE0D6', '#FF4B33', '#8E0F0A', '255,90,60'], ['Terra', '#F1DCC4', '#9A6538', '#4A2A12', '190,130,80'], ['Ar', '#FFFFFF', '#F3F7FA', '#B7C4D0', '240,248,255'], ['Água', '#C9D8FF', '#1F3A8A', '#0A1640', '80,120,230'], ['Luz', '#FFFFF2', '#FFF3A6', '#D9B84A', '255,243,166']],
+  guardia(c, x, y, s, t) {
+    c.save(); c.translate(x, y); c.scale(s, s); const v = Math.sin(t * 1.8) * 5;
+    c.fillStyle = '#0D1524'; c.strokeStyle = 'rgba(255,236,190,0.9)'; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(-6, -80); c.bezierCurveTo(-40, -84, -46 + v, -48, -74 + v * 2, -40); c.bezierCurveTo(-50 + v, -34, -40, -22, -58 + v * 2, -8); c.bezierCurveTo(-30, -14, -16, -34, -12, -52); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-12, -48); c.lineTo(12, -48); c.quadraticCurveTo(10, -14, 28, 52); c.quadraticCurveTo(0, 60, -34 + v, 54); c.quadraticCurveTo(-12, -12, -12, -48); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(0, -66, 14, 16, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.beginPath(); c.moveTo(10, -44); c.quadraticCurveTo(28, -40, 36, -58); c.lineTo(31, -61); c.quadraticCurveTo(24, -48, 12, -48); c.closePath(); c.fill(); c.stroke(); c.restore();
+  },
+  // o elemento de cada pedra, desenhado em volta dela
+  elemento(c, i, x, y, u, t, a) {
+    c.save(); c.translate(x, y); c.scale(u, u); c.globalAlpha = a; const rgb = this.SEIS[i][4];
+    if (i === 0) for (let k = 0; k < 3; k++) { const f = (t * 0.7 + k / 3) % 1; c.strokeStyle = `rgba(${rgb},${(1 - f).toFixed(3)})`; c.lineWidth = 2; circulo(c, 0, 0, 16 + f * 34); c.stroke(); }
+    else if (i === 1) for (let k = 0; k < 7; k++) { const f = (t * 0.9 + k / 7) % 1; c.fillStyle = `rgba(255,${Math.round(190 - f * 130)},60,${(1 - f).toFixed(3)})`; circulo(c, Math.sin(k * 5 + t * 3) * 11, -10 - f * 42, 6 * (1 - f) + 1); c.fill(); }
+    else if (i === 2) for (let k = 0; k < 5; k++) { const q = k * 1.2566 + t * 0.6; c.fillStyle = '#7A4E2A'; c.strokeStyle = 'rgba(30,14,6,0.9)'; c.lineWidth = 1; c.save(); c.translate(Math.cos(q) * 32, Math.sin(q) * 18); c.rotate(q); c.fillRect(-4, -4, 8, 8); c.strokeRect(-4, -4, 8, 8); c.restore(); }
+    else if (i === 3) for (let k = 0; k < 3; k++) { c.strokeStyle = `rgba(${rgb},0.75)`; c.lineWidth = 1.8; c.beginPath(); c.ellipse(0, -14 + k * 14, 34 - k * 6, 8, 0, t * 4 + k * 2, t * 4 + k * 2 + 4); c.stroke(); }
+    else if (i === 4) for (let k = 0; k < 6; k++) { const q = k * 1.047 + t * 1.4; c.fillStyle = `rgba(${rgb},0.95)`; c.beginPath(); c.ellipse(Math.cos(q) * 30, Math.sin(q) * 24, 3, 5, 0, 0, Math.PI * 2); c.fill(); }
+    else for (let k = 0; k < 10; k++) { const q = k * 0.628 + t * 0.4; c.strokeStyle = `rgba(${rgb},0.85)`; c.lineWidth = 2; c.beginPath(); c.moveTo(Math.cos(q) * 20, Math.sin(q) * 20); c.lineTo(Math.cos(q) * (30 + Math.sin(t * 5 + k) * 5), Math.sin(q) * (30 + Math.sin(t * 5 + k) * 5)); c.stroke(); }
+    c.restore();
+  },
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), ap = this.suave(0.4, 3), mar = h * 0.6, chao = h * 0.62;
+    const g = c.createLinearGradient(0, 0, 0, mar); g.addColorStop(0, '#0B2138'); g.addColorStop(0.6, '#2F6E86'); g.addColorStop(1, '#F2B27A'); c.fillStyle = g; c.fillRect(0, 0, w, mar); this.estrelas(c, w, h * 0.6, 0.8); this.luz(c, cx + m * 0.2, mar, m * 0.7, '255,214,150', 0.6);
+    c.fillStyle = '#12384C'; c.fillRect(0, mar, w, h - mar); for (let i = 0; i < 16; i++) { const y = mar + 6 + i * i * h * 0.0016, l = m * (0.08 + (i % 4) * 0.05); c.fillStyle = `rgba(255,220,170,${(0.4 - i * 0.02).toFixed(3)})`; c.fillRect(cx + m * 0.2 + Math.sin(t * 1.3 + i * 2) * m * 0.12 - l / 2, y, l, 2); }
+    // penhasco e templo ao longe
+    c.fillStyle = '#081420'; c.beginPath(); c.moveTo(0, h); c.lineTo(0, chao + 70 * s); c.lineTo(w * 0.2, chao + 50 * s); c.lineTo(w * 0.72, chao + 46 * s); c.lineTo(w * 0.84, chao + 90 * s); c.lineTo(w * 0.9, h); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(14,40,58,0.9)'; const tx = w * 0.86, ty = mar; c.fillRect(tx - 40 * s, ty - 8 * s, 80 * s, 8 * s); for (let k = 0; k < 4; k++) c.fillRect(tx - 34 * s + k * 20 * s, ty - 44 * s, 7 * s, 38 * s); c.beginPath(); c.moveTo(tx - 44 * s, ty - 44 * s); c.lineTo(tx, ty - 66 * s); c.lineTo(tx + 44 * s, ty - 44 * s); c.closePath(); c.fill();
+    this.guardia(c, cx, chao, s, t);
+    this.SEIS.forEach((P, i) => {
+      const e = this.suave(4.8 + i * 0.6, 6.4 + i * 0.6); if (e <= 0) return; const a = -Math.PI / 2 + i / 6 * 6.283 + t * 0.12, x = cx + Math.cos(a) * m * 0.33 * e, y = chao - 22 * s + Math.sin(a) * m * 0.36 * e, u = m / 620, k = this.ate(8.6 + i * 0.7, 9.6 + i * 0.7);
+      this.luz(c, x, y, m * 0.1, P[4], 0.4 * e); if (k > 0) this.elemento(c, i, x, y, u, t, k); this.gema(c, x, y, u * 0.95, e, P);
+      const n = Math.min(k, 1 - this.ate(18, 19)); if (n > 0) { c.globalAlpha = n; c.fillStyle = '#FFF'; c.textAlign = 'center'; c.font = `600 ${Math.round(clamp(m / 30, 12, 17))}px system-ui, sans-serif`; c.shadowColor = 'rgba(0,0,0,0.8)'; c.shadowBlur = 6; c.fillText(P[0], x, y + m * 0.1); c.shadowBlur = 0; c.globalAlpha = 1; }
+    });
+    this.titulo(c, 'Continua…', 'com a guardiã de outro lugar', h * 0.11, this.ate(21, 22.4));
+    if (ap < 1) { c.fillStyle = `rgba(0,0,0,${(1 - ap).toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    const fim = this.ate(24.6, 26); if (fim > 0) { c.fillStyle = `rgba(0,0,0,${fim.toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    this.vinheta(c, w, h, h * 0.5, 0.5);
+  },
+  terminar() { if (this.encerrar()) Hud.anunciar('Guardião das pedras', 'O mundo é seu', 'As seis pedras voltaram a responder. Troque entre elas quando quiser.', '', 4.2); },
+});
+
+/* ---------- 46c. LIGAÇÕES ---------- */
+{
+  // a busca continua depois do quinto boss: cena → luta → queda
+  const faseOrig = Busca.fase, alvoOrig = Busca.alvo;
+  Busca.fase = function () { if (!this.acabou()) return faseOrig.call(this); const b = this.dados(); return b.supremoCaiu ? 'queda' : b.supremoVisto ? 'boss' : 'cena'; };
+  Busca.alvo = function () { return this.acabou() ? SUPREMO : alvoOrig.call(this); };
+  Busca.esperaCena = 1.6;
+  const atuOrig = Busca.atualizar;
+  Busca.atualizar = function (dt) {
+    atuOrig.call(this, dt);
+    const f = !this.luta && this.fase(); if (f !== 'cena' && f !== 'queda') { this.esperaCena = 1.6; return; }
+    if (!Espiritos.livre() || Vazio.cartaoAberto || SupremoCena.rodando || QuedaCena.rodando) return;
+    if ((this.esperaCena -= dt) > 0) return; this.esperaCena = 1.6; Jogo.inimigos = []; Jogo.projeteisInimigos = [];
+    (f === 'cena' ? SupremoCena : QuedaCena).comecar();
+  };
+  const comOrig = Busca.comecar;
+  Busca.comecar = function (L) {
+    comOrig.call(this, L); if (!L.superBoss || !this.luta) return;
+    L.cor = COR_OURO; Jogo.ambiente.vazioAlvo = 0.35; Hud.anunciar('Batalha final', L.nome, `“${L.falas.inicio[0]}”`, 'chefe-intro', 2.8);
+  };
+  const vitOrig = Busca.vitoria;
+  Busca.vitoria = function (e) {
+    vitOrig.call(this, e); const S = this.luta; if (!S) return;
+    if (S.L.id === 'esmeralda') S.voou = true;       // esta pedra não sobe sozinha: Áugure a joga na cena
+    if (!S.L.superBoss) return;
+    S.voou = true; Jogo.ambiente.vazioAlvo = 0; Jogo.lentidao = Math.max(Jogo.lentidao || 0, 1.2); PoderObs.limparMundo(); PoderObs.buracos.push({ x: e.x, y: e.y, raio: 190, t: 0, dur: 6, tick: 99 }); Som.tocar('gravidade');
+  };
+  const conOrig = Busca.concluir;
+  Busca.concluir = function () {
+    const S = this.luta, L = S.L, b = this.dados();
+    if (!L.superBoss) { conOrig.call(this); return; }
+    const e = S.chefe, i = Jogo.inimigos.indexOf(e); if (i >= 0) Jogo.inimigos.splice(i, 1);
+    b.supremoCaiu = Date.now(); this.limpar(); PoderObs.limparMundo(); Progressao.ganharXp(L.xp, e.x, e.y); PoderObs.ganharXp(L.xpObs, e.x, e.y); Perfil.ganharMoedas(L.moedas); Perfil.gravar(); this.esperaCena = 0.2;
+  };
+  const limOrig = Busca.limpar; Busca.limpar = function () { if (this.luta && this.luta.L.superBoss) Jogo.ambiente.vazioAlvo = 0; return limOrig.call(this); };
+  const objOrig = Busca.objetivo; Busca.objetivo = function () { return this.acabou() ? ['A batalha final', 'O Supremo espera no centro do parque, com as cinco pedras.'] : objOrig.call(this); };
+  const txtOrig = Busca.textoHud; Busca.textoHud = function () { return this.luta && this.luta.L.superBoss ? 'Batalha final' : this.acabou() ? 'O Supremo' : txtOrig.call(this); };
+  const podOrig = Espiritos.podem; Espiritos.podem = function () { return !(Busca.acabou() && Busca.fase() !== 'boss') && podOrig.call(this); };
+  const defOrig = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && Busca.perto() && Busca.alvo() === SUPREMO) v = 'Enfrentar o Supremo'; return defOrig.call(this, k, v, fn); };
+  const chefeOrig = Hud.atualizarChefe;
+  Hud.atualizarChefe = function () {
+    chefeOrig.call(this); const S = Busca.luta; if (!S || !S.L.superBoss) return; const e = S.chefe;
+    this.definir('chefeSup', true, () => this.el('chefe').classList.remove('chefe--bn', 'chefe--vbn')); this.el('chefe').classList.remove('chefe--bn');
+    const tag = `Batalha final · Etapa ${e.fase} de 3`, rot = e.estado === 'exposto' ? 'Vulnerável · ataque!' : e.estado === 'golpe' && e.pedra ? BUSCA_NOME[e.pedra] : S.L.nomes[e.fase];
+    this.cache.chefeTag = tag; this.cache.chefeRot = rot; const a = this.el('chefe-tag'), b = this.el('chefe-abalo-rot'); if (a.textContent !== tag) a.textContent = tag; if (b.textContent !== rot) b.textContent = rot;
+  };
+  // créditos: a sexta pedra, os novos vencidos e, depois, a outra guardiã
+  const htmlOrig = Creditos.html;
+  Creditos.html = function () {
+    const h = htmlOrig.call(this); if (!Obs.dados().guardiao) return h;
+    return h.replace('As cinco pedras', 'As seis pedras').replace('<p>Esmeralda · a que viu o futuro</p>', '<p>Esmeralda · a que viu o futuro</p><p>Obsidiana · a que ninguém consegue roubar</p>')
+      .replace('<p>Devorador Renascido</p>', `<p>Devorador Renascido</p><p>Rasga-Véu</p><p>Carcereiro</p>${BUSCA_ORDEM.map((id) => `<p>${LADROES[id].nome}, ${LADROES[id].titulo}</p>`).join('')}<p>Supremo, o Senhor das Cinco Pedras</p>`)
+      .replace('Obrigado por jogar!', 'O novo guardião das pedras é você.<br>Obrigado por jogar!');
+  };
+  const fecOrig = Creditos.fechar;
+  Creditos.fechar = function () { const g = this.aberto && this.aposGuardiao; this.aposGuardiao = false; fecOrig.call(this); if (g && GuardiaCena.comecar()) Hud.esconderAnuncio(); };
+  const passoOrig = Historia.passo; Historia.passo = function () { return Obs.dados().guardiao && !Roubo.valendo() ? ['Guardião das pedras', 'As seis pedras estão com você. Explore, treine e lute quando quiser.'] : passoOrig.call(this); };
+  const mundosOrig = Telas.montarMundos;
+  Telas.montarMundos = function (painel) { mundosOrig.call(this, painel); if (Obs.dados().guardiao) painel.insertAdjacentHTML('afterbegin', '<p class="texto" style="text-align:center;margin:0 0 8px">Você é o guardião das seis pedras.</p>'); };
+  const montarOrig = MenuInicio.montar;
+  MenuInicio.montar = function (cam) { montarOrig.apply(this, arguments); const n = cam && cam.querySelector('.mi-notas'); if (n && Obs.dados().guardiao && !n.querySelector('.mi-guardiao')) n.insertAdjacentHTML('afterbegin', '<p class="nota mi-guardiao">Guardião das seis pedras</p>'); };
+  // modo de teste
+  TesteModo.OPCOES.push(['A batalha final', [['sup_cena', 'Áugure joga a pedra e o Supremo aparece'], ['sup_luta', 'Luta contra o Supremo'], ['sup_etapa3', 'Supremo já na última etapa'], ['sup_queda', 'A queda e o novo guardião'], ['sup_guardia', 'Easter egg: a outra guardiã'], ['sup_depois', 'Mundo livre com as 6 pedras']]]);
+  const irOrig = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (!acao.startsWith('sup_')) return irOrig.apply(this, arguments);
+    irOrig.call(this, 'obsTudo'); const d = Obs.dados(), b = Busca.dados(), q = acao.slice(4); delete d.guardiao; delete b.supremoVisto; delete b.supremoCaiu; for (const id of BUSCA_ORDEM) b.vencidos[id] = Date.now(); b.meio = 5; Jogo.inimigos = []; Busca.esperaCena = 99;
+    if (q === 'cena') { SupremoCena.comecar(); return; }
+    if (q === 'queda') { b.supremoVisto = b.supremoCaiu = Date.now(); QuedaCena.comecar(); return; }
+    if (q === 'guardia') { d.guardiao = Date.now(); Roubo.devolver(); GuardiaCena.comecar(); return; }
+    if (q === 'depois') { b.supremoVisto = b.supremoCaiu = d.guardiao = Date.now(); Roubo.devolver(); PoderObs.ligar(false, true); Hud.reiniciar(); Perfil.gravar(); return; }
+    b.supremoVisto = Date.now(); this.irPara(SUPREMO.x, SUPREMO.y + 190); Busca.comecar(SUPREMO); if (q === 'etapa3' && Busca.luta) { const e = Busca.luta.chefe; e.fase = 3; e.vida = Math.round(e.def.vida / 3); }
+  };
+  const tudoOrig = TMTeste.tudo; TMTeste.tudo = function () { delete Obs.dados().guardiao; Busca.esperaCena = 99; return tudoOrig.apply(this, arguments); };
+}
+
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -22805,7 +24966,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Seguro, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
