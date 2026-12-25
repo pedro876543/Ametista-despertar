@@ -964,6 +964,15 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 .aba--selada { opacity: .55; }
 .aba--selada[aria-selected="true"] { opacity: 1; }
 .selo-nota { grid-column: 1 / -1; margin: 4px 2px 2px; font: 500 12px/1.4 var(--f-corpo); color: #FFE2A0; text-align: left; }
+.acao--ob-esticar { right: 103px; bottom: 224px; width: 54px; height: 54px; }
+.acao--ob-jato { right: 12px; bottom: 304px; width: 54px; height: 54px; }
+.acao--ob-estrela { right: 99px; bottom: 284px; width: 58px; height: 58px; }
+.acao--ob-esticar span, .acao--ob-jato span, .acao--ob-estrela span { font-size: 7px; letter-spacing: 0; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .acao--ob-esticar { right: 0; bottom: 132px; width: 62px; height: 62px; }
+  .acao--ob-jato { right: 66px; bottom: 132px; width: 62px; height: 62px; }
+  .acao--ob-estrela { right: 132px; bottom: 132px; width: 62px; height: 62px; }
+}
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -20971,7 +20980,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.3.0';
+CONFIG.versao = '2.4.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -23344,8 +23353,8 @@ const PoderObs = {
     if (x !== undefined) Efeitos.texto(x, y, 96, `+${Math.round(q)} Obsidiana`, '#CDBEFF');
     const depois = Obs.nivel();
     for (let n = antes + 1; n <= depois; n++) {
-      const h = OB_HAB.find((k) => CONFIG.obsPoder.libera[k] === n);
-      Hud.anunciar('Obsidiana', `Nível ${n}`, h ? `Despertou: ${ARVORE_INFO[h].nome}` : 'O peso dela aumentou.', '', 2.2);
+      const h = OB_HAB.filter((k) => CONFIG.obsPoder.libera[k] === n);
+      Hud.anunciar('Obsidiana', `Nível ${n}`, h.length ? `${h.length > 1 ? 'Despertaram' : 'Despertou'}: ${h.map((k) => ARVORE_INFO[k].nome).join(' e ')}` : 'O peso dela aumentou.', '', 2.2);
     }
     if (depois > antes) { this.energia = this.energiaMax(); HudObs.cache = {}; }
   },
@@ -23853,9 +23862,9 @@ Telas.bolhaEvo = function () {
     if (!PO.disponivel()) return ctrlOrig.call(this);
     if (Roubo.valendo()) return ehToque()
       ? '<ul class="lista-controles"><li><b>Andar:</b> arraste no lado esquerdo. Até o fim, você corre.</li><li><b>Obsidiana:</b> os botões escuros à direita. O maior é o Puxão, que mira sozinho no inimigo à frente.</li><li><b>Esquiva:</b> botão Esquiva.</li></ul>'
-      : '<ul class="lista-controles"><li><b>Andar:</b> WASD ou setas · <b>Correr:</b> Shift</li><li><b>Obsidiana:</b> Espaço ou clique puxão · 1 salto · 2 devorar · 3 buraco negro · 4 órbita · 5 horizonte de eventos</li><li><b>Interagir:</b> T · <b>Pausa:</b> Esc</li></ul>';
+      : '<ul class="lista-controles"><li><b>Andar:</b> WASD ou setas · <b>Correr:</b> Shift</li><li><b>Obsidiana:</b> Espaço ou clique puxão · 1 salto · 2 devorar · 3 buraco negro · 4 órbita · 5 horizonte de eventos · 6 esticar · 7 jato cósmico · 8 estrela morta</li><li><b>Interagir:</b> T · <b>Pausa:</b> Esc</li></ul>';
     const h = ctrlOrig.call(this);
-    return ehToque() ? h : h.replace('</ul>', '<li><b>Obsidiana:</b> Espaço puxão · 1 salto · 2 devorar · 3 buraco negro · 4 órbita · 5 horizonte de eventos</li></ul>');
+    return ehToque() ? h : h.replace('</ul>', '<li><b>Obsidiana:</b> Espaço puxão · 1 salto · 2 devorar · 3 buraco negro · 4 órbita · 5 horizonte de eventos · 6 esticar · 7 jato cósmico · 8 estrela morta</li></ul>');
   };
   // troca de pedra: ... → Esmeralda → Obsidiana → Ametista (parada durante o roubo)
   const trocarOrig = Ilusao.trocar;
@@ -26064,6 +26073,143 @@ Telas.seloFeito = function (fechar) {
     d.pedras = q === 'colar' ? ['ilusao', 'telepatia', 'obsidiana'] : ['ametista', 'gelo', 'esmeralda']; d.feito = Date.now(); Selo.mudar(Selo.lista()[0], true); Perfil.gravar();
   };
   const tudO = TMTeste.tudo; TMTeste.tudo = function () { Perfil.dados.selo = {}; return tudO.apply(this, arguments); };
+}
+
+
+/* ========== 51. EXPANSÃO 2.4 · TRÊS PODERES NOVOS DA OBSIDIANA ==========
+   Esticar (nível 5), Jato Cósmico (nível 6) e Estrela Morta (nível 7). O nível máximo continua 7.
+   Entram no fim de OB_HAB: as teclas dos seis poderes antigos não mudam (os novos são 6, 7 e 8). */
+Object.assign(CONFIG.obsPoder, {
+  esticar: { custo: 24, recarga: 8, alcance: 310, dano: 60, limite: 0.45, energia: 30, atordoa: 1.1 },
+  jato: { custo: 38, recarga: 14, duracao: 2.4, preparo: 0.35, alcance: 520, largura: 26, dano: 13, lento: 0.45, giro: 2.4 },
+  estrela: { custo: 46, recarga: 17, alcance: 330, queda: 0.8, raio: 125, dano: 105, campo: 4.5, lento: 0.5 },
+});
+Object.assign(CONFIG.obsPoder.libera, { esticar: 5, jato: 6, estrela: 7 });
+OB_HAB.push('esticar', 'jato', 'estrela');
+Object.assign(OB_INFO, {
+  esticar: { curto: 'Esticar', tecla: '6', desc: 'A gravidade estica o inimigo como um fio.', efeito: 'Inimigo comum com pouca vida é engolido na hora e devolve energia da Obsidiana. Vilões e chefes não esticam, mas levam o dano.' },
+  jato: { curto: 'Jato', tecla: '7', desc: 'Um feixe forte e contínuo, que atravessa tudo na linha.', efeito: 'Você anda devagar enquanto dispara. Ande para virar o feixe; parado, ele procura o inimigo mais perto da mira.' },
+  estrela: { curto: 'Estrela', tecla: '8', desc: 'Uma estrela pequena e muito pesada cai do céu.', efeito: 'Esmaga quem estiver embaixo e racha o chão. Por alguns segundos, os inimigos ficam lentos em cima da rachadura.' },
+});
+Object.assign(ARVORE_INFO, {
+  esticar: { pedra: 'obsidiana', nome: 'Esticar', curto: 'Esticar', foco: 'Dano e alcance da gravidade.', icone: '<circle cx="19" cy="5" r="2.6"/><path d="M17 7C12 9 8 12 4 20M18.5 8C14 11 9 14 4 20"/><circle cx="3.8" cy="20.2" r="1.2" fill="currentColor"/>' },
+  jato: { pedra: 'obsidiana', nome: 'Jato Cósmico', curto: 'Jato', foco: 'Dano, alcance e duração do feixe.', icone: '<circle cx="5" cy="19" r="3" fill="currentColor"/><path d="M7.5 16.5L21 3M5.5 13.5L16 3M10.5 18.5L21 8"/>' },
+  estrela: { pedra: 'obsidiana', nome: 'Estrela Morta', curto: 'Estrela', foco: 'Dano da queda, tamanho e rachadura.', icone: '<circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M12 1v1.5M5.5 8H4M20 8h-1.5M3 17l4 1.5 2-2 3 4 3-4 2 2 4-1.5"/>' },
+});
+Object.assign(MELHORIAS, {
+  esticar: [
+    { id: 'dano', ramo: 'Potência', nome: 'Maré forte', passo: 0.18, max: 2, custo: [1, 2], desc: 'dano' },
+    { id: 'alcance', ramo: 'Alcance', nome: 'Fio comprido', passo: 0.12, max: 2, custo: [1, 2], desc: 'alcance' },
+  ],
+  jato: [
+    { id: 'dano', ramo: 'Potência', nome: 'Luz comprimida', passo: 0.15, max: 3, custo: [1, 1, 2], desc: 'dano do feixe' },
+    { id: 'alcance', ramo: 'Alcance', nome: 'Além do céu', passo: 0.12, max: 2, custo: [1, 2], desc: 'alcance' },
+    { id: 'duracao', ramo: 'Duração', nome: 'Fluxo longo', passo: 0.15, max: 2, custo: [1, 2], desc: 'duração' },
+  ],
+  estrela: [
+    { id: 'dano', ramo: 'Potência', nome: 'Peso de um sol', passo: 0.18, max: 2, custo: [1, 2], desc: 'dano da queda' },
+    { id: 'raio', ramo: 'Alcance', nome: 'Cratera', passo: 0.12, max: 2, custo: [1, 2], desc: 'tamanho' },
+    { id: 'campo', ramo: 'Duração', nome: 'Chão partido', passo: 0.2, max: 2, custo: [1, 2], desc: 'duração da rachadura' },
+  ],
+});
+{
+  const PO = PoderObs, K = CONFIG.K;
+  Object.assign(PO, {
+    esticados: [], jatoT: 0, jatoD: { x: 1, y: 0 }, jatoTick: 0, estrelas: [], rachas: [],
+    // ---- 7. Esticar ----
+    p_esticar(ponto) {
+      const C = CONFIG.obsPoder.esticar, j = Jogo.jogador, d = PoderGelo.dir(ponto), e = PoderGelo.alvo(C.alcance * Perfil.mult('esticar', 'alcance'), d, ponto);
+      if (!e) { Som.tocar('erro'); return false; }
+      const dano = C.dano * Perfil.mult('esticar', 'dano'), leve = this.leve(e), n = normalizar(e.x - j.x, e.y - j.y), engole = leve && (e.vida <= dano || e.vida <= e.def.vida * C.limite);
+      j.olhar = { x: n.x, y: n.y }; j.poseRajada = 0.4; Som.tocar('gravidade'); vibrar(engole ? [20, 30, 60] : 20);
+      this.esticados.push({ e: { ...e, flash: 0 }, x: e.x, y: e.y, t: 0, dur: engole ? 0.6 : 0.42, engole, leve });
+      if (engole) {
+        this.onda(e.x, e.y, 80, 0.5); e.vida = 1; this.ferir(e, dano, 0, 0, { rotulo: 'Engolido!' });
+        const c = this.custo('esticar'); this.energia = Math.min(this.energiaMax() + c, this.energia + C.energia); Efeitos.texto(j.x, j.y, 84, `+${C.energia} energia`, '#CDBEFF');
+      } else { if (leve) this.puxar(e, j.x, j.y, Math.max(0, distancia(e, j) * 0.4)); this.ferir(e, dano * (leve ? 1 : 1.35), 0, leve ? C.atordoa : 0); }
+    },
+    // ---- 8. Jato Cósmico ----
+    p_jato(ponto) {
+      const C = CONFIG.obsPoder.jato, j = Jogo.jogador, d = PoderGelo.dir(ponto), e = PoderGelo.alvo(C.alcance, d, ponto);
+      this.jatoD = e ? normalizar(e.x - j.x, e.y - j.y) : { x: d.x, y: d.y }; this.jatoT = C.preparo + C.duracao * Perfil.mult('jato', 'duracao'); this.jatoTotal = this.jatoT; this.jatoTick = 0; Som.tocar('julgamentoCarga'); vibrar([20, 30, 60]);
+    },
+    jatoFim() { const j = Jogo.jogador, a = CONFIG.obsPoder.jato.alcance * Perfil.mult('jato', 'alcance'); return { x: j.x + this.jatoD.x * a, y: j.y + this.jatoD.y * a }; },
+    moverJato(dt) {
+      const C = CONFIG.obsPoder.jato, j = Jogo.jogador, antes = this.jatoTotal - this.jatoT; this.jatoT = Math.max(0, this.jatoT - dt); const agora = this.jatoTotal - this.jatoT;
+      j.fatorLento = Math.min(j.fatorLento == null ? 1 : j.fatorLento, C.lento);
+      // andando, o feixe vai para onde ele anda; parado, procura o inimigo mais perto da mira
+      const v = Math.hypot(j.vx, j.vy); let q = null;
+      if (v > 25) q = { x: j.vx / v, y: j.vy / v }; else { let m = 0.75; for (const e of Jogo.inimigos) if (alvejavel(e) && distancia(e, j) < C.alcance) { const n = normalizar(e.x - j.x, e.y - j.y), s = n.x * this.jatoD.x + n.y * this.jatoD.y; if (s > m) { m = s; q = n; } } }
+      if (q) { const a = Math.atan2(this.jatoD.y, this.jatoD.x); let g = Math.atan2(q.y, q.x) - a; g = Math.atan2(Math.sin(g), Math.cos(g)); const b = a + clamp(g, -C.giro * dt, C.giro * dt); this.jatoD = { x: Math.cos(b), y: Math.sin(b) }; }
+      j.olhar = { ...this.jatoD }; j.poseRajada = 0.2; if (agora < C.preparo) return;
+      if (antes < C.preparo) { Som.tocar('explosao1'); Jogo.flashTela = Math.max(Jogo.flashTela, 0.25); this.onda(j.x, j.y, 90, 0.4, false); }
+      Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 3.5); const f = this.jatoFim(); this.jatoTick -= dt;
+      if (Math.random() < dt * 50) { const k = Math.random(); Efeitos.particula(lerp(j.x, f.x, k), lerp(j.y, f.y, k), 24, { vx: (Math.random() - 0.5) * 200, vy: (Math.random() - 0.5) * 160, vz: 30, cor: Math.random() < 0.5 ? '#FFD7F5' : '#A58CFF', vida: 0.5, tam: 2.2, aditivo: true }); }
+      if (this.jatoTick > 0) return; this.jatoTick += 0.2; vibrar(8);
+      for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distSeg(e, j, f) < C.largura + e.raio) this.ferir(e, C.dano * Perfil.mult('jato', 'dano'), this.leve(e) ? -110 : 0, this.leve(e) ? 0.3 : 0);
+    },
+    // ---- 9. Estrela Morta ----
+    p_estrela(ponto) {
+      const C = CONFIG.obsPoder.estrela, j = Jogo.jogador, d = PoderGelo.dir(ponto), e = PoderGelo.alvo(C.alcance, d, ponto), p = e ? { x: e.x, y: e.y } : { x: j.x + d.x * 180, y: j.y + d.y * 180 };
+      p.raio = 10; limitar(p); this.estrelas.push({ x: p.x, y: p.y, t: 0, raio: C.raio * Perfil.mult('estrela', 'raio') }); Som.tocar('vazio'); vibrar([10, 40, 20]);
+    },
+    cair(s) {
+      const C = CONFIG.obsPoder.estrela, r = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + Math.random() * 0.4, l = [[0, 0]]; for (let k = 1; k <= 4; k++) l.push([Math.cos(a + (Math.random() - 0.5) * 0.5) * s.raio * k / 4, Math.sin(a + (Math.random() - 0.5) * 0.5) * s.raio * k / 4]); r.push(l); }
+      this.rachas.push({ x: s.x, y: s.y, raio: s.raio, r, t: 0, dur: C.campo * Perfil.mult('estrela', 'campo') });
+      Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 17); Jogo.flashTela = Math.max(Jogo.flashTela, 0.4); Jogo.hitstop = Math.max(Jogo.hitstop, 0.09); vibrar([90, 30, 60]); Som.tocar('slam'); Som.tocar('explosao2'); this.onda(s.x, s.y, s.raio * 1.5, 0.6, false); this.onda(s.x, s.y, s.raio, 0.45, false);
+      for (let i = 0; i < 34; i++) { const a = Math.random() * 6.283, v = 80 + Math.random() * 260; Efeitos.particula(s.x, s.y, 8, { vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 120 + Math.random() * 260, cor: i % 3 ? '#4A4360' : '#CDBEFF', vida: 0.9, tam: 2 + Math.random() * 3.5, gravidade: true, quadrado: i % 3 > 0 }); }
+      for (const e of Jogo.inimigos.slice()) { if (!alvejavel(e)) continue; const q = distancia(e, s); if (q < s.raio + e.raio) this.ferir(e, C.dano * Perfil.mult('estrela', 'dano') * (q < s.raio * 0.5 + e.raio ? 1 : 0.7), 0, this.leve(e) ? 1.2 : 0.2, { rotulo: q < s.raio * 0.5 + e.raio ? 'Esmagado!' : null }); }
+    },
+    novos(dt) {
+      const j = Jogo.jogador; for (let i = this.esticados.length - 1; i >= 0; i--) { const s = this.esticados[i]; s.t += dt; if (s.t > s.dur) this.esticados.splice(i, 1); }
+      if (j.morto) { this.jatoT = 0; this.estrelas = []; return; }
+      if (this.jatoT > 0) this.moverJato(dt);
+      for (let i = this.estrelas.length - 1; i >= 0; i--) { const s = this.estrelas[i]; s.t += dt; if (s.t >= CONFIG.obsPoder.estrela.queda) { this.estrelas.splice(i, 1); this.cair(s); } }
+      for (let i = this.rachas.length - 1; i >= 0; i--) { const s = this.rachas[i]; s.t += dt; if (s.t > s.dur) { this.rachas.splice(i, 1); continue; } for (const e of Jogo.inimigos) if (alvejavel(e) && distancia(e, s) < s.raio + e.raio) PoderGelo.desacelerar(e, 0.25, CONFIG.obsPoder.estrela.lento); }
+    },
+    // ---- desenho ----
+    desenharChao(c, t) {
+      for (const s of this.rachas) {
+        const a = Math.min(1, (s.dur - s.t) / 0.8), q = Math.min(1, s.t / 0.14); c.save(); c.translate(s.x, s.y * K); c.scale(1, K); c.globalAlpha *= a; const g = c.createRadialGradient(0, 0, 4, 0, 0, s.raio); g.addColorStop(0, 'rgba(4,1,12,0.9)'); g.addColorStop(0.35, 'rgba(18,8,44,0.6)'); g.addColorStop(1, 'rgba(18,8,44,0)'); c.fillStyle = g; circulo(c, 0, 0, s.raio); c.fill(); c.lineJoin = 'round'; c.lineCap = 'round';
+        for (const [w, cor] of [[7, 'rgba(5,1,14,0.95)'], [2.2, `rgba(190,160,255,${(0.65 + Math.sin(t * 5) * 0.25).toFixed(3)})`]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); for (const l of s.r) l.forEach((p, i) => (i ? c.lineTo(p[0] * q, p[1] * q) : c.moveTo(p[0], p[1]))); c.stroke(); }
+        c.restore();
+      }
+      for (const s of this.estrelas) { const k = s.t / CONFIG.obsPoder.estrela.queda; c.save(); c.translate(s.x, s.y * K); c.scale(1, K); c.fillStyle = `rgba(6,2,18,${(0.2 + k * 0.5).toFixed(3)})`; circulo(c, 0, 0, s.raio * (0.25 + k * 0.4)); c.fill(); c.strokeStyle = `rgba(205,190,255,${(0.35 + k * 0.5).toFixed(3)})`; c.lineWidth = 2.5; c.setLineDash([10, 8]); c.lineDashOffset = -t * 40; circulo(c, 0, 0, s.raio); c.stroke(); c.setLineDash([]); circulo(c, 0, 0, s.raio * (1.5 - k)); c.stroke(); c.restore(); }
+    },
+    desenharNovos(c, t) {
+      const j = Jogo.jogador, cx = j.x, cy = j.y * K - j.z - 24;
+      // o inimigo vira um fio que entra no buraco negro na mão do herói
+      for (const s of this.esticados) {
+        const k = clamp(s.t / s.dur, 0, 1), ex = s.x, ey = s.y * K - 22, dx = cx - ex, dy = cy - ey, L = Math.hypot(dx, dy) || 1, a = Math.atan2(dy, dx), p = s.engole ? clamp(k * 1.5, 0, 1) : Math.sin(k * Math.PI) * 0.6, z = s.engole ? clamp((k - 0.4) / 0.6, 0, 1) : 0;
+        c.save(); c.translate(ex, ey); c.rotate(a); const g = c.createLinearGradient(0, 0, L, 0); g.addColorStop(0, 'rgba(90,60,190,0.75)'); g.addColorStop(0.6, 'rgba(24,10,56,0.95)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; const i = L * z, f = i + (L - i) * p, h = 17 * (1 - k * 0.65);
+        c.beginPath(); c.moveTo(i, -h); c.quadraticCurveTo(i + (f - i) * 0.35, -3, f, -1); c.lineTo(f, 1); c.quadraticCurveTo(i + (f - i) * 0.35, 3, i, h); c.quadraticCurveTo(i - 10, 0, i, -h); c.fill();
+        c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(215,195,255,${(1 - k * 0.6).toFixed(3)})`; for (let q = -1; q <= 1; q++) { c.lineWidth = 1.4; c.beginPath(); c.moveTo(i, h * 0.7 * q); c.quadraticCurveTo(i + (f - i) * 0.35, 3 * q + Math.sin(t * 30 + q) * 2, f, 0); c.stroke(); } c.restore();
+        const D = DESENHO_INIMIGO[s.e.tipo]; if (s.leve && s.engole && D && k < 0.75) { c.save(); c.translate(ex + dx * z, ey + dy * z); c.rotate(a); c.scale(1 + p * 1.7, Math.max(0.08, 1 - k * 1.25)); c.rotate(-a); c.translate(-ex, -ey); c.globalAlpha *= 1 - k; D(c, s.e, t); c.restore(); }
+        this.buraco(c, cx + Math.cos(a + Math.PI) * 20, cy + Math.sin(a + Math.PI) * 20 + 12, 44 * Math.min(1, k * 5, (1 - k) * 4 + 0.1), t, 0.95);
+      }
+      if (this.jatoT > 0) {
+        const C = CONFIG.obsPoder.jato, ag = this.jatoTotal - this.jatoT, on = ag > C.preparo, f = this.jatoFim(), ang = Math.atan2(this.jatoD.y * K, this.jatoD.x), L = Math.hypot(f.x - j.x, (f.y - j.y) * K), ox = 26, k = on ? Math.min(1, (ag - C.preparo) / 0.12) : 0, w = C.largura * Math.min(1, this.jatoT / 0.25) * (1 + Math.sin(t * 42) * 0.07);
+        c.save(); c.translate(cx, cy); c.rotate(ang);
+        if (on) {
+          const l = L * k; c.globalCompositeOperation = 'lighter'; for (const [e, cor] of [[1.9, 'rgba(84,46,200,0.22)'], [1.25, 'rgba(120,75,235,0.34)'], [0.8, 'rgba(225,150,240,0.5)']]) { const h = w * e; c.fillStyle = cor; c.beginPath(); c.moveTo(ox, -h * 0.35); c.quadraticCurveTo(ox + 40, -h, ox + 90, -h); c.lineTo(l - 20, -h * 0.85); c.quadraticCurveTo(l + 34, 0, l - 20, h * 0.85); c.lineTo(ox + 90, h); c.quadraticCurveTo(ox + 40, h, ox, h * 0.35); c.closePath(); c.fill(); }
+          c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(8,2,22,0.92)'; const h = w * 0.36; c.beginPath(); c.moveTo(ox, -2); c.lineTo(ox + 70, -h); c.lineTo(l - 26, -h * 0.7); c.lineTo(l - 4, 0); c.lineTo(l - 26, h * 0.7); c.lineTo(ox + 70, h); c.lineTo(ox, 2); c.closePath(); c.fill();
+          c.globalCompositeOperation = 'lighter'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { const q = (t * 3.4 + i / 9) % 1, x = ox + 20 + q * (l - ox - 40); c.strokeStyle = `rgba(225,205,255,${(0.85 * (1 - q * 0.6)).toFixed(3)})`; c.beginPath(); c.ellipse(x, 0, 5, w * (0.9 + q * 0.5), 0, 0, 6.2832); c.stroke(); }
+        } else { const p = ag / C.preparo; c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(215,190,255,${(p * 0.7).toFixed(3)})`; c.lineWidth = 1.6; c.beginPath(); c.moveTo(ox, 0); c.lineTo(L, 0); c.stroke(); for (let i = 0; i < 12; i++) { const q = i * 0.5236 + t * 2, r = 60 * (1 - p) + 14; c.fillStyle = 'rgba(225,205,255,0.8)'; circulo(c, ox + Math.cos(q) * r, Math.sin(q) * r, 2); c.fill(); } }
+        c.restore(); this.buraco(c, cx + Math.cos(ang) * 24, cy + Math.sin(ang) * 24 + 10, (on ? 56 : 56 * ag / C.preparo) + 1, t, 1);
+      }
+      for (const s of this.estrelas) {
+        const k = s.t / CONFIG.obsPoder.estrela.queda, h = 560 * (1 - k * k), y = s.y * K - h - 20, x = s.x + h * 0.22, r = 26; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(x, y, x + 60, y - 270); g.addColorStop(0, 'rgba(255,215,245,0.85)'); g.addColorStop(0.3, 'rgba(140,95,255,0.5)'); g.addColorStop(1, 'rgba(90,50,220,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(x - r, y); c.quadraticCurveTo(x + 8, y - 150, x + 60, y - 280); c.quadraticCurveTo(x + 44, y - 120, x + r, y); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(165,130,255,0.4)'; circulo(c, x, y, r * 1.7 + Math.sin(t * 24) * 3); c.fill(); c.globalCompositeOperation = 'source-over'; const m = c.createRadialGradient(x - 8, y - 8, 2, x, y, r); m.addColorStop(0, '#6A5A9E'); m.addColorStop(0.45, '#1B1236'); m.addColorStop(1, '#05020C'); c.fillStyle = m; circulo(c, x, y, r); c.fill(); c.strokeStyle = 'rgba(255,220,250,0.95)'; c.lineWidth = 2.5; c.stroke();
+        c.strokeStyle = 'rgba(190,160,255,0.9)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x - 16, y - 6); c.lineTo(x - 4, y + 2); c.lineTo(x + 2, y - 8); c.lineTo(x + 14, y + 4); c.moveTo(x - 4, y + 2); c.lineTo(x - 7, y + 16); c.stroke(); c.restore();
+      }
+    },
+  });
+  const atuO = PO.atualizar; PO.atualizar = function (dt) { atuO.call(this, dt); if (Jogo.jogador && this.disponivel()) this.novos(dt); };
+  const limO = PO.limparMundo; PO.limparMundo = function () { limO.call(this); this.esticados = []; this.estrelas = []; this.rachas = []; this.jatoT = 0; };
+  const desO = PO.desenhar; PO.desenhar = function (c, t) { if (!Jogo.jogador || !this.disponivel()) return; desO.call(this, c, t); this.desenharNovos(c, t); };
+  // a rachadura e a sombra da estrela ficam no chão, embaixo de todo mundo
+  const marO = Render.marcasChao; Render.marcasChao = function (c, t, j) { const r = marO.call(this, c, t, j); if (Jogo.jogador && PO.disponivel()) PO.desenharChao(c, t); return r; };
+  const hudO = HudObs.atualizar; HudObs.atualizar = function () { hudO.apply(this, arguments); if (PO.disponivel()) this.def('ligJato', PO.jatoT > 0, (v) => document.getElementById('btn-ob-jato').classList.toggle('ligado', v)); };
 }
 
 /* ========== 19. LOOP ========== */
