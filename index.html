@@ -377,7 +377,7 @@ body:not(.pedra-ilusao) .acao--ilusao { display: none !important; }
 .acao--pedra svg { width: 22px; height: 22px; }
 .acao--pedra span { font-size: 7.5px; letter-spacing: .02em; }
 .pedra-ilusao .acao--pedra { background: radial-gradient(circle at 50% 35%, rgba(214, 180, 255, .6), rgba(70, 26, 150, .9)); box-shadow: inset 0 0 0 2px rgba(230, 210, 255, .8), 0 0 16px rgba(181, 123, 255, .5); }
-.no-vazio .acao--pedra { display: none !important; }
+.no-vazio:not(.no-reino-mente) .acao--pedra { display: none !important; }
 .invisivel .hud-topo .status { opacity: .75; }
 .icone-poder--ilusao { background: radial-gradient(circle at 50% 35%, #E8F8FF, #3E8FC4 70%); box-shadow: 0 0 40px rgba(140, 220, 255, .7), inset 0 0 0 2px #fff; }
 .cartao--ilusao { box-shadow: inset 0 0 0 1px rgba(200, 240, 255, .7), 0 0 60px rgba(120, 210, 255, .3), 0 30px 60px rgba(0, 0, 0, .55); }
@@ -896,6 +896,11 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 /* 1.11.0 · os cinco ladrões: a marca da barra fica no meio (duas etapas) */
 .chefe--bn .chefe__marca { left: 50% !important; }
 .chefe--vbn .chefe__marca { display: none; }
+/* 2.0.1 · o botão de interagir (e o Ler mentes) não fica mais em cima do botão Pedra */
+.tem-ilusao:not(.no-vazio):not(.roubadas) .interagir, .no-reino-mente .interagir { bottom: calc(env(safe-area-inset-bottom, 0px) + 322px); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .tem-ilusao:not(.no-vazio):not(.roubadas) .interagir, .no-reino-mente .interagir { left: calc(env(safe-area-inset-left, 0px) + 86px); bottom: calc(env(safe-area-inset-bottom, 0px) + 184px); }
+}
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -18551,7 +18556,7 @@ const ReinoMente = {
   aposEntrar() {
     if (this.primeira) {
       Hud.anunciar('Novo mundo descoberto', 'Reino da Mente', 'Ilhas de pensamento flutuando no escuro, ligadas por pontes de luz.', '', 3.6);
-      setTimeout(() => { if (this.ativo) { Hud.aviso('Aqui, só a Pedra da Telepatia responde. Procure as memórias que flutuam pelo reino. A fenda atrás de você leva de volta ' + (this.doMundo ? 'ao mundo.' : 'ao Altar.'), false); Hud.tAviso = 7; } }, 3700);
+      setTimeout(() => { if (this.ativo) { Hud.aviso('A Pedra da Telepatia acordou aqui, mas você pode trocar de pedra quando quiser. Procure as memórias que flutuam pelo reino. A fenda atrás de você leva de volta ' + (this.doMundo ? 'ao mundo.' : 'ao Altar.'), false); Hud.tAviso = 7; } }, 3700);
     } else Hud.anunciar('', 'Reino da Mente', `${this.progresso().pct}% explorado`, '', 2.2);
   },
   desmontar() {
@@ -19406,7 +19411,7 @@ Telas.montarEvoMente = function (painel, poder) {
   Ilusao.bloquearAmetista = function () {
     if (!PM.ativa) return bloquearOrig.call(this);
     Som.tocar('erro');
-    Hud.toast(ReinoMente.ativo ? 'No Reino da Mente, só a Pedra da Telepatia responde.' : ehToque() ? 'A Ametista dorme enquanto a Pedra da Telepatia brilha. Toque em Pedra para trocar.' : 'A Ametista dorme enquanto a Pedra da Telepatia brilha. Aperte I para trocar.');
+    Hud.toast(ehToque() ? 'A Ametista dorme enquanto a Pedra da Telepatia brilha. Toque em Pedra para trocar.' : 'A Ametista dorme enquanto a Pedra da Telepatia brilha. Aperte I para trocar.');
     return true;
   };
   // teclado: Espaço e 1 a 5 usam os poderes da mente; M abre a Mente
@@ -20900,7 +20905,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.0.0';
+CONFIG.versao = '2.0.1';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -24895,6 +24900,20 @@ const GuardiaCena = Object.assign(Object.create(CenaSup), {
     b.supremoVisto = Date.now(); this.irPara(SUPREMO.x, SUPREMO.y + 190); Busca.comecar(SUPREMO); if (q === 'etapa3' && Busca.luta) { const e = Busca.luta.chefe; e.fase = 3; e.vida = Math.round(e.def.vida / 3); }
   };
   const tudoOrig = TMTeste.tudo; TMTeste.tudo = function () { delete Obs.dados().guardiao; Busca.esperaCena = 99; return tudoOrig.apply(this, arguments); };
+}
+
+/* ========== 47. AJUSTE 2.0.1 · BOTÃO PEDRA NO REINO DA MENTE ==========
+   No Vazio só a Ametista responde e o botão Pedra some. O Reino da Mente usa a base do Vazio, então o botão sumia
+   lá também, e no celular não dava para trocar de pedra nas lutas (a tecla I funcionava). Agora ele aparece no Reino,
+   e o botão de interagir (que também é o Ler mentes) não fica mais em cima dele: ver o CSS 2.0.1. */
+{
+  const hudOrig = Hud.atualizar;
+  let no = null;
+  Hud.atualizar = function (dt) {
+    hudOrig.call(this, dt);
+    const v = !!(Vazio.ativo && ReinoMente.ativo);
+    if (v !== no) { no = v; document.body.classList.toggle('no-reino-mente', v); }
+  };
 }
 
 /* ========== 19. LOOP ========== */
