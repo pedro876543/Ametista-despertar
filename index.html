@@ -1086,6 +1086,70 @@ body:not(.pedra-esm) .acao--esm { display: none !important; }
 #falha-tela.on { opacity: 1; }
 .chefe--tres .chefe__marca { left: 66.6% !important; }
 .chefe--tres .chefe__marca + .chefe__marca { left: 33.3% !important; }
+/* (2.13) escolher quatro das treze */
+.btn-quatro { background: radial-gradient(circle at 50% 40%, rgba(233, 190, 98, .55), rgba(40, 26, 6, .92)); box-shadow: inset 0 0 0 1px rgba(255, 226, 160, .8), 0 0 14px rgba(255, 210, 120, .4); }
+.btn-quatro svg { fill: #FFF3CC; stroke: #5A3C08; stroke-width: 1; }
+.btn-quatro[hidden] { display: none; }
+.quatro-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 7px; margin: 10px 0; }
+.quatro-item { position: relative; display: grid; justify-items: center; gap: 2px; padding: 7px 4px 6px; border-radius: 12px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(200, 180, 255, .2); color: inherit; }
+.quatro-item b { font: 600 13px/1.15 var(--f-corpo); }
+.quatro-item small { font: 500 11px/1 var(--f-corpo); color: var(--nevoa); }
+.quatro-item[aria-pressed="true"] { background: rgba(var(--pr), .24); box-shadow: inset 0 0 0 2px #FFE2A0; }
+.quatro-item[aria-pressed="true"]::after { content: '✓'; position: absolute; top: 4px; right: 5px; width: 16px; height: 16px; border-radius: 50%; background: #FFE2A0; color: #2A1A04; font: 800 11px/16px var(--f-corpo); }
+.quatro-info { min-height: 62px; padding: 8px 12px; border-radius: 12px; background: rgba(10, 6, 26, .55); text-align: left; }
+.quatro-info p { margin: 0 0 3px; font: 500 13px/1.35 var(--f-corpo); color: #E9E2FF; }
+.quatro-info em { font-style: normal; color: #FFE2A0; }
+.quatro-aviso { color: #FFC9A0 !important; font-weight: 700 !important; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .cartao--quatro { max-width: min(760px, 94vw) !important; width: 94vw; }
+  .cartao--quatro .texto { margin: 2px 0; }
+  .quatro { display: grid; grid-template-columns: 1fr 210px; gap: 12px; align-items: start; }
+  .quatro-grade { grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 6px 0; }
+  .quatro-info { margin: 6px 0; min-height: 132px; }
+  .quatro-acoes { display: grid !important; grid-template-columns: 3fr 2fr; gap: 10px; margin-top: 4px; }
+  .quatro-acoes .btn { margin: 0; width: 100%; }
+}
+/* (2.14) tela mais limpa: só a barra da pedra em uso */
+body:not([data-pedra="ametista"]) .barra--energia, body:not([data-pedra="ilusao"]) .barra--ilusao, body:not([data-pedra="gelo"]) .barra--gelo, body:not([data-pedra="telepatia"]) .barra--mente, body:not([data-pedra="esmeralda"]) .barra--esm, body:not([data-pedra="obsidiana"]) .barra--obs, body:not([data-pedra="ar"]) .barra--ar, .barra--nova:not(.barra--on) { display: none !important; }
+.fora-da-tela { display: none !important; }
+.sem-vazio #btn-vazio { display: none !important; }
+.btn-joias { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 36%, rgba(233, 190, 98, .42), rgba(30, 18, 60, .94)); box-shadow: inset 0 0 0 1px rgba(255, 226, 160, .8); }
+.btn-joias[hidden] { display: none; }
+.btn-joias .selo-gema { width: 23px; height: 23px; transform: translateY(-5px); display: block; }
+.btn-joias b { position: absolute; bottom: 5px; left: 0; right: 0; font: 700 8px/1 var(--f-corpo); letter-spacing: .02em; color: #fff; text-align: center; }
+.acoes .acao--abrir-mente { left: auto; right: 99px; bottom: 292px; width: 54px; height: 54px; }
+.cartao--joias { width: min(100%, 420px); }
+.joias { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; margin: 4px 0; }
+.joia { display: grid; justify-items: center; gap: 4px; padding: 14px 6px 12px; border-radius: 16px; background: rgba(var(--pr), .12); box-shadow: inset 0 0 0 1px rgba(var(--pr), .45); color: inherit; }
+.joia .selo-gema { width: 46px; height: 46px; }
+.joia b { font: 600 14px/1.15 var(--f-corpo); }
+.joia small { font: 500 12px/1 var(--f-corpo); color: var(--nevoa); }
+.joia[aria-pressed="true"] { background: rgba(var(--pr), .3); box-shadow: inset 0 0 0 2px #FFE2A0; }
+.joia[aria-pressed="true"] small { color: #FFE2A0; }
+.joia__energia { display: block; width: 80%; height: 6px; margin-top: 3px; border-radius: 3px; background: rgba(8, 5, 20, .7); overflow: hidden; }
+.joia__energia i { display: block; height: 100%; border-radius: 3px; background: rgb(var(--pr)); }
+.tem-ilusao:not(.no-vazio):not(.roubadas) .interagir, .no-reino-mente .interagir { left: calc(env(safe-area-inset-left, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 196px); }
+#virar { position: fixed; inset: 0; z-index: 9999; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 24px; background: radial-gradient(ellipse at 50% 40%, #2A1C52, #0A0618 75%); color: #FFF; text-align: center; }
+#virar[hidden] { display: none; }
+#virar svg { width: 150px; height: 150px; fill: none; stroke: #E8D9FF; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#virar .virar__gema { fill: #B57BFF; stroke: #F3E4FF; stroke-width: 2; }
+#virar .virar__cel { transform-box: view-box; transform-origin: 60px 60px; animation: virarCel 2.8s ease-in-out infinite; }
+#virar .virar__seta { stroke: #FFE2A0; }
+#virar b { font: 700 26px/1.1 var(--f-corpo); }
+#virar p { margin: 0 0 10px; font: 500 16px/1.4 var(--f-corpo); color: #D9CCF5; max-width: 260px; }
+@keyframes virarCel { 0%, 25% { transform: rotate(0); } 55%, 90% { transform: rotate(90deg); } 100% { transform: rotate(0); } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .acoes .acao--abrir-mente { right: 132px; bottom: 132px; width: 62px; height: 62px; }
+  .acoes .acao--abrir-mente svg { width: 24px; height: 24px; }
+  .cartao--joias { width: min(94vw, 500px); }
+  .cartao--joias-mais { width: min(94vw, 740px); max-width: 94vw !important; }
+  body:not([data-pedra="ametista"]) .aviso { left: 45%; max-width: min(40vw, 380px); }
+  body.com-chefe .aviso { left: 53% !important; max-width: min(36vw, 320px) !important; }
+  body:not([data-pedra="ametista"]) .chefe { left: 45.5%; }
+  .joias { grid-template-columns: repeat(var(--nd), minmax(0, 1fr)); }
+  .joias-acoes { display: flex !important; flex-direction: row; gap: 10px; } .joias-acoes .btn { flex: 1; margin: 0; }
+  .tem-ilusao:not(.no-vazio):not(.roubadas) .interagir, .no-reino-mente .interagir { left: calc(env(safe-area-inset-left, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 180px); }
+}
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -5303,7 +5367,8 @@ function desenharJogadorBase(c, j, t) {
   if (j.correndo) c.rotate((j.olhar.x || 0) * 0.08);
   if (j.esquiva > 0) { c.rotate(j.dirEsquiva.x * 0.35); c.scale(1.05, 0.92); }
   c.lineWidth = 1.4; c.strokeStyle = COR_JOGADOR.contorno; c.lineJoin = 'round';
-  if (j.dir === 'lado') { if (j.olhar.x < 0) c.scale(-1, 1); desenharLado(c, j, passo, tk, carga); }
+  if (Giro.desenhar(c, j, passo, tk, carga)) { /* 2.14: um dos 16 lados */ }
+  else if (j.dir === 'lado') { if (j.olhar.x < 0) c.scale(-1, 1); desenharLado(c, j, passo, tk, carga); }
   else desenharFrenteCostas(c, j, passo, tk, carga, j.dir === 'baixo');
   c.restore();
 }
@@ -6416,7 +6481,7 @@ const Render = {
     c.globalCompositeOperation = 'lighter';
     const brilho = (x, y, r, cor, a) => {
       if (a <= 0 || r <= 0 || !this.naTela(x - r, y - r, x + r, y + r)) return;
-      Brilho.ponto(c, x, y, r, cor.slice(5, -3), a); // (2.12.0) degradê guardado
+      Brilho.ponto(c, x, y, r, cor.slice(5, -3), a); // (2.14.0) degradê guardado
     };
     for (const s of Mundo.estaticos) {
       if (s.tipo === 'poste') { const tm = TEMAS[Mundo.tema] || TEMAS.parque; brilho(s.x, s.y * K - 90, 70, tm.postes, 0.35); brilho(s.x, s.y * K, 110, tm.chaoPoste, 0.12); }
@@ -10445,7 +10510,7 @@ function desenharEstaticoReflexo(c, s, t, j) {
       this.passo = 3; this.esperaOnda = 2.6; Hud.anunciar(cfg.nome, cfg.titulo, textos[etapa], '', 2.8);
     };
     if (!Ilusao.liberada()) {
-      this.aoTerminarDespertar = () => { iniciar(); setTimeout(() => { if (this.estado === 'jogando') { Hud.aviso(ehToque() ? 'Toque em Pedra (à esquerda) para trocar de pedra. Com a Ilusão ativa, toque em Cópias para criar duplicatas suas.' : 'Aperte I para trocar de pedra. Com a Ilusão ativa, Espaço cria Cópias Ilusórias.', false); Hud.tAviso = 7; } }, 2900); };
+      this.aoTerminarDespertar = () => { iniciar(); setTimeout(() => { if (this.estado === 'jogando') { Hud.aviso(ehToque() ? 'Toque em Pedra (no alto, à direita) para trocar de pedra. Com a Ilusão ativa, toque em Cópias para criar duplicatas suas.' : 'Aperte I para trocar de pedra. Com a Ilusão ativa, Espaço cria Cópias Ilusórias.', false); Hud.tAviso = 7; } }, 2900); };
       Cena.iniciar('despertar', { poder: 'ilusao' });
     } else iniciar();
   };
@@ -16626,9 +16691,9 @@ const Treino = {
     { id: 'escudo', toque: 'Toque em Escudo. Ligado logo antes de um golpe, faz um Bloqueio perfeito.', teclado: 'Aperte 2 para o Escudo. Ligado logo antes de um golpe, faz um Bloqueio perfeito.' },
     { id: 'explosao', toque: 'Chegue perto dos cristais e toque em Explosão.', teclado: 'Chegue perto dos cristais e aperte 3 para a Explosão.' },
     { id: 'gravidade', toque: 'Toque em Gravidade para suspender um cristal no ar.', teclado: 'Aperte 4 para o Campo Gravitacional e suspender um cristal.' },
-    { id: 'ilusao', toque: 'Agora as outras pedras. Toque no botão Pedra para trocar para a Pedra da Ilusão.', teclado: 'Agora as outras pedras. Aperte I para trocar para a Pedra da Ilusão.' },
+    { id: 'ilusao', toque: 'Agora as outras pedras. Toque em Pedra, no alto, e escolha a da Ilusão.', teclado: 'Agora as outras pedras. Aperte I e escolha a da Ilusão.' },
     { id: 'copias', toque: 'Toque em Cópias: elas enganam os inimigos.', teclado: 'Aperte Espaço para criar Cópias: elas enganam os inimigos.' },
-    { id: 'gelo', toque: 'Toque em Pedra de novo para a Pedra do Gelo.', teclado: 'Aperte I de novo para a Pedra do Gelo.' },
+    { id: 'gelo', toque: 'Toque em Pedra de novo e escolha a do Gelo.', teclado: 'Aperte I de novo e escolha a do Gelo.' },
     { id: 'congelar', toque: 'Chegue perto de um cristal e toque em Congelar.', teclado: 'Chegue perto de um cristal e aperte Espaço para congelá-lo.' },
     { id: 'lanca', toque: 'Toque em Lança para atirar gelo. Inimigos congelados se estilhaçam!', teclado: 'Aperte 1 para a Lança Glacial. Inimigos congelados se estilhaçam!' },
   ],
@@ -18176,7 +18241,7 @@ const Tele = {
     Vazio.abrirCartao(() => Telas.pedraMente(!d.vista, () => {
       const nova = !d.vista;
       d.vista = true; Perfil.gravar(); Vazio.fecharCartao();
-      if (nova) { Som.tocar('portalEntrar'); Hud.aviso('A Ilha da Mente se ergueu ao lado do Santuário: a fenda rosa dela leva ao Reino da Mente. E o botão Mente, acima do botão Pedra, deixa você entrar nos próprios pensamentos.', false); Hud.tAviso = 7; }
+      if (nova) { Som.tocar('portalEntrar'); Hud.aviso('A Ilha da Mente se ergueu ao lado do Santuário: a fenda rosa dela leva ao Reino da Mente. E o poder Mente, da Pedra da Telepatia, deixa você entrar nos próprios pensamentos.', false); Hud.tAviso = 7; }
     }));
   },
 };
@@ -18372,7 +18437,7 @@ Telas.pedraMente = function (novo, aoFechar) {
       <li><span>Descoberta em</span><b>${quando}</b></li>
     </ul>
     <p class="gelo-adormecido mente-frase">“Agora eu ouço o que eles pensam.”</p>
-    <p class="nota">${novo ? 'Ela já está no colar, ao lado das outras. A Leitura Mental é passiva: você prevê onde os vilões da mente vão atacar. Troque de pedra com o botão Pedra (ou I) e use o botão Mente para entrar nos seus pensamentos.' : 'Os poderes ficam na aba Telepatia da Evolução.'}</p>
+    <p class="nota">${novo ? 'Ela já está no colar, ao lado das outras. A Leitura Mental é passiva: você prevê onde os vilões da mente vão atacar. Troque de pedra com o botão Pedra (ou I) e, com a Telepatia em uso, toque em Mente para entrar nos seus pensamentos.' : 'Os poderes ficam na aba Telepatia da Evolução.'}</p>
     <div class="acoes-cartao"><button class="btn btn--primario" id="b-mente-ok" data-foco>${novo ? 'Seguir' : 'Voltar'}</button></div>`, (cam) => {
     const aberto = performance.now();
     cam.querySelector('#b-mente-ok').addEventListener('click', () => { if (performance.now() - aberto < 450) return; Som.tocar('clique'); aoFechar(); });
@@ -19461,11 +19526,11 @@ const HudMente = {
     }
     // o botão da Mente (entra nos seus pensamentos; o jogo pausa)
     const bm = document.createElement('button');
-    bm.className = 'acao acao--abrir-mente'; bm.id = 'btn-mente'; bm.hidden = true; bm.setAttribute('aria-label', 'Entrar na Mente');
+    bm.className = 'acao acao--mente acao--abrir-mente'; bm.id = 'btn-mente'; bm.hidden = true; bm.setAttribute('aria-label', 'Entrar na Mente');
     bm.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 4.5a3.5 3.5 0 00-3.4 4.3A3.5 3.5 0 004 15a3.5 3.5 0 004.5 3.4A3 3 0 0012 20V5.5A3 3 0 009 4.5z"/><path d="M15 4.5a3.5 3.5 0 013.4 4.3A3.5 3.5 0 0120 15a3.5 3.5 0 01-4.5 3.4A3 3 0 0112 20"/><path d="M12 5.5V20"/></svg><span>Mente</span>';
     bm.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); Som.iniciar(); MenteInterior.abrir(); });
     bm.addEventListener('click', (e) => { if (e.detail === 0) MenteInterior.abrir(); });
-    document.getElementById('btn-pedra').insertAdjacentElement('afterend', bm);
+    document.querySelector('.acoes').append(bm);
   },
   atualizar() {
     const PM = PoderMente, lib = Tele.formada(), at = PM.ativa, fr = (v, m) => (v > 0 ? Math.round((v / m) * 40) / 40 : 0);
@@ -19518,7 +19583,7 @@ Telas.htmlTutorialMente = function () {
       <li>No mundo, troque de pedra com o botão Pedra${ehToque() ? '' : ' ou a tecla I'}: Ametista → Ilusão → Gelo → Telepatia.</li>
       <li>Ela tem energia própria (a barra rosa ◉) e sobe de nível com as memórias e os pontos do Reino da Mente e com os inimigos vencidos com a mente.</li>
       <li>Vilões resistem: ficam pouco tempo controlados, confusos ou dormindo e depois ficam imunes por um tempo. Chefes só hesitam.</li>
-      <li>O botão Mente leva você para dentro dos seus pensamentos, com o jogo pausado.</li>
+      <li>O poder Mente leva você para dentro dos seus pensamentos, com o jogo pausado.</li>
     </ul>`;
 };
 Telas.montarEvoMente = function (painel, poder) {
@@ -19727,7 +19792,7 @@ const TMTeste = {
     if (Glacial.ativo || ReinoMente.ativo) return;
     Vazio.montarCenario(); j.x = PORTAL_MENTE.x; j.y = PORTAL_MENTE.y + 44; Vazio.regiaoAtual = 'ilhaMente'; Convergencia.entrouAltar = true;
     Jogo.cam.x = j.x; Jogo.cam.y = j.y;
-    Hud.aviso('Teste pronto: a fenda rosa leva ao Reino da Mente, o portal de gelo ao Reino Glacial, e o botão Mente abre os seus pensamentos.', false); Hud.tAviso = 7;
+    Hud.aviso('Teste pronto: a fenda rosa leva ao Reino da Mente, o portal de gelo ao Reino Glacial, e a Telepatia em uso mostra o botão Mente.', false); Hud.tAviso = 7;
   },
 };
 {
@@ -20482,7 +20547,7 @@ Telas.vitoriaMente = function (id) {
        <p class="nota">${v.torre ? 'Com a Torre do Silêncio calada, o caminho para o Núcleo da Mente se abriu.' : 'Agora cale as vozes da Torre do Silêncio para abrir o Núcleo da Mente.'}</p>`
     : `<p class="pre">Reino da Mente · O Eu Sombrio foi vencido</p><h2 class="titulo-cartao">Uma mente inteira</h2>
        <p class="texto">A sombra não foi destruída: ela parou de lutar e voltou para o lugar dela, dentro de você. O Núcleo da Mente se acende, calmo, e todas as vozes do reino falam ao mesmo tempo, sem brigar.</p>
-       <p class="nota">Entre na Mente (botão Mente) e ouça o que o Sombrio tem a dizer agora.</p>`;
+       <p class="nota">Entre na Mente (poder da Telepatia) e ouça o que o Sombrio tem a dizer agora.</p>`;
   this.abrir(`${html}<div class="acoes-cartao"><button class="btn btn--primario" id="b-mv-ok" data-foco>Continuar</button></div>`, (cam) => {
     const aberto = performance.now();
     cam.querySelector('#b-mv-ok').addEventListener('click', () => { if (performance.now() - aberto < 450) return; Som.tocar('clique'); Vazio.fecharCartao(); });
@@ -20813,7 +20878,7 @@ const FendaMundo = {
     if (Vazio.ativo) { if (Glacial.ativo || ReinoMente.ativo) return; Vazio.sair(); depois(); return; }
     Object.assign(j, { x: FENDA_MUNDO.x, y: FENDA_MUNDO.y + 50, vx: 0, vy: 0, kx: 0, ky: 0 });
     Jogo.cam.x = j.x; Jogo.cam.y = j.y;
-    Hud.aviso('Teste pronto: os portais do Reino da Mente e do Reino Glacial ficam em ilhas no Vazio, ao lado do Santuário. O botão Mente (ou K com a Telepatia) abre os seus pensamentos.', false); Hud.tAviso = 7;
+    Hud.aviso('Teste pronto: os portais do Reino da Mente e do Reino Glacial ficam em ilhas no Vazio, ao lado do Santuário. O poder Mente, da Telepatia, abre os seus pensamentos.', false); Hud.tAviso = 7;
   };
 }
 
@@ -21119,7 +21184,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.12.0';
+CONFIG.versao = '2.14.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -26009,10 +26074,10 @@ Telas.montarEvoAr = function (painel, poder) {
 // (2.7) pedras que vêm depois da do Ar: cada uma se registra aqui (seção 55)
 const PEDRAS_NOVAS = {};
 const SELAVEIS = {
-  ametista: { nome: 'Ametista', orb: null, cor: ['#B06CFF', '176,108,255'], passivo: 'Força do Colar', desc: '+8% de dano com qualquer pedra.', perde: 'Você fica sem o colar e sem os poderes da Ametista.' },
+  ametista: { nome: 'Ametista', orb: null, cor: ['#B06CFF', '176,108,255'], passivo: 'Força do Colar', desc: '+8% de dano com qualquer pedra.', perde: 'Você fica sem o colar, sem os poderes da Ametista e sem entrar no Vazio.' },
   ilusao: { nome: 'Pedra da Ilusão', curto: 'Ilusão', orb: 'ilusao', cor: ['#E6ECFF', '230,236,255'], passivo: 'Vulto', desc: 'A cada 20 s, o primeiro golpe acerta uma cópia no seu lugar.' },
   gelo: { nome: 'Pedra do Gelo', curto: 'Gelo', orb: 'gelo', cor: ['#9FE3FF', '159,227,255'], passivo: 'Pele de Inverno', desc: 'Quem acerta você de perto fica lento por 2 s.' },
-  telepatia: { nome: 'Pedra da Telepatia', curto: 'Mente', orb: 'tele', cor: ['#FF7AD0', '255,122,208'], passivo: 'Eco do Medo', desc: 'Ao vencer um inimigo, os outros por perto hesitam por 1 s.' },
+  telepatia: { nome: 'Pedra da Telepatia', curto: 'Mente', orb: 'tele', cor: ['#FF7AD0', '255,122,208'], passivo: 'Eco do Medo', desc: 'Ao vencer um inimigo, os outros por perto hesitam por 1 s.', perde: 'Você fica sem entrar na Mente.' },
   esmeralda: { nome: 'Esmeralda', curto: 'Futuro', orb: 'esm', cor: ['#3FE08F', '63,224,143'], passivo: 'Segunda Chance', desc: 'Uma vez por luta, um golpe fatal traz você de volta com 25% da vida.' },
   obsidiana: { nome: 'Obsidiana', curto: 'Obsid.', orb: 'obs', cor: ['#8E7CFF', '142,124,255'], passivo: 'Fome', desc: 'Cada inimigo vencido devolve um pouco de vida e de energia.' },
   ar: { nome: 'Pedra do Ar', curto: 'Ar', orb: 'ar', cor: ['#EAF7F4', '214,250,240'], passivo: 'Pés Leves', desc: '+10% de velocidade.' },
@@ -26166,7 +26231,7 @@ Telas.confirmarSelo = function (fechar, l) {
   this.abrir(`<p class="pre">Tem certeza?</p><h2 class="titulo-cartao">O selo é para sempre</h2>
     <p class="secao">Ficam na caixa</p><div class="selo-lista">${fica.map((id) => `<div class="selo-item">${svgSelo(id)}<span><b>${SELAVEIS[id].nome}</b><small><em>${SELAVEIS[id].passivo}:</em> ${descSelo(id)}${SELAVEIS[id].perde ? ` ${SELAVEIS[id].perde}` : ''}</small></span></div>`).join('')}</div>
     <p class="secao">Vão com você</p><div class="selo-vai">${vai.map((id) => `<span>${svgSelo(id)}<small>${SELAVEIS[id].curto || SELAVEIS[id].nome}</small></span>`).join('')}</div>
-    <p class="nota">Os níveis das pedras guardadas não se perdem. No Vazio e no Reino Glacial, que precisam de uma pedra certa, ela ainda responde.</p>
+    <p class="nota">Os níveis das pedras guardadas não se perdem. No Reino Glacial e no Reino da Mente, que precisam de uma pedra certa, ela ainda responde.</p>
     <div class="acoes-cartao"><button class="btn btn--primario" id="b-selo-sim" disabled>Selar para sempre</button><button class="btn btn--secundario" id="b-selo-volta" data-foco>Voltar e escolher de novo</button></div>`, (cam) => {
     const b = cam.querySelector('#b-selo-sim'); setTimeout(() => { b.disabled = false; }, 1400); let foi = false;
     b.addEventListener('click', () => { if (foi || b.disabled) return; foi = true; fechar(); Selo.selar(l); }); cam.querySelector('#b-selo-volta').addEventListener('click', () => { Som.tocar('clique'); this.escolherSelo(fechar, l); });
@@ -26506,6 +26571,160 @@ const AcordoCena = Object.assign(Object.create(CenaSup), {
   },
   terminar() { if (this.encerrar()) Arautos.cenaVista(); },
 });
+/* ========== 51h. (2.13) A UNIÃO DAS DUAS CAIXAS e O AGRADECIMENTO do homem sem rosto ========== */
+// as caixas desenhadas de perto. A que sobra tem 13 encaixes: metade roxa, metade azul, com o ouro das duas
+const CaixaUniao = {
+  ids: () => Object.keys(SELAVEIS),
+  // a da outra guardiã
+  dela(c, t, cheia) {
+    c.save(); c.lineJoin = 'round'; c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, 0, 2, 42, 14); c.fill(); c.strokeStyle = 'rgba(6,8,22,0.95)'; c.lineWidth = 2; const g = c.createLinearGradient(-32, 0, 32, 0); g.addColorStop(0, '#14204A'); g.addColorStop(0.5, '#38549C'); g.addColorStop(1, '#101A3C');
+    c.fillStyle = '#6A4710'; c.fillRect(-37, -8, 74, 13); c.strokeRect(-37, -8, 74, 13); c.fillStyle = g; c.fillRect(-32, -36, 64, 30); c.strokeRect(-32, -36, 64, 30); c.fillStyle = '#2A4082'; c.beginPath(); c.moveTo(-34, -36); c.quadraticCurveTo(-28, -56, 0, -56); c.quadraticCurveTo(28, -56, 34, -36); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#E9BE62'; for (const [a, b, w, h] of [[-32, -39, 64, 5], [-32, -10, 64, 4], [-32, -36, 5, 28], [27, -36, 5, 28]]) c.fillRect(a, b, w, h);
+    for (let k = 0; k < 6; k++) { const x = -20 + k * 8; c.fillStyle = '#060A1C'; circulo(c, x, -22, 3.2); c.fill(); c.strokeStyle = '#E9BE62'; c.lineWidth = 1; c.stroke(); if (cheia) { c.fillStyle = SELAVEIS[['ar', 'som', 'fogo', 'terra', 'agua', 'luz'][k]].cor[0]; circulo(c, x, -22, 2.4); c.fill(); } } c.restore();
+  },
+  // onde fica o encaixe i (de 13): sete em cima, seis embaixo
+  lugar(i) { return i < 7 ? [-30 + i * 10, -33] : [-25 + (i - 7) * 10, -20]; },
+  // nova: acesas = quantas (número) ou função (id) => 0 a 1
+  nova(c, t, o = {}) {
+    const ab = o.tampa || 0, ac = o.acesas === undefined ? () => 1 : typeof o.acesas === 'function' ? o.acesas : (id, i) => clamp(o.acesas - i, 0, 1); c.save(); c.lineJoin = 'round'; if (!o.semSombra) { c.fillStyle = 'rgba(0,0,0,0.38)'; elipse(c, 0, 3, 56, 22); c.fill(); }
+    c.strokeStyle = 'rgba(8,5,20,0.96)'; c.lineWidth = 2; c.fillStyle = '#8A6420'; c.fillRect(-49, -8, 98, 15); c.strokeRect(-49, -8, 98, 15); c.fillStyle = '#F0D48A'; c.fillRect(-49, -8, 98, 2.5);
+    for (const [x, a, b, d] of [[-42, '#241C40', '#6A5AA6', '#3A2F68'], [0, '#22366E', '#4666B8', '#101A3C']]) { const g = c.createLinearGradient(x, 0, x + 42, 0); g.addColorStop(0, a); g.addColorStop(0.5, b); g.addColorStop(1, d); c.fillStyle = g; c.fillRect(x, -42, 42, 36); } c.strokeRect(-42, -42, 84, 36);
+    if (ab > 0) { const z = c.createLinearGradient(0, -42, 0, -140); z.addColorStop(0, `rgba(255,236,190,${(0.7 * ab).toFixed(3)})`); z.addColorStop(1, 'rgba(255,226,160,0)'); c.fillStyle = '#0C0818'; c.fillRect(-40, -47, 80, 7); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = z; c.beginPath(); c.moveTo(-38, -43); c.lineTo(38, -43); c.lineTo(58, -140); c.lineTo(-58, -140); c.closePath(); c.fill(); c.restore(); }
+    c.save(); c.translate(0, -ab * 30); for (const [s, cor] of [[-1, '#6B5C9E'], [1, '#3B57A4']]) { c.fillStyle = cor; c.beginPath(); c.moveTo(0, -42); c.lineTo(s * 45, -42); c.quadraticCurveTo(s * 40, -62, s * 14, -64); c.lineTo(0, -64); c.closePath(); c.fill(); } c.beginPath(); c.moveTo(-45, -42); c.quadraticCurveTo(-40, -62, -14, -64); c.lineTo(14, -64); c.quadraticCurveTo(40, -62, 45, -42); c.closePath(); c.stroke(); c.fillStyle = '#F0D48A'; c.fillRect(-3, -64, 6, 22); c.fillStyle = '#FFF3CC'; circulo(c, 0, -53, 5.5); c.fill(); c.strokeStyle = '#8A6420'; c.lineWidth = 1.5; c.stroke(); c.restore();
+    c.fillStyle = '#E9BE62'; for (const [a, b, w, h] of [[-42, -45, 84, 4.5], [-42, -11, 84, 4.5], [-42, -42, 4.5, 34], [37.5, -42, 4.5, 34]]) c.fillRect(a, b, w, h);
+    this.ids().forEach((id, i) => { const [x, y] = this.lugar(i), k = ac(id, i), C = SELAVEIS[id].cor; c.fillStyle = '#0A0718'; circulo(c, x, y, 4.3); c.fill(); c.strokeStyle = '#F0D48A'; c.lineWidth = 1.1; c.stroke(); if (k > 0) { c.save(); c.globalAlpha *= k; c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${C[1]},0.35)`; circulo(c, x, y, 7 + Math.sin(t * 2.4 + i) * 0.8); c.fill(); c.globalCompositeOperation = 'source-over'; c.fillStyle = C[0]; circulo(c, x, y, 3.2); c.fill(); c.fillStyle = 'rgba(255,255,255,0.8)'; circulo(c, x - 1, y - 1.1, 1); c.fill(); c.restore(); } });
+    c.restore();
+  },
+  // o selo antigo; q = quanto já quebrou (0 inteiro, 1 sumiu)
+  selo(c, t, r, q, a = 1) {
+    if (q >= 1 || a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a * (1 - q * q); c.lineCap = 'round'; const n = 12;
+    for (let i = 0; i < n; i++) { const g = i / n * 6.2832 + t * 0.6 * (1 - q), v = q * (60 + (i * 37 % 50)), dx = Math.cos(g) * v, dy = Math.sin(g) * v * 0.6 + q * q * 70; c.save(); c.translate(dx, dy); c.rotate(q * (i % 2 ? 2 : -2)); c.strokeStyle = 'rgba(255,214,130,0.85)'; c.lineWidth = 1.8; c.beginPath(); c.arc(0, 0, r, g + (q > 0 ? 0.04 : 0), g + 6.2832 / n - (q > 0 ? 0.04 : 0)); c.stroke(); c.lineWidth = 1; c.beginPath(); c.arc(0, 0, r * 0.86, g, g + 6.2832 / n); c.stroke(); const b = g + 6.2832 / n * 2; c.strokeStyle = 'rgba(255,214,130,0.4)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(Math.cos(g) * r * 0.86, Math.sin(g) * r * 0.86); c.lineTo(Math.cos(b + 1.0472) * r * 0.86, Math.sin(b + 1.0472) * r * 0.86); c.stroke(); c.restore(); }
+    c.restore();
+  },
+};
+const UniaoCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, '“Eu guardei esta caixa a vida inteira.”'], [4.4, '“E quase entreguei para a pessoa errada.”'], [8.2, '“Agora ela é sua.”'], [12, 'As duas caixas se reconhecem.'], [15.2, 'Treze pedras. Pela primeira vez, todas juntas.'], [20.2, 'Duas viraram uma.'], [24.6, 'E o selo não aguentou.'], [28, 'Nada mais fica trancado para sempre.'], [31.4, '“O limite ainda é quatro.”'], [34, '“Mas quem escolhe as quatro, agora, é você.”'], [36.8, '']],
+  SONS: [[0.5, 'eco'], [8.2, 'reliquia'], [9.8, 'gravidade'], [12, 'tremor'], [14.2, 'escudoQuebra'], [14.4, 'convergencia'], [18, 'gravidade'], [19.9, 'despertarExplosao'], ...Array.from({ length: 13 }, (_, i) => [20.9 + i * 0.24, 'notaSom' + (1 + i % 5)]), [24.6, 'tremor'], [26.2, 'escudoQuebra'], [26.4, 'quebraEspelho'], [37, 'evolucao'], [37.2, 'vitoria']], DUR: 43.5,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), TAU = 6.2832, de = w > h, chao = h * 0.63, am = this.suave(25.8, 30), mis = (a, b) => Math.round(a + (b - a) * am), hx = cx - Math.min(m * (de ? 0.5 : 0.31), w * 0.34), gx = cx + Math.min(m * (de ? 0.5 : 0.31), w * 0.34), by = chao - m * (de ? 0.05 : 0.1), q = m / 250;
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, `rgb(${mis(9, 70)},${mis(6, 48)},${mis(28, 120)})`); g.addColorStop(0.62, `rgb(${mis(40, 240)},${mis(26, 168)},${mis(84, 150)})`); g.addColorStop(1, `rgb(${mis(10, 90)},${mis(6, 54)},${mis(24, 96)})`); c.fillStyle = g; c.fillRect(0, 0, w, h); this.estrelas(c, w, h, 1 - am);
+    Cinema.cenario(c, w, h, chao, t, { semLua: am > 0.35, lx: 0.5, ly: 0.2, s: 63, m1: `rgb(${mis(44, 170)},${mis(32, 100)},${mis(86, 146)})`, m2: `rgb(${mis(30, 118)},${mis(20, 66)},${mis(64, 118)})`, r: `rgb(${mis(20, 78)},${mis(13, 44)},${mis(46, 92)})`, f: `rgb(${mis(14, 62)},${mis(9, 36)},${mis(36, 74)})`, nevoa: am > 0.5 ? '255,214,170' : '150,125,230', nuvem: am > 0.5 ? '255,190,170' : '92,72,150' });
+    c.fillStyle = `rgb(${mis(12, 52)},${mis(8, 32)},${mis(28, 74)})`; c.beginPath(); c.ellipse(cx, h * 1.08, w * 0.95, h * 0.45, 0, 0, TAU); c.fill(); Cinema.piso(c, w, h, am > 0.5 ? '255,215,160' : '160,140,235', 0.2);
+    const junta = this.suave(18, 20), solta = this.suave(14.2, 15.8), feita = t >= 20, tr = this.ate(11.6, 14.2) * (t < 14.2 ? 1 : 0), une = this.suave(12, 14.2), vai = this.suave(8.6, 11), vem = this.suave(9.8, 11.8), fim = this.suave(36, 38.4), bate = Math.sin(t * 46) * 2.2 * tr;
+    this.luz(c, cx, by - m * 0.1, m * 0.75, '255,226,160', 0.12 + 0.25 * une + 0.2 * (feita ? 1 : 0)); if (am > 0) this.luz(c, cx, chao, m * 0.95, '255,220,160', 0.35 * am);
+    // os dois: ele de um lado, ela ajoelhada do outro
+    const sobe = fim * m * 0.05, luzH = `rgba(${feita ? '255,226,160' : '190,170,255'},0.8)`; if (fim > 0) this.luz(c, hx, chao - sobe, m * 0.42, '255,236,190', 0.5 * fim); RouboCena.heroi(c, hx, chao - sobe, s * 0.98, luzH);
+    c.save(); c.translate(gx, chao + 50 * s); c.scale(-s * 1.28, s * 1.28); c.fillStyle = 'rgba(2,0,10,0.5)'; c.beginPath(); c.ellipse(0, 1, 30, 7, 0, 0, TAU); c.fill(); DesenhoBN.guardia(c, { L: { id: 'guardia', cor: COR_GUARDIA }, fase: 1, livre: true, id: 1, semCaixa: vai > 0 }, t, null, t < 32 ? 'ajoelha' : null, 0); c.restore();
+    // as duas caixas chegam ao meio
+    if (t < 15.8) { const a = 1 - this.ate(14.2, 14.9), afa = m * (0.2 - 0.09 * une), y0 = by - m * 0.02 + Math.sin(t * 1.6) * m * 0.008; c.save(); c.globalAlpha = a; if (vem > 0) { const x = lerp(hx + 30 * s, cx - afa, vem), y = lerp(chao + 20 * s, y0, vem) - Math.sin(vem * Math.PI) * m * 0.1, z = lerp(0.3, 0.82, vem) * q; this.luz(c, x, y - 20 * q, m * 0.2, '176,140,255', 0.5 * vem); c.save(); c.translate(x + bate, y); c.scale(z, z); c.globalAlpha = a * vem; Uniao.caixaVelha(c, t); c.restore(); } if (vai > 0) { const x = lerp(gx - 40 * s, cx + afa, vai), y = lerp(chao + 34 * s, y0, vai) - Math.sin(vai * Math.PI) * m * 0.12, z = lerp(0.3, 0.82, vai) * q; this.luz(c, x, y - 20 * z, m * 0.2, '255,214,120', 0.5); c.save(); c.translate(x - bate, y); c.scale(z, z); CaixaUniao.dela(c, t); c.restore(); } c.restore(); }
+    // raios entre elas, enquanto se reconhecem
+    if (tr > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const r = aleatorio(Math.floor(t * 18) * 7 + 3); for (let k = 0; k < 4; k++) { c.strokeStyle = `rgba(${k % 2 ? '255,226,160' : '200,180,255'},${(0.8 * tr).toFixed(3)})`; c.lineWidth = 1.5 + r() * 2; c.beginPath(); const x0 = cx - m * 0.1, x1 = cx + m * 0.1, y = by - m * 0.07 + (r() - 0.5) * m * 0.12; c.moveTo(x0, y); for (let i = 1; i < 6; i++) c.lineTo(lerp(x0, x1, i / 6), y + (r() - 0.5) * m * 0.07); c.lineTo(x1, y); c.stroke(); } c.restore(); }
+    const cy = by - m * 0.13;
+    // pedaços das duas caixas girando
+    if (solta > 0 && !feita) for (let i = 0; i < 34; i++) { const a = i * 2.399 + t * (0.7 + (i % 3) * 0.22) + junta * 5, r = (0.1 + (i * 0.618 % 1) * 0.3) * m * solta * (1 - junta), l = (3 + i % 4 * 2.2) * q, x = cx + Math.cos(a) * r * (de ? 1.5 : 1), y = cy + Math.sin(a) * r * 0.72; c.save(); c.translate(x, y); c.rotate(a * 2 + i); c.fillStyle = ['#6B5C9E', '#3B57A4', '#E9BE62', '#2A2148', '#F0D48A'][i % 5]; c.strokeStyle = 'rgba(8,5,20,0.9)'; c.lineWidth = 1.2; c.beginPath(); c.rect(-l, -l * 0.6, l * 2, l * 1.2); c.fill(); c.stroke(); c.restore(); }
+    // a caixa nova
+    const ids = CaixaUniao.ids(), u = q * 1.1, oy = cy + 30 * u; if (feita) { const p = 1 + 0.25 * Math.max(0, 1 - (t - 20) * 2.5), treme = t > 24.6 && t < 26.2 ? Math.sin(t * 60) * 1.6 : 0; c.save(); c.translate(cx + treme, oy); c.scale(u * p, u * p); CaixaUniao.nova(c, t, { semSombra: true, acesas: (id, i) => clamp((t - 21.1 - i * 0.24) * 5, 0, 1), tampa: this.suave(26.3, 27) * (1 - this.suave(29.6, 31)) }); c.translate(0, -30); const cr = this.ate(26.2, 27.6); CaixaUniao.selo(c, t, 57, cr, this.suave(20.4, 21.6)); if (t > 24.8 && t < 26.2) { c.strokeStyle = '#FFFFFF'; c.lineWidth = 2; const r = aleatorio(9), k = this.ate(24.8, 26.2); for (let i = 0; i < 7; i++) { const a = r() * TAU; if (i / 7 > k) continue; c.beginPath(); c.moveTo(Math.cos(a) * 67, Math.sin(a) * 67); c.lineTo(Math.cos(a + 0.12) * 59, Math.sin(a + 0.12) * 59); c.lineTo(Math.cos(a - 0.05) * 50, Math.sin(a - 0.05) * 50); c.stroke(); } } c.restore(); }
+    // as treze pedras: em roda e, depois, cada uma no seu encaixe
+    if (solta > 0) ids.forEach((id, i) => { const e = this.suave(20.8 + i * 0.24, 21.15 + i * 0.24); if (e >= 1) return; const a = i / 13 * TAU - Math.PI / 2 + t * 0.32, R = m * (de ? 0.36 : 0.34) * solta * (1 - junta * 0.12), l = CaixaUniao.lugar(i), x = lerp(cx + Math.cos(a) * R * (de ? 1.1 : 1), cx + l[0] * u, e), y = lerp(cy + Math.sin(a) * R * (de ? 0.74 : 0.85), oy + l[1] * u, e), C = SELAVEIS[id]; this.luz(c, x, y, m * 0.075 * (1 - e * 0.6), C.cor[1], 0.75); Selo.uma(c, id, x, y, (2.1 - e * 1.5) * q * 0.8, t); });
+    // no fim, uma roda de treze luzes em volta dele
+    if (fim > 0) ids.forEach((id, i) => { const a = i / 13 * TAU + t * 0.5, x = hx + Math.cos(a) * m * 0.21 * fim, y = chao - sobe - 6 * s + Math.sin(a) * m * 0.2 * fim; this.luz(c, x, y, m * 0.05, SELAVEIS[id].cor[1], 0.7 * fim); c.save(); c.globalAlpha = fim; Selo.uma(c, id, x, y, q * 0.8, t); c.restore(); });
+    const cl = Math.max(1 - Math.abs(t - 20) / 0.45, 0.8 * (1 - Math.abs(t - 26.3) / 0.4), 0.7 * (1 - Math.abs(t - 14.3) / 0.35)); if (cl > 0) { c.fillStyle = `rgba(255,248,230,${Math.min(1, cl).toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    this.vinheta(c, w, h, h * 0.5, 0.45 - 0.2 * am); const kt = this.suave(36.6, 38); if (kt > 0) { const z = c.createLinearGradient(0, 0, 0, h * 0.42); z.addColorStop(0, `rgba(20,8,40,${(0.9 * kt).toFixed(3)})`); z.addColorStop(0.65, `rgba(20,8,40,${(0.62 * kt).toFixed(3)})`); z.addColorStop(1, 'rgba(20,8,40,0)'); c.fillStyle = z; c.fillRect(0, 0, w, h * 0.42); } this.titulo(c, 'Guardião das Treze Pedras', 'As duas caixas têm um dono só.', h * 0.2, this.suave(37, 38.4));
+  },
+  terminar() { if (this.encerrar()) Uniao.cenaVista(); },
+});
+const GratoCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[1, 'De noite, o parque dorme.'], [4, 'A caixa, não.'], [8.4, '“Obrigado…”'], [11.4, '“…por juntar tudo para mim.”'], [15, '']],
+  SONS: [[0.6, 'vento'], [4, 'erroSom'], [5, 'desligaSom'], [6.8, 'distorcao'], [7, 'pressagio'], [11.2, 'pressagio'], [14.2, 'distorcao'], [15, 'desligaSom']], DUR: 19.5,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), de = w > h, chao = h * 0.66, q = m / 240, v = this.ate(6.8, 7.5), toca = this.suave(13, 14.2), corta = t >= 15 ? 1 : 0, r = aleatorio(Math.floor(t * 13) * 31 + 7);
+    if (corta) { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); this.titulo(c, 'Fim da parte 3', 'Continua…', h * 0.44, this.suave(15.6, 16.8)); return; }
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#04040D'); g.addColorStop(0.62, '#171238'); g.addColorStop(1, '#060511'); c.fillStyle = g; c.fillRect(0, 0, w, h); this.estrelas(c, w, h, 0.9); Cinema.cenario(c, w, h, chao, t, { lx: 0.76, s: 88, m1: '#1D1640', m2: '#130D2C', r: '#0D0820', f: '#0A061A' }); c.fillStyle = '#080614'; c.beginPath(); c.ellipse(cx, h * 1.1, w * 0.95, h * 0.45, 0, 0, 6.2832); c.fill(); Cinema.piso(c, w, h, v > 0 ? COR_FALHA[3] : '130,120,210', 0.16);
+    // ele, atrás da caixa, um pouco maior do que devia
+    if (v > 0) { const fal = v < 1 || toca > 0.6 ? 1 : 0.16, z = m / 126, x = cx + m * (de ? 0.02 : 0.02), y = chao + m * 0.06; this.luz(c, x, y - m * 0.35, m * 0.5, COR_FALHA[3], 0.28 * v); c.save(); c.translate(x, y); c.scale(z, z); for (let i = 0; i < 9; i++) { const yy = -76 + i * 9, dx = r() < fal ? (r() - 0.5) * 18 * fal : 0; if (fal > 0.8 && r() < 0.2) continue; c.save(); c.globalAlpha = v; c.beginPath(); c.rect(-60, yy, 120, 9.2); c.clip(); c.translate(dx, 0); SemRosto.corpo(c); c.restore(); } c.restore(); }
+    // a caixa, com as luzes apagando uma por uma
+    const by = chao + m * 0.11; this.luz(c, cx, by - m * 0.1, m * 0.4, '255,226,160', 0.3 * (1 - this.ate(4, 6.6))); c.save(); c.translate(cx, by); c.scale(q, q); CaixaUniao.nova(c, t, { acesas: (id, i) => { const f = 4.4 + ((i * 5) % 13) * 0.17; if (toca > 0) return clamp(toca * 1.6 - i * 0.04, 0, 1); return !Selo.guardada(id) ? 0 : t < f ? 1 : t < f + 0.2 ? (Math.floor(t * 30) % 2) : 0; } }); c.restore();
+    // a mão bugada na tampa: a Falha se espalha por tudo
+    if (v >= 1) { const hx = cx + m * 0.2, hy = lerp(chao - m * 0.2, by - 62 * q, toca), n = Math.round(26 + toca * 60), R = m * (0.05 + toca * 0.35); this.luz(c, hx, hy, m * (0.12 + toca * 0.3), COR_FALHA[3], 0.5); for (let i = 0; i < n; i++) { const a = r() * 6.2832, d = Math.pow(r(), 1.6) * R, l = (2 + r() * 6) * s; c.fillStyle = ['#1FE0C4', '#FF46BE', '#54FF6A', '#EFFFFB', '#101820'][Math.floor(r() * 5)]; c.fillRect(hx + Math.cos(a) * d, hy + Math.sin(a) * d * 0.8, l * 1.6, l * 0.7); } }
+    const b = Math.max(v > 0 && v < 1 ? 1 : 0, this.ate(14, 15)); if (b > 0) for (let i = 0; i < 16; i++) { c.globalAlpha = b; c.fillStyle = ['rgba(0,255,230,0.28)', 'rgba(255,30,200,0.24)', 'rgba(90,255,110,0.16)', 'rgba(0,0,0,0.6)'][Math.floor(r() * 4)]; c.fillRect(r() < 0.5 ? 0 : r() * w * 0.6, r() * h, w * (0.25 + r() * 0.75), 3 + r() * 18); } c.globalAlpha = 1; this.vinheta(c, w, h, h * 0.5, 0.7);
+  },
+  terminar() { if (this.encerrar()) Uniao.gratoVisto(); },
+});
+/* ========== 64a. (2.14) O HERÓI VIRA PARA 16 LADOS ==========
+   Antes eram quatro desenhos (frente, costas e os dois lados). Agora, entre eles, o corpo é desenhado girado, de 22,5 em 22,5 graus:
+   os desenhos de frente, lado e costas continuam iguais, e a roupa comprada é esticada em faixas para acompanhar o giro. */
+const Giro = {
+  PASSO: Math.PI / 8, LW: 64, LH: 84,
+  // 0 = de frente, positivo = virado para a direita, 180° = de costas; null = usar o desenho antigo
+  indice(j, t) {
+    const o = j.olhar; if (!o) return null; const m = Math.hypot(o.x, o.y); if (m < 0.01) return null; const x = o.x / m, y = o.y / m;
+    if (!(j.dir === 'lado' ? Math.abs(x) > 0.36 : j.dir === 'baixo' ? y > 0.22 : y < -0.22)) return null;
+    const alvo = Math.atan2(x, y), N = 16; let a = alvo;
+    // ele passa pelos lados do meio em vez de pular direto
+    if (j === Jogo.jogador && !Cena.atual) { if (j._ga === undefined || t < j._gt || t - j._gt > 0.25) j._ga = alvo; else { let d = alvo - j._ga; d = Math.atan2(Math.sin(d), Math.cos(d)); j._ga += d * (1 - Math.exp(-17 * (t - j._gt))); } j._gt = t; a = j._ga; }
+    let i = Math.round(a / this.PASSO); if (j._gi !== undefined && j === Jogo.jogador) { let d = a - j._gi * this.PASSO; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) < this.PASSO * 0.6) i = j._gi; } i = ((i % N) + N) % N; if (j === Jogo.jogador) j._gi = i; return i > 8 ? i - N : i;
+  },
+  desenhar(c, j, passo, tk, carga) {
+    const i = this.indice(j, Jogo.tempo || 0); if (i === null) return false; const n = Math.abs(i), s = i < 0 ? -1 : 1;
+    if (n === 0 || n === 8) desenharFrenteCostas(c, j, passo, tk, carga, n === 0); else if (n > 2 && n < 6) { c.scale(s, 1); this.quaseLado(c, j, passo, tk, carga, 4 - n); } else this.tres(c, j, passo, tk, carga, n < 4, Math.sin(n * this.PASSO), Math.abs(Math.cos(n * this.PASSO)), s);
+    return true;
+  },
+  // a roupa daquela camada, pintada à parte e esticada: pontos = [x no desenho, x na tela]
+  temRoupa(camada) { const e = Visual.eq; if (!e || !e.traje) return false; const M = Visual.item('traje', e.traje).modelo; if (camada === 'atras') return e.capa !== 'nenhuma' || ['rabo', 'longo'].includes(e.penteado) || !!(M && ROUPA.atras[M]); if (camada === 'corpo') return !!(M && ROUPA.corpo[M]) || e.colar !== 'nenhum' || e.pulseira !== 'nenhuma'; return true; },
+  vestir(c, vista, camada, j, passo, pontos) {
+    const cab = camada === 'cabeca', ac = cab && Visual.acessorio && Visual.acessorio !== 'nenhum'; if (!ac && !this.temRoupa(camada)) return;
+    const T = c.getTransform(), e = clamp(Math.ceil(Math.hypot(T.a, T.b) * 2) / 2, 1, 5), W = Math.ceil(this.LW * e), H = Math.ceil(this.LH * e), cv = this.cv || (this.cv = document.createElement('canvas')); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const q = cv.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.setTransform(e, 0, 0, e, 32 * e, 76 * e); q.lineWidth = 1.4; q.strokeStyle = COR_JOGADOR.contorno; q.lineJoin = 'round'; if (ac) desenharAcessorio(q, vista);
+    const E = Visual.eq, b = E && E.botas; if (E) E.botas = 'tenis'; try { desenharRoupa(q, vista, camada, j, passo); } finally { if (E) E.botas = b; }
+    for (let i = 0; i < pontos.length - 1; i++) { const [a, x] = pontos[i], [d, y] = pontos[i + 1], f = i < pontos.length - 2 ? 0.18 : 0, z = (y - x) / (d - a); if (y - x < 0.05) continue; c.drawImage(cv, (a + 32) * e, 0, (d - a + f) * e, H, x, -76, y - x + f * z, this.LH); }
+  },
+  colar(c, x, e, k) { c.save(); c.translate(x, 0); c.scale(k, 1); desenharColar(c, 0, -26.5, e); c.restore(); },
+  perna(c, x, dx, sobe, cor, sola, pe) {
+    c.save(); c.translate(x, -15 - sobe); c.rotate(-Math.atan2(dx, 15)); c.fillStyle = cor; rr(c, -3, -1, 6, 15, 2.5); c.fill(); c.stroke();
+    const E = Visual.eq, id = E && E.botas; if (id && id !== 'tenis') { const it = Visual.item('botas', id), h = it.alta || 7; if (it.cor) { c.fillStyle = it.cor; rr(c, -3.4, 13 - h, 6.8, h, 2); c.fill(); c.stroke(); } } c.fillStyle = sola; elipse(c, pe, 14, 4.4, 2.55); c.fill(); c.stroke(); c.restore();
+  },
+  braco(c, x, y, ang, cor, mao = true) { const C = COR_JOGADOR; c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = cor; rr(c, -2.7, 0, 5.5, 15.5, 2.7); c.fill(); c.stroke(); if (mao) { c.fillStyle = C.mao || C.pele; circulo(c, 0, 16, 2.75); c.fill(); } c.restore(); },
+  // três quartos: 22,5° e 45°, de frente ou de costas. g = quanto virou para o lado, k = quanto ainda está de frente
+  tres(c, j, passo, tk, carga, frente, g, k, s) {
+    const C = COR_JOGADOR, W = Math.hypot(11 * k, 8 * g), L = W / 11, ox = (frente ? 5.4 : -4.6) * g * s, perto = frente ? -s : s, longe = -perto, v = frente ? 'frente' : 'costas', anda = (lado) => (lado < 0 ? passo : -passo), gs = g * s;
+    const corpo = [[-32, -W - 21], [-11, -W], [0, ox], [11, W], [32, W + 21]], hx = (frente ? 6.4 : -4.4) * g * s, me = 5 * (1 - 0.32 * g), cabeca = [[-32, -32], [-10.6, -10.6], [-5, hx - me], [5, hx + me], [10.6, 10.6], [32, 32]], em = (x) => hx + x * me / 5;
+    this.vestir(c, v, 'atras', j, passo, corpo); c.strokeStyle = C.contorno; c.lineWidth = 1.4;
+    for (const lado of [longe, perto]) this.perna(c, lado * 4 * L, anda(lado) * 5.2 * gs, Math.max(0, anda(lado)) * 2.4 * k, lado === longe ? C.calcaEscura : C.calca, lado === longe && g > 0.5 ? '#CFC9BF' : C.tenis, 1.3 * gs);
+    const bx = 12.6 * k + 1.2 * g, bal = passo * 2 * k, solto = (lado, mao) => this.braco(c, lado * bx, -31.5 + (lado < 0 ? bal : -bal), -Math.atan2(-anda(lado) * 7 * gs, 15), lado === longe ? C.moletomEscuro : C.moletom, mao);
+    const aponta = tk && frente && !carga; if (aponta) this.braco(c, longe * bx, -31, -Math.atan2(gs + s * 0.25, 0.62 * k), C.moletom); else if (!carga) solto(longe);
+    // o capuz do lado de lá do pescoço
+    if (frente) { const x = -s * (W - 2.5 * g); c.fillStyle = C.moletomClaro; rr(c, x - 4.5 * g - 1, -37, 9 * g + 2, 10, 4); c.fill(); c.stroke(); }
+    c.fillStyle = C.moletom; rr(c, -W, -34, W * 2, 21, 6); c.fill(); c.stroke();
+    if (frente) {
+      c.save(); rr(c, -W, -34, W * 2, 21, 6); c.clip(); c.fillStyle = C.moletomEscuro; rr(c, ox - 7 * k - 1 * g, -21, 14 * k + 2 * g, 5, 2); c.fill(); c.strokeStyle = 'rgba(230,225,216,0.8)'; c.lineWidth = 0.8; c.beginPath(); for (const x of [-3.5, 3.5]) { c.moveTo(ox + x * k, -33); c.lineTo(ox + x * k, -28.5); } c.stroke(); c.restore();
+    } else { const w = 18 * k + 9 * g * 0.6; c.fillStyle = C.moletomClaro; rr(c, clamp(ox - w / 2, -W - 1, W), -37, w, 10, 4.5); c.fill(); c.stroke(); }
+    this.vestir(c, v, 'corpo', j, passo, corpo); c.strokeStyle = C.contorno; c.lineWidth = 1.4; if (frente) this.colar(c, ox, 1.25 - 0.12 * g, 1 - 0.32 * g);
+    if (!carga) { if (tk && !frente) this.braco(c, perto * bx, -30.5, -Math.atan2(gs, -0.4 * k - 0.35), C.moletom); else solto(perto); }
+    // a cabeça: o rosto anda para o lado e o cabelo cobre a parte de trás
+    c.fillStyle = C.pele; rr(c, -3, -37, 6, 5, 2); c.fill(); circulo(c, 0, -44, 10); c.fill(); c.stroke(); c.fillStyle = C.cabelo;
+    if (frente) {
+      const p = (x) => em(x * s) * s, f = 1.5 * (1 - g / 0.71); c.save(); c.scale(s, 1); const a0 = 1.02 - 0.36 * g; c.beginPath(); c.arc(-0.2, -45, 10.6, Math.PI * a0, Math.PI * 1.975); c.quadraticCurveTo(p(7), -43.8 + f, p(2.4), -46.6 + f); c.quadraticCurveTo(p(-1.6), -43.4 + f, p(-5.2), -46.4 + f); c.quadraticCurveTo(p(-7), -44.2 + f, p(-7.4) + 0.3, -40.4 - 2 * (1 - g)); c.closePath(); c.fill(); c.restore();
+      c.fillStyle = '#1A1220'; for (const x of [-3.6, 3.6]) { const lng = x * s > 0; if (j.piscar > 0) { elipse(c, em(x), -42.3, lng ? 1.5 - 0.4 * g : 1.5, 1.5); c.fill(); } else c.fillRect(em(x) - 1.4, -42.5, lng ? 2.2 : 2.9, 0.9); }
+    } else { c.save(); circulo(c, 0, -44, 10.7); c.clip(); circulo(c, -s * 2.9 * g * g * 1.5, -45.2, 10.9); c.fill(); c.restore(); c.beginPath(); c.arc(0, -44.6, 10.6, 0, 6.2832); c.stroke(); }
+    this.vestir(c, v, 'cabeca', j, passo, cabeca); c.strokeStyle = C.contorno; c.lineWidth = 1.4;
+    if (carga && frente) { for (const l of [-1, 1]) { const x0 = l * bx * 0.85, x1 = ox + l * 1.5; this.braco(c, x0, -31, -Math.atan2(x1 - x0, 10), C.moletom, false); } c.fillStyle = C.mao || C.pele; for (const l of [-1, 1]) { circulo(c, ox + l * 1.5, -20.5, 2.7); c.fill(); } } else if (carga) this.braco(c, perto * bx, -31, -0.7 * s, C.moletom, false);
+  },
+  // de lado: 67,5° (d = 1, um pouco para cá), 90° (d = 0) e 112,5° (d = -1, um pouco para lá)
+  quaseLado(c, j, passo, tk, carga, d) {
+    const C = COR_JOGADOR, ang = passo * 0.52, W = d ? 8.6 : 8, corpo = [[-32, -32.5], [-8, -W], [0, d * -1.2], [8, W], [32, 32.5]], cabeca = !d ? [[-32, -32], [32, 32]] : d > 0 ? [[-32, -32], [-10.6, -10.6], [0, -1.5], [6.5, 4.9], [11, 10.8], [32, 32]] : [[-32, -32], [-10.6, -10.6], [0, 1.6], [6.5, 8.6], [11, 11.1], [32, 32]];
+    this.vestir(c, 'lado', 'atras', j, passo, corpo); c.strokeStyle = C.contorno; c.lineWidth = 1.4;
+    this.perna(c, d * 1.7, Math.tan(ang) * 15, 0, C.calcaEscura, '#CFC9BF', 1.6); this.braco(c, d * 3.6, -31, carga ? -1.1 : ang * 0.9, C.moletomEscuro); this.perna(c, -d * 1.7, -Math.tan(ang) * 15, 0, C.calca, C.tenis, 1.6);
+    c.fillStyle = C.moletom; rr(c, -W, -34, W * 2, 21, 6); c.fill(); c.stroke();
+    if (d > 0) { c.save(); rr(c, -W, -34, W * 2, 21, 6); c.clip(); c.fillStyle = C.moletomEscuro; rr(c, 1.8, -21, 9, 5, 2); c.fill(); c.restore(); }
+    c.fillStyle = C.moletomClaro; rr(c, d < 0 ? -10.5 : -10, -37, d > 0 ? 6.8 : d ? 11 : 8, d > 0 ? 10.5 : 11, 4); c.fill(); c.stroke();
+    this.vestir(c, 'lado', 'corpo', j, passo, corpo); c.strokeStyle = C.contorno; c.lineWidth = 1.4; if (d >= 0) this.colar(c, d ? 4.2 : 4.5, d ? 1.1 : 1.05, 0.72);
+    this.braco(c, -d * 2.4, -31, tk || carga ? -1.35 : -ang * 0.9, C.moletom);
+    c.fillStyle = C.pele; circulo(c, d ? 0.7 : 1, -44, 10); c.fill(); c.stroke(); c.fillStyle = C.cabelo; c.beginPath();
+    if (d > 0) { c.arc(-0.4, -45.2, 10.6, Math.PI * 0.68, Math.PI * 1.96); c.quadraticCurveTo(7, -43.6, 3.4, -45.6); c.quadraticCurveTo(0.2, -42.6, -2.6, -43.4); c.quadraticCurveTo(-2.8, -39.4, -5.4, -36.2); } else if (!d) { c.arc(-0.4, -45.3, 10.6, Math.PI * 0.58, Math.PI * 1.985); c.quadraticCurveTo(8.2, -43.8, 5.6, -45.8); c.quadraticCurveTo(3.4, -42.8, 1, -43.6); c.quadraticCurveTo(0.6, -39.2, -2.2, -35.4); } else { c.arc(-0.2, -45.1, 10.7, Math.PI * 0.44, Math.PI * 2.03); c.quadraticCurveTo(6.4, -41.6, 4.6, -36.4); } c.closePath(); c.fill();
+    if (d > 0) { c.fillStyle = '#1A1220'; if (j.piscar > 0) { circulo(c, 3.9, -42.5, 1.5); c.fill(); elipse(c, 8.9, -42.5, 0.95, 1.45); c.fill(); } else { c.fillRect(2.6, -42.7, 2.8, 0.9); c.fillRect(8.1, -42.7, 1.6, 0.9); } } else if (!d) { c.fillStyle = '#1A1220'; if (j.piscar > 0) { circulo(c, 6.4, -42.5, 1.5); c.fill(); } else c.fillRect(5.2, -42.7, 2.8, 0.9); }
+    this.vestir(c, 'lado', 'cabeca', j, passo, cabeca); c.strokeStyle = C.contorno; c.lineWidth = 1.4;
+  },
+};
 
 /* ========== 52. EXPANSÃO 2.5 · CINEMA ==========
    As cenas da história com cara de filme. Nada muda no jogo em si: só o que se vê durante as cenas.
@@ -26637,6 +26856,8 @@ const Cinema = {
     RouboCena: { pose: [[0, 'sereno', 1, 0], [2.6, 'calmo', 1, 0], [3.6, 'surpreso', 1, 0.9], [7.2, 'bravo', 1, 1], [11, 'estende', 1, 1], [15.1, 'surpreso', 1, 0], [19.2, 'joelhos', 1, 0], [23.4, 'joelhosOlha', 1, 0.5], [25.4, 'recebe', 1, 0], [28, 'bravo', 1, 0]], plano: [[0, 1.5, 0.3, 0.56], [3, 1.05, 0.5, 0.5], [7.2, 1.4, 0.68, 0.5], [10.6, 1.08, 0.5, 0.52], [14.4, 1, 0.5, 0.5], [19.6, 1.55, 0.42, 0.6], [23, 1.25, 0.5, 0.56], [27.8, 1, 0.5, 0.5]], lado: 0.9 },
     SupremoCena: { pose: [[0, 'bravo', 1, 0.9], [4.2, 'surpreso', 1, 0.8], [8, 'surpreso', 1, 0.5], [15, 'bravo', 1, 0.5], [22.4, 'bravo', 1, 0]], plano: [[0, 1.4, 0.72, 0.6], [3.4, 1.12, 0.5, 0.55], [7, 1, 0.5, 0.45], [11, 1.4, 0.5, 0.36], [14.6, 1, 0.5, 0.5], [19.2, 1.45, 0.5, 0.34], [22.4, 1.6, 0.26, 0.58], [25.4, 1.1, 0.5, 0.5]], lado: 0.9 },
     QuedaCena: { pose: [[0, 'joelhos', 1, 0], [13.4, 'joelhosOlha', 1, 0], [16.5, 'recebe', 1, 0], [19, 'surpreso', 1, 0], [21.5, 'maos', 1, 0], [24.4, 'sereno', 1, 0], [28.3, 'gloria', 1, 0], [31, 'sorriso', 1, 0]], plano: [[0, 1.12, 0.5, 0.42], [4, 1, 0.5, 0.5], [7.6, 1.35, 0.5, 0.5], [10.4, 1, 0.5, 0.5], [12.4, 1.5, 0.5, 0.62], [16, 1.1, 0.5, 0.5], [20, 1, 0.5, 0.45], [24.4, 1.4, 0.5, 0.58], [28.2, 1, 0.5, 0.5]] },
+    UniaoCena: { pose: [[0, 'calmo', 1, 0.6], [4.4, 'surpreso', 1, 0.7], [8.2, 'recebe', 1, 0.8], [12, 'surpreso', 1, 0.7], [15.2, 'ergue', 1, 0.5], [20, 'surpreso', 1, 0.6], [24.6, 'surpreso', 1, 0.6], [28, 'sereno', 1, 0.4], [31.4, 'calmo', 1, 0.8], [36, 'gloria', 1, 0], [41, 'sorriso', 1, 0]], plano: [[0, 1.2, 0.62, 0.55], [4.2, 1.5, 0.72, 0.58], [8.2, 1.15, 0.55, 0.52], [12, 1.35, 0.5, 0.5], [14.2, 1, 0.5, 0.5], [20, 1.2, 0.5, 0.48], [24.4, 1.3, 0.5, 0.45], [26.2, 1.02, 0.5, 0.5], [31.2, 1.4, 0.72, 0.55], [33.8, 1.3, 0.34, 0.55], [36.6, 1, 0.5, 0.5]] },
+    GratoCena: { plano: [[0, 1, 0.5, 0.5], [3.8, 1.45, 0.5, 0.6], [6.7, 1, 0.5, 0.5], [8.2, 1.04, 0.5, 0.5], [12.8, 1.02, 0.5, 0.5], [15, 1, 0.5, 0.5]] },
     AcordoCena: { plano: [[0, 1, 0.5, 0.5], [3.8, 1.45, 0.62, 0.54], [6.8, 1.35, 0.44, 0.54], [12.2, 1.5, 0.62, 0.53], [14.8, 1.4, 0.4, 0.54], [17.4, 1.2, 0.54, 0.53], [18.2, 1.55, 0.64, 0.5], [21.4, 1.3, 0.46, 0.54], [23.4, 1.45, 0.62, 0.5]] },
     TemploCena: { plano: [[0, 1, 0.5, 0.5], [3.6, 1.45, 0.36, 0.54], [6.8, 1.45, 0.56, 0.54], [11.2, 1.5, 0.38, 0.54], [14.2, 1.45, 0.56, 0.52], [17.6, 1.2, 0.42, 0.54], [22.2, 1.25, 0.5, 0.53], [25.6, 1.4, 0.36, 0.54]] },
     PraiaCena: { plano: [[0, 1, 0.5, 0.5], [3.8, 1.5, 0.34, 0.54], [7.6, 1.45, 0.5, 0.54], [11.8, 1.6, 0.36, 0.54], [14.8, 1.35, 0.34, 0.55], [19.6, 1.3, 0.42, 0.52], [22.4, 1.15, 0.58, 0.46], [24.6, 1.45, 0.66, 0.42]] },
@@ -26697,7 +26918,7 @@ const Cinema = {
 
 /* ---------- 52d. LIGAÇÕES ---------- */
 {
-  const CEN = { RouboCena, SupremoCena, QuedaCena, GuardiaCena, SussurroCena, ForjaCena, MontanhaCena, PraiaCena, TemploCena, AcordoCena, FimCena, ObsVislumbre, ObsCena }, rgbDe = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ''), n = m ? m[1].split(',').map(Number) : [200, 180, 255, 0.5]; return [n.slice(0, 3).join(','), n[3] === undefined ? 1 : n[3]]; };
+  const CEN = { RouboCena, SupremoCena, QuedaCena, GuardiaCena, SussurroCena, ForjaCena, MontanhaCena, PraiaCena, TemploCena, AcordoCena, UniaoCena, GratoCena, FimCena, ObsVislumbre, ObsCena }, rgbDe = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ''), n = m ? m[1].split(',').map(Number) : [200, 180, 255, 0.5]; return [n.slice(0, 3).join(','), n[3] === undefined ? 1 : n[3]]; };
   // cenas de tela cheia: a câmera entra por dentro do setTransform de cada uma
   for (const [id, S] of Object.entries(CEN)) {
     // em cena de tela cheia, 1,5 ponto por pixel já é nítido e pinta quase metade
@@ -29134,7 +29355,7 @@ Object.assign(DesenhoBN, {
     c.fillStyle = pele; c.strokeStyle = tr; c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, -77, 9.400, 11.500, 0, 0, 6.2832); c.fill(); c.stroke(); if (!f) { const fecha = joelho && !e.livre || P === 'tonto', brava = !e.livre && !joelho; for (const s of [-1, 1]) { const falha = solta && s > 0; if (fecha) { c.strokeStyle = '#2A160C'; c.lineWidth = 1.7; c.beginPath(); c.arc(s * 4, -77.500, 2.300, 0.2, 2.9); c.stroke(); } else { c.fillStyle = falha ? '#062420' : '#FFFFFF'; c.beginPath(); c.ellipse(s * 4, -77, 2.600, 2.900, 0, 0, 6.2832); c.fill(); c.fillStyle = falha ? '#35FFE2' : '#C98A1E'; if (falha) c.fillRect(s * 4 - 1.700, -78.700, 3.400, 3.400); else { circulo(c, s * 4, -76.800, 1.600); c.fill(); } } c.strokeStyle = '#C9CEDD'; c.lineWidth = 1.600; c.beginPath(); c.moveTo(s * 1.800, brava ? -80.500 : -82.500); c.lineTo(s * 6.800, brava ? -83.200 : -81.500); c.stroke(); } if (e.livre || solta) { c.strokeStyle = 'rgba(170,225,255,0.95)'; c.lineWidth = 1.300; c.beginPath(); c.moveTo(-4.500, -74); c.lineTo(-5, -69.500); c.stroke(); } c.strokeStyle = '#4A2014'; c.lineWidth = 1.500; c.beginPath(); if (e.livre) c.arc(0, -72.500, 2.700, 0.3, 2.84); else { c.moveTo(-2.300, -71); c.lineTo(2.300, -71); } c.stroke(); }
     c.fillStyle = cab; c.beginPath(); c.moveTo(-9, -80); c.quadraticCurveTo(-4, -91, 0, -88); c.quadraticCurveTo(6, -91, 9, -80); c.quadraticCurveTo(4, -86, 0, -84); c.quadraticCurveTo(-5, -86, -9, -80); c.closePath(); c.fill(); c.fillStyle = m1; c.strokeStyle = tr; c.lineWidth = 1.800; c.beginPath(); c.moveTo(-13, -60); c.quadraticCurveTo(-20, -96, 0, -98); c.quadraticCurveTo(20, -96, 13, -60); c.quadraticCurveTo(14, -86, 0, -90); c.quadraticCurveTo(-14, -86, -13, -60); c.closePath(); c.fill(); c.stroke(); if (!f) { c.strokeStyle = ouro; c.lineWidth = 1.700; c.beginPath(); c.moveTo(-11.500, -64); c.quadraticCurveTo(-13, -86, 0, -89.500); c.quadraticCurveTo(13, -86, 11.500, -64); c.stroke(); }
     // a caixa dela, vazia
-    const bx = cx ? 0 : joelho ? 40 : 38, by = cx ? -34 : joelho ? -13 : -62 + o * 0.6; if (!(joelho && solta && !e.livre)) { c.save(); c.translate(bx, by); const u = cx ? 1.5 : 1; c.scale(u, u); if (cx && !f) { c.save(); c.globalCompositeOperation = 'lighter'; Brilho.ponto(c, 0, -8, 40, COR_GUARDIA[3], 0.7); c.restore(); } c.fillStyle = f || '#6A4710'; c.strokeStyle = tr; c.lineWidth = 1.600; c.fillRect(-11, -6, 22, 12); c.strokeRect(-11, -6, 22, 12); c.fillStyle = ouro; c.fillRect(-11, -1.500, 22, 2.600); if (cx) { c.save(); c.translate(0, -7); c.rotate(-0.5); c.fillRect(-11, -8, 22, 5); c.strokeRect(-11, -8, 22, 5); c.restore(); c.fillStyle = '#050814'; c.fillRect(-9, -7, 18, 3.500); } else { c.fillRect(-12, -10, 24, 4.500); c.strokeRect(-12, -10, 24, 4.500); } c.restore(); }
+    const bx = cx ? 0 : joelho ? 40 : 38, by = cx ? -34 : joelho ? -13 : -62 + o * 0.6; if (!(joelho && solta && !e.livre) && !e.semCaixa) { c.save(); c.translate(bx, by); const u = cx ? 1.5 : 1; c.scale(u, u); if (cx && !f) { c.save(); c.globalCompositeOperation = 'lighter'; Brilho.ponto(c, 0, -8, 40, COR_GUARDIA[3], 0.7); c.restore(); } c.fillStyle = f || '#6A4710'; c.strokeStyle = tr; c.lineWidth = 1.600; c.fillRect(-11, -6, 22, 12); c.strokeRect(-11, -6, 22, 12); c.fillStyle = ouro; c.fillRect(-11, -1.500, 22, 2.600); if (cx) { c.save(); c.translate(0, -7); c.rotate(-0.5); c.fillRect(-11, -8, 22, 5); c.strokeRect(-11, -8, 22, 5); c.restore(); c.fillStyle = '#050814'; c.fillRect(-9, -7, 18, 3.500); } else { c.fillRect(-12, -10, 24, 4.500); c.strokeRect(-12, -10, 24, 4.500); } c.restore(); }
   },
 });
 
@@ -29160,7 +29381,7 @@ const GuardiaSalva = {
   X: 1012, Y: 652, falas: ['“Você podia ter me vencido. Escolheu me ajudar.”', '“Ele nunca me disse o nome dele. Eu devia ter perguntado.”', '“Aurora me contou o que viu. Eu não quis ouvir.”', '“Me dê um tempo para respirar. Depois eu te entrego a minha caixa.”'], i: 0, t: 0,
   onde() { const A = Arautos, d = PedraFalha.dados(); if (!d.boss || Vazio.ativo || !MapaG.on || Busca.luta || emTreino()) return null; return !d.vista && A.de ? A.de : { x: this.X, y: this.Y }; },
   atualizar(dt) { const p = this.onde(), j = Jogo.jogador; this.perto = !!p && !!j && !Cena.atual && Math.hypot(j.x - p.x, j.y - p.y) < 105; if (!this.perto) { if (this.t > 0) { this.t = 0; this.i = (this.i + 1) % this.falas.length; } return; } if ((this.t += dt) > 5) { this.t = 0.01; this.i = (this.i + 1) % this.falas.length; } },
-  desenhar(c, s, t) { const K = CONFIG.K; c.save(); c.translate(s.x, s.y * K); c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, 0, 1, 24, 9); c.fill(); c.scale(0.68, 0.68); DesenhoBN.guardia(c, { L: GUARDIA, fase: 1, livre: true, id: 1 }, t, null, 'ajoelha', 0); c.restore(); },
+  desenhar(c, s, t) { const K = CONFIG.K; c.save(); c.translate(s.x, s.y * K); c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, 0, 1, 24, 9); c.fill(); c.scale(0.68, 0.68); DesenhoBN.guardia(c, { L: GUARDIA, fase: 1, livre: true, id: 1, semCaixa: Uniao.feita() }, t, null, Uniao.feita() ? null : 'ajoelha', 0); c.restore(); },
   balao(c) { if (!this.perto || this.t <= 0) return; const p = this.onde(); if (!p) return; const f = this.falas[this.i], m = f.lastIndexOf(' ', Math.ceil(f.length / 2) + 4), l = f.length > 34 ? [f.slice(0, m), f.slice(m + 1)] : [f]; c.save(); c.globalAlpha *= Math.min(1, this.t * 4); c.font = '600 13px system-ui, sans-serif'; c.textAlign = 'center'; const w = Math.max(...l.map((x) => c.measureText(x).width)) + 22, h = l.length * 17 + 12, pe = Render.h > Render.w, px = pe ? p.x - 20 : p.x + 46 + w / 2, y = p.y * CONFIG.K + (pe ? -92 : h / 2 - 26); c.fillStyle = 'rgba(10,14,34,0.94)'; c.strokeStyle = '#E9BE62'; c.lineWidth = 1.6; rr(c, px - w / 2, y - h, w, h, 8); c.fill(); c.stroke(); c.fillStyle = '#FFF6E0'; l.forEach((x, i) => c.fillText(x, px, y - h + 19 + i * 17)); c.restore(); },
 };
 {
@@ -29174,6 +29395,143 @@ const GuardiaSalva = {
 { const irO = TesteModo.ir; TesteModo.ir = function (acao) { if (acao !== 'falha_resgate') { Arautos.direto = false; return irO.apply(this, arguments); } irO.call(this, 'falha_boss'); Arautos.direto = true; }; }
 TesteModo.OPCOES.push(['A guardiã e a Pedra da Falha', [['falha_boss', 'Boss: a guardiã'], ['falha_resgate', 'Direto na etapa 3: soltar a guardiã'], ['falha_tudo', 'Pedra da Falha com todos os poderes'], ['falha_nivel1', 'Pedra da Falha no nível 1'], ['falha_cena', 'A história desde o começo'], ['falha_nasce', 'A pedra vem para o herói'], ['falha_escolha', 'Trancar uma das cinco']]]);
 
+/* ========== 63. EXPANSÃO 2.13 · A UNIÃO (fim da parte 3) ==========
+   A guardiã entrega a caixa dela, as duas viram uma com 13 encaixes e o selo quebra: antes de cada luta ele escolhe
+   quaisquer quatro das treze. As outras nove ficam na caixa e continuam ajudando com o poder passivo.
+   - Estado: Perfil.dados.uniao = { vista, ondas, grato }. As que estão na caixa continuam em Perfil.dados.selo.pedras. */
+const Uniao = {
+  espera: 0, chamou: false, tinha: false, depois: 0,
+  dados() { const P = Perfil.dados; if (!P) return {}; if (!P.uniao || typeof P.uniao !== 'object') P.uniao = {}; return P.uniao; },
+  feita() { return !!this.dados().vista && Selo.feito(); },
+  pronta() { return Selo.feito() && !!PedraFalha.dados().escolha && !this.dados().vista; },
+  // ela já chamou: as ondas esperam ele ir até lá
+  segura() { return this.pronta() && this.chamou; },
+  pertoDela() { const p = this.segura() && GuardiaSalva.onde(), j = Jogo.jogador; return !!p && !!j && !j.morto && Fluxo.estado === 'jogando' && !Cena.atual && Math.hypot(j.x - p.x, j.y - p.y) < 92; },
+  podeTrocar() { const j = Jogo.jogador; return this.feita() && MapaG.on && !Vazio.ativo && !Busca.luta && !emTreino() && !!j && !j.morto && !Cena.atual && !Jogo.inimigos.length; },
+  comecar() { Arautos.parar(); Perfil.gravar(); Seguro.copiar('uniao'); UniaoCena.comecar(); },
+  cenaVista() { const d = this.dados(), j = Jogo.jogador; d.vista = d.vista || Date.now(); d.ondas = 0; this.chamou = false; this.tinha = false; Object.assign(j, { x: 900, y: 806, kx: 0, ky: 0 }); j.vida = j.vidaMax; Vento.lufadas = 10; Perfil.gravar(); this.abrir(true); },
+  gratoVisto() { this.dados().grato = Date.now(); Vento.lufadas = 10; Perfil.gravar(); Hud.aviso('Quem agradeceu? E por quê? Escolha bem as suas quatro.', false); Hud.tAviso = 6; },
+  abrir(primeira) { if (Fluxo.estado !== 'jogando') return; Vazio.abrirCartao(() => Telas.quatroPedras(() => Vazio.fecharCartao(), primeira)); },
+  escolher(quatro) {
+    const s = Selo.dados(), j = Jogo.jogador, antes = Selo.comigo(), todas = Selo.minhas(), novas = quatro.filter((id) => !antes.includes(id)); if (quatro.length !== 4 || !quatro.every((id) => todas.includes(id))) return false; if (!novas.length) return true;
+    if (j.segurando || j.extras.length) Telecinese.soltar(); if (j.supremo) Supremacia.terminar(); if (j.escudo) Escudo.terminar(false);
+    s.pedras = todas.filter((id) => !quatro.includes(id)); for (const id of novas) { const P = Selo.poder(id) || (id === 'ilusao' ? Ilusao : null); if (P && P.energiaMax) P.energia = P.energiaMax(); else if (id === 'ametista') j.energia = j.energiaMax; }
+    Selo._k = null; if (Selo.guardada(Selo.atual())) Selo.mudar(Selo.lista()[0], true); Vento.lufadas = Math.max(Vento.lufadas, 5); Perfil.gravar();
+    novas.forEach((id, i) => { const C = SELAVEIS[id].cor; Selo.anel(j.x, j.y, 90 + i * 55, C[1]); Selo.anel(900, 700, 110 + i * 30, C[1]); for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283; Efeitos.particula(j.x, j.y, 26, { vx: Math.cos(a) * (150 + i * 40), vy: Math.sin(a) * (120 + i * 30), vz: 50, cor: C[0], vida: 0.8, tam: 2.4, aditivo: true }); } }); Som.tocar('reliquia'); Som.tocar('escudo'); vibrar([20, 30, 40]); return true;
+  },
+  atualizar(dt) {
+    if (this.pronta()) { if (this.chamou || Arautos.quieto || !MapaG.on || !Ascensao.livre()) return; if ((this.espera += dt) > 8) { this.espera = 0; this.chamou = true; GuardiaSalva.t = 0; Som.tocar('reliquia'); Hud.anunciar('A guardiã', '“Já respirei.”', '“Venha buscar a minha caixa.”', '', 3.2); } return; }
+    const d = this.dados(); if (!this.feita() || d.grato || !MapaG.on || Vazio.ativo || Cena.atual) return; if (Jogo.inimigos.length) { this.tinha = true; this.depois = 0; return; }
+    // depois da primeira luta com as quatro que ele escolheu, alguém agradece
+    if (this.tinha && Ascensao.livre() && (this.depois += dt) > 2.4) { this.tinha = false; this.depois = 0; d.ondas = (d.ondas || 0) + 1; Arautos.parar(); GratoCena.comecar(); }
+  },
+  // a caixa antiga, do jeito que ela era, para a cena
+  caixaVelha(c, t) { this.velha.call(MapaG, c, { x: 0, y: 0 }, t); },
+  caixaNova(c, s, t) {
+    c.save(); c.translate(s.x, s.y * CONFIG.K); const ab = Selo.tampa || 0; CaixaUniao.nova(c, t, { tampa: ab, acesas: (id) => (Selo.guardada(id) ? 1 : 0) });
+    // os pedaços do selo ainda flutuam em cima, soltos
+    c.save(); c.translate(0, -84 + Math.sin(t * 1.3) * 3); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(255,226,160,${(0.6 + Math.sin(t * 2.4) * 0.18).toFixed(3)})`; c.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = i * 1.2566 + t * 0.35, o = Math.sin(t * 1.1 + i * 2) * 3; c.beginPath(); c.ellipse(Math.cos(a) * 4, Math.sin(a) * 2 + o, 24, 9, 0, a, a + 0.75); c.stroke(); } c.restore(); c.restore();
+  },
+  nivel(id) { return PEDRAS_NOVAS[id] ? PEDRAS_NOVAS[id].nivel() : { ametista: () => Jogo.jogador.nivel, ilusao: () => Ilusao.nivel(), gelo: () => PoderGelo.nivel(), telepatia: () => Tele.nivel(), esmeralda: () => Esm.nivel(), obsidiana: () => Obs.nivel(), ar: () => Ar.nivel() }[id](); },
+  poderes(id) { return PEDRAS_NOVAS[id] ? PEDRAS_NOVAS[id].HAB.map((h) => ARVORE_INFO[h].nome) : Object.keys(ARVORE_INFO).filter((h) => pedraDe(h) === id && !/^pedra/.test(h) && h !== 'ilusao' && h !== 'vazio').map((h) => ARVORE_INFO[h].nome || NOME_PODER(h)); },
+};
+const NOME_PODER = (h) => ({ telecinese: 'Telecinese', rajada: 'Rajada Ametista', escudo: 'Escudo', explosao: 'Explosão', gravidade: 'Gravidade', supremacia: 'Supremacia' }[h] || h);
+Object.assign(Seguro.LIMITE, { uniao: 1 }); Object.assign(Seguro.MOTIVO, { uniao: 'Antes de juntar as duas caixas' });
+Telas.quatroPedras = function (fechar, primeira) {
+  const antes = Selo.comigo(), sel = [...antes], ids = Selo.minhas(), curto = (id) => (SELAVEIS[id].curto || SELAVEIS[id].nome).replace('Obsid.', 'Obsidiana'); let foco = null;
+  this.abrir(`<p class="pre">${primeira ? 'Guardião das Treze Pedras' : 'A caixa das treze pedras'}</p><h2 class="titulo-cartao">Escolha suas quatro</h2><p class="texto">${primeira ? 'Entre uma luta e outra, troque quando quiser: na caixa ou no botão Pedra, no alto.' : 'As que ficam na caixa ajudam com o poder passivo.'}</p>
+    <div class="quatro"><div class="quatro-grade" role="group" aria-label="Pedras">${ids.map((id) => `<button class="quatro-item" data-id="${id}" style="--pr:${SELAVEIS[id].cor[1]}">${svgSelo(id)}<b>${curto(id)}</b><small>nível ${Uniao.nivel(id)}</small></button>`).join('')}</div>
+    <div class="quatro-info" aria-live="polite"></div></div>
+    <div class="acoes-cartao quatro-acoes"><button class="btn btn--primario" id="b-quatro-ok"></button><button class="btn btn--secundario" id="b-quatro-nao">Deixar como estava</button></div>`, (cam) => {
+    const ok = cam.querySelector('#b-quatro-ok'), info = cam.querySelector('.quatro-info'), ab = performance.now();
+    const pinta = (aviso) => {
+      cam.querySelectorAll('.quatro-item').forEach((b) => b.setAttribute('aria-pressed', sel.includes(b.dataset.id))); ok.disabled = sel.length !== 4; ok.textContent = sel.length === 4 ? 'Levar estas quatro' : `Escolha mais ${4 - sel.length}`;
+      if (!foco) { info.innerHTML = '<p>Toque em uma pedra para tirar ou colocar. Aqui aparece o que ela faz.</p>'; return; } const S = SELAVEIS[foco], dentro = sel.includes(foco);
+      info.innerHTML = `${aviso ? `<p class="quatro-aviso">${aviso}</p>` : ''}<p><b>${S.nome}</b> · ${dentro ? 'vai com você' : 'fica na caixa'}</p><p>${dentro ? Uniao.poderes(foco).join(' · ') : `<em>${S.passivo}:</em> ${descSelo(foco)}`}</p>`;
+    };
+    cam.querySelectorAll('.quatro-item').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.id, i = sel.indexOf(id); foco = id; if (i >= 0) sel.splice(i, 1); else if (sel.length >= 4) { Som.tocar('erro'); pinta('Quatro é o limite. Tire uma antes.'); return; } else sel.push(id); Som.tocar('clique'); pinta(); }));
+    ok.addEventListener('click', () => { if (sel.length !== 4 || performance.now() - ab < 450) return; Som.tocar('clique'); fechar(); Uniao.escolher(sel); }); cam.querySelector('#b-quatro-nao').addEventListener('click', () => { if (performance.now() - ab < 450) return; Som.tocar('clique'); fechar(); }); pinta();
+  }, 'cartao--poder cartao--selo cartao--quatro');
+};
+{
+  Uniao.velha = MapaG.caixa; MapaG.caixa = function (c, s, t) { if (Uniao.feita()) Uniao.caixaNova(c, s, t); else Uniao.velha.call(this, c, s, t); };
+  const caiO = Telas.caixaGuardiao; Telas.caixaGuardiao = function (fechar) { if (!Uniao.feita()) return caiO.call(this, fechar); if (Uniao.podeTrocar()) return this.quatroPedras(fechar); this.abrir('<p class="pre">A caixa das treze pedras</p><h2 class="titulo-cartao">No meio da luta, não</h2><p class="texto">Vença os inimigos por perto e volte para trocar suas quatro pedras.</p><div class="acoes-cartao"><button class="btn btn--primario" id="b-caixa-ok" data-foco>Fechar</button></div>', (cam) => cam.querySelector('#b-caixa-ok').addEventListener('click', () => { Som.tocar('clique'); fechar(); }), 'cartao--poder cartao--obs'); };
+  const defO = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v) { if (Uniao.pertoDela()) v = 'Receber a caixa'; else if (Uniao.feita() && MapaG.perto()) v = 'Escolher as quatro'; } return defO.call(this, k, v, fn); };
+  const intO = Vazio.interagir; Vazio.interagir = function () { if (!this.ativo && Uniao.pertoDela()) { Som.iniciar(); Som.tocar('clique'); Uniao.comecar(); return; } return intO.apply(this, arguments); };
+  const ilO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { ilO.call(this, dt); if (Fluxo.estado === 'jogando' && !Roubo.ativo()) Uniao.atualizar(dt); };
+  const parO = Vento.parque; Vento.parque = function (dt) { if (Uniao.segura()) return; return parO.call(this, dt); };
+  const bloO = Ilusao.bloquearAmetista; Ilusao.bloquearAmetista = function () { if (Uniao.feita() && Selo.regra() && Selo.guardada('ametista')) { Som.tocar('erro'); Hud.toast('A Ametista ficou na caixa. Troque suas quatro entre uma luta e outra.'); return true; } return bloO.call(this); };
+  const abaO = Telas.abasPedras; Telas.abasPedras = function (sel) { const h = abaO.call(this, sel); return Uniao.feita() ? h.replace('<b>Selada na caixa.</b>', '<b>Na caixa agora.</b>') : h; };
+  const mdsO = Telas.montarMundos; Telas.montarMundos = function (painel) { mdsO.call(this, painel); if (Uniao.feita()) { const p = painel.querySelector('.texto'); if (p) p.insertAdjacentHTML('afterend', '<p class="nota" style="text-align:center;margin:0 0 8px"><b>Guardião das Treze Pedras</b>: as duas caixas viraram uma.</p>'); } };
+  const objO = Vento.objetivo; Vento.objetivo = function () { if (Uniao.segura()) return ['As duas caixas', 'A guardiã está do lado da caixa. Vá até ela.']; if (Uniao.pronta() && Arautos.fase() === 'fim') return ['As duas caixas', 'A guardiã está livre e quer entregar a caixa dela para você. Dê um momento a ela.']; if (Uniao.feita() && Arautos.fase() === 'fim') return Uniao.dados().grato ? ['Guardião das Treze Pedras', 'Alguém agradeceu por você juntar tudo. A história continua na parte 4.'] : ['Guardião das Treze Pedras', 'Escolha quatro pedras e experimente na próxima luta.']; return objO.call(this); };
+  const ondO = Fluxo.textoOnda; Fluxo.textoOnda = function () { return this.estado !== 'abertura' && Uniao.segura() && MapaG.on && !Vazio.ativo && !Busca.luta ? 'Vá até a guardiã' : ondO.call(this); };
+  const comO = Fluxo.comecar; Fluxo.comecar = function () { Uniao.espera = 0; Uniao.chamou = false; Uniao.tinha = false; Uniao.depois = 0; return comO.apply(this, arguments); };
+  const novO = Perfil.novoJogo; Perfil.novoJogo = function () { novO.apply(this, arguments); this.dados.uniao = {}; this.gravar(); };
+  const munO = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { munO.call(this, c, t, j); const p = j && !j.morto && !Cena.atual && Uniao.segura() && GuardiaSalva.onde(); if (!p) return; const K = CONFIG.K, dx = p.x - j.x, dy = (p.y - j.y) * K; if (Math.hypot(dx, dy) < 150) return; const a = Math.atan2(dy, dx); c.save(); c.translate(j.x + Math.cos(a) * 58, j.y * K - 22 + Math.sin(a) * 58); c.rotate(a); c.translate(Math.sin(t * 5) * 3, 0); DesenhoBN.forma(c, [[12, 0], [-7, -8], [-3, 0], [-7, 8]], '#FFE2A0', '#FFF', 1.5); c.restore(); };
+  // o que ela fala muda com a história
+  const F = GuardiaSalva.falas; Object.defineProperty(GuardiaSalva, 'falas', { get() { return Uniao.feita() ? (Uniao.dados().grato ? ['“Você também ouviu? Ele agradeceu.”', '“Se ele queria as treze juntas… nós fizemos o que ele queria.”', '“Escolha bem as suas quatro. Ele vai voltar.”'] : ['“Que estranho. As minhas mãos estão leves.”', '“Treze pedras. Nem eu sabia que cabiam juntas.”', '“Troque sempre. Cada luta pede quatro diferentes.”']) : Uniao.segura() ? ['“Está pronto? Então pegue.”'] : F; } });
+  // o botão das quatro pedras, só entre uma luta e outra
+  const hudO = Hud.atualizar; Hud.atualizar = function (dt) { hudO.call(this, dt); const v = Fluxo.estado === 'jogando' && Uniao.podeTrocar(), b = document.getElementById('btn-quatro'); if (b && b._v !== v) { b._v = v; b.hidden = !v; } };
+  const iniO = HudAr.iniciar; HudAr.iniciar = function () { iniO.call(this); if (document.getElementById('btn-quatro')) return; document.getElementById('btn-vazio').insertAdjacentHTML('beforebegin', '<button class="btn-redondo btn-quatro" id="btn-quatro" aria-label="Escolher as quatro pedras" hidden><svg viewBox="0 0 24 24"><path d="M12 2.500l3.200 3.700L12 9.900 8.800 6.200zM12 14.100l3.200 3.700-3.200 3.700-3.200-3.700zM6.200 8.300l3.200 3.700-3.200 3.700L3 12zM17.800 8.300L21 12l-3.200 3.700-3.200-3.700z"/></svg></button>'); document.getElementById('btn-quatro').addEventListener('click', () => { Som.iniciar(); if (!Uniao.podeTrocar()) return; Som.tocar('clique'); Uniao.abrir(); }); };
+  // modo de teste
+  TesteModo.OPCOES.push(['A união das duas caixas', [['uniao_cena', 'A guardiã entrega a caixa'], ['uniao_escolha', 'Escolher quatro das treze'], ['uniao_grato', 'O homem sem rosto agradece'], ['uniao_livre', 'Jogar com as treze pedras']]]);
+  const irO = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (Perfil.dados) Perfil.dados.uniao = {}; if (!acao.startsWith('uniao_')) return irO.apply(this, arguments); irO.call(this, 'falha_tudo'); Perfil.dados.uniao = {}; const q = acao.slice(6), d = Uniao.dados(); Uniao.chamou = false; Uniao.espera = 0; Arautos.quieto = false; Object.assign(Jogo.jogador, { x: 900, y: 806 });
+    if (q === 'cena') { Vento.lufadas = 30; Uniao.espera = 7; Perfil.gravar(); return; } d.vista = Date.now(); d.ondas = 1; if (q !== 'grato') d.grato = Date.now(); Arautos.quieto = true; Selo._k = null; Perfil.gravar(); if (q === 'escolha') { Vento.lufadas = 12; Uniao.abrir(true); } else if (q === 'grato') { Vento.lufadas = 20; GratoCena.comecar(); } else Vento.lufadas = 6;
+  };
+  const tudO = TMTeste.tudo; TMTeste.tudo = function () { Perfil.dados.uniao = {}; return tudO.apply(this, arguments); };
+}
+/* ========== 64b. (2.14) TELA MAIS LIMPA ==========
+   - Só aparece a barra de energia da pedra em uso. As outras ficam no quadro das pedras.
+   - Trocar de pedra: botão no alto, ao lado do Vazio. Abre um quadro com as pedras que ele carrega e o jogo pausa.
+   - A Mente virou um dos poderes da Telepatia. Na caixa, ela não abre. O Vazio só abre com a Ametista entre as dele.
+   - De pé, o jogo pede para virar o celular. */
+const Joias = {
+  id: null,
+  disponiveis() {
+    if (Selo.regra()) return Selo.lista(); const f = !emTreino(), l = ['ametista']; if (Ilusao.liberada()) l.push('ilusao'); if (PoderGelo.desperta()) l.push('gelo'); if (Tele.formada() && f) l.push('telepatia'); if (Esm.formada() && f) l.push('esmeralda'); if (Obs.desperta() && f) l.push('obsidiana'); if (PoderAr.disponivel()) l.push('ar'); for (const P of novasLista()) if (P.poder.disponivel()) l.push(P.id); return l;
+  },
+  pode() { const j = Jogo.jogador; return !!Perfil.dados && Ilusao.liberada() && !!j && !j.morto && !Roubo.valendo() && (!Vazio.ativo || ReinoMente.ativo) && this.disponiveis().length > 1; },
+  energia(id) { const j = Jogo.jogador, P = id === 'ametista' ? null : id === 'ilusao' ? Ilusao : Selo.poder(id); return P ? [P.energia, P.energiaMax()] : [j.energia, j.energiaMax]; },
+  abrir() { if (Fluxo.estado !== 'jogando' || Cena.atual || !this.pode()) return; if (PoderGelo.nevasca) { Som.tocar('erro'); Hud.toast('Espere a Nevasca acabar para trocar de pedra.'); return; } Som.tocar('clique'); Vazio.abrirCartao(() => Telas.joias(() => Vazio.fecharCartao())); },
+  usar(id) { if (id === Selo.atual()) return; const no = ReinoMente.ativo, va = Vazio.ativo; if (no) { Vazio.ativo = false; ReinoMente.ativo = false; } try { this.largar(); Selo.mudar(id); } finally { if (no) { Vazio.ativo = va; ReinoMente.ativo = true; } } },
+  // o que a Ametista estava fazendo termina antes da troca
+  largar() { const j = Jogo.jogador; if (j.segurando || j.extras.length) Telecinese.soltar(); if (j.inimigoTk) TK.largarInimigo(); if (j.supremo) Supremacia.terminar(); if (j.escudo) Escudo.terminar(false); j.cargaRajada = 0; j.disparos = 0; j.cargaExplosao = 0; j.segundaOnda = 0; },
+};
+Telas.joias = function (fechar) {
+  const ids = Joias.disponiveis(), at = Selo.atual();
+  this.abrir(`<h2 class="titulo-cartao">Trocar de pedra</h2><div class="joias" style="--n:${Math.min(ids.length, 4)};--nd:${ids.length > 4 ? Math.min(7, ids.length) : ids.length}">${ids.map((id) => { const S = SELAVEIS[id], [e, m] = Joias.energia(id); return `<button class="joia" data-id="${id}" aria-pressed="${id === at}" style="--pr:${S.cor[1]}" ${id === at ? 'data-foco' : ''}>${svgSelo(id)}<b>${(S.curto || S.nome).replace('Obsid.', 'Obsidiana')}</b><small>${id === at ? 'em uso' : `nível ${Uniao.nivel(id)}`}</small><i class="joia__energia" role="img" aria-label="Energia ${Math.floor(e)} de ${m}"><i style="width:${clamp(e / m * 100, 0, 100).toFixed(0)}%"></i></i></button>`; }).join('')}</div>
+    <div class="acoes-cartao joias-acoes">${Uniao.podeTrocar() ? '<button class="btn btn--secundario" id="b-joias-quatro">Escolher outras quatro</button>' : ''}<button class="btn btn--secundario" id="b-joias-volta">Voltar ao jogo</button></div>`, (cam) => {
+    const ab = performance.now(), ok = () => performance.now() - ab > 250; cam.querySelectorAll('.joia').forEach((b) => b.addEventListener('click', () => { if (!ok()) return; fechar(); if (b.dataset.id === at) Som.tocar('clique'); else Joias.usar(b.dataset.id); }));
+    cam.querySelector('#b-joias-volta').addEventListener('click', () => { if (!ok()) return; Som.tocar('clique'); fechar(); }); const q = cam.querySelector('#b-joias-quatro'); if (q) q.addEventListener('click', () => { if (!ok()) return; Som.tocar('clique'); this.quatroPedras(fechar); });
+  }, 'cartao--poder cartao--joias' + (ids.length > 4 ? ' cartao--joias-mais' : ''));
+};
+const Virar = {
+  emPe: false, parou: false, el: null, mq: window.matchMedia('(orientation: portrait) and (pointer: coarse) and (max-width: 600px)'),
+  montar() {
+    if (this.el) return; const d = this.el = document.createElement('div'); d.id = 'virar'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Vire o celular');
+    d.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="virar__cel"><rect x="38" y="18" width="44" height="84" rx="8"/><path d="M55 25h10"/><path class="virar__gema" d="M60 46l9 8-3 13-6 6-6-6-3-13z"/></g><path class="virar__seta" d="M96 34a44 44 0 0 1 8 34M104 68l7-9M104 68l-10-5"/></svg><b>Vire o celular</b><p>O jogo foi feito para jogar com a tela deitada.</p><button class="btn btn--secundario btn--pequeno">Jogar em pé mesmo</button>';
+    d.querySelector('button').addEventListener('click', () => { this.emPe = true; this.conferir(); }); document.body.append(d); const f = () => this.conferir(); if (this.mq.addEventListener) this.mq.addEventListener('change', f); else this.mq.addListener(f); this.conferir();
+  },
+  conferir() { const v = this.mq.matches && !this.emPe; if (this.el.hidden === !v) return; this.el.hidden = !v; if (v) { if (Fluxo.estado === 'jogando') { Fluxo.estado = 'pausa'; Entrada.limpar(); this.parou = true; } } else if (this.parou) { this.parou = false; if (Fluxo.estado === 'pausa') Fluxo.estado = 'jogando'; } },
+};
+{
+  const iniO = HudAr.iniciar; HudAr.iniciar = function () {
+    iniO.call(this); if (document.getElementById('btn-joias')) return; document.getElementById('btn-vazio').insertAdjacentHTML('beforebegin', '<button class="btn-redondo btn-joias" id="btn-joias" aria-label="Trocar de pedra" hidden><span></span><b>Pedra</b></button>'); const b = document.getElementById('btn-joias'); b.addEventListener('click', () => { Som.iniciar(); Joias.abrir(); });
+    // o antigo botão de trocar e o de escolher quatro saem da tela
+    document.getElementById('btn-pedra').classList.add('fora-da-tela'); const q = document.getElementById('btn-quatro'); if (q) q.remove(); Virar.montar();
+  };
+  // tocar na gema ou apertar I também abre o quadro
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.gema-wrap')) { e.stopImmediatePropagation(); Som.iniciar(); Joias.abrir(); } }, true);
+  const tecO = Ilusao.tecla; Ilusao.tecla = function (e) { if (e.code === 'KeyI' && Joias.pode()) { e.preventDefault(); if (!e.repeat) Joias.abrir(); return true; } if ((e.code === 'KeyM' || e.code === 'KeyK') && Tele.formada() && !PoderMente.ativa) { if (e.code === 'KeyM') { e.preventDefault(); Som.tocar('erro'); Hud.toast('A Mente é um poder da Pedra da Telepatia. Troque para ela primeiro.'); return true; } } return tecO.call(this, e); };
+  const hudO = Hud.atualizar; Hud.atualizar = function (dt) {
+    hudO.call(this, dt); const id = Selo.atual(), v = Joias.pode(), b = document.getElementById('btn-joias'); if (!b) return; if (Joias.id !== id) { Joias.id = id; document.body.dataset.pedra = id; b.querySelector('span').innerHTML = svgSelo(id); b.setAttribute('aria-label', `Trocar de pedra. Em uso: ${SELAVEIS[id].nome}`); } if (b._v !== v) { b._v = v; b.hidden = !v; }
+    const sv = Selo.guardada('ametista') && !Vazio.ativo && !emTreino(); if (Joias.sv !== sv) { Joias.sv = sv; document.body.classList.toggle('sem-vazio', sv); }
+  };
+  const menO = MenteInterior.abrir; MenteInterior.abrir = function () { if (Selo.guardada('telepatia') && !emTreino()) { Som.tocar('erro'); Hud.toast('A Pedra da Telepatia ficou na caixa. Sem ela, a Mente não abre.'); return; } return menO.apply(this, arguments); };
+  const vzO = Vazio.entrar; Vazio.entrar = function () { if (!this.ativo && Selo.guardada('ametista') && !emTreino()) { Som.tocar('erro'); Hud.toast('O Vazio é da Ametista, e ela ficou na caixa.'); return; } return vzO.apply(this, arguments); };
+}
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -29243,7 +29601,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Seguro, MedidorFps, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Seguro, MedidorFps, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
