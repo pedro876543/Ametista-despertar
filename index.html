@@ -1286,6 +1286,10 @@ body:not([data-pedra="ametista"]) .barra--energia, body:not([data-pedra="ilusao"
 #fim-creditos .fc-fim { font: 400 26px Georgia, serif; color: #FFF4FF; margin: 50px 0 10px; }
 #fim-creditos .fc-nota { color: #CDB8FF; font-size: 14px; }
 #fim-creditos .fc-continuar { margin-top: 10px; }
+/* (3.1) o corte da Supremacia: a tela fica só com ele e o nome. Os botões somem, mas continuam no lugar (o dedo no direcional não se perde) */
+.em-corte .controles, .em-corte .hud-topo, .em-corte .chefe, .em-corte .teclas, .em-corte .interagir, .em-corte .aviso, .em-corte .toast, .em-corte .anuncio { opacity: 0 !important; transition: none !important; }
+.em-corte #cine-faixas i { transform: none; transition-duration: .16s; }
+.em-corte #cine-nome { bottom: 12%; transition-duration: .12s; }
 </style>
 </head>
 <body>
@@ -2049,7 +2053,7 @@ const Som = (() => {
     try { localStorage.setItem('ametista.som', ligado ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
     return ligado;
   }
-  return { iniciar, tocar, alternar, get ligado() { return ligado; } };
+  return { iniciar, tocar, alternar, criar(f) { Object.assign(SONS, f({ osc, chiado, acorde })); }, get ligado() { return ligado; } };
 })();
 function vibrar(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* bloqueado */ } }
 
@@ -21296,7 +21300,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '3.0.0';
+CONFIG.versao = '3.1.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -30311,6 +30315,242 @@ const EliasLivre = {
     if (q === 'cena') { Arautos.parar(); ChegadaCena.comecar(); } else if (q[0] === 'e') { d.vi[3] = ja; d.et = Number(q[1]) || 1; G.lutar(3); } else if (q === 'fim') { d.n = 4; Arautos.parar(); FinalCena.comecar(); } else { d.n = 4; d.fimVisto = ja; Perfil.gravar(); if (q === 'creditos') { Arautos.parar(); G.fimVisto(); } else Arautos.quieto = true; }
   };
 }
+/* ========== 68. EXPANSÃO 3.1 · OS PODERES COM CARA DE FILME: A AMETISTA ==========
+   Só o que se vê, a câmera e o som. Dano, custo, alcance e recarga continuam iguais.
+   68a. PEÇAS: anéis, clarões, estrelas de impacto, fitas de luz e lascas de cristal
+   68b. PODERES: a luz se junta na mão antes do golpe, rastro, impacto
+   68c. O CORTE da Supremacia: o mundo para por um instante, ele aparece de perto e o nome do poder surge
+   Próximas pedras: usar as mesmas peças com outra cor (Filme.por, Filme.fita, Filme.quebrar, Filme.juntar). */
+const Filme = {
+  fx: [], fitas: [], lascas: [], z: 0, escuro: 0, rel: 0, ultLento: -9, batidas: 0, corte: null, cortes: 0, campos: [],
+  A: '176,104,255', B: '224,190,255', O: '255,224,138', V: '122,52,235', W: '255,250,255',
+  calmo: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+  leve() { return Cinema.leve || Qualidade.fator < 0.75; },
+  limpar() { this.fx = []; this.fitas = []; this.lascas = []; this.campos = []; this.z = this.escuro = 0; this.acabarCorte(); },
+  por(tipo, x, y, o = {}) { if (this.fx.length > 40) this.fx.shift(); const f = { tipo, x, y, z: 0, r: 80, rgb: this.A, t: 0, dur: 0.5, ...o }; this.fx.push(f); return f; },
+  // rastro que acompanha alguém (tiro, objeto, inimigo arremessado) enquanto `vivo()` for verdade
+  fita(src, w, rgb, vivo, z) { if (this.fitas.length > 14) this.fitas.shift(); this.fitas.push({ src, w, rgb, vivo, z: z || (() => src.z || 0), p: [], fim: 0 }); },
+  quebrar(x, y, z, n, forca, dir) {
+    if (this.leve()) n = Math.ceil(n / 2); while (this.lascas.length > 70 - n) this.lascas.shift();
+    for (let i = 0; i < n; i++) { const a = dir ? Math.atan2(dir.y, dir.x) + (Math.random() - 0.5) * 1.7 : Math.random() * 6.283, v = forca * (0.4 + Math.random() * 0.8); this.lascas.push({ x, y, z, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 90 + Math.random() * forca * 0.7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 18, s: 2.6 + Math.random() * 4, t: 0, dur: 0.6 + Math.random() * 0.4 }); }
+  },
+  // instante de câmera lenta, no máximo um a cada segundo e meio
+  lento(s) { if (this.calmo || this.rel - this.ultLento < 1.5) return; this.ultLento = this.rel; Jogo.lentidao = Math.max(Jogo.lentidao, s); },
+  soco(v) { if (!this.calmo) this.z = clamp(this.z + v, -0.12, 0.16); },
+  mao(j) { const p = j.poseTk > 0 || j.poseRajada > 0 || j.cargaRajada > 0 || j.segurando || j.inimigoTk ? 1 : 0; return { x: j.x + j.olhar.x * 15 * p, y: j.y * CONFIG.K - j.z - 25 + j.olhar.y * 7 * p }; },
+  FORCA: { rajada: 0.8, objeto: 1.15, explosao: 0.95, supremo: 1.3, cristais: 0.8, onda: 0.65, empurrar: 0.7, escudo: 0.6 },
+  impacto(e, fonte, dir) {
+    if (this.batidas >= 5) return; this.batidas++; const f = this.FORCA[fonte], d = dir && (dir.x || dir.y) ? dir : { x: 1, y: 0 }, z = (e.elev || 0) + 24;
+    this.por('estrela', e.x - d.x * e.raio * 0.5, e.y - d.y * e.raio * 0.5, { z, r: 62 * f, a: Math.atan2(d.y * CONFIG.K, d.x), dur: 0.3, rgb: fonte === 'supremo' ? this.O : this.A });
+    this.quebrar(e.x, e.y, z, fonte === 'explosao' ? 4 : 5, 190 * f + 60, d);
+  },
+
+  /* ---------- quadro a quadro ---------- */
+  atualizar(dt) {
+    const j = Jogo.jogador; this.batidas = 0; if (!j) return; const jogando = Fluxo.estado === 'jogando' && !Cena.atual && !Palco.on;
+    for (let i = this.fx.length - 1; i >= 0; i--) { const f = this.fx[i]; f.t += dt; if (f.t >= f.dur) this.fx.splice(i, 1); }
+    for (let i = this.lascas.length - 1; i >= 0; i--) { const l = this.lascas[i]; l.t += dt; if (l.t >= l.dur) { this.lascas.splice(i, 1); continue; } l.vz -= 720 * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.z += l.vz * dt; l.rot += l.vr * dt; if (l.z < 0) { l.z = 0; l.vz *= -0.35; l.vx *= 0.5; l.vy *= 0.5; l.vr *= 0.4; } }
+    for (let i = this.fitas.length - 1; i >= 0; i--) { const f = this.fitas[i]; if (!f.fim && f.vivo()) { f.p.push({ x: f.src.x, y: f.src.y, z: f.z() }); if (f.p.length > 15) f.p.shift(); } else { f.fim += dt; f.p.shift(); if (f.p.length < 2) this.fitas.splice(i, 1); } }
+    for (const c of this.campos) if (!Jogo.campos.includes(c)) { this.por('fecha', c.x, c.y, { r: c.raio, dur: 0.35 }); this.por('clarao', c.x, c.y, { z: 14, r: 60, dur: 0.45 }); } this.campos = Jogo.campos.slice();
+    for (const s of Cristais.l) if (s.feito && !s._f) { s._f = true; this.por('coluna', s.x, s.y, { r: 13, h: 150, dur: 0.35 }); this.quebrar(s.x, s.y, 8, 4, 190); }
+    const s = j.supremo, golpe = !!s && s.golpe > 0, exp = j.cargaExplosao > 0, alvoZ = !jogando || j.morto || this.calmo ? 0 : golpe ? 0.13 : exp ? 0.06 : 0;
+    this.z += (alvoZ - this.z) * (1 - Math.exp(-(alvoZ ? 5 : 7) * dt)); const alvoE = !jogando || j.morto ? 0 : golpe ? 0.5 : exp ? 0.34 : Cristais.falta > 0 ? 0.24 : 0; this.escuro += (alvoE - this.escuro) * (1 - Math.exp(-(alvoE ? 9 : 5) * dt));
+  },
+
+  /* ---------- desenho ---------- */
+  // fios de luz que entram girando até um ponto: k = quanto já juntou (0 a 1)
+  juntar(c, x, y, R, k, rgb, n, t, ky = 0.8) {
+    c.lineCap = 'round'; for (let i = 0; i < n; i++) {
+      const f = (t * 1.9 + (i * 7 % 17) / 17) % 1, a0 = i * 2.399 + 0.4, r = R * (1 - f) * (1 - k * 0.35), a = a0 + f * 1.5, r2 = r + R * 0.26 * (1 - f * 0.6), b = a - 0.32, al = Math.sin(f * Math.PI) * (0.35 + k * 0.65);
+      const x1 = x + Math.cos(a) * r, y1 = y + Math.sin(a) * r * ky, x0 = x + Math.cos(b) * r2, y0 = y + Math.sin(b) * r2 * ky; c.strokeStyle = `rgba(${rgb},${(al * 0.5).toFixed(3)})`; c.lineWidth = 4.5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.strokeStyle = `rgba(${this.W},${al.toFixed(3)})`; c.lineWidth = 1.5; c.beginPath(); c.moveTo((x0 + x1) / 2, (y0 + y1) / 2); c.lineTo(x1, y1); c.stroke();
+    }
+  },
+  // risco de luz de lente: fino e comprido, com o miolo branco
+  risco(c, x, y, l, a, rgb) { Brilho.ponto(c, x, y, l, rgb, a * 0.8, l * 0.045); Brilho.ponto(c, x, y, l * 0.55, this.W, a, l * 0.016); },
+  ponta(c, a, l, w) { const x = Math.cos(a), y = Math.sin(a); c.moveTo(x * l, y * l); c.lineTo(-y * w, x * w); c.lineTo(-x * l * 0.45, -y * l * 0.45); c.lineTo(y * w, -x * w); c.closePath(); },
+  selo(c, R, t, a, rgb) {
+    c.strokeStyle = `rgba(${rgb},${a.toFixed(3)})`; c.lineWidth = 2; circulo(c, 0, 0, R); c.stroke(); c.lineWidth = 1.2; circulo(c, 0, 0, R * 0.86); c.stroke(); c.save(); c.rotate(t); c.beginPath(); for (const o of [0, Math.PI]) for (let i = 0; i < 3; i++) { const q = o + i * 2.0944; if (i) c.lineTo(Math.cos(q) * R * 0.86, Math.sin(q) * R * 0.86); else { c.moveTo(Math.cos(q) * R * 0.86, Math.sin(q) * R * 0.86); } if (i === 2) c.closePath(); } c.stroke();
+    c.rotate(-t * 2.2); c.beginPath(); for (let i = 0; i < 18; i++) { const q = i * 0.349, l = i % 3 ? 0.93 : 0.98; c.moveTo(Math.cos(q) * R * 0.88, Math.sin(q) * R * 0.88); c.lineTo(Math.cos(q) * R * l, Math.sin(q) * R * l); } c.stroke(); c.restore();
+  },
+  // no chão, embaixo de todos: o chão escurece um pouco e os avisos de ataque continuam por cima
+  sombra(c) { if (this.escuro < 0.01) return; c.save(); c.setTransform(Render.dpr, 0, 0, Render.dpr, 0, 0); c.fillStyle = `rgba(9,2,28,${this.escuro.toFixed(3)})`; c.fillRect(0, 0, Render.w, Render.h); c.restore(); },
+  chao(c, t, j) {
+    const K = CONFIG.K; if (!j || j.morto) return; const s = j.supremo, golpe = !!s && s.golpe > 0, d = j.cargaExplosao > 0 && Explosao.dados(); if (!golpe && !d && !Jogo.campos.length) return; c.save(); c.globalCompositeOperation = 'lighter';
+    if (golpe || d) { const k = golpe ? clamp(1 - s.golpe / CONFIG.supremacia.golpe.preparo, 0, 1) : clamp(1 - j.cargaExplosao / (j.preparoExplosao || 0.5), 0, 1), e = 1 - Math.pow(1 - k, 3); c.save(); c.translate(j.x, j.y * K); c.scale(1, K); Brilho.ponto(c, 0, 0, 120, this.A, 0.5 * k); this.selo(c, (golpe ? 118 : 84) * (0.35 + e * 0.65), t * 1.6, 0.35 + k * 0.55, golpe ? this.O : this.B); c.restore(); }
+    for (const q of Jogo.campos) {
+      const a = clamp(q.t / 0.2, 0, 1) * clamp((q.dur - q.t) / 0.3, 0, 1), R = q.raio; c.save(); c.translate(q.x, q.y * K); c.scale(1, K); c.rotate(-t * 1.7); c.lineCap = 'round';
+      for (let i = 0; i < 4; i++) { c.beginPath(); for (let p = 0; p <= 9; p++) { const f = p / 9, r = R * (1 - f * 0.86), an = i * 1.571 + f * 2.7; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.strokeStyle = `rgba(${this.A},${(0.3 * a).toFixed(3)})`; c.lineWidth = 9; c.stroke(); c.strokeStyle = `rgba(${this.B},${(0.55 * a).toFixed(3)})`; c.lineWidth = 1.8; c.stroke(); }
+      c.restore();
+    }
+    c.restore();
+  },
+  mundo(c, t, j) {
+    const K = CONFIG.K, leve = this.leve(); if (!j) return; c.save(); c.lineJoin = 'round';
+    for (const l of this.lascas) { const a = clamp((l.dur - l.t) / 0.25, 0, 1), s = l.s; c.save(); c.globalAlpha *= a; c.translate(l.x, l.y * K - l.z); c.rotate(l.rot); c.fillStyle = '#8E48E0'; c.beginPath(); c.moveTo(0, -s * 1.5); c.lineTo(s * 0.6, 0); c.lineTo(0, s * 1.2); c.lineTo(-s * 0.6, 0); c.closePath(); c.fill(); c.fillStyle = '#EBD6FF'; c.beginPath(); c.moveTo(0, -s * 1.5); c.lineTo(s * 0.6, 0); c.lineTo(0, s * 0.1); c.closePath(); c.fill(); c.restore(); }
+    c.globalCompositeOperation = 'lighter';
+    for (const f of this.fitas) this.faixa(c, f, K);
+    if (!j.morto) this.maos(c, t, j, K, leve);
+    for (const f of this.fx) this.peca(c, f, K, j);
+    c.restore();
+  },
+  faixa(c, f, K) {
+    const p = f.p, n = p.length; if (n < 2) return; for (const [m, rgb, a] of [[1, f.rgb, 0.42], [0.36, this.W, 0.8]]) {
+      const L = [], R = []; for (let i = 0; i < n; i++) { const q = p[i], b = p[Math.min(n - 1, i + 1)], d = p[Math.max(0, i - 1)], dx = b.x - d.x, dy = (b.y - d.y) * K - (b.z - d.z), h = Math.hypot(dx, dy) || 1, w = f.w * m * Math.pow(i / (n - 1), 1.3), x = q.x, y = q.y * K - q.z; L.push(x - dy / h * w, y + dx / h * w); R.push(x + dy / h * w, y - dx / h * w); }
+      c.fillStyle = `rgba(${rgb},${a})`; c.beginPath(); c.moveTo(L[0], L[1]); for (let i = 2; i < L.length; i += 2) c.lineTo(L[i], L[i + 1]); for (let i = R.length - 2; i >= 0; i -= 2) c.lineTo(R[i], R[i + 1]); c.closePath(); c.fill();
+    }
+  },
+  // o que acontece na mão e em volta dele enquanto o golpe se prepara
+  maos(c, t, j, K, leve) {
+    const m = this.mao(j), s = j.supremo;
+    if (j.cargaRajada > 0) { const D = Rajada.dados(), k = clamp(1 - j.cargaRajada / ((D && D.preparo) || 0.3), 0, 1); this.juntar(c, m.x, m.y, 74, k, this.A, leve ? 7 : 12, t); Brilho.ponto(c, m.x, m.y, 8 + k * 18, this.V, 0.8); Brilho.ponto(c, m.x, m.y, 3 + k * 6, this.W, 0.9); this.risco(c, m.x, m.y, 30 + k * 80, 0.7 * k, this.B); }
+    if (j.cargaExplosao > 0) { const k = clamp(1 - j.cargaExplosao / (j.preparoExplosao || 0.5), 0, 1); this.juntar(c, j.x, j.y * K - j.z - 24, 170, k, this.A, leve ? 10 : 18, t * 0.8, 0.7); Brilho.ponto(c, j.x, j.y * K - j.z - 24, 24 + k * 34, this.V, 0.3 + k * 0.35); }
+    if (s && s.golpe > 0) { const k = clamp(1 - s.golpe / CONFIG.supremacia.golpe.preparo, 0, 1), y = j.y * K - j.z - 26; this.juntar(c, j.x, y, 230, k, this.O, leve ? 12 : 22, t * 0.8, 0.72); Brilho.ponto(c, j.x, y, 26 + k * 40, this.V, 0.35 + k * 0.25); this.risco(c, j.x, y, 60 + k * 190, 0.8 * k, this.B); Brilho.ponto(c, j.x, j.y * K - 90, 12 + k * 16, this.V, 0.5 * k, 200); }
+    // fios entre a mão e o que ele segura
+    const o = j.segurando || j.inimigoTk; if (o) {
+      const ox = o.x, oy = o.y * K - (o === j.segurando ? o.z + 12 : (o.elev || 0) + 26), dx = ox - m.x, dy = oy - m.y, h = Math.hypot(dx, dy) || 1; c.lineCap = 'round';
+      for (let i = 0; i < 2; i++) { const g = Math.sin(t * 5 + i * 3.1) * 15; c.beginPath(); c.moveTo(m.x, m.y); c.bezierCurveTo(m.x + dx * 0.3 - dy / h * g, m.y + dy * 0.3 + dx / h * g, m.x + dx * 0.7 + dy / h * g, m.y + dy * 0.7 - dx / h * g, ox, oy); c.strokeStyle = `rgba(${this.A},0.4)`; c.lineWidth = 5; c.stroke(); c.strokeStyle = `rgba(${this.W},0.75)`; c.lineWidth = 1.3; c.stroke(); }
+      Brilho.ponto(c, m.x, m.y, 15, this.B, 0.7); const R = (o.raio || 14) + 9; c.strokeStyle = `rgba(${this.B},0.65)`; c.lineWidth = 1.6; for (let i = 0; i < 2; i++) { const a = t * (i ? -3.4 : 2.6); c.beginPath(); c.ellipse(ox, oy, R, R * 0.36, i ? 0.5 : -0.5, a, a + 3.6); c.stroke(); }
+    }
+    // pedrinhas que sobem dentro do campo de gravidade
+    for (const q of Jogo.campos) { const a = clamp(q.t / 0.2, 0, 1) * clamp((q.dur - q.t) / 0.3, 0, 1), n = leve ? 5 : 9; for (let i = 0; i < n; i++) { const f = (q.t * 0.45 + i * 0.618) % 1, an = i * 2.399 + q.t * 1.2, r = q.raio * (0.9 - f * 0.55); Brilho.ponto(c, q.x + Math.cos(an) * r, (q.y + Math.sin(an) * r) * K - f * 74, 7, this.B, 0.85 * a * Math.sin(f * Math.PI)); } }
+  },
+  peca(c, f, K, j) {
+    const k = clamp(f.t / f.dur, 0, 1), a = 1 - k, e = 1 - a * a * a, x = f.segue ? j.x : f.x, y = (f.segue ? j.y : f.y) * K - f.z;
+    if (f.tipo === 'anel') { if (f.espera && f.t < f.espera) return; const r = f.r * e; c.strokeStyle = `rgba(${f.rgb},${(a * 0.35).toFixed(3)})`; c.lineWidth = 22 * a + 2; c.beginPath(); c.ellipse(x, y, r, r * K, 0, 0, 6.2832); c.stroke(); c.strokeStyle = `rgba(${this.W},${(a * 0.85).toFixed(3)})`; c.lineWidth = 3.5 * a + 0.5; c.stroke(); }
+    else if (f.tipo === 'fecha') { const r = f.r * (1 - k * k) + 2; c.strokeStyle = `rgba(${this.B},${(0.3 + k * 0.6).toFixed(3)})`; c.lineWidth = 2 + k * 5; c.beginPath(); c.ellipse(x, y, r, r * K, 0, 0, 6.2832); c.stroke(); }
+    else if (f.tipo === 'clarao') { Brilho.ponto(c, x, y, f.r * (0.55 + e * 0.6), this.V, a * a * 0.7); Brilho.ponto(c, x, y, f.r * 0.2 * a + 1, this.W, a * a * 0.8); this.risco(c, x, y, f.r * (0.9 + e * 1.2), a * a * 0.8, this.B); }
+    else if (f.tipo === 'estrela') { const g = Math.min(1, k * 6) * (1 - Math.max(0, k - 0.3) / 0.7), l = f.r * (0.6 + e * 0.6); Brilho.ponto(c, x, y, f.r * 0.7, f.rgb, a * 0.8); c.save(); c.translate(x, y); for (const [m, rgb, al] of [[1, f.rgb, 0.6], [0.72, this.W, 0.95]]) { c.fillStyle = `rgba(${rgb},${(al * Math.min(1, a * 1.6)).toFixed(3)})`; c.beginPath(); this.ponta(c, f.a, l * 1.35 * m, 5.5 * g * m); this.ponta(c, f.a + 1.15, l * 0.8 * m, 4.5 * g * m); this.ponta(c, f.a - 1.15, l * 0.8 * m, 4.5 * g * m); this.ponta(c, f.a + 2.6, l * 0.5 * m, 3.6 * g * m); c.fill(); } c.restore(); }
+    else if (f.tipo === 'coluna') { const w = f.r * (0.55 + a * 0.45), h = f.h * (0.5 + e * 0.5); Brilho.ponto(c, x, y - h * 0.5, w, this.V, a * 0.8, h * 0.62); Brilho.ponto(c, x, y - h * 0.42, w * 0.16, this.W, a * a * 0.6, h * 0.5); Brilho.ponto(c, x, y, w * 2.2, this.V, a * 0.5, w * 2.2 * K); }
+    else if (f.tipo === 'jato') { c.save(); c.translate(x, y); c.rotate(f.a); c.fillStyle = `rgba(${this.W},${(a * 0.9).toFixed(3)})`; c.beginPath(); for (let i = -2; i <= 2; i++) this.ponta(c, i * 0.24, f.r * (1 - Math.abs(i) * 0.24) * (0.5 + e * 0.7), 3.4 * a); c.fill(); c.restore(); Brilho.ponto(c, x, y, f.r * 0.45, this.V, a * 0.6); }
+    else if (f.tipo === 'sopro') { const an = Math.atan2(f.dir.y, f.dir.x); c.save(); c.translate(x, f.y * K); c.scale(1, K); c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const q = clamp(k * 1.35 - i * 0.14, 0, 1); if (q <= 0 || q >= 1) continue; const r = f.r * (1 - Math.pow(1 - q, 2)), ab = f.ab * (0.95 - i * 0.12); c.strokeStyle = `rgba(${f.rgb},${((1 - q) * 0.4).toFixed(3)})`; c.lineWidth = 17 * (1 - q) + 2; c.beginPath(); c.arc(0, 0, r, an - ab, an + ab); c.stroke(); c.strokeStyle = `rgba(${this.W},${((1 - q) * 0.8).toFixed(3)})`; c.lineWidth = 2.4; c.stroke(); } c.restore(); }
+    else if (f.tipo === 'feixe') { const m = this.mao(j); c.lineCap = 'round'; for (const [w, rgb, al] of [[13, this.A, 0.4], [3, this.W, 0.9]]) { c.strokeStyle = `rgba(${rgb},${(al * a).toFixed(3)})`; c.lineWidth = w * a + 0.5; c.beginPath(); c.moveTo(m.x, m.y); c.quadraticCurveTo((m.x + x) / 2, Math.min(m.y, y) - 46, x, y); c.stroke(); } }
+    else if (f.tipo === 'placas') { const n = 10; c.lineWidth = 1.8; for (let i = 0; i < n; i++) { const q = clamp(k * 1.6 - i * 0.05, 0, 1), an = i / n * 6.283 + (1 - q) * 1.3, r = f.r * (2.3 - 1.3 * (1 - Math.pow(1 - q, 3))), px = x + Math.cos(an) * r, py = y + Math.sin(an) * r * f.ky; c.fillStyle = `rgba(150,150,255,${(q * a * 0.5).toFixed(3)})`; c.strokeStyle = `rgba(232,232,255,${(q * Math.min(1, a * 2)).toFixed(3)})`; hexagono(c, px, py, 11); c.fill(); c.stroke(); } }
+  },
+
+  /* ---------- 68c. O CORTE ---------- */
+  podeCorte() { return !this.calmo && !Cena.atual && !Palco.on && !Vazio.transicao && Fluxo.estado === 'jogando'; },
+  comecarCorte() {
+    const dur = this.cortes++ ? 1.15 : 1.6; this.corte = { t: 0, dur, foi: false, fl: Jogo.flashTela }; Jogo.flashTela = 0; document.body.classList.add('em-corte'); Palco.dom(); clearTimeout(Palco._n); Palco.el.nome.classList.remove('ve'); Som.tocar('filmeJunta');
+  },
+  acabarCorte() { if (!this.corte) return; this.corte = null; document.body.classList.remove('em-corte'); if (Palco.el) Palco.el.nome.classList.remove('ve'); },
+  // devolve true enquanto o mundo está parado
+  passoCorte(dt) {
+    const q = this.corte, j = Jogo.jogador; if (!q) return false; if (!j || j.morto || !j.supremo || Fluxo.estado !== 'jogando') { this.acabarCorte(); return false; } q.t += dt;
+    if (!q.foi && q.t >= q.dur * 0.34) { q.foi = true; Som.tocar('filmeCorte'); vibrar([40, 30, 90]); Palco.cartao('Sexto poder', 'Supremacia da Ametista', '', ['#D9B8FF', '#D9B8FF', '#FFFFFF', '176,104,255'], q.dur - q.t); }
+    if (q.t < q.dur) return true; this.acabarCorte(); this.por('clarao', j.x, j.y, { z: 26, r: 80, dur: 0.5, segue: true }); this.por('coluna', j.x, j.y, { r: 34, h: 420, dur: 0.6 }); this.soco(0.1); return false;
+  },
+  // ele de perto, pintado à parte no tamanho exato da tela, com a luz do colar por cima
+  figura(c, x, y, s, p, t, noite, luz) {
+    const e = Math.min(s * Render.dpr, 9), W = Math.ceil(84 * e), cv = this.cv || (this.cv = document.createElement('canvas')); if (cv.width !== W) cv.width = cv.height = W; const q = cv.getContext('2d');
+    q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, W); q.setTransform(e, 0, 0, e, 42 * e, 72 * e); Cinema.figura(q, p, true, t);
+    q.globalCompositeOperation = 'source-atop'; if (noite > 0) { q.fillStyle = `rgba(14,6,44,${noite.toFixed(3)})`; q.fillRect(-42, -72, 84, 84); } Brilho.ponto(q, 0, -26, 40, '214,170,255', luz); q.globalCompositeOperation = 'source-over'; c.drawImage(cv, x - 42 * s, y - 72 * s, 84 * s, 84 * s);
+  },
+  tela(c) {
+    const q = this.corte; if (!q) return; const w = Render.w, h = Render.h, t = q.t, vira = q.dur * 0.34, a = Math.min(1, t / 0.12, (q.dur - t) / 0.14), u = t - vira, k = clamp(t / vira, 0, 1), cx = w / 2, py = h * 0.93, s = Math.min(h / 74, w / 60) * (1 + t * 0.05), peito = py - 27 * s; c.save(); c.setTransform(Render.dpr, 0, 0, Render.dpr, 0, 0); c.globalAlpha = Math.max(0, a);
+    c.fillStyle = 'rgb(9,2,26)'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'lighter'; const lz = u < 0 ? 0.25 + k * 0.3 : 0.75;
+    Brilho.ponto(c, cx, peito, w * 0.52, '96,36,200', lz, h * 0.95); if (u >= 0) { c.save(); c.translate(cx, peito); Brilho.raios(c, w * 0.62, t * 0.35, this.A, 0.5 * Math.min(1, u * 6)); Brilho.raios(c, w * 0.5, -t * 0.25 + 1, this.O, 0.2 * Math.min(1, u * 6)); c.restore(); }
+    // riscos de luz subindo dos dois lados
+    for (let i = 0; i < 14; i++) { const l = i % 2 ? 1 : -1, x = cx + l * w * (0.13 + (i * 0.618 % 1) * 0.36), f = (t * (0.9 + i % 4 * 0.3) + i * 0.37) % 1; Brilho.ponto(c, x, h * (1.15 - f * 1.4), 1.6 + i % 3, i % 4 ? this.B : this.O, 0.65 * lz, h * 0.13); }
+    c.globalCompositeOperation = 'source-over';
+    // cristais que brotam do chão na hora da virada
+    if (u >= 0) for (let i = 0; i < 10; i++) { const l = i % 2 ? 1 : -1, n = i >> 1, g = clamp((u - n * 0.035) / 0.16, 0, 1), e = 1 - Math.pow(1 - g, 3), H = h * (0.3 + (i * 7 % 5) * 0.075) * e, W = h * (0.05 + n % 3 * 0.012); if (H < 2) continue; c.save(); c.translate(cx + l * (h * 0.27 + n * w * 0.075), h * 1.02); c.rotate(l * (0.1 + n * 0.07)); DesenhoBN.forma(c, [[-W, 0], [-W * 0.9, -H * 0.72], [0, -H], [W * 0.9, -H * 0.72], [W, 0]], n % 2 ? '#5B25A8' : '#7438CC', '#220848', 2); DesenhoBN.forma(c, [[-W * 0.25, 0], [-W * 0.25, -H * 0.68], [0, -H], [W * 0.9, -H * 0.72], [W, 0]], n % 2 ? '#8A4BE0' : '#A868F4', '#220848', 1.2); DesenhoBN.forma(c, [[-W * 0.9, -H * 0.72], [0, -H], [-W * 0.25, -H * 0.68]], '#E4CBFF', '#220848', 1.2); c.restore(); }
+    // ele, de perto: olhos fechados enquanto a luz se junta no colar; depois, transformado
+    const pose = u < 0 ? 'sereno' : u < q.dur * 0.36 ? 'explode' : 'gloria', p = Cinema.mover(pose, 0, t, 'supremacia'), G = { ...COR_JOGADOR }; c.save(); c.globalCompositeOperation = 'lighter'; Brilho.ponto(c, cx, peito, h * (u < 0 ? 0.3 + k * 0.2 : 0.62), this.A, 0.75); c.restore();
+    if (u >= 0) Object.assign(COR_JOGADOR, COR_SUPREMA); try { this.figura(c, cx, py, s, p, t, u < 0 ? 0.35 * (1 - k) : 0, u < 0 ? 0.25 + k * 0.4 : 0.4); } finally { Object.assign(COR_JOGADOR, G); }
+    c.globalCompositeOperation = 'lighter'; if (u < 0) { this.juntar(c, cx, peito, h * 0.62, k, this.A, 16, t * 1.1, 0.8); Brilho.ponto(c, cx, peito, 14 + k * 60, this.B, 0.4 + k * 0.5); this.risco(c, cx, peito, w * 0.12 + k * w * 0.3, k, this.B); }
+    else { const b = Math.max(0, 1 - u / 0.4), r = h * (0.1 + (1 - b) * 0.95); Brilho.ponto(c, cx, peito, h * 1.1, this.B, b * b * 0.85); if (b > 0) { c.strokeStyle = `rgba(${this.W},${(b * 0.8).toFixed(3)})`; c.lineWidth = 9 * b + 1; circulo(c, cx, peito, r); c.stroke(); } this.risco(c, cx, peito, w * 0.5, 0.35 + b * 0.6, this.B);
+      for (let i = 0; i < 16; i++) { const an = i * 2.399, d = h * (0.16 + u * (0.55 + i % 4 * 0.2)); Brilho.ponto(c, cx + Math.cos(an) * d * 1.4, peito + Math.sin(an) * d * 0.8 - u * 26, 4 + i % 3 * 2.5, i % 3 ? this.B : this.O, 0.9 * Math.max(0, 1 - u / 1.3)); } }
+    c.restore();
+  },
+};
+
+/* ---------- 68b. LIGAÇÕES ---------- */
+{
+  const F = Filme, J = () => Jogo.jogador, em = (obj, nome, fn) => { const v = obj[nome]; obj[nome] = function () { return fn.call(this, () => v.apply(this, arguments), arguments); }; };
+  Som.criar(({ osc, chiado, acorde }) => ({
+    filmeJunta: (t) => { osc('sine', 110, 520, t, 0.55, 0.12); osc('triangle', 440, 1760, t, 0.55, 0.05); chiado(t, 0.55, 0.12, 'bandpass', 400, 5200); },
+    filmeCorte: (t) => { osc('sine', 92, 26, t, 1.1, 0.5); chiado(t, 0.7, 0.26, 'lowpass', 6000, 160); acorde(t + 0.03, [262, 392, 523, 784, 1047], 'triangle', 1.1, 0.05, 0.03); },
+    filmeBrilho: (t) => { osc('sine', 1500, 2600, t, 0.18, 0.035); osc('triangle', 700, 1900, t, 0.2, 0.03); },
+    filmeGrave: (t) => { osc('sine', 84, 24, t, 0.6, 0.34); chiado(t, 0.4, 0.12, 'lowpass', 1400, 90); },
+  }));
+  // relógio, zoom e o mundo parado durante o corte
+  const atuO = atualizar; atualizar = function (dt) { if (Fluxo.estado !== 'pausa') { F.rel += dt; if (F.corte && F.passoCorte(dt)) return; } return atuO(dt); };
+  const parO = atualizarParticulas; atualizarParticulas = function (dt) { parO(dt); F.atualizar(dt); };
+  em(Render, 'zoomAtual', (v) => v() * (Palco.on || Cena.atual ? 1 : 1 + F.z));
+  // com o corte cobrindo a tela toda, o parque lá atrás não precisa ser desenhado
+  em(Render, 'desenhar', function (v) { const q = F.corte; if (q && q.t > 0.13 && q.t < q.dur - 0.15) { const c = this.ctx; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; F.tela(c); return; } return v(); });
+  em(Render, 'marcasChao', (v, [c, t, j]) => { F.sombra(c); const r = v(); F.chao(c, t, j); return r; });
+  em(Ext, 'desenharMundo', (v, [c, t, j]) => { v(); F.mundo(c, t, j); });
+  em(Ext, 'desenharTela', (v, [c]) => { v(); F.tela(c); });
+  em(Combate, 'danoInimigo', (v, [e, , dir, , , op]) => { const a = e && e.vida, r = v(); if (e && op && F.FORCA[op.fonte] && e.vida < a) F.impacto(e, op.fonte, dir); return r; });
+
+  // Rajada: a luz se junta na mão, sai num jato e deixa uma fita
+  em(Rajada, 'disparar', (v) => { const a = J().cargaRajada, r = v(); if (J().cargaRajada > 0 && !(a > 0)) Som.tocar('filmeBrilho'); return r; });
+  em(Rajada, 'lancar', (v) => { const n = Jogo.projeteis.length, r = v(); for (const p of Jogo.projeteis.slice(n)) { const d = normalizar(p.vx, p.vy); F.por('jato', p.x, p.y, { z: p.z, r: 58, a: Math.atan2(d.y * CONFIG.K, d.x), dur: 0.2, rgb: F.A }); F.fita(p, p.raio * 1.25, p.supremo ? F.O : F.A, () => Jogo.projeteis.includes(p)); } F.soco(0.012); return r; });
+  // Explosão
+  em(Explosao, 'liberar', (v, [d, onda]) => {
+    const j = J(), perto = Jogo.inimigos.some((e) => alvejavel(e) && distancia(e, j) < d.raio + e.raio), r = v(), R = d.raio * (onda === 2 ? 1.15 : 1);
+    F.por('clarao', j.x, j.y, { z: 24, r: R * 0.5, dur: 0.4 }); F.por('anel', j.x, j.y, { r: R * 1.08, dur: 0.6 }); if (onda === 1) { F.por('coluna', j.x, j.y, { r: 40, h: 330, dur: 0.5 }); F.quebrar(j.x, j.y, 16, 18, R * 1.7); F.soco(-0.1); Som.tocar('filmeGrave'); if (perto) F.lento(0.22); } Jogo.flashTela = Math.min(Jogo.flashTela, 0.12); return r;
+  });
+  // Escudo
+  em(Escudo, 'ativar', (v) => { const a = J().escudo, r = v(), s = J().escudo; if (s && s !== a) { F.por('placas', 0, 0, { segue: true, z: s.area ? 26 : 24, r: s.area ? s.raio * 0.98 : s.raio, ky: s.area ? 0.66 : 1.15, dur: 0.5 }); F.por('anel', J().x, J().y, { segue: true, r: s.raio * 1.5, dur: 0.45, rgb: '160,160,255' }); } return r; });
+  em(Escudo, 'absorver', (v) => { const n = Jogo.stats.bloqueiosPerfeitos, r = v(), j = J(); if (Jogo.stats.bloqueiosPerfeitos > n) { F.por('estrela', j.x, j.y, { z: 26, r: 92, a: -0.5, dur: 0.4, rgb: '160,160,255' }); F.por('anel', j.x, j.y, { r: 130, dur: 0.5, rgb: '160,160,255' }); F.lento(0.24); } return r; });
+  // Gravidade
+  em(Gravidade, 'ativar', (v) => { const n = Jogo.campos.length, r = v(), c = Jogo.campos.length > n && Jogo.campos[Jogo.campos.length - 1]; if (c) { F.por('feixe', c.x, c.y, { z: 8, dur: 0.4 }); F.por('anel', c.x, c.y, { r: c.raio * 1.15, dur: 0.55 }); F.por('clarao', c.x, c.y, { z: 12, r: 54, dur: 0.4 }); Som.tocar('filmeBrilho'); } return r; });
+  // Telecinese
+  const lancou = (o) => { const w = Math.max(9, o.raio * 0.8); F.fita(o, w, F.A, () => Jogo.objetos.includes(o) && o.estado === 'voando' && o.lancado && Math.hypot(o.vx, o.vy) > 160, () => o.z + 12); F.por('jato', o.x, o.y, { z: o.z + 12, r: 54, a: Math.atan2(o.vy * CONFIG.K, o.vx), dur: 0.22 }); };
+  em(Telecinese, 'erguer', (v, [o]) => { const r = v(); if (J().segurando === o) { F.por('anel', o.x, o.y, { r: o.raio + 34, dur: 0.45 }); F.por('coluna', o.x, o.y, { r: o.raio * 0.9, h: 90, dur: 0.4 }); } return r; });
+  em(Telecinese, 'arremessar', (v) => { const o = J().segurando, r = v(); if (o && o.estado === 'voando') lancou(o); return r; });
+  em(TK, 'lancarObjeto', (v, [o]) => { const r = v(); lancou(o); return r; });
+  em(Telecinese, 'empurrar', (v) => { const n = Jogo.ondasFx.length, r = v(), q = Jogo.ondasFx.length > n && Jogo.ondasFx[Jogo.ondasFx.length - 1]; if (q) { F.por('sopro', q.x, q.y, { dir: q.dir, r: q.alcance * 1.05, ab: q.abertura, dur: 0.45 }); F.soco(-0.03); } return r; });
+  em(TK, 'explodirImpacto', (v, [o]) => { const x = o.x, y = o.y, r = v(); F.por('anel', x, y, { r: 130, dur: 0.55 }); F.por('coluna', x, y, { r: 26, h: 210, dur: 0.4 }); F.quebrar(x, y, 8, 12, 300); F.soco(-0.07); Som.tocar('filmeGrave'); F.lento(0.18); return r; });
+  em(TK, 'atrair', (v) => { const n = TK.fx.length, r = v(), j = J(); if (TK.fx.length > n) { F.por('fecha', j.x, j.y, { r: 150, dur: 0.38, segue: true }); F.por('clarao', j.x, j.y, { z: 26, r: 46, dur: 0.4, segue: true }); } return r; });
+  em(TK, 'onda', (v) => { const n = TK.fx.length, r = v(), j = J(), f = TK.fx[TK.fx.length - 1]; if (TK.fx.length > n) { F.por('anel', j.x, j.y, { r: f.raio * 1.05, dur: 0.6 }); F.por('coluna', j.x, j.y, { r: 28, h: 220, dur: 0.4 }); F.quebrar(j.x, j.y, 12, 10, 300); F.soco(-0.06); } return r; });
+  em(TK, 'suspender', (v) => { const r = v(), e = J().inimigoTk; if (e && e.tkT === 0) F.por('coluna', e.x, e.y, { r: e.raio * 1.2, h: 130, dur: 0.45 }); return r; });
+  em(TK, 'arremessarInimigo', (v) => { const e = J().inimigoTk, r = v(); if (e && e.estado === 'arremessado') { F.fita(e, e.raio * 0.85, F.A, () => e.estado === 'arremessado', () => (e.elev || 0) + 22); F.por('jato', e.x, e.y, { z: (e.elev || 0) + 22, r: 62, a: Math.atan2(e.vy * CONFIG.K, e.vx), dur: 0.22 }); } return r; });
+  em(TK, 'prisao', (v) => { const n = TK.prisoes.length, r = v(), p = TK.prisoes.length > n && TK.prisoes[TK.prisoes.length - 1]; if (p) { F.por('feixe', p.e.x, p.e.y, { z: 24, dur: 0.35 }); F.por('fecha', p.e.x, p.e.y, { r: p.e.raio * 4, dur: 0.3 }); F.por('coluna', p.e.x, p.e.y, { r: p.e.raio * 1.4, h: 150, dur: 0.5 }); } return r; });
+  // Chuva de Cristais: ele chama a luz para o céu
+  em(Cristais, 'usar', (v) => { const n = Cristais.falta, r = v(), j = J(); if (j && Cristais.falta > n) { F.por('coluna', j.x, j.y, { r: 30, h: 520, dur: 0.8, segue: true }); F.por('clarao', j.x, j.y, { z: 30, r: 84, dur: 0.5, segue: true }); F.por('anel', j.x, j.y, { r: 120, dur: 0.6 }); F.soco(-0.08); } return r; });
+  // Supremacia: o corte e o Golpe Supremo
+  let mudo = false; em(Hud, 'anunciar', (v) => (mudo ? undefined : v()));
+  em(Supremacia, 'ativar', (v) => { const a = J().supremo, pode = F.podeCorte(); mudo = pode; let r; try { r = v(); } finally { mudo = false; } const j = J(); if (j.supremo && j.supremo !== a) { if (pode) F.comecarCorte(); const s = j.supremo; F.fita(j, 9, F.A, () => j === J() && j.supremo === s && !j.morto && j.velocidade > 60, () => j.z + 24); } return r; });
+  em(Supremacia, 'golpe', (v) => { if (F.corte) return; return v(); });
+  em(Supremacia, 'explosaoInicial', (v) => { const j = J(), r = v(); F.por('anel', j.x, j.y, { r: 250, dur: 0.7, rgb: F.O }); F.quebrar(j.x, j.y, 14, 16, 380); F.soco(-0.08); Jogo.flashTela = Math.min(Jogo.flashTela, 0.15); Som.tocar('filmeGrave'); return r; });
+  em(Supremacia, 'liberarGolpe', (v) => {
+    const j = J(), R = CONFIG.supremacia.golpe.raio, r = v(); Jogo.flashTela = Math.min(Jogo.flashTela, 0.12); F.ultLento = -9; F.lento(0.5); F.soco(-0.12); Som.tocar('filmeCorte');
+    F.por('coluna', j.x, j.y, { r: 54, h: 620, dur: 0.9 }); F.por('clarao', j.x, j.y, { z: 26, r: 130, dur: 0.4 }); F.por('anel', j.x, j.y, { r: R * 1.05, dur: 0.7, rgb: F.O }); F.por('anel', j.x, j.y, { r: R * 0.8, dur: 0.85, rgb: F.A }); F.quebrar(j.x, j.y, 20, 28, 520); return r;
+  });
+  // recomeços
+  em(Fluxo, 'comecar', (v) => { F.limpar(); return v(); }); em(Vazio, 'montar', (v) => { F.limpar(); return v(); }); em(Fluxo, 'derrota', (v) => { F.acabarCorte(); return v(); });
+
+  // modo de teste
+  TesteModo.OPCOES.push(['Efeitos de filme · Ametista', [['fx_treino', 'Experimentar os 8 poderes'], ['fx_corte', 'O corte da Supremacia']]]);
+  em(TesteModo, 'ir', function (v, [acao]) {
+    if (!String(acao).startsWith('fx_')) return v(); const j = J(); this.irPara(900, 930); j.energia = j.energiaMax; j.supremo = null; j.recargaSupremacia = 0; F.cortes = 0;
+    if (acao === 'fx_corte') { setTimeout(() => Supremacia.ativar(), 700); return; }
+    for (const [x, y] of [[1050, 900], [1090, 980], [980, 1040], [760, 900], [780, 1010]]) { const e = novoInimigo('couraca', x, y); Jogo.inimigos.push(e); }
+  });
+}
+/* ========== 69. AJUSTE 3.1 · A FALA DO ELIAS PERTO DA CABEÇA ==========
+   A caixinha procura um lugar ao lado ou acima da cabeça dele que não fique embaixo dos botões, do direcional, das barras nem do herói. */
+{
+  const E = EliasLivre, balO = E.balao;
+  E.lugar = function (w, h) {
+    const K = CONFIG.K, z = Render.zoomAtual(), cam = Jogo.cam, j = Jogo.jogador, X = this.X, Y = this.Y * K, tx = (x) => (x - cam.x) * z + Render.w / 2, ty = (y) => (y - cam.y * K) * z + Render.h / 2, ob = [];
+    for (const q of document.querySelectorAll('.hud-topo > *, .acoes button, .joystick, #joystick, .btn-redondo, .moedas, #btn-pontos, .interagir')) { const r = q.getBoundingClientRect(); if (r.width > 4 && r.width < Render.w * 0.8 && r.height > 4) ob.push([r.left, r.top, r.right, r.bottom]); }
+    ob.push([tx(j.x - 15), ty(j.y * K - 58), tx(j.x + 15), ty(j.y * K + 2)], [tx(X - 16), ty(Y - 56), tx(X + 16), ty(Y)]);
+    let m = null, n = Infinity; [[0, -63], [0, Math.min(-63, (j.y - this.Y) * K - 64)], [w * 0.42, Math.min(-63, (j.y - this.Y) * K - 64)], [-w * 0.3, -63], [w * 0.3, -63], [-22 - w / 2, -44 + h / 2], [22 + w / 2, -44 + h / 2], [-22 - w / 2, -24 + h / 2], [22 + w / 2, -24 + h / 2], [0, h + 8]].forEach(([dx, dy], i) => {
+      const a = tx(X + dx - w / 2), b = ty(Y + dy - h), c = tx(X + dx + w / 2), d = ty(Y + dy); let s = i * 12 + (dy > 0 ? 900 : 0) + (Math.max(0, 6 - a) + Math.max(0, c - Render.w + 6)) * (d - b) + (Math.max(0, 6 - b) + Math.max(0, d - Render.h + 6)) * (c - a);
+      for (const o of ob) s += Math.max(0, Math.min(c, o[2]) - Math.max(a, o[0])) * Math.max(0, Math.min(d, o[3]) - Math.max(b, o[1])); if (this._l === i) s -= 260; if (s < n) { n = s; m = [dx, dy, i]; }
+    }); this._l = m[2]; return m;
+  };
+  E.balao = function (c) {
+    if (!this.perto || this.t <= 0) { this._l = -1; this._p = null; return; } if (Render.h > Render.w) return balO.call(this, c);
+    const f = this.falas[this.i], m = f.lastIndexOf(' ', Math.ceil(f.length / 2) + 4), l = f.length > 34 ? [f.slice(0, m), f.slice(m + 1)] : [f]; c.save(); c.globalAlpha *= Math.min(1, this.t * 4); c.font = '600 13px system-ui, sans-serif'; c.textAlign = 'center'; const w = Math.max(...l.map((x) => c.measureText(x).width)) + 22, h = l.length * 17 + 12;
+    if (!this._p || this._f !== f || this._q++ > 20) { this._q = 0; this._f = f; const d = this.lugar(w, h); this._d = d; if (!this._p) this._p = [d[0], d[1]]; } const p = this._p, d = this._d; p[0] += (d[0] - p[0]) * 0.18; p[1] += (d[1] - p[1]) * 0.18; const x = this.X + p[0], y = this.Y * CONFIG.K + p[1];
+    c.fillStyle = 'rgba(10,14,34,0.94)'; c.strokeStyle = '#8CFFF0'; c.lineWidth = 1.6; rr(c, x - w / 2, y - h, w, h, 8); c.fill(); c.stroke(); c.fillStyle = '#F2FFFC'; l.forEach((q, k) => c.fillText(q, x, y - h + 19 + k * 17)); c.restore();
+  };
+}
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -30380,7 +30620,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
