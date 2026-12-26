@@ -1150,6 +1150,118 @@ body:not([data-pedra="ametista"]) .barra--energia, body:not([data-pedra="ilusao"
   .joias-acoes { display: flex !important; flex-direction: row; gap: 10px; } .joias-acoes .btn { flex: 1; margin: 0; }
   .tem-ilusao:not(.no-vazio):not(.roubadas) .interagir, .no-reino-mente .interagir { left: calc(env(safe-area-inset-left, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 180px); }
 }
+
+/* (2.15) deitado: todas as pedras com os botões em arco, como na Ametista. O Esquivar fica sempre no meio */
+@media (orientation: landscape) and (max-height: 520px) {
+  .acoes .acao--n0 { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes .acao--n1 { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes .acao--n2 { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--n3 { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--n4 { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--n5 { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--n6 { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--n7 { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--gl-congelar { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes .acao--gl-lancaGelo { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes .acao--gl-muralha { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--gl-campoGelo { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--gl-caminhoGelo { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--gl-casaGelo { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--gl-tempestadeGelo { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--gl-nevasca { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--tm-empurrao { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes .acao--tm-controle { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes .acao--tm-elo { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--tm-confusao { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--tm-sono { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--tm-lancasMente { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--tm-pesadelo { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--tm-supremaciaMente { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--abrir-mente { right: 60px !important; bottom: 223px !important; width: 52px !important; height: 52px !important; }
+  .acoes .acao--es-contra { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes .acao--es-desvio { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes .acao--es-marca { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--es-verFuturo { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--es-rebobinar { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--es-adiantado { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--es-dejavu { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--es-destino { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--ob-puxao { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes .acao--ob-salto { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes .acao--ob-devorar { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--ob-miniBuraco { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--ob-orbitaSombria { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--ob-esticar { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--ob-jato { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--ob-horizonte { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--ob-estrela { right: 60px !important; bottom: 223px !important; width: 52px !important; height: 52px !important; }
+  .acoes .acao--ar-lamina { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes .acao--ar-passo { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes .acao--ar-ascendente { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--ar-redoma { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes .acao--ar-tornado { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes .acao--ar-luaVento { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--ar-asas { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes .acao--ar-olho { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes #btn-copias { right: 0px !important; bottom: 0px !important; width: 82px !important; height: 82px !important; }
+  .acoes #btn-invis { right: 94px !important; bottom: 2px !important; width: 70px !important; height: 70px !important; }
+  .acoes #btn-cenario { right: 11px !important; bottom: 96px !important; width: 60px !important; height: 60px !important; }
+  .acoes #btn-duplicacao { right: 12px !important; bottom: 170px !important; width: 58px !important; height: 58px !important; }
+  .acoes #btn-distorcao { right: 99px !important; bottom: 156px !important; width: 60px !important; height: 60px !important; }
+  .acoes #btn-espelhos { right: 178px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .acoes #btn-projecao { right: 172px !important; bottom: 142px !important; width: 54px !important; height: 54px !important; }
+  .acoes #btn-realidade { right: 172px !important; bottom: 78px !important; width: 58px !important; height: 58px !important; }
+  .acoes #btn-labirinto { right: 60px !important; bottom: 223px !important; width: 52px !important; height: 52px !important; }
+  .acoes .acao--esquiva { right: 101px !important; bottom: 86px !important; left: auto !important; width: 56px !important; height: 56px !important; }
+  body:not([data-pedra="ametista"]) .acoes .acao span { font-size: 7px !important; letter-spacing: 0 !important; }
+  body:not([data-pedra="ametista"]) .acoes :is(.acao--n0, .acao--gl-congelar, .acao--tm-empurrao, .acao--es-contra, .acao--ob-puxao, .acao--ar-lamina, #btn-copias) span { font-size: 9.5px !important; }
+  body:not([data-pedra="ametista"]) .acoes :is(.acao--n1, .acao--gl-lancaGelo, .acao--tm-controle, .acao--es-desvio, .acao--ob-salto, .acao--ar-passo, #btn-invis) span { font-size: 8.5px !important; }
+  .acoes .acao--suprema span, .acoes .acao--suprema-nova span, .acoes .acao--gl-nevasca span, .acoes .acao--tm-supremaciaMente span { font-size: 6.5px !important; }
+}
+.sem-fileira .status .poderes { display: none !important; }
+/* (2.15) pausa e evolução arrumadas */
+.cartao--largo { align-content: start; }
+.pausa-topo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.pausa-topo .titulo-cartao { text-align: left; margin: 0; font-size: 22px; }
+.pausa-topo .abas { grid-column: 1 / -1; grid-row: 2; }
+.abas--pausa { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.pausa-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pausa-grade[hidden], .pausa-opcoes[hidden], .painel-aba [hidden] { display: none !important; }
+.pausa-item { position: relative; display: grid; }
+.pausa-item > svg { position: absolute; top: 14px; left: 50%; width: 30px; height: 30px; margin-left: -15px; pointer-events: none; fill: none; stroke: #FFE2A0; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.pausa-item > .btn { min-height: 104px; padding: 50px 10px 12px; font-size: 14px; line-height: 1.25; width: 100%; margin: 0; }
+.pausa-opcoes { display: grid; gap: 10px; }
+.pausa-linhas { display: grid; gap: 8px; } .pausa-linhas .btn { margin: 0; width: 100%; }
+.gaveta { border-radius: 12px; background: rgba(181, 123, 255, .07); text-align: left; }
+.gaveta summary { padding: 13px 14px; font: 600 14px/1.2 var(--f-corpo); color: #E9D8FF; cursor: pointer; }
+.gaveta[open] { padding-bottom: 10px; } .gaveta > :not(summary) { margin-left: 10px; margin-right: 10px; } .gaveta .btn { margin-top: 6px; }
+.evo-tela { display: grid; gap: 10px; }
+.evo-pedras { display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 4px; position: relative; scrollbar-width: none; }
+.evo-pedras .aba { flex: 1 0 52px; min-height: 50px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 4px 2px; font-size: 10.5px !important; border-radius: 11px; color: #D9CCF5; }
+.evo-pedras .aba .selo-gema { width: 22px; height: 22px; } .evo-pedras .aba:not(.aba--selada) { order: -1; }
+.evo-pedras .oculta .selo-gema { filter: grayscale(1) brightness(.45); }
+.evo-pedras .aba__bolha { top: 2px; right: 2px; min-width: 14px; height: 14px; font-size: 9px; line-height: 14px; }
+.evo-tela .evo-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.evo-tela .evo-chip { padding: 7px 2px 6px; gap: 3px; } .evo-tela .evo-chip span { font-size: 11px; }
+.evo-tela .evo-chip i { background: rgba(255, 255, 255, .16); color: #E9D8FF; }
+.evo-lista, .evo-detalhe { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.evo-tela .evo-info { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; } .evo-tela .evo-info span { display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 9px; } .evo-tela .evo-info small { font-size: 11px; } .evo-tela .evo-info b { font-size: 12px; }
+.evo-tela .evo-cab { padding: 8px 12px; } .evo-tela .evo-detalhe > p { margin: 0; }
+.evo-tela .saldo { padding: 7px 12px; }
+.evo-tela .no { padding: 9px 12px; } .evo-tela .no small { font-size: 12.5px; line-height: 1.3; } .evo-tela .no__topo b { font-size: 14px; }
+.evo-tela .secao { margin-top: 4px; letter-spacing: .08em; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .cartao.cartao--largo { width: min(100%, 860px); height: calc(100vh - 20px); height: calc(100dvh - 20px); max-height: none; padding: 10px 16px; gap: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .cartao--largo > .painel-aba { flex: 1; min-height: 0; overflow-y: auto; align-content: start; grid-auto-rows: max-content; }
+  .cartao--evo > .acoes-cartao { margin: 0; } .cartao--evo > .acoes-cartao .btn { min-height: 38px; }
+  .cartao--evo > .titulo-cartao { font-size: 18px; margin: 0; }
+  .pausa-topo { grid-template-columns: auto 1fr auto; } .pausa-topo .titulo-cartao { font-size: 20px; } .pausa-topo .abas { grid-column: 2; grid-row: 1; padding: 3px; } .pausa-topo .aba { min-height: 34px; }
+  .pausa-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 24px; } .pausa-item > .btn { min-height: 150px; padding: 74px 12px 14px; } .pausa-item > svg { top: 28px; width: 36px; height: 36px; margin-left: -18px; }
+  .pausa-linhas { grid-template-columns: 1fr 1fr; }
+  .cartao--largo > .painel-aba:has(> .evo-tela) { overflow: hidden; display: flex; }
+  .evo-tela { flex: 1; min-width: 0; min-height: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto minmax(0, 1fr); }
+  .evo-pedras { grid-column: 1 / -1; } .evo-lista, .evo-detalhe { overflow-y: auto; min-height: 0; padding-right: 3px; } .evo-tela--so .evo-detalhe { grid-column: 1 / -1; }
+}
 #teste-painel { position: fixed; inset: 0; z-index: 70; background: rgba(6, 3, 16, .72); display: grid; place-items: center; padding: 14px; }
 #teste-painel .tp-caixa { width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; background: #1A1032; border-radius: 16px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(190, 150, 255, .5), 0 20px 60px rgba(0, 0, 0, .6); color: #EDE3FF; }
 #teste-painel .tp-titulo { font: 400 24px Georgia, serif; margin: 0 0 4px; text-align: center; }
@@ -6481,7 +6593,7 @@ const Render = {
     c.globalCompositeOperation = 'lighter';
     const brilho = (x, y, r, cor, a) => {
       if (a <= 0 || r <= 0 || !this.naTela(x - r, y - r, x + r, y + r)) return;
-      Brilho.ponto(c, x, y, r, cor.slice(5, -3), a); // (2.14.0) degradê guardado
+      Brilho.ponto(c, x, y, r, cor.slice(5, -3), a); // (2.15.0) degradê guardado
     };
     for (const s of Mundo.estaticos) {
       if (s.tipo === 'poste') { const tm = TEMAS[Mundo.tema] || TEMAS.parque; brilho(s.x, s.y * K - 90, 70, tm.postes, 0.35); brilho(s.x, s.y * K, 110, tm.chaoPoste, 0.12); }
@@ -21184,7 +21296,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '2.14.0';
+CONFIG.versao = '2.15.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -27148,7 +27260,7 @@ const MedidorFps = {
   },
   quadro() {
     if (!this.el) return; requestAnimationFrame((a) => this.quadro(a)); const ag = performance.now(), dq = ag - this.ult; this.ult = ag; if (dq > 1000) { this.n = 0; this.pior = 0; this.ini = ag; return; } this.n++; this.pior = Math.max(this.pior, dq); if (ag - this.ini < 1000) return;
-    this.el.textContent = `${Math.round(this.n * 1000 / (ag - this.ini))} FPS · pior quadro ${Math.round(this.pior)} ms · imagem ${Math.round(Qualidade.fator * Cinema.corte * 100)}%`; this.n = 0; this.pior = 0; this.ini = ag;
+    this.el.textContent = `${Math.round(this.n * 1000 / (ag - this.ini))} FPS · pior quadro ${Math.round(this.pior)} ms · imagem ${Math.round(Qualidade.fator * Cinema.corte * 100)}%${Qualidade.teto30 ? ' · aparelho em 30' : ''}`; this.n = 0; this.pior = 0; this.ini = ag;
   },
 };
 {
@@ -29532,6 +29644,69 @@ const Virar = {
   const menO = MenteInterior.abrir; MenteInterior.abrir = function () { if (Selo.guardada('telepatia') && !emTreino()) { Som.tocar('erro'); Hud.toast('A Pedra da Telepatia ficou na caixa. Sem ela, a Mente não abre.'); return; } return menO.apply(this, arguments); };
   const vzO = Vazio.entrar; Vazio.entrar = function () { if (!this.ativo && Selo.guardada('ametista') && !emTreino()) { Som.tocar('erro'); Hud.toast('O Vazio é da Ametista, e ela ficou na caixa.'); return; } return vzO.apply(this, arguments); };
 }
+/* ========== 65. (2.15) PAUSA E EVOLUÇÃO ARRUMADAS, BOTÕES EM ARCO, IMAGEM NÍTIDA A 30 FPS ==========
+   Nada das telas antigas foi refeito: os mesmos botões mudam de lugar depois que a tela é montada. */
+const Fileira = {
+  // os quadradinhos de poderes no alto: dá para esconder em Pausa > Opções
+  on: (() => { try { return localStorage.getItem('ametista-quadradinhos') !== 'nao'; } catch (e) { return true; } })(),
+  aplicar() { document.body.classList.toggle('sem-fileira', !this.on); },
+  mudar() { this.on = !this.on; try { localStorage.setItem('ametista-quadradinhos', this.on ? 'sim' : 'nao'); } catch (e) { /* vale só agora */ } this.aplicar(); },
+  texto() { return `Quadradinhos de poderes: ${this.on ? 'ligados' : 'desligados'}`; },
+};
+const Arrumar = {
+  ICONES: { 'b-mundos': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', 'b-conv-pausa': 'M12 3l2.6 5.600 6 .7-4.500 4.100 1.200 6L12 16.400 6.700 19.400l1.200-6L3.400 9.300l6-.7z', 'b-galeria-pausa': 'M4 20V9l8-5 8 5v11M8 20v-7h8v7M3 20h18', 'b-salvar': 'M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7' },
+  OPCOES: ['b-som', 'b-recomecar'],
+  pausa(aba) {
+    const cart = document.querySelector('#camada .cartao'); if (!cart || cart.classList.contains('cartao--pausa')) return; const abas = cart.querySelector('.abas'), painel = cart.querySelector('#painel'); if (!abas || !painel) return;
+    cart.classList.add('cartao--pausa', 'cartao--largo'); const topo = document.createElement('div'); topo.className = 'pausa-topo'; cart.prepend(topo); topo.append(cart.querySelector('.titulo-cartao'), abas);
+    topo.insertAdjacentHTML('beforeend', '<button class="btn btn--primario btn--pequeno" id="b-pausa-volta">Continuar</button>'); topo.querySelector('#b-pausa-volta').addEventListener('click', () => { Som.tocar('clique'); Fluxo.alternarPausa(); });
+    abas.insertAdjacentHTML('beforeend', '<button class="aba" role="tab" data-aba="opcoes" aria-selected="false">Opções</button>'); abas.classList.add('abas--pausa'); const op = abas.querySelector('[data-aba="opcoes"]');
+    const abrir = () => { abas.querySelectorAll('.aba').forEach((b) => b.setAttribute('aria-selected', String(b === op))); this.modo = 'opcoes'; Telas.montarJogo(painel); this.modo = null; painel.scrollTop = 0; }; op.addEventListener('click', () => { Som.tocar('clique'); abrir(); }); abas.querySelectorAll('.aba:not([data-aba="opcoes"])').forEach((b) => b.addEventListener('click', () => { painel.scrollTop = 0; })); if (aba === 'opcoes') abrir();
+  },
+  // a bolinha da aba é a soma das pedras (gastar um ponto a deixava errada)
+  total() { const top = document.querySelector('.pausa-topo [data-aba="evolucao"]'), b = [...document.querySelectorAll('.evo-pedras .aba__bolha')]; if (!top || !document.querySelector('.evo-pedras')) return; const n = b.reduce((q, x) => q + (+x.textContent || 0), 0); let bo = top.querySelector('.aba__bolha'); if (n && !bo) { bo = document.createElement('span'); bo.className = 'aba__bolha'; top.append(bo); } if (bo) { if (n) bo.textContent = n; else bo.remove(); } },
+  jogo(painel) {
+    if (painel.querySelector('.pausa-grade')) return; const g = document.createElement('div'), o = document.createElement('div'); g.className = 'pausa-grade'; o.className = 'pausa-opcoes'; const opc = this.modo === 'opcoes';
+    // as listas longas (poderes e controles) viram gavetas fechadas
+    for (const s of [...painel.querySelectorAll(':scope > .secao')]) { const d = document.createElement('details'); d.className = 'gaveta'; d.innerHTML = `<summary>${s.textContent}</summary>`; let n = s.nextElementSibling; while (n && !n.matches('.secao, .nota')) { const p = n.nextElementSibling; d.append(n); n = p; } s.remove(); o.append(d); }
+    const lin = document.createElement('div'); lin.className = 'pausa-linhas';
+    for (const b of [...painel.querySelectorAll('.btn')]) { if (b.closest('.gaveta')) continue; b.removeAttribute('style'); if (b.id === 'b-continuar') { b.hidden = true; continue; } if (this.OPCOES.includes(b.id)) { lin.append(b); continue; } const w = document.createElement('div'); w.className = 'pausa-item'; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${this.ICONES[b.id] || 'M12 4v16M4 12h16'}"/></svg>`; w.append(b); g.append(w); }
+    const f = document.createElement('button'); f.className = 'btn btn--secundario'; f.id = 'b-quadradinhos'; f.textContent = Fileira.texto(); f.addEventListener('click', () => { Som.tocar('clique'); Fileira.mudar(); f.textContent = Fileira.texto(); }); const rec = lin.querySelector('#b-recomecar'); if (rec) lin.insertBefore(f, rec); else lin.append(f);
+    o.prepend(lin); painel.prepend(g, o); g.hidden = opc; o.hidden = !opc; const nota = painel.querySelector(':scope > .nota'); if (nota) nota.hidden = !opc; painel.querySelectorAll(':scope > .acoes-cartao').forEach((x) => { if (![...x.children].some((y) => !y.hidden)) x.hidden = true; });
+  },
+  evolucao(painel) {
+    if (painel.querySelector('.evo-tela')) return; const cart = painel.closest('.cartao'); if (cart) cart.classList.add('cartao--largo', 'cartao--evo'); const abas = painel.querySelector('.abas'), chips = painel.querySelector('.evo-chips'), saldo = painel.querySelector('.saldo'), T = document.createElement('div'), A = document.createElement('div'), B = document.createElement('div'); T.className = 'evo-tela'; A.className = 'evo-lista'; B.className = 'evo-detalhe';
+    const notas = [...painel.querySelectorAll('.selo-nota, .nota')], resto = [...painel.children].filter((x) => x !== abas && x !== chips && x !== saldo && !notas.includes(x));
+    if (abas) { abas.className = 'evo-pedras'; abas.querySelectorAll('.aba').forEach((b) => { const S = SELAVEIS[b.dataset.pedra]; if (!S) return; const bo = b.querySelector('.aba__bolha'); b.textContent = ''; b.insertAdjacentHTML('beforeend', `${svgSelo(b.dataset.pedra)}<span>${b.disabled ? '???' : (S.curto || S.nome).replace('Obsid.', 'Obsidiana')}</span>`); if (b.disabled) { b.classList.add('oculta'); b.setAttribute('aria-label', 'Pedra ainda oculta'); } if (bo) b.append(bo); }); T.append(abas); }
+    if (saldo) { const x = saldo.querySelector('span'); if (x) x.textContent = 'Pontos para usar'; A.append(saldo); } if (chips) { chips.querySelectorAll('.evo-chip').forEach((b) => { const i = b.querySelector('i'); if (i) i.setAttribute('aria-label', `${i.textContent} pontos usados`); }); A.append(chips); }
+    // em cada melhoria fica só o que ela vai dar; requisito já cumprido some
+    painel.querySelectorAll('.no').forEach((n) => { const p = n.querySelector('.no__prox'); if (p) { p.textContent = p.textContent.replace(/^Próximo: /, ''); const a = n.querySelector('small:not(.no__prox)'); if (a) a.hidden = true; } n.querySelectorAll('.no__req .ok').forEach((x) => x.remove()); const r = n.querySelector('.no__req'); if (r && !r.children.length) r.remove(); });
+    // só os números que ajudam a decidir: o que já está liberado não precisa de aviso
+    painel.querySelectorAll('.evo-info span').forEach((x) => { const k = x.querySelector('small'), v = x.querySelector('b'); if (k && v && (/^(Botão|Pedra)$/.test(k.textContent) || /^(Desperto|Desperta|Desbloquead[ao])$/.test(v.textContent.trim()))) x.remove(); });
+    painel.querySelectorAll('.evo-info').forEach((x) => { if (!x.children.length) x.remove(); }); const ef = resto.find((x) => /^Efeito:/.test(x.textContent.trim())), cs = painel.querySelector('.evo-cab span:not(.poder)'); if (ef && cs) cs.hidden = true;
+    B.append(...resto); if (notas.length) { const d = document.createElement('details'); d.className = 'gaveta'; d.innerHTML = '<summary>Sobre esta pedra</summary>'; d.append(...notas); const red = B.querySelector('#b-redefinir, [id^="b-redef"]'); if (red) d.append(red); B.append(d); }
+    if (A.children.length) T.append(A); else T.classList.add('evo-tela--so'); T.append(B); painel.prepend(T); const sel = T.querySelector('.evo-pedras [aria-selected="true"]'); if (sel) { const p = sel.parentElement; p.scrollLeft = sel.offsetLeft - p.clientWidth / 2 + sel.offsetWidth / 2; }
+  },
+};
+{
+  const pauO = Telas.pausa; Telas.pausa = function (aba) { const r = pauO.call(this, aba === 'opcoes' ? 'jogo' : aba); Arrumar.pausa(aba); return r; };
+  const jogO = Telas.montarJogo; Telas.montarJogo = function (painel) { jogO.apply(this, arguments); Arrumar.jogo(painel); };
+  for (const k of Object.keys(Telas).filter((x) => /^montarEvo/.test(x))) { const o = Telas[k]; Telas[k] = function (painel) { const a = painel.querySelector('.evo-detalhe'), l = painel.querySelector('.evo-lista'), id = (painel.querySelector('.evo-chip.sel') || {}).dataset, y = a ? a.scrollTop : 0, yl = l ? l.scrollTop : 0; const r = o.apply(this, arguments); Arrumar.evolucao(painel); Arrumar.total(); const n = (painel.querySelector('.evo-chip.sel') || {}).dataset; if (a && id && n && id.poder === n.poder) { const b = painel.querySelector('.evo-detalhe'), m = painel.querySelector('.evo-lista'); if (b) b.scrollTop = y; if (m) m.scrollTop = yl; } return r; }; }
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.btn-mais, #b-redefinir')) setTimeout(() => Arrumar.total(), 0); }, true);
+  const iniO = HudAr.iniciar; HudAr.iniciar = function () { iniO.call(this); Fileira.aplicar(); };
+  /* O iPhone com pouca bateria trava os jogos do navegador em 30 quadros. O ajuste automático achava que o celular estava engasgando e
+     baixava a imagem até 55% à toa. Agora, se todos os quadros chegam no ritmo de 30, a imagem volta a ficar nítida enquanto couber. */
+  Object.assign(Qualidade, { rapidos: 0, lento: 0, teto30: false, bons30: 0, limite30: 1 });
+  Qualidade.medir = function (dt, livre) {
+    if (Cinema.filmando || document.hidden || (!livre && Fluxo.estado !== 'jogando') || dt <= 0) { this.quadros = 0; this.tempo = 0; this.rapidos = 0; return; }
+    this.quadros++; this.tempo += dt; if (dt < 0.026) this.rapidos++; if (this.tempo < 1) return; const fps = this.quadros / this.tempo, rap = this.rapidos / this.quadros; this.quadros = 0; this.tempo = 0; this.rapidos = 0;
+    if (rap > 0.15) { this.lento = 0; if (this.teto30) { this.teto30 = false; this.ruins = 0; } } else if (fps >= 25 && fps < 36) this.lento++; else this.lento = 0;
+    if (!this.teto30 && this.lento >= 3 && this.fator <= 0.86) { this.teto30 = true; this.travado = false; this.ruins = 0; this.bons30 = 0; this.limite30 = 1; }
+    if (this.teto30) { if (fps < 25) { this.bons30 = 0; if (++this.ruins >= 3 && this.fator > this.MIN) { this.ruins = 0; this.limite30 = this.fator * 0.84; this.aplicar(this.limite30); } } else { this.ruins = 0; const max = Math.max(this.MIN, this.limite30); if (++this.bons30 >= 2 && this.fator < max - 0.01) { this.bons30 = 0; this.aplicar(Math.min(max, this.fator / 0.82)); } } return; }
+    if (fps < 50) { this.ruins++; this.bons = 0; } else if (fps >= 58) { this.bons++; this.ruins = 0; } else { this.ruins = 0; this.bons = 0; }
+    if (this.ruins >= (fps < 38 ? 2 : 3) && this.fator > this.MIN) { this.ruins = 0; const subiu = this.subiu; this.subiu = false; if (subiu) this.travado = true; this.aplicar(this.fator * clamp(Math.sqrt(fps / 56), 0.62, 0.86)); if (!this.avisou) { this.avisou = true; Hud.toast('Qualidade ajustada para o jogo rodar mais leve neste aparelho.'); } } else if (this.bons >= 12 && this.fator < 1 && !this.travado) { this.bons = 0; this.subiu = true; this.aplicar(this.fator / 0.82); }
+  };
+}
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -29601,7 +29776,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Seguro, MedidorFps, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Seguro, MedidorFps, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
