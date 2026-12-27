@@ -1297,6 +1297,7 @@ body:not([data-pedra="una"]) .barra--una { display: none !important; }
 .pedra-una #btn-vazio { display: none !important; }
 body:not([data-pedra="animais"]) .barra--animais { display: none !important; }
 body:not([data-pedra="memoria"]) .barra--memoria { display: none !important; }
+body:not([data-pedra="sombra"]) .barra--sombra { display: none !important; }
 /* (3.8) com 15 pedras ou mais, a escolha cabe em oito colunas */
 @media (orientation: landscape) and (max-height: 520px) { .cartao--quatro .quatro-grade--mais { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; } .quatro-grade--mais .quatro-item { padding: 7px 1px 6px; } .quatro-grade--mais .quatro-item b { font-size: 11.5px; letter-spacing: -.02em; } .quatro-grade--mais .quatro-item small { font-size: 10.5px; white-space: nowrap; } }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 790px) { .quatro-grade--mais .quatro-item b { font-size: 9.8px; } .quatro-grade--mais .quatro-item small { font-size: 9.5px; } }
@@ -21310,7 +21311,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '3.8.0';
+CONFIG.versao = '3.9.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -32483,6 +32484,365 @@ registrarCena('MemoriaPedraCena', MemoriaPedraCena, { pose: [[0, 'calmo', 1, 0.9
     Arautos.quieto = false; if (q === 'aviso') { G.espera = 10; Perfil.gravar(); return; } d.cena = ja; Perfil.gravar(); Arautos.parar(); if (q === 'cena') MemoriaCena.comecar(); else if (q === 'boss') G.lutar(); else { d.vi = d.venceu = ja; MemoriaPedraCena.comecar(); }
   };
 }
+
+/* ========== 77. EXPANSÃO 3.9 · A PEDRA DA SOMBRA ==========
+   O oposto da Luz: grafite com contorno vermelho. Toda sombra pode ganhar vida, até a do inimigo.
+   77a. TREVA (os desenhos de sombra) · 77b. DADOS E OS OITO PODERES · 77c. LIGAÇÕES, EFEITOS E O CORTE
+   77d. BREU, O BOSS · 77e. A PROVA E AS CENAS · 77f. MODO DE TESTE */
+/* ---------- 77a. TREVA ---------- */
+const COR_SOMBRA = ['#FFC9CC', '#E0505C', '#1B1822', '214,58,72'];
+const Treva = {
+  M: 280, PE: 236, Q: 1.4, l: {}, MIOLO: '#1B1822', BORDA: '#E0505C',
+  // qualquer desenho vira sombra: miolo escuro, contorno vermelho. Guardado uma vez só
+  vulto(id, pinta) {
+    if (this.l[id]) return this.l[id]; const nova = () => { const k = document.createElement('canvas'); k.width = k.height = Math.round(this.M * this.Q); return k; }, a = nova(), b = nova(), f = nova(), w = a.width, c = a.getContext('2d'); c.save(); c.scale(this.Q, this.Q); c.translate(this.M / 2, this.PE); try { pinta(c); } catch (e) { /* sem desenho, fica vazio */ } c.restore();
+    // só o corpo: os brilhos fracos em volta ficam de fora
+    for (let i = 0; i < 3; i++) { c.globalCompositeOperation = 'destination-in'; c.drawImage(a, 0, 0); } c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 3; i++) c.drawImage(a, 0, 0);
+    c.globalCompositeOperation = 'source-in'; const g = c.createLinearGradient(0, w * 0.15, 0, w * 0.86); g.addColorStop(0, '#2C2736'); g.addColorStop(1, '#0E0C14'); c.fillStyle = g; c.fillRect(0, 0, w, w);
+    const s = b.getContext('2d'); s.drawImage(a, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = this.BORDA; s.fillRect(0, 0, w, w); const r = f.getContext('2d'); for (let i = 0; i < 12; i++) r.drawImage(b, Math.cos(i / 12 * 6.2832) * 2.4, Math.sin(i / 12 * 6.2832) * 2.4); r.drawImage(a, 0, 0); a.width = b.width = 0; return this.l[id] = f;
+  },
+  inimigo(e) { return this.vulto('i_' + e.tipo, (c) => { const k = { ...e, x: 0, y: 0, z: 0, elev: 0, vx: 0, vy: 0, kx: 0, ky: 0, estado: 'andar', t: 3, vida: e.def.vida, flash: 0, reacao: 0, pose: null, golpe: null, faixa: null, fio: false, congelado: 0, dir: { x: 1, y: 0 }, feitos: new Set() }; (DESENHO_INIMIGO[e.tipo] || desenharVulto)(c, k, 3); }); },
+  heroi(pose = 'calmo') { return this.vulto('h_' + pose, (c) => Perdido.figura(c, 0, 0, 1.5, pose, 0, 0, { luz: 0, noite: 0, proprio: true })); },
+  por(c, f, x, y, s = 1, lado = 1, a = 1) { if (a <= 0) return; c.save(); c.translate(x, y); c.scale(s * lado, s); c.globalAlpha *= a; c.drawImage(f, -this.M / 2, -this.PE, this.M, this.M); c.restore(); },
+  olhos(c, x, y, d, r, a = 1) { for (const s of [-1, 1]) { Brilho.ponto(c, x + s * d, y, r * 5, '255,60,74', 0.9 * a); c.save(); c.globalAlpha *= a; c.fillStyle = '#FFE0E0'; c.beginPath(); c.ellipse(x + s * d, y, r * 1.25, r * 0.75, s * 0.3, 0, 6.2832); c.fill(); c.restore(); } },
+  // traços grossos: primeiro o contorno, depois o miolo, para tudo parecer uma peça só. L = [[pontos], largura no começo, largura no fim]
+  tracos(c, L, w = 1.7) {
+    const p = (P, a, b, m) => { const n = P.length; for (let i = 0; i < n; i++) { const q = i / (n - 1), r = Math.max(0.3, lerp(a, b, q) / 2 + m), [x, y] = P[i]; c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); if (i) { const [u, v] = P[i - 1], s = Math.max(0.3, lerp(a, b, (i - 1) / (n - 1)) / 2 + m), d = Math.hypot(x - u, y - v) || 1, nx = -(y - v) / d, ny = (x - u) / d; c.moveTo(u + nx * s, v + ny * s); c.lineTo(u - nx * s, v - ny * s); c.lineTo(x - nx * r, y - ny * r); c.lineTo(x + nx * r, y + ny * r); c.closePath(); } } };
+    for (const [m, cor] of [[w, this.BORDA], [0, this.MIOLO]]) { c.fillStyle = cor; for (const [P, a, b] of L) { c.beginPath(); p(P, a, b, m); c.fill('nonzero'); } }
+  },
+  curva(a, b, d, n = 8) { const l = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; l.push([u * u * a[0] + 2 * u * t * b[0] + t * t * d[0], u * u * a[1] + 2 * u * t * b[1] + t * t * d[1]]); } return l; },
+  // três garras que saem do chão. k = quanto já subiu
+  garra(c, x, y, s, k, a = 1) { if (k <= 0 || a <= 0) return; c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha *= a; c.beginPath(); c.rect(-90, -140, 180, 146); c.clip(); c.translate(0, (1 - k) * 78); this.tracos(c, [[-1, 25], [1, 25], [0, 0]].map(([q, x0]) => [q ? this.curva([q * x0, 14], [q * 52, -46], [q * (30 - k * 24), -72]) : this.curva([0, 16], [13, -58], [-7, -88 + k * 6]), 15, 0.8])); c.restore(); },
+  // mão gigante, com o braço saindo do chão em (0,0) e a palma virada para a direita. f = quanto fechou
+  mao(c, x, y, s, lado, f, k = 1, a = 1) {
+    if (k <= 0 || a <= 0) return; c.save(); c.translate(x, y); c.beginPath(); c.rect(-170 * s, -260 * s, 340 * s, 266 * s); c.clip(); c.scale(s * lado, s); c.globalAlpha *= a; c.translate(0, (1 - k) * 170); c.rotate(-0.26 + f * 0.5); const L = [[this.curva([0, 26], [-20, -40], [0, -88]), 40, 30], [[[2, -92], [8, -108]], 46, 44]];
+    for (let i = 0; i < 4; i++) { const b = -0.62 + i * 0.36, q = [8 + Math.sin(b) * 20, -112 - Math.cos(b) * 12], n = 46 - Math.abs(i - 1.4) * 5, a1 = b + f * 0.75, a2 = a1 + 0.35 + f * 1.05, m = [q[0] + Math.sin(a1) * n * 0.55, q[1] - Math.cos(a1) * n * 0.55]; L.push([[q, m, [m[0] + Math.sin(a2) * n * 0.6, m[1] - Math.cos(a2) * n * 0.6], [m[0] + Math.sin(a2 + 0.4) * n * 0.95, m[1] - Math.cos(a2 + 0.4) * n * 0.95]], 14, 1]); }
+    L.push([[[14, -92], [32, -94 - f * 6], [44 - f * 4, -108 - f * 8], [48 - f * 8, -122]], 15, 1.5]); this.tracos(c, L, 2.2 / Math.max(0.6, s)); c.restore();
+  },
+  // poça de sombra no chão
+  poca(c, x, y, r, t, a = 1, borda = 0.9) { if (r <= 0.5 || a <= 0) return; c.save(); c.translate(x, y); c.scale(1, CONFIG.K); c.globalAlpha *= a; c.beginPath(); for (let i = 0; i <= 28; i++) { const g = i / 28 * 6.2832, q = r * (1 + Math.sin(g * 5 + t * 3) * 0.05 + Math.sin(g * 3 - t * 2) * 0.05); c.lineTo(Math.cos(g) * q, Math.sin(g) * q); } c.closePath(); c.fillStyle = 'rgba(14,11,20,0.9)'; c.fill(); if (borda) { c.strokeStyle = `rgba(${COR_SOMBRA[3]},${borda})`; c.lineWidth = 2.4; c.stroke(); } c.restore(); },
+  // estaca enterrada: pés em (x, y). k = quanto já caiu
+  estaca(c, x, y, k, a = 1, s = 1) { if (a <= 0) return; c.save(); c.translate(x, y - (1 - k * k) * 230); c.rotate(0.16); c.scale(s, s); c.globalAlpha *= a * Math.min(1, k * 4); this.tracos(c, [[[[0, 4], [0, -52]], 1.5, 11]], 1.6); c.fillStyle = this.BORDA; c.fillRect(-9, -58, 18, 5); c.restore(); },
+  // foice deitada no ar, girando em volta de (0,0). ang = para onde aponta
+  foice(c, ang, R, a = 1) {
+    if (a <= 0) return; const K = CONFIG.K; c.save(); c.scale(1, K); c.globalAlpha *= a; c.lineCap = 'butt'; for (let i = 0; i < 9; i++) { const g = ang - 0.1 - i * 0.17; c.strokeStyle = `rgba(${i % 2 ? '120,24,38' : COR_SOMBRA[3]},${(0.34 * (1 - i / 9)).toFixed(3)})`; c.lineWidth = R * 0.4 * (1 - i / 14); c.beginPath(); c.arc(0, 0, R * 0.79, g - 0.18, g); c.stroke(); }
+    c.rotate(ang); this.tracos(c, [[[[16, 0], [R * 0.94, 0]], 7, 6]], 1.6); c.fillStyle = '#2C2736'; c.strokeStyle = this.BORDA; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(R * 0.88, -7); c.quadraticCurveTo(R * 1.16, R * 0.34, R * 0.46, R * 0.68); c.quadraticCurveTo(R * 0.8, R * 0.34, R * 0.66, 5); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#FFD9DC'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(R * 0.77, 12); c.quadraticCurveTo(R * 0.83, R * 0.34, R * 0.53, R * 0.6); c.stroke(); c.restore();
+  },
+  // o sol apagado, com a coroa vermelha
+  sol(c, x, y, r, t, a = 1) { if (a <= 0) return; c.save(); c.globalAlpha *= a; Brilho.ponto(c, x, y, r * 3.4, '214,48,62', 0.75); Brilho.ponto(c, x, y, r * 1.8, '255,170,150', 0.7); c.translate(x, y); c.strokeStyle = 'rgba(255,120,120,0.5)'; c.lineWidth = Math.max(1, r * 0.05); for (let i = 0; i < 18; i++) { const g = i / 18 * 6.2832 + t * 0.06, q = r * (1.3 + 0.28 * Math.sin(i * 2.7 + t * 1.1)); c.beginPath(); c.moveTo(Math.cos(g) * r, Math.sin(g) * r); c.lineTo(Math.cos(g + 0.05) * q, Math.sin(g + 0.05) * q); c.stroke(); } c.fillStyle = '#FFD0C8'; circulo(c, 0, 0, r * 1.05); c.fill(); c.fillStyle = '#0B090F'; circulo(c, 0, 0, r); c.fill(); c.restore(); },
+};
+
+/* ---------- 77b. DADOS E OS OITO PODERES ---------- */
+CONFIG.sombraPoder = {
+  energiaBase: 110, regen: 16, niveis: [0, 0, 80, 200, 360, 580, 860, 1200],
+  libera: { so_garra: 1, so_mergulho: 1, so_manto: 2, so_estacas: 3, so_maos: 4, so_roubada: 5, so_foice: 6, so_eclipse: 7 },
+  so_garra: { custo: 5, recarga: 0.46, dano: 33, alcance: 390, raio: 40 },
+  so_mergulho: { custo: 16, recarga: 5, dist: 300, dura: 0.42, dano: 84, raio: 92 },
+  so_manto: { custo: 24, recarga: 13.5, duracao: 4.5, passa: 0.2, raio: 74, ganho: 0.2, max: 5 },
+  so_estacas: { custo: 24, recarga: 10, alcance: 330, max: 8, dano: 56, prende: 3.4, mais: 0.2 },
+  so_maos: { custo: 30, recarga: 9.5, preparo: 0.56, raio: 108, dano: 165 },
+  so_roubada: { custo: 34, recarga: 16, duracao: 7, passo: 0.6, dano: 31, salto: 460 },
+  so_foice: { custo: 36, recarga: 11.5, dura: 0.9, voltas: 2, raio: 168, dano: 104 },
+  so_eclipse: { custo: 80, recarga: 58, duracao: 7, passo: 0.72, raio: 112, dano: 88, final: 250, raioFinal: 440 },
+};
+const SOMBRA_HAB = ['so_garra', 'so_mergulho', 'so_manto', 'so_estacas', 'so_maos', 'so_roubada', 'so_foice', 'so_eclipse'];
+const SOMBRA_INFO = {
+  so_garra: { curto: 'Garra', tecla: 'Espaço', desc: 'Uma garra sai da sombra do inimigo e arranha ele.', efeito: 'Ataque rápido. Acerta direto o inimigo mirado, sem precisar chegar perto.' },
+  so_mergulho: { curto: 'Mergul.', tecla: '2', desc: 'Você afunda na sua sombra e sai do outro lado, golpeando.', efeito: 'Enquanto está no chão, nada acerta você. Passa por baixo de todos.' },
+  so_manto: { curto: 'Manto', tecla: '3', desc: 'Uma capa de sombra engole os golpes.', efeito: 'Você leva só 20% do dano e os tiros somem. Cada golpe engolido deixa o próximo poder 20% mais forte, até o dobro.' },
+  so_estacas: { curto: 'Estacas', tecla: '4', desc: 'Estacas pregam a sombra dos inimigos no chão.', efeito: 'Os comuns não saem do lugar. Bosses ficam lentos. Quem está pregado leva 20% a mais dos poderes da Sombra.' },
+  so_maos: { curto: 'Mãos', tecla: '5', desc: 'Duas mãos gigantes se fecham em cima do grupo.', efeito: 'Demora pouco mais de meio segundo, junta os inimigos no meio e esmaga.' },
+  so_roubada: { curto: 'Roubar', tecla: '6', desc: 'A sombra do inimigo se levanta e luta contra o próprio dono.', efeito: 'Ela bate sozinha por alguns segundos. Se o dono cair, ela procura outro.' },
+  so_foice: { curto: 'Foice', tecla: '7', desc: 'Uma foice enorme gira em volta de você.', efeito: 'Dá duas voltas e acerta todos em volta em cada uma. É o golpe mais pesado da pedra.' },
+  so_eclipse: { curto: 'Suprem.', tecla: '8', desc: 'O sol se apaga e a sua sombra se levanta, gigante.', efeito: 'Por 7 segundos ela esmaga os inimigos sozinha. No fim, bate com as duas mãos. É a supremacia da pedra.' },
+  pedraSombra: { curto: 'Pedra', tecla: '', desc: 'A própria Pedra da Sombra.', efeito: 'Energia e eficiência de todas as sombras.' },
+};
+{
+  const a = (id, nome, curto, foco, icone) => { ARVORE_INFO[id] = { pedra: 'sombra', nome, curto, foco, icone }; }, m = (id, ramo, nome, passo, max, custo, desc) => ({ id, ramo, nome, passo, max, custo, desc });
+  a('so_garra', 'Garra', 'Garra', 'Dano e alcance da garra.', '<path d="M5 20C3 12 5 6 9 3c-1 6 0 11 1 17zM11.500 20C11 12 12 6 15 3c0 6 0 11 1 17zM17.500 20c0-6 .5-9 3.500-12 0 5 0 8 .5 12z"/><path d="M2 21.500h20" stroke-opacity=".6"/>');
+  a('so_mergulho', 'Mergulho', 'Mergulho', 'Dano da saída e distância.', '<ellipse cx="12" cy="17" rx="9.500" ry="4"/><path d="M12 3v10M8 9.500l4 4 4-4"/>');
+  a('so_manto', 'Manto', 'Manto', 'Duração e força guardada.', '<path d="M12 2c-4 0-5 3-5 6L3 21c3 1 4-1 6 0s4 1 6 0 3 1 6 0L17 8c0-3-1-6-5-6z"/><path d="M9.500 8.500h1.500M13 8.500h1.500" stroke-width="2.200"/>');
+  a('so_estacas', 'Estacas', 'Estacas', 'Quanto tempo prende e dano.', '<path d="M3 5h5M5.500 5v9l-1 4M10 3h5M12.500 3v12l-1 4M17 5h5M19.500 5v9l-1 4"/><ellipse cx="11.500" cy="20" rx="9" ry="2"/>');
+  a('so_maos', 'Mãos Gigantes', 'Mãos', 'Dano e tamanho das mãos.', '<path d="M4 21v-6L2 9l2-1 2 4V4l2 0 1 7 1.500-4 1.500 1-1 6-2 3v4zM20 21v-6l2-6-2-1-2 4V4l-2 0-1 7-1.500-4"/>');
+  a('so_roubada', 'Sombra Roubada', 'Roubar', 'Duração e força da sombra.', '<circle cx="8" cy="6" r="3"/><path d="M4 20c0-7 1.500-10 4-10s4 3 4 10z"/><path d="M15 5a3 3 0 013 4c2 1.500 3 5 3 11h-5" fill="currentColor"/>');
+  a('so_foice', 'Foice', 'Foice', 'Dano e tamanho da foice.', '<path d="M5 22L16 5"/><path d="M16 5C11 1 5 3 2 9c5-4 9-3 12.500-1z" fill="currentColor"/><path d="M18 8c4 5 2 11-3 13" stroke-opacity=".6"/>');
+  a('so_eclipse', 'Eclipse', 'Supremacia', 'Dano da sombra gigante e do golpe final.', '<circle cx="12" cy="12" r="5.500" fill="currentColor"/><circle cx="12" cy="12" r="7.500"/><path d="M12 1v2.500M12 20.500V23M1 12h2.500M20.500 12H23M4.200 4.200L6 6M18 18l1.800 1.800M19.800 4.200L18 6M6 18l-1.800 1.800"/>');
+  a('pedraSombra', 'Pedra da Sombra', 'Pedra', 'Energia e eficiência de todas as sombras.', '<path d="M12 2.500l6 6.200-1 9.300-5 3.500-5-3.500-1-9.300z"/><path d="M6 8.700h12M12 2.500v19"/>');
+  Object.assign(MELHORIAS, {
+    so_garra: [m('dano', 'Potência', 'Unha afiada', 0.15, 3, [1, 1, 2], 'dano da garra'), m('alcance', 'Alcance', 'Sombra longa', 0.12, 2, [1, 2], 'alcance')],
+    so_mergulho: [m('dano', 'Potência', 'Emergir', 0.2, 2, [1, 2], 'dano da saída'), m('recarga', 'Recarga', 'Pé leve', -0.12, 2, [1, 2], 'recarga')],
+    so_manto: [m('duracao', 'Duração', 'Pano grosso', 0.2, 2, [1, 2], 'duração'), m('ganho', 'Potência', 'Rancor', 0.2, 2, [1, 2], 'força de cada golpe engolido')],
+    so_estacas: [m('prende', 'Duração', 'Madeira velha', 0.2, 2, [1, 2], 'tempo preso'), m('dano', 'Potência', 'Ponta fina', 0.2, 2, [1, 2], 'dano')],
+    so_maos: [m('dano', 'Potência', 'Aperto', 0.18, 3, [1, 1, 2], 'dano'), m('raio', 'Alcance', 'Mão aberta', 0.12, 2, [1, 2], 'tamanho')],
+    so_roubada: [m('duracao', 'Duração', 'Sem dono', 0.2, 2, [1, 2], 'duração'), m('dano', 'Potência', 'Traição', 0.18, 2, [1, 2], 'dano da sombra')],
+    so_foice: [m('dano', 'Potência', 'Fio novo', 0.18, 2, [1, 2], 'dano'), m('raio', 'Alcance', 'Cabo longo', 0.1, 2, [1, 2], 'tamanho')],
+    so_eclipse: [m('dano', 'Potência', 'Noite cheia', 0.15, 2, [1, 2], 'dano da sombra gigante'), m('final', 'Potência', 'Sol nenhum', 0.2, 2, [2, 2], 'dano do golpe final')],
+    pedraSombra: [m('energia', 'Eficiência', 'Eficiência', -0.1, 3, [1, 1, 2], 'energia gasta pelas sombras'), m('reserva', 'Eficiência', 'Fôlego', 0.15, 2, [1, 2], 'energia máxima da Pedra da Sombra')],
+  });
+}
+Object.defineProperty(SELAVEIS, 'sombra', { enumerable: false, value: { nome: 'Pedra da Sombra', curto: 'Sombra', orb: 'sombra', cor: ['#E0505C', COR_SOMBRA[3]], passivo: 'Sem Rastro', desc: 'Parado por 2 s, sem atacar, você some da vista dos inimigos comuns até se mexer.' } });
+Object.defineProperty(OrbitaPedras.CORES, 'sombra', { enumerable: false, value: ['#FFC9CC', '#C23A48', '#3A1620', COR_SOMBRA[3]] });
+Som.criar(({ osc, chiado }) => ({
+  garraSo: (t) => { chiado(t, 0.09, 0.16, 'bandpass', 900, 2600); osc('sawtooth', 210, 70, t, 0.1, 0.05); },
+  sombraSo: (t) => { osc('sine', 120, 46, t, 0.6, 0.16); osc('triangle', 236, 90, t, 0.42, 0.05); chiado(t, 0.4, 0.05, 'lowpass', 500, 160); },
+  foiceSo: (t) => { chiado(t, 0.24, 0.18, 'bandpass', 700, 3000); chiado(t + 0.24, 0.24, 0.14, 'bandpass', 2600, 600); osc('triangle', 1250, 820, t, 0.3, 0.025); },
+  lampiao: (t) => { chiado(t, 0.05, 0.1, 'highpass', 3000, 3000); for (const [f, i] of [[523, 0.08], [784, 0.16], [1046, 0.26]]) osc('sine', f, f, t + i, 0.5, 0.05); },
+}));
+const PoderSombra = {
+  garras: [], fundo: null, manto: 0, carga: 0, f: 1, estacas: [], maos: [], ladras: [], gira: null, eclipse: null, punhos: [], parado: 0, some: 0,
+  ligado(h) { return h === 'so_manto' ? this.manto > 0 : h === 'so_eclipse' ? !!this.eclipse : false; },
+  // a força que o manto guardou sai toda no próximo golpe
+  usar(h, ponto) { if (this.fundo || Filme.corte) return false; this.parado = 0; const gasta = this.carga > 0 && !['so_manto', 'so_eclipse'].includes(h), n = this.carga; this.f = gasta ? this.forcaCarga() : 1; const ok = PoderNovo.usar.call(this, h, ponto); if (ok && gasta && this.carga === n) { this.carga = 0; const j = Jogo.jogador; Efeitos.texto(j.x, j.y, 92, `Golpe guardado x${this.f.toFixed(1)}`, '#FF9AA2'); Filme.por('anel', j.x, j.y, { r: 90, dur: 0.4, segue: true, p: 'sombra' }); } this.f = 1; return ok; },
+  forcaCarga() { return 1 + this.carga * CONFIG.sombraPoder.so_manto.ganho * Perfil.mult('so_manto', 'ganho'); },
+  ferir(e, dano, dir, forca, atordoa, op) { if ((e._prega || 0) > Jogo.tempo) dano *= 1 + CONFIG.sombraPoder.so_estacas.mais; return PoderNovo.ferir.call(this, e, dano, dir, forca, atordoa, op); },
+  ponto(alc, p) { return PoderAnimais.ponto.call(this, alc, p); },
+  area(x, y, R, dano, forca, atordoa, op) { return PoderAnimais.area.call(this, x, y, R, dano, forca, atordoa, op); },
+  fiapos(x, y, n, z = 20) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283; Efeitos.particula(x, y, z, { vx: Math.cos(a) * 80, vy: Math.sin(a) * 60, vz: 30 + Math.random() * 80, cor: ['#2C2736', '#E0505C', '#7A2230'][i % 3], vida: 0.6, tam: 2 + Math.random() * 2.4, gravidade: true }); } },
+  p_so_garra(p) { const C = CONFIG.sombraPoder.so_garra, j = Jogo.jogador, { d, e } = this.ponto(C.alcance * Perfil.mult('so_garra', 'alcance'), p), q = e || { x: j.x + d.x * 120, y: j.y + d.y * 120 }; this.garras.push({ x: q.x, y: q.y, e, t: 0, f: this.f, foi: false, s: e ? clamp(e.raio / 18, 0.85, 1.4) : 0.9 }); j.poseRajada = 0.16; Som.tocar('garraSo'); vibrar(7); },
+  p_so_mergulho(p) { const j = Jogo.jogador, C = CONFIG.sombraPoder.so_mergulho, d = Math.hypot(j.vx, j.vy) > 40 ? normalizar(j.vx, j.vy) : PoderGelo.dir(p); this.fundo = { t: 0, d, x: j.x, y: j.y, f: this.f }; j.enraizado = 0; j.kx = j.ky = 0; j.invencivel = Math.max(j.invencivel, C.dura + 0.3); this.pocaE = { x: j.x, y: j.y, t: 0 }; Som.tocar('sombraSo'); vibrar([10, 15, 20]); this.fiapos(j.x, j.y, 8); },
+  p_so_manto() { const C = CONFIG.sombraPoder.so_manto, j = Jogo.jogador; this.manto = this.mantoTotal = C.duracao * Perfil.mult('so_manto', 'duracao'); this.engole = 0; Som.tocar('escudo'); Som.tocar('sombraSo'); vibrar([20, 20, 30]); Filme.por('anel', j.x, j.y, { segue: true, r: 100, dur: 0.5, p: 'sombra' }); },
+  engoliu(n = 1) { const j = Jogo.jogador, M = CONFIG.sombraPoder.so_manto.max; this.engole = 0.3; if (this.carga < M) { this.carga = Math.min(M, this.carga + n); Som.tocar('carta'); } this.fiapos(j.x, j.y, 4, 40); },
+  p_so_estacas() {
+    const C = CONFIG.sombraPoder.so_estacas, j = Jogo.jogador, l = Jogo.inimigos.filter((e) => alvejavel(e) && distancia(e, j) < C.alcance + e.raio).sort((a, b) => distancia(a, j) - distancia(b, j)).slice(0, C.max); if (!l.length) { Som.tocar('erro'); Hud.toast('Nenhuma sombra por perto para pregar.'); return false; }
+    l.forEach((e, i) => this.estacas.push({ e, x: e.x, y: e.y, t: -i * 0.05, cai: 0.2, f: this.f, foi: false })); j.poseRajada = 0.3; Som.tocar('sombraSo'); vibrar(16);
+  },
+  p_so_maos(p) { const { d, e } = this.ponto(420, p), j = Jogo.jogador, q = e ? { x: e.x, y: e.y } : { x: j.x + d.x * 170, y: j.y + d.y * 170 }; q.raio = 14; limitar(q); this.maos.push({ x: q.x, y: q.y, e, t: 0, f: this.f, foi: false }); j.poseRajada = 0.3; Som.tocar('pressagio'); vibrar([15, 25, 35]); },
+  p_so_roubada(p) { const C = CONFIG.sombraPoder.so_roubada, { e } = this.ponto(C.salto, p); if (!e) { Som.tocar('erro'); Hud.toast('Nenhum inimigo por perto para roubar a sombra.'); return false; } const j = Jogo.jogador; this.ladras.push({ e, foto: Treva.inimigo(e), x: e.x, y: e.y, t: 0, prox: 0.45, g: 0, n: 0, lado: 1, f: this.f, dur: C.duracao * Perfil.mult('so_roubada', 'duracao') }); if (this.ladras.length > 2) this.ladras.shift(); j.poseRajada = 0.3; Som.tocar('sombraSo'); vibrar([15, 20, 15]); Filme.por('fecha', e.x, e.y, { r: 90, dur: 0.4, p: 'sombra' }); },
+  p_so_foice() { const C = CONFIG.sombraPoder.so_foice, j = Jogo.jogador; this.gira = { t: 0, a0: Math.atan2(j.olhar.y, j.olhar.x) - 1.2, f: this.f, ja: new Map() }; j.poseRajada = C.dura; Som.tocar('foiceSo'); vibrar([20, 20, 40]); Jogo.cam.tremor = 6; },
+  p_so_eclipse() { const C = CONFIG.sombraPoder.so_eclipse, j = Jogo.jogador, pode = Filme.podeCorte(); j.invencivel = Math.max(j.invencivel, 1); this.eclipse = { t: 0, prox: 0.9, n: 0, fim: false }; Jogo.cam.tremor = 10; vibrar([50, 40, 90]); if (pode) Filme.comecarCorte('sombra'); else { Som.tocar('corteSombra'); Hud.anunciar('', 'Eclipse', 'A sua sombra se levantou.', 'chefe', 1.6); } Filme.por('anel', j.x, j.y, { r: 260, dur: 0.8, p: 'sombra' }); },
+  limpar() { this.garras = []; this.fundo = null; this.pocaE = null; this.manto = 0; this.carga = 0; this.f = 1; this.estacas = []; this.maos = []; this.ladras = []; this.gira = null; this.eclipse = null; this.punhos = []; },
+  passo(dt) {
+    const P = CONFIG.sombraPoder, j = Jogo.jogador;
+    for (let i = this.garras.length - 1; i >= 0; i--) { const q = this.garras[i], C = P.so_garra; q.t += dt; if (!q.foi && q.e && alvejavel(q.e)) { q.x = q.e.x; q.y = q.e.y; } if (!q.foi && q.t > 0.09) { q.foi = true; const n = this.area(q.x, q.y, C.raio, C.dano * q.f * Perfil.mult('so_garra', 'dano'), 50, 0.08); if (n) this.fiapos(q.x, q.y, 3); } if (q.t > 0.42) this.garras.splice(i, 1); }
+    if (this.pocaE && (this.pocaE.t += dt) > 0.7) this.pocaE = null;
+    if (this.fundo) {
+      const C = P.so_mergulho, f = this.fundo, v = C.dist / C.dura; f.t += dt; j.x += f.d.x * v * dt; j.y += f.d.y * v * dt; j.vx = j.vy = 0; resolverEstaticos(j); limitar(j); if (Math.random() < dt * 40) this.fiapos(j.x, j.y, 1, 4);
+      if (f.t >= C.dura) { const g = f.f; this.fundo = null; this.sai = 0.3; Som.tocar('slam'); Jogo.cam.tremor = 8; vibrar(24); Filme.por('anel', j.x, j.y, { r: C.raio * 1.1, dur: 0.45, p: 'sombra' }); Filme.quebrar(j.x, j.y, 14, 7, 260, null, 'sombra'); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.2832; this.garras.push({ x: j.x + Math.cos(a) * 58, y: j.y + Math.sin(a) * 58, t: 0, foi: true, s: 0.7 }); } this.area(j.x, j.y, C.raio, C.dano * g * Perfil.mult('so_mergulho', 'dano'), 240, 0.4); }
+    }
+    this.sai = Math.max(0, (this.sai || 0) - dt); this.engole = Math.max(0, (this.engole || 0) - dt);
+    if (this.manto > 0) { const n = Jogo.projeteisInimigos.length; this.manto = Math.max(0, this.manto - dt); this.apagarTiros(j.x, j.y, P.so_manto.raio); const k = n - Jogo.projeteisInimigos.length; if (k > 0) this.engoliu(k); if (this.manto <= 0) this.fiapos(j.x, j.y, 10, 30); }
+    for (let i = this.estacas.length - 1; i >= 0; i--) {
+      const q = this.estacas[i], C = P.so_estacas, e = q.e, vivo = alvejavel(e) && Jogo.inimigos.includes(e); q.t += dt; if (!q.foi) { if (vivo) { q.x = e.x; q.y = e.y; } if (q.t >= q.cai) { q.foi = true; q.fica = C.prende * Perfil.mult('so_estacas', 'prende'); q.t = 0; Som.tocar('impacto'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 4); if (vivo) { this.ferir(e, C.dano * q.f * Perfil.mult('so_estacas', 'dano'), { x: 0, y: 0 }, 0, 0.15); e._prega = Jogo.tempo + q.fica; if (!this.leve(e)) PoderGelo.desacelerar(e, q.fica, 0.6); } this.fiapos(q.x, q.y, 4, 4); } continue; }
+      if (vivo && q.t < q.fica) { if (this.leve(e)) { e.x = q.x; e.y = q.y; e.vx = e.vy = e.kx = e.ky = 0; } else { q.x = e.x; q.y = e.y; } } else if (q.t < q.fica) q.t = q.fica; if (q.t > q.fica + 0.35) this.estacas.splice(i, 1);
+    }
+    for (let i = this.maos.length - 1; i >= 0; i--) {
+      const q = this.maos[i], C = P.so_maos, R = C.raio * Perfil.mult('so_maos', 'raio'); q.t += dt; if (!q.foi) { if (q.e && alvejavel(q.e)) { const k = 1 - Math.exp(-7 * dt); q.x = lerp(q.x, q.e.x, k); q.y = lerp(q.y, q.e.y, k); } for (const e of Jogo.inimigos) if (alvejavel(e) && this.leve(e) && !((e._prega || 0) > Jogo.tempo)) { const d = distancia(e, q); if (d < 170 && d > 12) { const n = normalizar(q.x - e.x, q.y - e.y); e.x += n.x * 170 * dt; e.y += n.y * 170 * dt; } } }
+      if (!q.foi && q.t >= C.preparo) { q.foi = true; Som.tocar('explosao2'); Jogo.cam.tremor = 14; vibrar([60, 30, 60]); Filme.por('anel', q.x, q.y, { r: R * 1.2, dur: 0.55, p: 'sombra' }); Filme.por('clarao', q.x, q.y, { z: 50, r: 80, dur: 0.25, p: 'sombra' }); Filme.quebrar(q.x, q.y, 40, 12, 330, null, 'sombra'); Filme.soco(-0.08); if (this.area(q.x, q.y, R, C.dano * q.f * Perfil.mult('so_maos', 'dano'), 160, 0.8)) Filme.lento(0.16); } if (q.t > C.preparo + 0.6) this.maos.splice(i, 1);
+    }
+    for (let i = this.ladras.length - 1; i >= 0; i--) {
+      const q = this.ladras[i], C = P.so_roubada; q.t += dt; q.g = Math.max(0, q.g - dt); let e = q.e; if (!e || !alvejavel(e) || !Jogo.inimigos.includes(e)) { if (!e || !Jogo.inimigos.includes(e) || e.vida <= 0) e = q.e = PoderAr.perto(C.salto, q); }
+      if (e) { q.lado = q.x < e.x ? 1 : -1; const D = e.raio + 30, tx = e.x - q.lado * D, ty = e.y + 4, k = 1 - Math.exp(-(q.t < 0.4 ? 9 : 5) * dt); q.x = lerp(q.x, tx, k); q.y = lerp(q.y, ty, k); if ((q.prox -= dt) <= 0 && alvejavel(e) && Math.hypot(q.x - tx, q.y - ty) < 60 && q.t < q.dur) { q.prox = C.passo; q.g = 0.26; q.n++; Som.tocar(q.n % 2 ? 'garraSo' : 'impacto'); Filme.por('clarao', e.x, e.y, { z: 30, r: 34, dur: 0.18, p: 'sombra' }); this.ferir(e, C.dano * q.f * Perfil.mult('so_roubada', 'dano'), { x: q.lado, y: 0 }, 30, 0.12); if (this.leve(e)) e.mtPausa = Math.max(e.mtPausa || 0, 0.35); } }
+      if (q.t > q.dur + 0.4) this.ladras.splice(i, 1);
+    }
+    if (this.gira) {
+      const C = P.so_foice, G = this.gira, R = C.raio * Perfil.mult('so_foice', 'raio'); G.t += dt; const k = clamp(G.t / C.dura, 0, 1), g = k * C.voltas * 6.2832; for (const e of Jogo.inimigos.slice()) if (alvejavel(e) && distancia(e, j) < R + e.raio) { let da = Math.atan2(e.y - j.y, e.x - j.x) - G.a0; da = ((da % 6.2832) + 6.2832) % 6.2832; const n = Math.floor((g - da) / 6.2832) + 1, v = G.ja.get(e.id) || 0; if (n > v && v < C.voltas) { G.ja.set(e.id, v + 1); this.ferir(e, C.dano * G.f * Perfil.mult('so_foice', 'dano'), normalizar(e.x - j.x || 0.01, e.y - j.y), v ? 280 : 20, 0.3); Som.tocar('impacto'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 8); } } this.apagarTiros(j.x, j.y, R * 0.8); if (G.t > C.dura + 0.2) this.gira = null;
+    }
+    if (this.eclipse) {
+      const C = P.so_eclipse, E = this.eclipse; E.t += dt; if (!E.fim && E.t < C.duracao && (E.prox -= dt) <= 0) { E.prox = C.passo; E.n++; const l = Jogo.inimigos.filter((e) => alvejavel(e) && distancia(e, j) < 520).sort((a, b) => distancia(a, j) - distancia(b, j)), e = l.length ? l[(E.n - 1) % Math.min(3, l.length)] : null, a = E.n * 2.4, q = e ? { x: e.x, y: e.y } : { x: j.x + Math.cos(a) * 170, y: j.y + Math.sin(a) * 130 }; this.punhos.push({ x: q.x, y: q.y, e, t: 0, lado: q.x < j.x ? -1 : 1, foi: false }); }
+      if (!E.fim && E.t >= C.duracao) { E.fim = true; E.f = 0; } if (E.fim) { const de = E.f; E.f += dt; if (de < 0.34 && E.f >= 0.34) { const R = C.raioFinal; Som.tocar('explosao2'); Som.tocar('sombraSo'); Jogo.cam.tremor = 18; vibrar([80, 40, 130]); for (const [q, i] of [[1, 0], [0.75, 0.12], [0.5, 0.24]]) Filme.por('anel', j.x, j.y, { r: R * q, dur: 0.8, espera: i, p: 'sombra' }); Filme.quebrar(j.x, j.y, 26, 18, 420, null, 'sombra'); Filme.soco(-0.12); this.fiapos(j.x, j.y, 24); this.area(j.x, j.y, R, C.final * Perfil.mult('so_eclipse', 'final'), 420, 1, { rotulo: 'Eclipse!' }); } if (E.f > 1) this.eclipse = null; }
+    }
+    for (let i = this.punhos.length - 1; i >= 0; i--) { const q = this.punhos[i], C = P.so_eclipse; q.t += dt; if (!q.foi && q.e && alvejavel(q.e)) { q.x = q.e.x; q.y = q.e.y; } if (!q.foi && q.t > 0.3) { q.foi = true; Som.tocar('slam'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 10); vibrar(14); Filme.por('anel', q.x, q.y, { r: C.raio * 1.1, dur: 0.42, p: 'sombra' }); Filme.por('poeira', q.x, q.y, { r: 80, dur: 0.5, p: 'sombra' }); this.fiapos(q.x, q.y, 6); this.area(q.x, q.y, C.raio, C.dano * Perfil.mult('so_eclipse', 'dano'), 60, 0.35); } if (q.t > 0.75) this.punhos.splice(i, 1); }
+  },
+  // passivo: parado e sem atacar, ele some da vista dos comuns
+  rastro(dt) { const j = Jogo.jogador, pode = Selo.passivo('sombra') && j && !j.morto && Math.hypot(j.vx, j.vy) < 12 && !(j.esquiva > 0) && !(j.poseRajada > 0) && !Vazio.ativo; this.parado = pode ? this.parado + dt : 0; const v = this.parado > 2; if (v && !this.sumido && inimigosVivos().length) { Efeitos.texto(j.x, j.y, 88, 'Sem rastro', '#FF9AA2'); Som.tocar('sombraSo'); } this.sumido = v; this.some = lerp(this.some, v ? 1 : 0, 1 - Math.exp(-7 * dt)); },
+  /* ---- desenho ---- */
+  fila(l) {
+    const j = Jogo.jogador, K = CONFIG.K, p = (y, fn) => l.push({ classe: 'estatico', tipo: 'bichoAn', x: j.x, y, raio: 0, fn });
+    for (const q of this.garras) p(q.y + 6, (c) => Treva.garra(c, q.x, q.y * K + 5, q.s, clamp(q.t / 0.11, 0, 1), clamp((0.42 - q.t) / 0.16, 0, 1)));
+    for (const q of this.estacas) if (q.t >= 0) p(q.y + 3, (c) => Treva.estaca(c, q.x + 7, q.y * K + 3, q.foi ? 1 : q.t / q.cai, q.foi ? clamp((q.fica + 0.35 - q.t) / 0.35, 0, 1) : 1));
+    for (const q of this.maos) { const C = CONFIG.sombraPoder.so_maos, R = C.raio * Perfil.mult('so_maos', 'raio'), s = R / 138, k = clamp(q.t / 0.2, 0, 1), b = clamp((q.t - C.preparo + 0.16) / 0.16, 0, 1), a = clamp((C.preparo + 0.6 - q.t) / 0.25, 0, 1), d = lerp(R * 1.25, R * 0.42, b * b); for (const u of [-1, 1]) p(q.y + 12 + u, (c) => Treva.mao(c, q.x + u * d, q.y * K + 10, s, -u, b, k, a)); }
+    for (const q of this.ladras) { const a = clamp(Math.min(q.t * 4, (q.dur + 0.4 - q.t) * 2.5), 0, 1), k = clamp(q.t / 0.4, 0, 1), g = q.g / 0.26; p(q.y, (c, t) => { c.save(); c.translate(q.x + q.lado * Math.sin(g * Math.PI) * 20, q.y * K - Math.abs(Math.sin(t * 4)) * 2); c.scale(1, 0.12 + 0.88 * k); Treva.por(c, q.foto, 0, 0, 1.22, q.lado, a * 0.94); c.restore(); if (g > 0) { c.save(); c.translate(q.x + q.lado * 34, q.y * K - 34); c.scale(q.lado, 1); c.globalAlpha *= g; c.strokeStyle = '#FF8E98'; c.lineCap = 'round'; for (const o of [-9, 0, 9]) { c.lineWidth = 3.4 * g; c.beginPath(); c.moveTo(-8, -16 + o); c.quadraticCurveTo(16, -4 + o, 4, 16 + o); c.stroke(); } c.restore(); } }); }
+    if (this.eclipse && !j.morto) {
+      const E = this.eclipse, C = CONFIG.sombraPoder.so_eclipse, a = clamp(Math.min(E.t * 2, E.fim ? (1 - E.f) * 2.4 : 1), 0, 1), k = clamp(E.t / 0.6, 0, 1), dn = E.fim ? clamp(E.f / 0.34, 0, 1) : 0;
+      p(j.y - 40, (c, t) => { const y = j.y * K + 6; Treva.sol(c, j.x, y - 118, 52 * k, t, a); c.save(); c.translate(j.x, y); c.scale(1, 0.1 + 0.9 * k - dn * dn * 0.12); Treva.por(c, Treva.heroi('gloria'), 0, Math.sin(t * 1.6) * 3, 1.42, 1, a * 0.86); c.restore(); Treva.olhos(c, j.x, y - 107 * (0.1 + 0.9 * k - dn * dn * 0.12), 13, 5, a * k); });
+      if (E.fim) for (const u of [-1, 1]) p(j.y + 40, (c) => Treva.mao(c, j.x + u * lerp(170, 100, dn), j.y * K + 34 - (1 - dn) * 60, 0.85, -u, 0.25 + dn * 0.5, 1, a)); void C;
+    }
+    for (const q of this.punhos) { const k = clamp(q.t / 0.3, 0, 1), a = clamp((0.75 - q.t) / 0.25, 0, 1) * Math.min(1, q.t * 8); p(q.y + 14, (c) => { c.save(); c.translate(q.x - q.lado * (1 - k) * 70, q.y * K + 12 - (1 - k * k) * 190); this.punho(c, 1.25, q.lado, a); c.restore(); }); }
+  },
+  // punho fechado que cai de cima, com o braço vindo do alto
+  punho(c, s, lado, a) { c.save(); c.scale(s * lado, s); c.globalAlpha *= a; const L = [[Treva.curva([-46, -170], [-40, -90], [0, -36]), 14, 34], [[[-6, -26], [10, -26]], 48, 48]]; for (let i = 0; i < 4; i++) L.push([[[-19 + i * 12.5, -18], [-19 + i * 12.5, -4]], 14, 12]); Treva.tracos(c, L, 1.8); c.strokeStyle = Treva.BORDA; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i < 3; i++) { c.moveTo(-12.7 + i * 12.5, -16); c.lineTo(-12.7 + i * 12.5, -1); } c.stroke(); c.restore(); },
+  chao(c, t) {
+    const K = CONFIG.K, j = Jogo.jogador, P = CONFIG.sombraPoder; for (const q of this.garras) Treva.poca(c, q.x, q.y * K, 30 * q.s * clamp(q.t / 0.08, 0, 1), t, clamp((0.42 - q.t) / 0.16, 0, 1));
+    if (this.pocaE) Treva.poca(c, this.pocaE.x, this.pocaE.y * K, 30, t, 1 - this.pocaE.t / 0.7); if (this.fundo) { const f = this.fundo; for (let i = 3; i > 0; i--) Treva.poca(c, j.x - f.d.x * i * 24, (j.y - f.d.y * i * 24) * K, 26 - i * 4, t + i, 0.7 - i * 0.16, 0.5); Treva.poca(c, j.x, j.y * K, 31, t); } else if (this.sai > 0) Treva.poca(c, j.x, j.y * K, 60 * (this.sai / 0.3), t, this.sai / 0.3);
+    for (const q of this.estacas) if (q.foi) Treva.poca(c, q.x, q.y * K, (q.e.raio || 16) + 13, t, clamp((q.fica + 0.35 - q.t) / 0.35, 0, 1)); for (const q of this.maos) { const R = P.so_maos.raio * Perfil.mult('so_maos', 'raio'); Treva.poca(c, q.x, q.y * K, R * clamp(q.t / 0.3, 0, 1), t, clamp((P.so_maos.preparo + 0.6 - q.t) / 0.4, 0, 1) * 0.55); } for (const q of this.ladras) { const e = q.e; Treva.poca(c, q.x, q.y * K, 26, t, clamp(Math.min(q.t * 4, (q.dur + 0.4 - q.t) * 2.5), 0, 1), 0.7); if (e && q.t < q.dur) { c.save(); c.strokeStyle = `rgba(${COR_SOMBRA[3]},0.6)`; c.lineWidth = 2; c.setLineDash([4, 5]); c.beginPath(); c.moveTo(q.x, q.y * K); c.lineTo(e.x, e.y * K); c.stroke(); c.restore(); } }
+    if (this.manto > 0) Treva.poca(c, j.x, j.y * K, 40, t, Math.min(1, this.manto * 4)); if (this.eclipse) { const E = this.eclipse, a = clamp(Math.min(E.t * 2, E.fim ? (1 - E.f) * 2.4 : 1), 0, 1); Treva.poca(c, j.x, j.y * K - 20, 120 * clamp(E.t * 1.6, 0, 1), t * 0.6, a * 0.8); } for (const q of this.punhos) if (!q.foi) Treva.poca(c, q.x, q.y * K, P.so_eclipse.raio * q.t / 0.3, t, 0.6);
+    if (this.gira) { const G = this.gira, C = P.so_foice, k = clamp(G.t / C.dura, 0, 1), a = Math.min(1, G.t * 10, (C.dura + 0.2 - G.t) * 6); c.save(); c.translate(j.x, j.y * K - 8); Treva.foice(c, G.a0 + k * C.voltas * 6.2832, C.raio * Perfil.mult('so_foice', 'raio'), a); c.restore(); }
+  },
+  // a capa fica por cima do herói; as contas vermelhas mostram quantos golpes ela guardou
+  desenhar(c, t) {
+    const j = Jogo.jogador, K = CONFIG.K; if (!j || j.morto) return; const y = j.y * K - (j.z || 0); if (this.manto > 0) { const a = Math.min(1, this.manto * 4, (this.mantoTotal - this.manto) * 6), g = this.engole / 0.3; c.save(); c.translate(j.x, y + 3); const s = 1.06 + g * 0.12 + Math.sin(t * 3) * 0.015; c.scale(s, s); c.globalAlpha *= a * (0.62 + g * 0.2); const w = (i) => Math.sin(t * 4 + i * 1.3) * 3; c.beginPath(); c.moveTo(0, -84); c.quadraticCurveTo(-24, -80, -22, -52); c.quadraticCurveTo(-36, -28, -38 + w(0), 0); for (let i = 0; i < 6; i++) { const x = -38 + i * 12.7; c.lineTo(x + 6.3, -9 + w(i + 1) * 0.6); c.lineTo(x + 12.7, w(i + 2) * 0.5); } c.quadraticCurveTo(36, -28, 22, -52); c.quadraticCurveTo(24, -80, 0, -84); c.closePath(); c.fillStyle = '#1B1822'; c.fill(); c.globalAlpha = a; c.strokeStyle = g > 0 ? '#FF9AA2' : Treva.BORDA; c.lineWidth = 2.4; c.stroke(); c.restore(); Treva.olhos(c, j.x, y - 62, 7, 3, a); }
+    for (let i = 0; i < this.carga; i++) { const g = i / this.carga * 6.2832 + t * 2, x = j.x + Math.cos(g) * 34, u = y - 34 + Math.sin(g) * 11; Brilho.ponto(c, x, u, 14, '255,70,84', 0.9); c.fillStyle = '#FFD9DC'; circulo(c, x, u, 2.4); c.fill(); }
+  },
+};
+const PedraSombra = criarPedra({ id: 'sombra', nome: 'Pedra da Sombra', curto: 'Sombra', sinal: '◐', raiz: 'pedraSombra', suprema: 'so_eclipse', HAB: SOMBRA_HAB, INFO: SOMBRA_INFO, cfg: CONFIG.sombraPoder, cor: ['#FF9AA2'], tema: ['#FFC9CC', '#17131C', '132,34,48'] }, PoderSombra);
+
+/* ---------- 77c. LIGAÇÕES, EFEITOS E O CORTE ---------- */
+CAIXA_NOVA.push('sombra');
+{
+  const danJ = Combate.danoJogador; Combate.danoJogador = function (dano, dir, op) { const A = PoderSombra; if (A.manto > 0 && dano > 0 && !TesteModo.invencivel) { A.engoliu(); dano = Math.max(1, Math.round(dano * CONFIG.sombraPoder.so_manto.passa)); } A.parado = 0; return danJ.call(this, dano, dir, op); };
+  const danI = Combate.danoInimigo; Combate.danoInimigo = function () { PoderSombra.parado = 0; return danI.apply(this, arguments); };
+  const addO = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (l) { addO.call(this, l); if (PoderSombra.disponivel()) PoderSombra.fila(l); };
+  const ilO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { ilO.call(this, dt); if (Fluxo.estado === 'jogando' && PedraSombra.tem()) PoderSombra.rastro(dt); };
+  // sem rastro: os comuns de longe andam perdidos, sem atacar
+  const iaO = Ilusao.atualizarIA; Ilusao.atualizarIA = function (e, dt) {
+    const j = Jogo.jogador; if (!PoderSombra.sumido || categoria(e) !== 'comum' || e.congelado > 0 || INATIVOS.has(e.estado) || !j || distancia(e, j) < 46 + e.raio) return iaO.call(this, e, dt); e._vagar = (e._vagar || 0) - dt; if (e._vagar <= 0 || !e._dirV) { const a = Math.random() * 6.2832; e._dirV = { x: Math.cos(a), y: Math.sin(a) }; e._vagar = 0.7 + Math.random() * 0.9; } const v = (e.def.velocidade || 80) * 0.4, k = 1 - Math.exp(-6 * dt); e.vx += (e._dirV.x * v - e.vx) * k; e.vy += (e._dirV.y * v - e.vy) * k; e.x += (e.vx + (e.kx || 0)) * dt; e.y += (e.vy + (e.ky || 0)) * dt; resolverEstaticos(e); limitar(e); if (Math.random() < dt * 0.9) Efeitos.texto(e.x, e.y, 70, '?', '#FFC9CC');
+  };
+  const basO = desenharJogador; desenharJogador = function (c, j, t) { const A = PoderSombra; if (j !== Jogo.jogador || j.morto || (!A.fundo && A.some < 0.03 && !(A.sai > 0))) return basO(c, j, t); if (A.fundo) { const k = clamp(A.fundo.t / 0.1, 0, 1); if (k < 1) { const y = j.y * CONFIG.K; c.save(); c.beginPath(); c.rect(j.x - 60, y - 160, 120, 164); c.clip(); c.translate(0, k * 80); basO(c, j, t); c.restore(); } else Treva.olhos(c, j.x, j.y * CONFIG.K - 3, 7, 2.6, 1); return; } c.save(); c.globalAlpha *= 1 - A.some * 0.55; if (A.sai > 0) { const y = j.y * CONFIG.K, k = A.sai / 0.3; c.beginPath(); c.rect(j.x - 70, y - 180, 140, 186); c.clip(); c.translate(0, k * k * 60); } basO(c, j, t); c.restore(); };
+  const comO = Fluxo.comecar; Fluxo.comecar = function () { for (const k in Treva.l) if (k[0] === 'h') delete Treva.l[k]; return comO.apply(this, arguments); };
+}
+Filme.PAL.sombra = { A: '214,58,72', B: '255,176,180', V: '92,22,36', O: '255,96,104', l: ['#2C2736', '#FF7A84'] };
+Filme.DE.sombra = 'sombra'; Filme.FORCA.sombra = 0.6; Filme.SEGUIDA.sombra = 0.22;
+Som.criar(({ osc, chiado }) => ({ corteSombra: (t) => { osc('sine', 82, 34, t, 1.8, 0.22); osc('sawtooth', 110, 55, t, 1.2, 0.04); chiado(t, 1.4, 0.07, 'lowpass', 900, 120); osc('sine', 220, 208, t + 0.7, 1, 0.05); osc('sine', 330, 311, t + 0.7, 1, 0.04); } }));
+Filme.CORTES.sombra = {
+  P: { ...Filme.PAL.sombra }, tag: 'Pedra da Sombra', nome: 'Eclipse', titulo: '#FFC9CC', fundo: 'rgb(12,8,12)', luzFundo: '120,26,40', luz: '255,120,120', clarao: 0.25, halo: 0.2, som: 'corteSombra', semRiscos: true, poses: ['sereno', 'maos', 'gloria'], vivo: () => !!PoderSombra.eclipse,
+  cores: { moletom: '#2C2736', moletomClaro: '#7A2A38', moletomEscuro: '#16131C', calca: '#1D1A24', calcaEscura: '#121017', tenis: '#C23A48', cabelo: '#17131C' },
+  // o céu vermelho, o sol que se apaga e a sombra dele que se levanta atrás
+  atras(c, { w, h, t, u, k, cx }) {
+    const al = u < 0 ? k : 1, g = c.createLinearGradient(0, 0, 0, h), s = u < 0 ? 0 : clamp(u * 2.2, 0, 1), e = 1 - (1 - s) * (1 - s); g.addColorStop(0, '#16090E'); g.addColorStop(0.55, '#6E1B28'); g.addColorStop(1, '#1A0B10'); c.save(); c.globalAlpha *= al; c.fillStyle = g; c.fillRect(0, 0, w, h); Treva.sol(c, cx, h * 0.4, h * 0.36, t, 1); if (u < 0) { const r = h * 0.36; c.beginPath(); c.arc(cx, h * 0.4, r, 0, 6.2832); c.clip(); c.fillStyle = '#FFD2AE'; c.fillRect(cx - r, h * 0.4 - r, r * 2, r * 2); c.fillStyle = '#0B090F'; circulo(c, cx + (1 - k) * r * 1.9, h * 0.4, r); c.fill(); } c.restore();
+    if (u >= 0) { c.save(); c.translate(cx, h * 1.05 + (1 - e) * h); const q = h * 0.0118; Treva.por(c, Treva.heroi('gloria'), 0, 0, q, 1, 0.95); c.restore(); }
+    c.save(); c.globalAlpha *= al; c.fillStyle = '#0B080C'; for (let i = 0; i < 15; i++) { const x = (i + 0.5) / 15 * w, n = h * (0.1 + (i * 37 % 11) * 0.012) * (1 + 0.1 * Math.sin(t * 2 + i)); c.beginPath(); c.moveTo(x - w * 0.05, h); c.quadraticCurveTo(x - w * 0.01, h - n * 0.4, x + Math.sin(t * 1.4 + i) * 8, h - n); c.quadraticCurveTo(x + w * 0.01, h - n * 0.4, x + w * 0.05, h); c.fill(); } c.restore();
+  },
+  frente(c, { w, h, t, u, k }) { for (let i = 0; i < 16; i++) { const f = (t * (0.13 + (i % 4) * 0.04) + i * 0.618) % 1, x = ((i * 0.377 + 0.03) % 1) * w + Math.sin(t * 1.3 + i) * 16, y = h * (1.05 - f * 1.15), r = h * (0.006 + (i % 3) * 0.004); if (Math.abs(x - w / 2) < h * 0.42) continue; c.save(); c.globalAlpha *= Math.sin(f * Math.PI) * (u < 0 ? k : 0.9); if (i % 2) Brilho.ponto(c, x, y, r * 5, '255,80,90', 0.8); c.fillStyle = i % 2 ? '#FFB0B4' : '#0E0B10'; circulo(c, x, y, i % 2 ? r * 0.8 : r * 1.7); c.fill(); c.restore(); } },
+};
+Filme.ambientes.push(() => (PoderSombra.eclipse ? { e: 0.3, z: -0.03 } : null));
+/* ---------- 77d. BREU, O BOSS ---------- */
+CHEGADAS.breu = ['desce', 100, 2.3];
+const COR_BREU = ['#FFC9CC', '#8E2B38', '#14111A', COR_SOMBRA[3]];
+const BREU = { ar: true, id: 'breu', tipo: 'bn_breu', pedra: 'Pedra da Sombra', cor: COR_BREU, nome: 'Breu', titulo: 'o que apagou a própria luz', salva: true, vitoria: ['O lampião acendeu', 'Agora dá para ver'], vida: 8800, raio: 24, vel: 120, dist: 205, moedas: 2400, xp: 2600, pausa: 0.75,
+  golpes: ['br_garras', 'br_mergulho', 'br_estacas', 'br_maos'], golpes2: ['br_garras', 'br_mergulho', 'br_estacas', 'br_maos', 'br_roubada', 'br_foice', 'br_escuro'],
+  rotulo: (e) => (e.estado === 'exposto' ? 'O lampião acendeu · ataque!' : 'Pedra da Sombra'),
+  falas: { inicio: ['Apague isso. A luz mostra quem falta.', 'No escuro, ninguém foi embora.'], etapa2: 'Escuro! Eu quero mais escuro!', derrota: 'Deixa… deixa acesa.' },
+  dica: 'As poças mostram onde as sombras vão sair. Quando o lampião dele acender, ataque. Se tudo apagar, corra para um poste aceso.' };
+TIPOS_INIMIGO.bn_breu = { nome: BREU.nome, titulo: BREU.titulo, categoria: 'boss', personalidade: BREU.titulo, vida: BREU.vida, raio: BREU.raio, velocidade: BREU.vel, xp: 0, moedas: 0, massa: 9, leve: true, falas: BREU.falas };
+IA.bn_breu = Ladrao;
+DESENHO_INIMIGO.bn_breu = (c, e, t) => {
+  // a sombra dele, enorme quando o lampião está apagado
+  const luz = e.estado === 'exposto' || e.estado === 'derrotado', k = e._somb = lerp(e._somb === undefined ? 1 : e._somb, luz ? 0.12 : 1, 0.08), a = e.estado === 'chegada' ? clamp(e.t / 0.9, 0, 1) : e.estado === 'derrotado' ? 0 : e.intocavel && e.estado === 'golpe' ? 0 : 1; if (a > 0 && !e._semSombra) { const s = 0.75 + k * (e.fase >= 2 ? 1.15 : 0.95), y = e.y * CONFIG.K; c.save(); c.translate(e.x, y - 4); c.transform(1, 0, Math.sin(t * 0.9) * 0.05, 1, 0, 0); Treva.por(c, Treva.vulto('breu', (q) => DesenhoBN.breu(q, { L: BREU, estado: 'andar', id: 1, semPedra: true }, 0, null, 'erguer', 0)), 0, 0, s, 1, a * 0.5 * Math.min(1, k * 1.6)); c.restore(); if (k > 0.5 && !Filme.leve()) Treva.olhos(c, e.x, y - 4 - 105 * s, 7 * s, 2.6 * s, a * (k - 0.4)); }
+  DesenhoBN.inimigo(c, e.estado === 'derrotado' ? { ...e, estado: 'andar', pose: 'ajoelha', caiu: true } : e, t);
+};
+Object.assign(DesenhoBN, {
+  // casaco comprido, cachecol e um lampião de rua no lugar da cabeça
+  breu(c, e, t, f, P, passo) {
+    const tr = 'rgba(8,6,10,0.97)', up = P === 'erguer' ? 1 : 0, mi = P === 'mirar' ? 1 : 0, jo = P === 'ajoelha' || P === 'tonto', q = (x) => f || x, v = Math.sin(t * 1.9) * 1.8, luz = e.caiu || e.acesa || e.estado === 'exposto', W = (p, cor, w = 1.8, tc = tr) => { c.beginPath(); p(); c.closePath(); c.fillStyle = q(cor); c.fill(); if (w) { c.strokeStyle = tc; c.lineWidth = w; c.stroke(); } }; c.save(); c.lineJoin = c.lineCap = 'round'; Brilho.ponto(c, 0, -50, 100, luz ? '255,190,110' : COR_BREU[3], luz ? 0.7 : 0.4); if (jo) c.translate(0, 14);
+    if (!jo) for (const s of [-1, 1]) { const d = s * (passo || 0) * 6; c.strokeStyle = tr; c.lineWidth = 10; c.beginPath(); c.moveTo(s * 7, -24); c.lineTo(s * 8 + d, -4); c.stroke(); c.strokeStyle = q('#231E2B'); c.lineWidth = 7; c.stroke(); W(() => { c.ellipse(s * 9 + d + 2, -3, 8, 4, 0, 0, 6.2832); }, '#0F0C13', 1.2); }
+    // o casaco
+    const casaco = () => { c.moveTo(-12, -84); c.quadraticCurveTo(-22, -56, -25 + v, -12); c.lineTo(-15 + v, -17); c.lineTo(-7 + v * 0.6, -9); c.lineTo(0, -16); c.lineTo(8 + v * 0.6, -9); c.lineTo(16 + v, -17); c.lineTo(25 + v, -12); c.quadraticCurveTo(22, -56, 12, -84); }; W(casaco, '#332D3E', 4.4, q(luz ? '#E8A860' : '#A83442')); c.beginPath(); casaco(); c.strokeStyle = tr; c.lineWidth = 1.6; c.stroke(); c.strokeStyle = q('rgba(150,136,170,0.55)'); c.lineWidth = 1.4; c.beginPath(); c.moveTo(0, -78); c.lineTo(0, -17); c.moveTo(-12, -40); c.lineTo(-5, -38); c.moveTo(12, -40); c.lineTo(5, -38); c.stroke(); for (let i = 0; i < 3; i++) { c.fillStyle = q('#C89A5E'); circulo(c, 4, -66 + i * 14, 1.8); c.fill(); }
+    if (!e.caiu && !e.semPedra) { Brilho.ponto(c, -5, -61, 20 + Math.sin(t * 3) * 3, COR_SOMBRA[3], 1); W(() => { c.moveTo(-5, -69); c.lineTo(0.5, -63); c.lineTo(-1.5, -55); c.lineTo(-8.5, -55); c.lineTo(-10.5, -63); }, '#FF6A76', 1.3); }
+    // braços; o da direita segura a vara de acender lampião
+    for (const s of [-1, 1]) { let X = s * 26, Y = -40 + v * 0.5; if (up) { X = s * 32; Y = -112; } else if (mi && s > 0) { X = 40; Y = -78; } else if (jo) { X = s * 19; Y = -26; } if (s > 0 && !jo) { const g = up ? -0.5 : mi ? 1.15 : 0.12; c.save(); c.translate(X, Y); c.rotate(g); c.strokeStyle = tr; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 38); c.lineTo(0, -58); c.quadraticCurveTo(0, -68, 8, -66); c.stroke(); c.strokeStyle = q('#8A6A48'); c.lineWidth = 2.6; c.stroke(); c.restore(); } for (const [w, cor] of [[11, tr], [8, q('#332D3E')]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(s * 12, -80); c.quadraticCurveTo(s * 28, -72, X, Y); c.stroke(); } W(() => circuloP(c, X, Y, 4.8), '#14111A', 1.3, q('#A83442')); }
+    // cachecol
+    W(() => { c.moveTo(-14, -90); c.quadraticCurveTo(0, -82, 14, -90); c.lineTo(13, -81); c.quadraticCurveTo(0, -73, -13, -81); }, '#8E2B38', 1.5); W(() => { c.moveTo(8, -82); c.quadraticCurveTo(20 + v * 2, -72, 17 + v * 3, -54); c.lineTo(10 + v * 3, -55); c.quadraticCurveTo(11 + v, -70, 3, -78); }, '#8E2B38', 1.4);
+    // o lampião
+    c.translate(0, -90 + (jo ? 3 : 0)); c.rotate(P === 'tonto' ? Math.sin(t * 7) * 0.13 : e.caiu ? 0.12 : Math.sin(t * 1.3) * 0.04); W(() => { c.moveTo(-9, 2); c.lineTo(9, 2); c.lineTo(7, -5); c.lineTo(-7, -5); }, '#5E4630', 1.4); if (!f && luz) { Brilho.ponto(c, 0, -20, 74, '255,190,104', 0.95); } W(() => { c.moveTo(-10, -5); c.lineTo(10, -5); c.lineTo(16, -34); c.lineTo(-16, -34); }, luz ? '#FFE2A4' : '#1D1824', 2); if (!f) { if (luz) { c.fillStyle = '#FFFBEA'; c.beginPath(); c.moveTo(0, -33 + Math.sin(t * 9) * 1.5); c.quadraticCurveTo(8, -19, 0, -9); c.quadraticCurveTo(-8, -19, 0, -33); c.fill(); c.fillStyle = '#5A3218'; for (const s of [-1, 1]) { circulo(c, s * 5.5, -19, 1.9); c.fill(); } if (e.caiu) { c.strokeStyle = '#5A3218'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, -15, 4, 0.4, Math.PI - 0.4); c.stroke(); } } else { for (const s of [-1, 1]) { Brilho.ponto(c, s * 5.5, -20, 12, '255,60,74', 1); c.fillStyle = '#FFD9DC'; c.beginPath(); c.ellipse(s * 5.5, -20, 3, 1.9, s * 0.35, 0, 6.2832); c.fill(); } c.strokeStyle = 'rgba(220,200,235,0.28)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, -30); c.lineTo(-7, -11); c.stroke(); } } c.strokeStyle = q('#5E4630'); c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 10, -5); c.lineTo(s * 16, -34); c.stroke(); } W(() => { c.moveTo(-20, -33); c.lineTo(20, -33); c.lineTo(9, -46); c.lineTo(-9, -46); }, '#5E4630', 1.8); W(() => c.rect(-4, -52, 8, 6), '#C89A5E', 1.4); c.restore();
+  },
+});
+function circuloP(c, x, y, r) { c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); }
+const BR = COR_SOMBRA[3], POSTES = [[-215, -165], [215, -165], [-215, 165], [215, 165]];
+Object.assign(GolpesBN, {
+  // garras que saem da sombra do próprio herói
+  br_garras(e, dt, j) { e.pose = 'mirar'; this.mirar(e, j); const n = e.fase >= 2 ? 11 : 8, C = e.fase >= 2 ? 0.33 : 0.4; for (let i = 0; i < n; i++) if (this.vez(e, i, 0.35 + i * C)) { PerigosBN.circulo(e, j.x + j.vx * (i % 2 ? 0.28 : 0), j.y + j.vy * (i % 2 ? 0.28 : 0), 54, 0.74, 15, { cor: BR, br: 'garra', som: 'garraSo' }); Som.tocar('passo'); } return e.t > 0.35 + n * C + 0.7; },
+  // ele afunda, a poça segue o herói e ele sai de baixo. No último, o lampião acende
+  br_mergulho(e, dt, j) {
+    const n = 3, C = 1.4, A = Busca.arena(); for (let i = 0; i < n; i++) { const t0 = 0.3 + i * C; if (this.vez(e, 'd' + i, t0)) { e.intocavel = true; Som.tocar('sombraSo'); const p = { x: j.x + j.vx * 0.2, y: j.y + j.vy * 0.2 }; if (A) { const d = Math.hypot(p.x - A.x, p.y - A.y), m = A.r - 40; if (d > m) { p.x = A.x + (p.x - A.x) / d * m; p.y = A.y + (p.y - A.y) / d * m; } } e.vai = p; PerigosBN.circulo(e, p.x, p.y, 98, 0.95, 21, { cor: BR, br: 'poca', som: 'slam' }); } if (this.vez(e, 's' + i, t0 + 0.95)) { e.x = e.vai.x; e.y = e.vai.y; e.vx = e.vy = 0; e.intocavel = false; Jogo.cam.tremor = 10; PerigosBN.anel(e, e.x, e.y, 235, e.fase >= 2 ? 340 : 230, 13, { cor: BR, vao: Math.atan2(j.y - e.y, j.x - e.x) + (Math.random() - 0.5) * 1.6, vaoLarg: 1.4 }); } }
+    e.pose = e.intocavel ? null : 'erguer'; if (e.t > 0.3 + n * C + 0.25) { e.intocavel = false; Som.tocar('lampiao'); Ladrao.expor(e, 'O lampião acendeu!', 2.7); } return false;
+  },
+  // chuva de estacas; quem é pego fica preso um instante
+  br_estacas(e, dt, j) { e.pose = 'erguer'; this.mirar(e, j); const V = e.fase >= 2 ? 4 : 3, C = 1.15; for (let v = 0; v < V; v++) if (this.vez(e, v, 0.35 + v * C)) { const g = Math.random() * 6.2832, n = 7; for (let i = 0; i < n; i++) { const a = g + i / n * 6.2832; PerigosBN.circulo(e, j.x + Math.cos(a) * 112, j.y + Math.sin(a) * 112, 42, 0.95, 13, { cor: BR, br: 'estaca', prende: 0.5, som: i ? 'mudo' : 'impacto' }); } PerigosBN.circulo(e, j.x, j.y, 46, 0.95, 14, { cor: BR, br: 'estaca', prende: 0.5, som: 'mudo' }); Som.tocar('sombraSo'); } return e.t > 0.35 + V * C + 0.6; },
+  // as duas mãos se fecham
+  br_maos(e, dt, j) { e.pose = 'erguer'; this.mirar(e, j); const n = e.fase >= 2 ? 4 : 3, C = 1.2; for (let i = 0; i < n; i++) if (this.vez(e, i, 0.35 + i * C)) { PerigosBN.circulo(e, j.x + j.vx * 0.3, j.y + j.vy * 0.3, 112, 1.02, 22, { cor: BR, br: 'maos', som: 'explosao1' }); Som.tocar('pressagio'); } return e.t > 0.35 + n * C + 0.8; },
+  // a sombra do herói se levanta e atira nele, de três lugares
+  br_roubada(e, dt, j) { e.pose = 'mirar'; this.mirar(e, j); const A = Busca.arena(), n = 6, C = 0.78; if (!A) return true; if (this.vez(e, 'i', 0.05)) { const g = Math.random() * 6.283; e.somb = Array.from({ length: n }, (_, i) => ({ x: A.x + Math.cos(g + i * 2.2) * 280, y: A.y + Math.sin(g + i * 2.2) * 280 })); e.somb.forEach((p, i) => PerigosBN.por({ tipo: 'sombraHe', dono: e, x: p.x, y: p.y, dur: 1.3, t: -i * C })); Som.tocar('sombraSo'); Efeitos.texto(j.x, j.y, 92, 'Ele roubou a sua sombra!', '#FF9AA2'); } for (let i = 0; i < n; i++) if (this.vez(e, i, 0.8 + i * C)) { const p = e.somb[i], a = Math.atan2(j.y - p.y, j.x - p.x); for (let k = -2; k <= 2; k++) this.tiro({ ...e, x: p.x, y: p.y }, a + k * 0.24, 250, 12, { bn: ['#FF9AA2', '#E0505C', '#1B1822', BR], forma: 'garraBr', raio: 9, alcance: 660, dono: e }); Som.tocar('garraSo'); } return e.t > 0.8 + n * C + 0.7; },
+  // a foice gira como ponteiro de relógio, a partir do meio
+  br_foice(e, dt, j) { const A = Busca.arena(); if (!A) return true; e.pose = 'erguer'; if (e.t < 0.7) { const k = 1 - Math.exp(-7 * dt); e.x = lerp(e.x, A.x, k); e.y = lerp(e.y, A.y, k); } if (this.vez(e, 'f', 0.75)) { const l = Math.random() < 0.5 ? -1 : 1; for (const o of [0, Math.PI]) PerigosBN.por({ tipo: 'ponteiro', dono: e, x: A.x, y: A.y, ang: Math.atan2(j.y - A.y, j.x - A.x) + 1.5708 + o, comp: 365, larg: 40, preparo: 0.95, dur: 4.4, vel: l * 1.15, dano: 17, cor: BR, br: 'foice', lado: l }); Som.tocar('foiceSo'); } for (let i = 0; i < 6; i++) if (this.vez(e, 's' + i, 1.7 + i * 0.7)) Som.tocar('foiceSo'); return e.t > 6.3; },
+  // tudo apaga; só dois postes ficam acesos. Fora da luz, dói
+  br_escuro(e, dt, j) { const A = Busca.arena(); if (!A) return true; e.pose = 'erguer'; this.mirar(e, j); for (let v = 0; v < 2; v++) if (this.vez(e, v, 0.3 + v * 3)) { e.posteU = v ? !e.posteU : Math.random() < 0.5; const P = (e.posteU ? [0, 3] : [1, 2]).map((i) => ({ i, x: A.x + POSTES[i][0], y: A.y + POSTES[i][1] })); PerigosBN.por({ tipo: 'escuroBr', dono: e, x: A.x, y: A.y, P, r: 88, preparo: 2.35, dano: 26, cor: BR }); Som.tocar('sombraSo'); Som.tocar('lampiao'); if (!v) Hud.anunciar('', 'Corra para a luz!', 'Fique perto de um poste aceso.', 'chefe', 1.7); } if (e.t > 6.3) { Som.tocar('lampiao'); Ladrao.expor(e, 'O lampião acendeu!', 2.7); } return false; },
+});
+{
+  const atuO = PerigosBN.atualizar; PerigosBN.atualizar = function (dt) {
+    atuO.call(this, dt); const j = Jogo.jogador; for (let i = this.l.length - 1; i >= 0; i--) { const z = this.l[i]; if (z.tipo === 'sombraHe' && z.t > z.dur) this.l.splice(i, 1); if (z.tipo !== 'escuroBr') continue; if (!z.feito && z.t >= z.preparo) { z.feito = true; Som.tocar('explosao1'); Jogo.cam.tremor = Math.max(Jogo.cam.tremor, 9); if (!j.morto && !z.P.some((p) => distancia(j, p) < z.r + 8)) this.acertar({ ...z, x: j.x + 1, y: j.y - 1 }, j); } if (z.t > z.preparo + 0.45) this.l.splice(i, 1); }
+  };
+  const desO = PerigosBN.desenhar; PerigosBN.desenhar = function (c, t) {
+    const K = CONFIG.K; for (const z of this.l) if (z.t >= 0 && (z.br === 'poca' || z.br === 'garra' || z.br === 'maos')) { const p = clamp(z.t / z.preparo, 0, 1), f = clamp((z.t - z.preparo) / 0.35, 0, 1); Treva.poca(c, z.x, z.y * K, z.r * (0.35 + p * 0.6), t, (1 - f) * 0.75); }
+    const F = this.l.filter((z) => z.br === 'foice'); if (F.length) this.l = this.l.filter((z) => z.br !== 'foice' || z.t < z.preparo); const guarda = F.length ? F : null; desO.call(this, c, t); if (guarda) { this.l = this.l.filter((z) => z.br !== 'foice').concat(guarda); }
+    for (const z of this.l) {
+      if (z.t < 0) continue; const y = z.y * K, p = z.preparo ? z.t / z.preparo : 0, f = z.preparo ? clamp((z.t - z.preparo) / 0.35, 0, 1) : 0;
+      if (z.br === 'garra' && z.t > z.preparo - 0.09) Treva.garra(c, z.x, y + 6, 1.15, clamp((z.t - z.preparo + 0.09) / 0.12, 0, 1), 1 - f);
+      else if (z.br === 'estaca' && z.t > z.preparo - 0.22) Treva.estaca(c, z.x + 6, y + 3, clamp((z.t - z.preparo + 0.22) / 0.22, 0, 1), 1 - f, 1.1);
+      else if (z.br === 'maos') { const k = clamp(z.t / 0.3, 0, 1), b = clamp((z.t - z.preparo + 0.18) / 0.18, 0, 1), d = lerp(z.r * 1.2, z.r * 0.42, b * b); for (const u of [-1, 1]) Treva.mao(c, z.x + u * d, y + 10, z.r / 138, -u, b, k, 1 - f); }
+      else if (z.br === 'foice' && z.t > z.preparo) { const a = clamp(Math.min((z.t - z.preparo) * 6, (z.preparo + z.dur - z.t) * 4), 0, 1), s = z.lado; c.save(); c.translate(z.x, y - 6); c.scale(1, K); c.rotate(z.ang); c.scale(1, s); c.globalAlpha *= a; for (let i = 0; i < 6; i++) { c.strokeStyle = `rgba(${BR},${(0.2 * (1 - i / 6)).toFixed(3)})`; c.lineWidth = z.comp * 0.55; c.beginPath(); c.arc(0, 0, z.comp * 0.68, -0.05 - (i + 1) * 0.06, -0.05 - i * 0.06); c.stroke(); } Treva.tracos(c, [[[[20, 0], [z.comp - 16, 0]], 12, 10]], 2); c.fillStyle = '#2C2736'; c.strokeStyle = Treva.BORDA; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(z.comp - 24, -10); c.quadraticCurveTo(z.comp + 26, 46, z.comp - 104, 96); c.quadraticCurveTo(z.comp - 38, 48, z.comp - 62, 8); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+      else if (z.tipo === 'sombraHe') { const a = clamp(Math.min(z.t * 5, (z.dur - z.t) * 5), 0, 1); Treva.poca(c, z.x, y, 28, t, a); c.save(); c.translate(z.x, y); c.scale(1, clamp(z.t / 0.35, 0.1, 1)); Treva.por(c, Treva.heroi('estende'), 0, 0, 0.8, z.x > 900 ? -1 : 1, a); c.restore(); }
+      else if (z.tipo === 'escuroBr') this.escuro(c, z, t, p, f);
+    }
+  };
+  // o escuro cobre a arena toda, menos os dois círculos de luz
+  PerigosBN.escuro = function (c, z, t, p, f) {
+    const K = CONFIG.K, a = clamp(p * 3.4, 0, 1) * (1 - f), Y = z.y * K; c.save(); c.fillStyle = `rgba(6,3,8,${(0.62 * a).toFixed(3)})`; c.beginPath(); c.rect(z.x - 1100, Y - 900, 2200, 1800); for (const q of z.P) { c.moveTo(q.x + z.r, q.y * K); c.ellipse(q.x, q.y * K, z.r, z.r * K, 0, 0, 6.2832, true); } c.fill('evenodd');
+    if (f > 0) { c.fillStyle = `rgba(${BR},${(0.4 * (1 - f)).toFixed(3)})`; c.fill('evenodd'); } for (const q of z.P) { const y = q.y * K; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, y - 92, 0, y + 10); g.addColorStop(0, `rgba(255,214,140,${(0.42 * a).toFixed(3)})`); g.addColorStop(1, `rgba(255,190,110,${(0.12 * a).toFixed(3)})`); c.fillStyle = g; c.beginPath(); c.moveTo(q.x - 8, y - 92); c.lineTo(q.x + 8, y - 92); c.lineTo(q.x + z.r, y); c.ellipse(q.x, y, z.r, z.r * K, 0, 0, Math.PI); c.closePath(); c.fill(); c.restore(); c.strokeStyle = `rgba(255,222,150,${(0.95 * a).toFixed(3)})`; c.lineWidth = 3; c.beginPath(); c.ellipse(q.x, y, z.r, z.r * K, 0, 0, 6.2832); c.stroke(); c.strokeStyle = `rgba(255,255,255,${(0.9 * a).toFixed(3)})`; c.lineWidth = 5; c.beginPath(); c.ellipse(q.x, y, z.r + 6, (z.r + 6) * K, 0, -1.5708, -1.5708 + 6.2832 * (1 - Math.min(1, p))); c.stroke(); } c.restore();
+  };
+  const tirO = DesenhoBN.tiro; DesenhoBN.tiro = function (c, p, t) { if (p.forma !== 'garraBr') return tirO.call(this, c, p, t); c.save(); c.translate(p.x, p.y * CONFIG.K - p.z); if (!Filme.leve()) Brilho.ponto(c, 0, 0, 22, BR, 0.8); c.rotate(Math.atan2(p.vy * CONFIG.K, p.vx)); c.fillStyle = '#1B1822'; c.strokeStyle = '#FF8E98'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(14, 0); c.quadraticCurveTo(0, -9, -11, -7); c.quadraticCurveTo(-4, 0, -11, 7); c.quadraticCurveTo(0, 9, 14, 0); c.fill(); c.stroke(); c.restore(); };
+}
+
+/* ---------- 77e. A PROVA E AS CENAS ---------- */
+const ProvaSombra = criarProva({
+  id: 'sombra', boss: BREU, cena: () => BreuCena, cenaPedra: () => BreuPedraCena, antes: () => ProvaMemoria.fase() === 'fim', x: 470, y: 720, lado: 'a oeste', lugar: 'O lugar esquecido', rgb: COR_SOMBRA[3],
+  aviso: ['Parte 6', 'A caixa pequena brilhou', 'O guardião esquecido está chamando, a oeste do parque.'], cartao: ['A terceira da outra caixa', 'Toda sombra pode se levantar, até a do inimigo.'], falas: ['Seguir o guardião', 'Enfrentar o Breu'],
+  objetivos: { fenda: ['A terceira pedra', 'O guardião esquecido está chamando, na fenda a oeste do parque.'], fenda2: ['A terceira pedra', 'O Breu espera na fenda a oeste do parque, no lugar esquecido.'], pedra: ['O lugar esquecido', 'O lampião do Breu acendeu.'], fim: ['A caixa do guardião esquecido', 'Animais, Memória e Sombra estão com você. Só falta uma.'] },
+});
+Object.assign(Elenco, {
+  breu(c, x, y, s, t, lado, a = 1, P = null, o = {}) { if (a <= 0) return; c.save(); c.globalAlpha *= a; c.translate(x, y + 50 * s); c.fillStyle = 'rgba(0,0,0,0.4)'; elipse(c, 0, 1, 42 * s, 9 * s); c.fill(); c.scale(s * 1.62 * lado, s * 1.62); DesenhoBN.breu(c, { L: BREU, estado: 'andar', id: 1, ...o }, t, null, P, 0); c.restore(); },
+  // poste de rua. k = quanto está aceso; pé em (x, y), altura h
+  poste(c, x, y, h, k, t = 0) { const l = h * 0.028; c.save(); c.translate(x, y); if (k > 0) { Brilho.ponto(c, 0, -h * 0.92, h * 0.62, '255,196,112', 0.8 * k); c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, -h * 0.9, 0, h * 0.05); g.addColorStop(0, `rgba(255,206,130,${(0.3 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(255,190,110,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(-l * 2, -h * 0.9); c.lineTo(l * 2, -h * 0.9); c.lineTo(h * 0.34, h * 0.05); c.lineTo(-h * 0.34, h * 0.05); c.fill(); c.restore(); } c.fillStyle = '#2A2530'; c.strokeStyle = 'rgba(120,108,134,0.7)'; c.lineWidth = Math.max(0.8, h * 0.008); c.fillRect(-l / 2, -h * 0.84, l, h * 0.84); c.strokeRect(-l / 2, -h * 0.84, l, h * 0.84); c.fillRect(-l * 1.7, -h * 0.05, l * 3.4, h * 0.05); c.fillRect(-l * 1.1, -h * 0.85, l * 2.2, h * 0.025); c.fillStyle = k > 0.02 ? `rgb(${Math.round(60 + 195 * k)},${Math.round(50 + 172 * k)},${Math.round(58 + 90 * k)})` : '#1A1620'; c.beginPath(); c.moveTo(-l * 1.1, -h * 0.86); c.lineTo(l * 1.1, -h * 0.86); c.lineTo(l * 1.9, -h * 0.97); c.lineTo(-l * 1.9, -h * 0.97); c.closePath(); c.fill(); c.stroke(); if (k > 0.3) { c.fillStyle = `rgba(255,252,236,${k.toFixed(3)})`; c.beginPath(); c.ellipse(0, -h * 0.91, l * 0.5, h * (0.03 + 0.003 * Math.sin(t * 8)), 0, 0, 6.2832); c.fill(); } c.fillStyle = '#2A2530'; c.beginPath(); c.moveTo(-l * 2.3, -h * 0.965); c.lineTo(l * 2.3, -h * 0.965); c.lineTo(l * 0.8, -h * 1.02); c.lineTo(-l * 0.8, -h * 1.02); c.closePath(); c.fill(); c.stroke(); c.restore(); },
+  // sombras na parede: ele, uma mulher e uma menina, de mãos dadas
+  familia(c, x, y, s, a, t) {
+    if (a <= 0) return; c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha *= a; c.fillStyle = 'rgba(16,8,8,0.82)'; c.strokeStyle = 'rgba(16,8,8,0.82)'; c.lineCap = 'round'; const v = Math.sin(t * 1.4) * 1.5; const corpo = (X, h, l) => { c.beginPath(); c.moveTo(X - l * 0.42, -h * 0.8); c.quadraticCurveTo(X - l * 0.6, -h * 0.4, X - l, 0); c.lineTo(X + l, 0); c.quadraticCurveTo(X + l * 0.6, -h * 0.4, X + l * 0.42, -h * 0.8); c.fill(); };
+    corpo(-52, 124, 21); c.beginPath(); c.moveTo(-63, -104); c.lineTo(-41, -104); c.lineTo(-35, -134); c.lineTo(-69, -134); c.fill(); c.beginPath(); c.moveTo(-73, -133); c.lineTo(-31, -133); c.lineTo(-43, -146); c.lineTo(-61, -146); c.fill();
+    corpo(52, 112, 27); circulo(c, 52, -104, 14); c.fill(); c.beginPath(); c.moveTo(40, -108); c.quadraticCurveTo(32 + v, -84, 40 + v, -72); c.lineTo(64 + v, -72); c.quadraticCurveTo(72 + v, -84, 64, -108); c.fill();
+    corpo(0, 72, 20); circulo(c, 0, -66, 12); c.fill(); for (const u of [-1, 1]) { circulo(c, u * 13, -70 + v * 0.5, 5); c.fill(); } c.lineWidth = 6; c.beginPath(); c.moveTo(-44, -90); c.quadraticCurveTo(-30, -66, -21, -50); c.lineTo(-6, -54); c.moveTo(44, -80); c.quadraticCurveTo(30, -62, 21, -50); c.lineTo(6, -54); c.stroke(); c.restore();
+  },
+});
+const BreuCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, 'Desta vez, o guardião me levou até uma rua apagada.'], [4.8, '“A Sombra não é má. Ela só existe onde tem luz.”'], [9.2, '“Um homem acendia estes lampiões, todas as noites.”'], [13.6, '“Um dia, ele voltou para casa e não tinha ninguém.”'], [18, 'Aí ele apagou todos. E apagou o dele também.'], [22, '“No escuro, eu não vejo quem falta.”'], [25.8, 'O nome dele era Breu.']],
+  SONS: [[0.4, 'portalEntrar'], [4.8, 'eco'], [9.2, 'lampiao'], [13.6, 'eco'], [18, 'sombraSo'], [18.8, 'pressagio'], [22, 'sombraSo'], [25.6, 'tremor']], DUR: 29,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), D = w > h ? 1 : 0.6, chao = h * 0.64, vem = this.suave(20, 22), ace = this.suave(9.2, 10.6) * (1 - this.suave(17.4, 18.6)); Elenco.esquecido(this, c, w, h, m, t, chao, 0.16 + ace * 0.1); for (let i = 0; i < 5; i++) Elenco.poste(c, cx + (i - 2) * m * 0.5 * D, chao + m * 0.03, m * 0.56, ace * clamp(1 - Math.abs(i - 2) * 0.06, 0, 1) * clamp((t - 9.2 - i * 0.25) * 2, 0, 1), t + i);
+    // a lembrança dele acendendo os lampiões, e a casa vazia
+    const an = this.suave(9.4, 10.6) * (1 - this.suave(17.6, 18.8)); if (an > 0) Elenco.breu(c, cx + m * lerp(0.75, 0.42, this.suave(9.4, 15)) * D, chao, s * 0.98, t, -1, an * 0.85, t > 13.4 ? 'ajoelha' : 'erguer', { acesa: true, semPedra: true });
+    const ux = cx + m * 0.62 * D; if (vem > 0) { const g = this.suave(21, 24); c.save(); c.translate(ux, chao + 50 * s); Treva.por(c, Treva.vulto('breu', (q) => DesenhoBN.breu(q, { L: BREU, estado: 'andar', id: 1, semPedra: true }, 0, null, 'erguer', 0)), 0, 0, s * (1.6 + g * 1.5), -1, vem * 0.72); c.restore(); Treva.olhos(c, ux, chao + 50 * s - 105 * s * (1.6 + g * 1.5), 12 * s * (1 + g * 0.6), 4 * s, vem * g); this.luz(c, ux, chao, m * 0.42, COR_SOMBRA[3], 0.4 * vem); Elenco.breu(c, ux, chao, s, t, -1, vem, t > 25.4 ? 'erguer' : null); }
+    Elenco.dono(c, cx - m * 0.62 * D, chao, s, t); RouboCena.heroi(c, lerp(cx - m * 0.32 * D, cx - m * 0.1 * D, this.suave(0, 3)), chao, s * 0.98, ace > 0.3 ? 'rgba(255,214,150,0.85)' : 'rgba(255,190,190,0.6)'); this.vinheta(c, w, h, h * 0.52, 0.66);
+  },
+  terminar() { if (this.encerrar()) ProvaSombra.lutar(); },
+});
+const BreuPedraCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, '“Não acende. Eu vou lembrar que estou sozinho.”'], [4.8, 'Eu acendi o lampião dele.'], [8.6, 'E a rua inteira acendeu junto.'], [12.4, 'Na parede, ele não estava sozinho.'], [16.6, '“Elas ficaram na minha sombra… o tempo todo.”'], [20.6, ''], [25.6, '“Três já foram. Só falta uma.”']],
+  SONS: [[0.4, 'eco'], [4.8, 'notaSom3'], [6.2, 'lampiao'], [8.6, 'lampiao'], [9.4, 'lampiao'], [12.4, 'lembrar'], [16.6, 'reliquia'], [19.4, 'evolucao'], [20.8, 'despertar'], [25.6, 'eco']], DUR: 30,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), D = w > h ? 1 : 0.6, chao = h * 0.64, q = m / 300, ux = cx + m * 0.36 * D, hx = lerp(cx - m * 0.3 * D, cx - m * 0.16 * D, this.suave(18, 20)), la = this.suave(6, 6.9), rua = this.suave(8.6, 11), sai = this.suave(20, 20.8) * (1 - 0); Elenco.esquecido(this, c, w, h, m, t, chao, 0.16 + rua * 0.26); if (rua > 0) this.luz(c, cx, chao * 0.7, m * 1.1, '255,190,110', 0.26 * rua);
+    // a parede, com as três sombras
+    const fa = this.suave(12.2, 14); if (fa > 0) { const px = ux + m * 0.36 * D, g = c.createRadialGradient(px, chao - 40 * s, 0, px, chao - 40 * s, m * 0.52); g.addColorStop(0, `rgba(255,204,132,${(0.62 * fa).toFixed(3)})`); g.addColorStop(0.7, `rgba(240,160,90,${(0.28 * fa).toFixed(3)})`); g.addColorStop(1, 'rgba(240,160,90,0)'); c.fillStyle = g; c.fillRect(px - m * 0.6, chao - 40 * s - m * 0.55, m * 1.2, m * 0.55 + 90 * s); Elenco.familia(c, px, chao + 46 * s, s * 1.45, fa * 0.9, t); }
+    for (const i of [0, 1, 4]) Elenco.poste(c, cx + (i - 2) * m * (i === 4 ? 0.56 : 0.5) * D, chao + m * 0.03, m * 0.56, clamp(rua * 3 - Math.abs(i - 3) * 0.6, 0, 1), t + i);
+    this.luz(c, ux, chao, m * 0.4, la > 0.4 ? '255,196,116' : COR_SOMBRA[3], 0.35 + la * 0.25); Elenco.breu(c, ux + 0, chao, s, t, -1, 1, t < 14.6 ? 'ajoelha' : null, { caiu: la > 0.3, semPedra: la > 0.3 });
+    // a luz sai da mão dele e entra no lampião
+    const v = this.ate(4.8, 6.3); if (v > 0 && v < 1) { const x = lerp(hx + 34 * s, ux - 6 * s, v), y = lerp(chao - 22 * s, chao - 72 * s, v) - Math.sin(v * Math.PI) * 46 * s; Brilho.ponto(c, x, y, 34 * s, '255,206,130', 1); Brilho.ponto(c, x, y, 9 * s, '255,255,255', 1); }
+    RouboCena.heroi(c, hx, chao, s * 0.98, rua > 0.3 ? 'rgba(255,214,150,0.9)' : 'rgba(255,190,190,0.6)'); const p = this.suave(17, 19.6); if (p > 0) { const x = lerp(ux - 8 * s, hx, p), y = lerp(chao - 40 * s, chao - 128 * s, p) + Math.sin(t * 2) * 4 * s; this.luz(c, x, y, m * 0.28, COR_SOMBRA[3], 0.5); Selo.uma(c, 'sombra', x, y, q * 2.3 * Math.min(1, p * 4), t); }
+    if (t > 20.6 && t < 25.2) { const k = Math.min(this.ate(20.6, 21.6), 1 - this.ate(24.4, 25.2)), g = c.createLinearGradient(0, 0, 0, h * 0.42); g.addColorStop(0, `rgba(12,8,12,${(0.92 * k).toFixed(3)})`); g.addColorStop(0.6, `rgba(12,8,12,${(0.74 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(12,8,12,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h * 0.42); this.titulo(c, 'Pedra da Sombra', 'a terceira das quatro', h * 0.18, k); } void sai; this.vinheta(c, w, h, h * 0.52, 0.5);
+  },
+  terminar() { if (this.encerrar()) ProvaSombra.pedraVista(); },
+});
+registrarCena('BreuCena', BreuCena, { pose: [[0, 'surpreso', 1, 0.3], [4.6, 'calmo', 1, -0.8], [9.2, 'surpreso', 1, 0.8], [13.4, 'calmo', 1, 0.8], [18, 'surpreso', 1, 0.6], [25.4, 'bravo', 1, 0.9]], plano: [[0, 1, 0.5, 0.5], [4.8, 1.45, 0.4, 0.54], [9.2, 1.08, 0.54, 0.5], [13.6, 1.5, 0.62, 0.54], [18, 1, 0.52, 0.5], [22, 1.3, 0.64, 0.5], [25.6, 1, 0.54, 0.5]], lado: 0.7, veu: 0.88 });
+registrarCena('BreuPedraCena', BreuPedraCena, { pose: [[0, 'calmo', 1, 0.9], [4.6, 'estende', 1, 0.9], [8.4, 'surpreso', 1, 0.5], [12.4, 'sereno', 1, 0.8], [17, 'recebe', 1, 0.4], [20.4, 'gloria', 1, 0], [25.4, 'sorriso', 1, 0]], plano: [[0, 1.5, 0.58, 0.55], [4.8, 1.3, 0.52, 0.54], [8.6, 1, 0.5, 0.5], [12.4, 1.35, 0.68, 0.5], [16.8, 1.15, 0.56, 0.5], [20.4, 1, 0.5, 0.5], [25.4, 1.35, 0.42, 0.54]], lado: 0.7, veu: 0.88 });
+{
+  const naBreu = () => Busca.luta && Busca.luta.id === 'breu', addO = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (l) { addO.call(this, l); if (naBreu()) POSTES.forEach(([x, y], i) => l.push({ classe: 'estatico', tipo: 'posteBr', x: 900 + x, y: 700 + y, i, raio: 0 })); };
+  const estO = desenharEstatico; desenharEstatico = function (c, s, t, j) { if (s.tipo !== 'posteBr') return estO.call(this, c, s, t, j); const z = PerigosBN.l.find((q) => q.tipo === 'escuroBr' && q.t >= 0 && !(q.t > q.preparo + 0.3)), e = Busca.luta && Busca.luta.chefe, k = z ? (z.P.some((p) => p.i === s.i) ? 1 : 0) : e && ['exposto', 'derrotado'].includes(e.estado) ? 0.75 : 0; const g = POSTES.luz = POSTES.luz || {}, v = g[s.i] = lerp(g[s.i] || 0, k, 0.12); Elenco.poste(c, s.x, s.y * CONFIG.K + 3, 104, v < 0.02 ? 0 : v, t); };
+
+  /* ---------- 77f. MODO DE TESTE ---------- */
+  TesteModo.OPCOES.push(['Parte 6 · Pedra da Sombra', [['so_tudo', 'Pedra da Sombra com todos os poderes'], ['so_nivel1', 'Pedra da Sombra no nível 1'], ['so_corte', 'O corte do Eclipse'], ['ps_aviso', 'A caixa pequena chama'], ['ps_cena', 'A rua apagada'], ['ps_boss', 'Boss: Breu'], ['ps_pedra', 'A pedra vem para o herói']]]);
+  const irO = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    const m = /^(so|ps)_(\w+)$/.exec(acao); if (!m) return irO.apply(this, arguments); irO.call(this, 'me_tudo'); const ja = Date.now(), G = ProvaSombra, d = G.dados(), q = m[2]; G.espera = 0; Vento.lufadas = 30;
+    if (m[1] === 'so') { Object.assign(d, { cena: ja, vi: ja, venceu: ja }); Arautos.quieto = true; G.ganhar(q === 'nivel1' ? 0 : 1200); PedraSombra.dados().vista = ja; Uniao.escolher(['sombra', 'memoria', 'animais', 'ametista']); Selo.mudar('sombra', true); PoderSombra.reiniciar(); Vento.lufadas = q === 'corte' ? 30 : 3; Perfil.gravar(); if (q === 'corte') setTimeout(() => PoderSombra.usar('so_eclipse'), 900); return; }
+    Arautos.quieto = false; if (q === 'aviso') { G.espera = 10; Perfil.gravar(); return; } d.cena = ja; Perfil.gravar(); Arautos.parar(); if (q === 'cena') BreuCena.comecar(); else if (q === 'boss') G.lutar(); else { d.vi = d.venceu = ja; BreuPedraCena.comecar(); }
+  };
+}
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -32552,7 +32912,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { PoderMemoria, PoderAnimais, Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { PoderSombra, PoderMemoria, PoderAnimais, Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
