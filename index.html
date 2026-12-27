@@ -1290,7 +1290,7 @@ body:not([data-pedra="ametista"]) .barra--energia, body:not([data-pedra="ilusao"
 .em-corte .controles, .em-corte .hud-topo, .em-corte .chefe, .em-corte .teclas, .em-corte .interagir, .em-corte .aviso, .em-corte .toast, .em-corte .anuncio { opacity: 0 !important; transition: none !important; }
 .em-corte #cine-faixas i { transform: none; transition-duration: .16s; }
 .em-corte #cine-nome { bottom: 12%; transition-duration: .12s; }
-.em-corte #esm-tela, .em-corte #obs-tela, .em-corte #ar-tela { opacity: 0 !important; transition: none; }
+.em-corte #esm-tela, .em-corte #obs-tela, .em-corte #ar-tela, .em-corte #som-tela, .em-corte #fogo-tela, .em-corte #terra-tela { opacity: 0 !important; transition: none; }
 </style>
 </head>
 <body>
@@ -21301,7 +21301,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '3.3.0';
+CONFIG.versao = '3.4.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -30866,6 +30866,187 @@ Filme.CORTES.ar = {
         this.irPara(900, 930); F.vistos = {}; if (Selo.atual() !== id) Joias.usar(id); const O = Selo.poder(id); O.energia = O.energiaMax(); for (const k in O.rec) O.rec[k] = 0;
         for (const [x, y] of [[1050, 900], [1090, 980], [980, 1040], [760, 900], [780, 1010]]) Jogo.inimigos.push(novoInimigo('couraca', x, y));
         if (m[1] === 'z') setTimeout(() => O.usar({ esmeralda: 'destino', obsidiana: 'horizonte', ar: 'olho' }[id]), 900);
+      });
+    });
+  });
+}
+/* ========== 72. EXPANSÃO 3.4 · PODERES COM CARA DE FILME: SOM, FOGO E TERRA ==========
+   Só o que se vê, a câmera e o som. Dano, custo, alcance e recarga continuam iguais.
+   72a. CORES E CORTES   72b. PEÇAS NOVAS (vibra, barras, notas, chamas, poeira, rochas)   72c. SOM   72d. FOGO   72e. TERRA   72f. MODO DE TESTE */
+Object.assign(Filme.PAL, {
+  som: { A: '182,200,250', B: '240,244,255', V: '66,82,160', O: '255,222,142', l: ['#8E9AC0', '#FFFFFF'] },
+  fogo: { A: '255,122,46', B: '255,222,164', V: '196,52,12', O: '255,210,96', l: ['#C23A12', '#FFC860'] },
+  terra: { A: '236,172,100', B: '255,232,198', V: '138,80,28', O: '255,206,120', l: ['#6B4A2E', '#D9B98E'] },
+});
+Object.assign(Filme.DE, { som: 'som', fogo: 'fogo', terra: 'terra' }); Object.assign(Filme.FORCA, { som: 0.6, fogo: 0.7, terra: 0.85 }); Object.assign(Filme.SEGUIDA, { som: 0.25, fogo: 0.3, terra: 0.2 });
+Som.criar(({ osc, chiado, acorde }) => ({
+  filmeCorda: (t) => { acorde(t, [392, 587, 784], 'triangle', 0.4, 0.035, 0.03); },
+  filmeFogo: (t) => { chiado(t, 0.5, 0.18, 'lowpass', 2400, 260); osc('sine', 140, 44, t, 0.45, 0.2); },
+  filmeRocha: (t) => { osc('sine', 72, 26, t, 0.5, 0.34); chiado(t, 0.35, 0.16, 'lowpass', 900, 120); chiado(t + 0.12, 0.3, 0.06, 'bandpass', 1500, 500); },
+  corteSom: (t) => { osc('sine', 82, 30, t, 1.1, 0.42); acorde(t + 0.02, [262, 330, 392, 523, 659, 784, 1047], 'triangle', 1.3, 0.05, 0.045); acorde(t + 0.02, [131, 196], 'sawtooth', 1, 0.03, 0); },
+  corteFogo: (t) => { osc('sine', 96, 24, t, 1.1, 0.5); chiado(t, 1.2, 0.3, 'lowpass', 4200, 240); acorde(t + 0.05, [294, 440, 587, 880], 'triangle', 1.1, 0.05, 0.05); osc('sawtooth', 660, 1320, t + 0.06, 0.4, 0.03); },
+  corteTerra: (t) => { osc('sine', 66, 20, t, 1.5, 0.6); chiado(t, 1.1, 0.3, 'lowpass', 900, 70); for (const i of [0.16, 0.32, 0.5]) { osc('sine', 80, 30, t + i, 0.24, 0.3); chiado(t + i, 0.16, 0.14, 'lowpass', 1600, 200); } acorde(t + 0.06, [110, 165, 220], 'triangle', 1.2, 0.06, 0.04); },
+}));
+
+/* ---------- 72a. OS TRÊS CORTES ---------- */
+Filme.CORTES.som = {
+  P: Filme.PAL.som, tag: 'Pedra do Som', nome: 'Última Sinfonia', titulo: '#FFF1C8', fundo: 'rgb(8,9,24)', luzFundo: '58,70,150', luz: '232,238,255', clarao: 0.5, halo: 0.45, som: 'corteSom', semRiscos: true, poses: ['sereno', 'abre', 'gloria'], vivo: () => PoderSom.sinT > 0,
+  cores: { moletom: '#8A93AE', moletomClaro: '#E6EAF6', moletomEscuro: '#5B6480', calca: '#30364C', calcaEscura: '#20253A', tenis: '#FFE9B0', cabelo: '#F4F6FF' },
+  // altura da pauta em cada ponto da tela: antes é uma corda que treme; depois, uma fita que ondula
+  pauta(x, i, g) { const { w, h, t, u, k, cx } = g, f = (x - cx) / (w / 2), d = Math.abs(f); if (u < 0) return h * 0.44 + (i - 2) * h * 0.035 + Math.sin(d * 16 - t * 40 + i * 1.3) * h * 0.022 * k * (1 - d * 0.6); const e = Math.min(1, u * 5); return h * (0.42 + Math.sin(f * 3.1 + t * 1.7) * 0.15 * e - d * 0.05 * e) + (i - 2) * h * (0.035 + d * 0.052 * e); },
+  linhas(c, g) {
+    const { w, u, k } = g, n = 30, a = u < 0 ? 0.25 + k * 0.55 : 0.95; c.save(); c.beginPath(); for (let q = 0; q <= n; q++) c.lineTo(q / n * w, this.pauta(q / n * w, 0, g)); for (let q = n; q >= 0; q--) c.lineTo(q / n * w, this.pauta(q / n * w, 4, g)); c.closePath(); c.fillStyle = `rgba(70,84,170,${(u < 0 ? 0.12 : 0.34).toFixed(2)})`; c.fill(); c.lineCap = 'round';
+    for (let i = 0; i < 5; i++) { c.beginPath(); for (let q = 0; q <= n; q++) c.lineTo(q / n * w, this.pauta(q / n * w, i, g)); if (u >= 0) { c.strokeStyle = 'rgba(150,172,255,0.3)'; c.lineWidth = 6; c.stroke(); } c.strokeStyle = `rgba(240,244,255,${a})`; c.lineWidth = u < 0 ? 1.4 : 2; c.stroke(); } c.restore();
+  },
+  atras(c, g) {
+    const { w, h, t, u, cx, peito } = g; if (u >= 0) {
+      // ondas saindo dele para os dois lados, e as barras do som subindo do chão
+      c.save(); c.lineCap = 'round'; for (let i = 0; i < 6; i++) { const f = (u * 0.9 + i / 6) % 1, r = h * (0.3 + f * 1.05), a = Math.min(1, u * 4) * Math.sin(f * Math.PI) * 0.6; c.strokeStyle = `rgba(${i % 2 ? '255,226,150' : '190,206,255'},${a.toFixed(3)})`; c.lineWidth = h * 0.016 * (1 - f * 0.5); for (const o of [0, Math.PI]) { c.beginPath(); c.arc(cx, peito, r, o - 0.62, o + 0.62); c.stroke(); } } c.restore();
+      const n = 36, b = w / n, e = Math.min(1, u * 6); for (let i = 0; i < n; i++) { const d = Math.abs(i + 0.5 - n / 2) / (n / 2), H = h * (0.1 + d * 0.16 + 0.22 * Math.abs(Math.sin(t * (5 + i * 7 % 5) + i * 1.9))) * e, X = i * b + b * 0.14; c.fillStyle = '#27305E'; c.fillRect(X, h - H, b * 0.72, H); c.fillStyle = '#6F80C8'; c.fillRect(X, h - H, b * 0.3, H); c.fillStyle = i % 3 ? '#E8EDFF' : '#FFE09A'; c.fillRect(X, h - H - 4, b * 0.72, 3); }
+    }
+    this.linhas(c, g); if (u < 0) return; const e = Math.min(1, u * 5); for (let i = 0; i < 12; i++) { const f = (i / 12 + t * 0.1) % 1, x = f * w, y = this.pauta(x, 2 + (i * 3 % 5 - 2) * 0.7, g), d = Math.abs(f - 0.5) * 2; NotaMus.uma(c, x, y, h * (0.0036 + d * 0.0034) * e, i % 3 ? '#FFFFFF' : '#FFE09A', i % 2 === 0, 'rgba(14,16,44,0.95)'); }
+  },
+  // notas grandes que passam bem perto da câmera
+  frente(c, { w, h, t, u, cx }) { if (u < 0) return; for (let i = 0; i < 4; i++) { const l = i % 2 ? 1 : -1, f = clamp(u * (0.9 + i * 0.12) + i * 0.1, 0, 1.5), x = cx + l * (h * 0.3 + f * w * 0.42), y = h * (0.74 - (i * 0.13) - f * 0.24) + Math.sin(t * 5 + i) * 6; c.save(); c.globalAlpha *= clamp(f * 5, 0, 1); c.translate(x, y); c.rotate(l * 0.22 + Math.sin(t * 4 + i) * 0.12); NotaMus.uma(c, 0, 0, h * (0.0085 + f * 0.004), i % 3 ? '#EAF0FF' : '#FFE09A', i > 1, 'rgba(14,16,44,0.95)'); c.restore(); } },
+};
+Filme.CORTES.fogo = {
+  P: Filme.PAL.fogo, tag: 'Pedra do Fogo', nome: 'Fênix', titulo: '#FFE2B0', fundo: 'rgb(26,5,3)', luzFundo: '170,44,12', luz: '255,210,140', clarao: 0.42, halo: 0.4, som: 'corteFogo', semRiscos: true, poses: ['sereno', 'abre', 'gloria'], vivo: () => PoderFogo.fenT > 0,
+  cores: { moletom: '#C2361A', moletomClaro: '#FF9A40', moletomEscuro: '#7E1B0C', calca: '#4A1510', calcaEscura: '#300C0A', tenis: '#FFE2A0', cabelo: '#FFC04A' },
+  // uma pena de fogo: nasce no ombro e curva para cima na ponta
+  pena(c, x, y, a, l, w, cor, borda) { const X = Math.cos(a), Y = Math.sin(a), px = x + X * l, py = y + Y * l - l * 0.1; c.fillStyle = cor; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + X * l * 0.55 - Y * w, y + Y * l * 0.55 + X * w, px, py); c.quadraticCurveTo(x + X * l * 0.5 + Y * w * 0.8, y + Y * l * 0.5 - X * w * 0.8, x, y); c.closePath(); c.fill(); if (borda) { c.strokeStyle = borda; c.lineWidth = 2; c.stroke(); } },
+  asas(c, { h, t, u, cx }) {
+    const e = 1 - Math.pow(1 - clamp(u / 0.26, 0, 1), 3), bate = Math.sin(t * 5) * 0.05; for (const l of [-1, 1]) { c.save(); c.translate(cx + l * h * 0.07, h * 0.5); c.scale(l, 1);
+      for (const [L, W, n, cores, b] of [[1.28, 0.1, 9, ['#8E1A0A', '#A8240E'], '#3A0803'], [1.02, 0.085, 8, ['#E8481C', '#F2601E'], '#5A1206'], [0.72, 0.07, 7, ['#FF9A34', '#FFB044'], null], [0.44, 0.05, 6, ['#FFE08A', '#FFF0B4'], null]]) for (let i = n - 1; i >= 0; i--) { const f = i / (n - 1), a = lerp(0.5, lerp(-1.2, 0.55, f) + bate * (1 - f) + Math.sin(t * 7 + i) * 0.018, e), r = h * L * (1 - Math.abs(f - 0.3) * 0.52) * (0.25 + 0.75 * e); this.pena(c, 0, 0, a, r, h * W, cores[i % 2], b); } c.restore(); }
+  },
+  atras(c, g) {
+    const { w, h, t, u, k, cx } = g; if (u < 0) { for (let i = 0; i < 12; i++) { const l = i % 2 ? 1 : -1, n = i >> 1, q = clamp(k * 1.6 - n * 0.1, 0, 1); if (q > 0) Labareda.uma(c, cx + l * (h * 0.13 + n * w * 0.05), h * 1.02, h * (0.42 - n * 0.045) * q, h * 0.055, t, i); } return; }
+    // o brilho e as asas; depois o fogo no chão
+    c.save(); c.globalCompositeOperation = 'lighter'; Brilho.ponto(c, cx, h * 0.45, w * 0.5, '255,96,24', 0.55, h * 0.62); c.restore(); this.asas(c, g); for (let i = 0; i < 22; i++) { const f = i / 21; Labareda.uma(c, f * w, h * 1.04, h * (0.24 + Math.abs(f - 0.5) * 0.44 + (i * 7 % 4) * 0.03) * Math.min(1, u * 6), w * 0.032, t * 0.8, i * 1.7); }
+  },
+  // brasas que sobem na frente dele
+  frente(c, { w, h, t, u, k }) { const n = u < 0 ? 12 : 34; for (let i = 0; i < n; i++) { const f = (t * (0.35 + (i % 5) * 0.13) + i * 0.618) % 1, x = ((i * 0.377 + Math.sin(t * 1.8 + i) * 0.02) % 1) * w, y = h * (1.05 - f * 1.15), s = (2 + i % 4) * (1 - f * 0.6) * (u < 0 ? k : 1) * h / 390; c.fillStyle = i % 3 ? '#FFB04A' : '#FFF0BE'; c.save(); c.translate(x, y); c.rotate(t * 4 + i); c.globalAlpha *= Math.sin(f * Math.PI); c.fillRect(-s, -s, s * 2, s * 2); c.restore(); } },
+};
+Filme.CORTES.terra = {
+  P: Filme.PAL.terra, tag: 'Pedra da Terra', nome: 'Terremoto', titulo: '#FFE4BC', fundo: 'rgb(20,12,6)', luzFundo: '134,78,30', luz: '255,226,180', clarao: 0.45, halo: 0.4, som: 'corteTerra', semRiscos: true, poses: ['sereno', 'abre', 'gloria'], vivo: () => PoderTerra.treT > 0,
+  cores: { moletom: '#8A5C34', moletomClaro: '#E0B27A', moletomEscuro: '#5A3A1E', calca: '#4A3422', calcaEscura: '#322214', tenis: '#F3E0C6', cabelo: '#D9A766' },
+  monte(c, x, y, W, H, sem, esc, cla) { if (H < 2) return; const o = Math.sin(sem * 3.7) * W * 0.2, p = [[-W, 0], [-W * 0.62, -H * (0.42 + Math.sin(sem) * 0.06)], [-W * 0.4, -H * 0.5], [o - W * 0.1, -H * 0.93], [o + W * 0.06, -H], [W * 0.34, -H * 0.62], [W * 0.56, -H * 0.54], [W, 0]].map(([a, b]) => [x + a, y + b]); DesenhoBN.forma(c, p, esc, '#140B06', 2.4); DesenhoBN.forma(c, [p[0], p[1], p[2], p[3], p[4], [x + o - W * 0.06, y - H * 0.58], [x - W * 0.1, y - H * 0.34], [x - W * 0.26, y]], cla, '#140B06', 1.2); },
+  atras(c, { w, h, t, u, k, cx }) {
+    const treme = u < 0 ? k * 1.6 : Math.max(0, 1 - u * 1.6) * 6; c.save(); c.translate(Math.sin(t * 47) * treme, Math.sin(t * 61) * treme * 0.6);
+    if (u >= 0) { // as montanhas nascem: as de trás primeiro
+      for (const [n, dist, larg, alt, base, esc, cla, atraso] of [[3, 0.17, 0.19, 0.86, 1.02, '#4E3420', '#7C5836', 0], [3, 0.2, 0.15, 0.6, 1.05, '#6B4A2E', '#A97F54', 0.07]]) for (let i = n - 1; i >= 0; i--) for (const l of [-1, 1]) { const e = 1 - Math.pow(1 - clamp((u - atraso - i * 0.03) / 0.24, 0, 1), 3); this.monte(c, cx + l * (h * 0.3 + i * dist * w), h * base, w * larg * (0.8 + i * 0.1), h * alt * (0.72 + (i * 2 % 3) * 0.17) * e, i * 2 + (l > 0 ? 1 : 4) + atraso * 9, esc, cla); }
+      // pedaços do chão que saltam
+      for (let i = 0; i < 14; i++) { const l = i % 2 ? 1 : -1, v = 1.15 + (i * 7 % 5) * 0.16, y = 1.05 - v * u * 1.25 + u * u * 0.95, x = cx + l * (h * 0.26 + (i >> 1) * w * 0.055 + u * w * 0.05); if (y < 1.15) Rocha.uma(c, x, h * y, h * (0.028 + (i * 3 % 4) * 0.012), i + 3, t * (1 + i % 3) * l); }
+    }
+    // rachaduras de luz que correm pelo chão a partir dele
+    const a = u < 0 ? k * 0.8 : 1, L = u < 0 ? k * 0.45 : Math.min(1, 0.45 + u * 3); c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i < 11; i++) { const g = -Math.PI * (0.02 + i * 0.096); let x = cx, y = h * 0.99; c.moveTo(x, y); for (let q = 1; q <= 5; q++) { const d = h * 0.21 * L, b = g + Math.sin(i * 4.1 + q * 2.3) * 0.5; x += Math.cos(b) * d * 1.5; y += Math.sin(b) * d * 0.16; c.lineTo(x, y); } }
+    c.strokeStyle = 'rgba(16,8,4,0.9)'; c.lineWidth = 9; c.stroke(); c.strokeStyle = `rgba(255,168,70,${(0.75 * a).toFixed(2)})`; c.lineWidth = 4.5; c.stroke(); c.strokeStyle = `rgba(255,244,214,${a.toFixed(2)})`; c.lineWidth = 1.6; c.stroke(); c.restore();
+  },
+  // poeira que rola na frente
+  frente(c, { w, h, t, u, k, cx }) { for (let i = 0; i < 18; i++) { const l = i % 2 ? 1 : -1, n = i >> 1, f = u < 0 ? k * 0.3 : Math.min(1, 0.3 + u * 1.3), r = h * (0.15 + (i * 5 % 4) * 0.04) * (0.5 + f), x = cx + l * (h * 0.1 + n * w * 0.06 * (0.4 + f * 0.8)), y = h * (1 - (i * 3 % 4) * 0.025) + Math.sin(t * 2 + i) * 4; Brilho.ponto(c, x, y, r, i % 3 ? '176,134,90' : '232,200,156', 0.55, r * 0.7); } },
+};
+{
+  const F = Filme, K = CONFIG.K, J = () => Jogo.jogador, em = (obj, nome, fn) => { const v = obj[nome]; if (typeof v !== 'function') return; obj[nome] = function () { return fn.call(this, () => v.apply(this, arguments), arguments); }; };
+  const perto = (R, p) => Jogo.inimigos.some((e) => alvejavel(e) && distancia(e, p || J()) < R + e.raio), menosBranco = (v) => { Jogo.flashTela = Math.min(Jogo.flashTela, v); }, ang = (d) => Math.atan2(d.y * K, d.x), novo = (l, n) => (l.length > n ? l[l.length - 1] : null);
+  for (const o of [PoderSom, PoderFogo, PoderTerra]) em(o, 'usar', (v) => (F.corte ? false : v()));
+  const suprema = (id, v, ok) => { const pode = F.podeCorte(); F.mudo = pode; let r; try { r = v(); } finally { F.mudo = false; } if (pode && ok()) F.comecarCorte(id); return r; };
+  // dano que pinga (queimadura, areia, ressonância) não ganha estrela de impacto
+  em(F, 'impacto', (v, [, fonte, dir]) => ((fonte === 'fogo' || fonte === 'terra' || fonte === 'som') && dir && !dir.x && !dir.y ? undefined : v()));
+
+  /* ---------- 72b. PEÇAS NOVAS ---------- */
+  const PECAS = {
+    // anel que treme como a pele de um tambor
+    vibra(c, f, x, y, k, a, e) { const r = f.r * e, m = Math.min((f.amp || 9) * a, r * 0.07), w = f.n || 10, n = w * (F.leve() ? 5 : 8), g = Math.min(1, r / 60); c.beginPath(); for (let i = 0; i <= n; i++) { const q = i / n * 6.2832, o = r + Math.sin(q * w + f.t * 30) * m; c.lineTo(x + Math.cos(q) * o, y + Math.sin(q) * o * K); } c.strokeStyle = `rgba(${f.rgb},${(a * 0.4).toFixed(3)})`; c.lineWidth = 13 * a * g + 1; c.stroke(); c.strokeStyle = `rgba(${F.W},${(a * 0.85).toFixed(3)})`; c.lineWidth = 2.6 * a * g + 0.4; c.stroke(); },
+    // barras de som em volta dele, subindo e descendo
+    barras(c, f, x, y, k, a) { const n = F.leve() ? 12 : 18, r = f.r * (0.7 + k * 0.3); c.lineCap = 'round'; for (const [w, rgb, al] of [[8, f.rgb, 0.42], [2.6, F.W, 0.9]]) { c.beginPath(); for (let i = 0; i < n; i++) { const q = i / n * 6.2832 + 0.2, h = (f.h || 60) * Math.sin(Math.min(1, k * 1.15) * Math.PI) * (0.35 + 0.65 * Math.abs(Math.sin(i * 2.7 + f.t * 11))), X = x + Math.cos(q) * r, Y = y + Math.sin(q) * r * K; c.moveTo(X, Y); c.lineTo(X, Y - h); } c.strokeStyle = `rgba(${rgb},${(al * Math.min(1, a * 1.8)).toFixed(3)})`; c.lineWidth = w; c.stroke(); } },
+    // notas que sobem girando em volta dele
+    notas(c, f, x, y, k, a) { const n = f.n || 5; for (let i = 0; i < n; i++) { const q = i / n * 6.2832 + k * 2.6, r = f.r * (0.4 + k * 0.6); NotaMus.uma(c, x + Math.cos(q) * r, y + Math.sin(q) * r * K - k * (f.h || 60), f.s || 1.1, `rgba(${i % 2 ? F.W : '255,226,150'},${Math.min(1, a * 1.6).toFixed(3)})`, i % 2 === 0); } },
+    // roda de fogo que se abre no chão
+    chamas(c, f, x, y, k, a, e) { const n = Math.min(F.leve() ? 9 : 16, Math.max(7, Math.round(f.r / 9))), r = f.r * (0.25 + e * 0.75), h = (f.h || 46) * (0.35 + 0.65 * Math.sin(Math.min(1, k * 1.2 + 0.15) * Math.PI)); c.globalCompositeOperation = 'source-over'; for (let i = 0; i < n; i++) { const q = -1.5708 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / n * 6.2832; Labareda.uma(c, x + Math.cos(q) * r, y + Math.sin(q) * r * K + 4, h * (0.8 + (i * 5 % 3) * 0.2), h * 0.22, f.t + 3, i * 1.9, Math.min(1, a * 1.8)); } },
+    // nuvem de poeira que corre rente ao chão
+    poeira(c, f, x, y, k, a, e) { const n = Math.min(F.leve() ? 9 : 18, 9 + Math.round(f.r / 18)), r = f.r * (0.3 + e * 0.7), q0 = f.x % 7; c.globalCompositeOperation = 'source-over'; for (let i = 0; i < n; i++) { const q = i / n * 6.2832 + q0, m = 0.78 + (i * 7 % 5) * 0.09, s = Math.min(46, 16 + f.r * 0.16) * (0.7 + (i * 5 % 4) * 0.16) * (0.5 + e * 0.8); Brilho.ponto(c, x + Math.cos(q) * r * m, y + Math.sin(q) * r * m * K - s * 0.3 - k * 14, s, i % 3 ? '150,112,74' : '214,178,134', a * 0.6, s * 0.75); } },
+    // pedras que saltam do chão (ou, com `junta`, voam até ele)
+    rochas(c, f, x, y, k, a) { const n = f.n || 7; c.globalCompositeOperation = 'source-over'; c.globalAlpha *= Math.min(1, a * 4); for (let i = 0; i < n; i++) { const q = i * 2.399 + (f.x % 5), m = 0.65 + (i * 7 % 5) * 0.12, r = f.r * (f.junta ? 1 - k * k : 0.2 + k * 0.8) * m, z = f.junta ? 30 * k * k + Math.sin(k * Math.PI) * 34 : 4 * k * (1 - k) * (f.h || 90) * m; Rocha.uma(c, x + Math.cos(q) * r, y + Math.sin(q) * r * K - z, (f.s || 7) * m * (f.junta ? 1.1 - k * 0.4 : 1), i + 2, f.t * 7 * (i % 2 ? 1 : -1)); } },
+  };
+  em(F, 'peca', (v, [c, f, , j]) => { const P = PECAS[f.tipo]; if (!P) return v(); const E = f.espera || 0; if (f.t < E) return; const k = clamp((f.t - E) / (f.dur - E), 0, 1), a = 1 - k; c.save(); c.lineJoin = 'round'; P(c, f, f.segue ? j.x : f.x, (f.segue ? j.y : f.y) * K - f.z, k, a, 1 - a * a * a); c.restore(); });
+
+  /* ---------- 72c. SOM: tudo vibra, na batida ---------- */
+  {
+    const p = 'som', PS = PoderSom, P = F.PAL.som, A = P.A;
+    em(PS, 'p_ondaSonora', (v) => { const n = PS.ondas.length, r = v(), w = novo(PS.ondas, n); if (w) { const d = { x: Math.cos(w.a), y: Math.sin(w.a) }, certo = w.m > 1; F.por('jato', w.x + d.x * 18, w.y + d.y * 18, { z: 25, r: certo ? 62 : 44, a: ang(d), dur: 0.18, p }); if (certo) { F.por('sopro', w.x, w.y, { dir: d, r: w.max * 0.8, ab: 0.5, dur: 0.4, rgb: P.O, p }); F.por('notas', w.x, w.y, { z: 30, r: 34, n: 3, s: 0.85, dur: 0.55, segue: true, p }); } } return r; });
+    em(PS, 'p_compasso', (v) => { const r = v(), j = J(), d = normalizar(j.kx, j.ky), fim = F.rel + 0.3; F.fita(j, 13, A, () => j === J() && F.rel < fim, () => j.z + 24); F.por('jato', j.x, j.y, { z: 20, r: 66, a: ang({ x: -d.x, y: -d.y }), dur: 0.24, p }); F.por('vibra', j.x, j.y, { r: 56, dur: 0.35, amp: 5, p }); return r; });
+    em(PS, 'p_calar', (v) => { const n = PS.zonas.length, r = v(), z = novo(PS.zonas, n); if (z) { F.por('fecha', z.x, z.y, { r: z.r * 1.5, dur: 0.4, p }); F.por('vibra', z.x, z.y, { r: z.r, dur: 0.7, amp: 12, n: 13, p }); F.por('clarao', z.x, z.y, { z: 14, r: 60, dur: 0.35, p }); F.soco(0.05); } return r; });
+    em(PS, 'p_grave', (v) => { const n = PS.fx.length, R0 = PS.fx, r = v(), f = R0.slice(n).find((q) => q.tipo === 'grave'), j = J(), R = f ? f.raio : 178; menosBranco(0.12); F.por('vibra', j.x, j.y, { r: R * 1.1, dur: 0.75, amp: 12, p }); F.por('vibra', j.x, j.y, { r: R * 0.8, dur: 0.95, espera: 0.14, amp: 9, rgb: P.O, p }); F.por('barras', j.x, j.y, { r: R * 0.72, h: 86, dur: 0.6, p }); F.por('coluna', j.x, j.y, { r: 36, h: 260, dur: 0.5, p }); F.quebrar(j.x, j.y, 14, 12, 330, null, p); F.soco(-0.09); Som.tocar('filmeGrave'); if (perto(R)) F.lento(0.2); return r; });
+    em(PS, 'p_ressonancia', (v) => { const r = v(); if (r !== false) { const j = J(), l = Jogo.inimigos.filter((e) => (e._ress || 0) > Jogo.tempo && alvejavel(e)).sort((a, b) => dist2(a, j) - dist2(b, j)).slice(0, 5); for (const e of l) { F.por('raio', e.x, e.y, { z: 24, dur: 0.5, onda: true, p }); F.por('varre', e.x, e.y, { r: e.raio + 10, dur: 0.6, rgb: P.O, p }); } F.por('vibra', j.x, j.y, { r: 120, dur: 0.6, p }); F.por('notas', j.x, j.y, { z: 26, r: 60, n: 6, dur: 0.8, segue: true, p }); Som.tocar('filmeCorda'); } return r; });
+    em(PS, 'p_metronomo', (v) => { const r = v(), m = PS.metros[0]; if (m) { F.por('feixe', m.x, m.y, { z: 20, dur: 0.35, p }); F.por('coluna', m.x, m.y, { r: 24, h: 200, dur: 0.5, p }); F.por('vibra', m.x, m.y, { r: m.raio, dur: 0.7, p }); F.por('notas', m.x, m.y, { z: 40, r: 40, n: 4, dur: 0.8, p }); Som.tocar('filmeCorda'); } return r; });
+    em(PS, 'p_repete', (v) => { const r = v(), j = J(); if (r !== false && PS.ultimo !== 'grave') for (const i of [0, 1, 2]) F.por('vibra', j.x, j.y, { r: 104 - i * 22, dur: 0.5 + i * 0.16, espera: i * 0.16, amp: 6, segue: true, rgb: i ? A : P.O, p }); if (r !== false) { F.por('notas', j.x, j.y, { z: 26, r: 50, n: 4, dur: 0.7, segue: true, p }); F.por('varre', j.x, j.y, { r: 27, dur: 0.5, segue: true, p }); } return r; });
+    // a cada batida: o metrônomo e a orquestra
+    em(PS, 'bater', (v) => { const r = v(), j = J(); for (const m of PS.metros) { F.por('vibra', m.x, m.y, { r: m.raio, dur: 0.45, amp: 7, p }); F.por('clarao', m.x, m.y, { z: 34, r: 34, dur: 0.25, p }); } if (PS.sinT > 0 && !F.corte) { const R = CONFIG.somPoder.sinfonia.raio; F.por('vibra', j.x, j.y, { r: R, dur: 0.55, n: 13, p }); F.por('barras', j.x, j.y, { r: 150, h: 78, dur: 0.5, segue: true, rgb: PS.bat % 2 ? P.O : A, p }); F.por('notas', j.x, j.y, { z: 20, r: 120, n: 5, s: 1.3, dur: 0.6, segue: true, p }); F.soco(-0.025); } return r; });
+    em(PS, 'passo', (v) => {
+      const a = PS.passoT, s = PS.sinT, j = J(), C = CONFIG.somPoder, pega = a > 0 && perto(C.compasso.raio), r = v();
+      if (a > 0 && PS.passoT <= 0) { F.por('vibra', j.x, j.y, { r: C.compasso.raio * 1.2, dur: 0.5, p }); F.por('barras', j.x, j.y, { r: 74, h: 40, dur: 0.4, p }); F.quebrar(j.x, j.y, 12, 7, 230, null, p); F.soco(-0.04); if (pega) F.lento(0.14); }
+      if (s > 0 && PS.sinT <= 0 && !j.morto && s < 0.2) { const R = C.sinfonia.raio; menosBranco(0.12); F.por('coluna', j.x, j.y, { r: 56, h: 620, dur: 0.85, p }); F.por('clarao', j.x, j.y, { z: 26, r: 120, dur: 0.45, p }); F.por('vibra', j.x, j.y, { r: R * 1.15, dur: 0.8, amp: 16, n: 13, p }); F.por('vibra', j.x, j.y, { r: R * 0.85, dur: 1, espera: 0.12, amp: 12, rgb: P.O, p }); F.por('barras', j.x, j.y, { r: 170, h: 150, dur: 0.8, p }); F.por('notas', j.x, j.y, { z: 26, r: 210, n: 9, s: 1.7, h: 110, dur: 1.1, p }); F.quebrar(j.x, j.y, 26, 26, 540, null, p); F.soco(-0.12); F.ultLento = -9; F.lento(0.45); Som.tocar('filmeCorte'); } return r;
+    });
+    em(PS, 'p_sinfonia', (v) => suprema(p, () => { const r = v(), j = J(), R = CONFIG.somPoder.sinfonia.raio; F.por('vibra', j.x, j.y, { r: R, dur: 0.8, amp: 14, n: 13, p }); F.por('anel', j.x, j.y, { r: R * 0.8, dur: 1, espera: 0.14, rgb: P.O, p }); F.por('barras', j.x, j.y, { r: 140, h: 120, dur: 0.8, segue: true, p }); F.quebrar(j.x, j.y, 26, 16, 420, null, p); F.soco(-0.1); Som.tocar('filmeGrave'); return r; }, () => PS.sinT > 0));
+    F.ambientes.push(() => (PS.sinT > 0 ? { e: 0.3, z: 0.05 * clamp(1 - PS.sinT / 0.8, 0, 1) } : PS.zonas.length ? { e: 0.24 } : null));
+    F.marcas.push((c, t, j, leve) => { if (!(PS.sinT > 0 && PS.sinT < 0.8)) return; const q = 1 - PS.sinT / 0.8, y = j.y * K - j.z - 25; F.juntar(c, j.x, y, 230, q, P.O, leve ? 11 : 20, t, 0.72); Brilho.ponto(c, j.x, y, 20 + q * 36, P.V, 0.7 * q); F.risco(c, j.x, y, 50 + q * 160, 0.8 * q, P.B); });
+  }
+
+  /* ---------- 72d. FOGO: rodas de chama, brasas e uma coluna de fogo no fim ---------- */
+  {
+    const p = 'fogo', PF = PoderFogo, P = F.PAL.fogo, A = P.A;
+    em(PF, 'p_chamas', (v) => { const n = PF.jatos.length, r = v(), w = novo(PF.jatos, n); if (w) { const d = { x: Math.cos(w.a), y: Math.sin(w.a) }; F.por('jato', w.x + d.x * 6, w.y + d.y * 6, { z: 24, r: 50 + 22 * (w.m - 1), a: ang(d), dur: 0.18, p }); if (w.m > 1.3) F.quebrar(w.x, w.y, 24, 3, 250, d, p); } return r; });
+    em(PF, 'p_arrancada', (v) => { const r = v(), j = J(), d = normalizar(j.kx, j.ky); F.fita(j, 15, A, () => j === J() && PF.passoT > 0, () => j.z + 24); F.por('chamas', j.x, j.y, { r: 46, h: 40, dur: 0.45, p }); F.por('jato', j.x, j.y, { z: 20, r: 78, a: ang({ x: -d.x, y: -d.y }), dur: 0.26, p }); F.quebrar(j.x, j.y, 18, 6, 240, { x: -d.x, y: -d.y }, p); F.soco(0.02); return r; });
+    em(PF, 'p_ignicao', (v) => { const n = PF.explosoes.length, r = v(), l = r === false ? [] : PF.explosoes.slice(n); if (l.length) { menosBranco(0.12); for (const e of l.slice(0, 5)) { F.por('chamas', e.x, e.y, { r: e.raio * 0.9, h: 50, dur: 0.55, p }); F.por('coluna', e.x, e.y, { r: 24, h: 200, dur: 0.45, p }); F.quebrar(e.x, e.y, 20, 6, 300, null, p); } F.soco(-0.05 - 0.015 * Math.min(4, l.length)); F.lento(l.length > 1 ? 0.24 : 0.16); Som.tocar('filmeFogo'); } return r; });
+    em(PF, 'p_parede', (v) => { const n = PF.paredes.length, r = v(), w = novo(PF.paredes, n); if (w) { for (const q of [-0.8, 0, 0.8]) F.por('coluna', w.x + Math.cos(w.a) * w.l * q, w.y + Math.sin(w.a) * w.l * q, { r: 34, h: 170, dur: 0.5, p }); F.por('anel', w.x, w.y, { r: w.l * 1.1, dur: 0.5, p }); F.quebrar(w.x, w.y, 16, 9, 280, null, p); F.soco(-0.05); Som.tocar('filmeFogo'); } return r; });
+    em(PF, 'p_meteoro', (v) => { const n = PF.meteoros.length, r = v(), q = novo(PF.meteoros, n); if (q) { F.por('feixe', q.x, q.y, { z: 6, dur: 0.35, p }); F.por('fecha', q.x, q.y, { r: q.r * 1.6, dur: CONFIG.fogoPoder.meteoro.queda, p }); } return r; });
+    em(PF, 'p_dragao', (v) => { const r = v(), D = PF.dragoes[0]; if (D) { F.fita(D, 13, A, () => PF.dragoes.includes(D), () => 34 + Math.sin(D.t * 7) * 8); F.por('coluna', D.x, D.y, { r: 36, h: 280, dur: 0.55, p }); F.por('chamas', D.x, D.y, { r: 74, h: 48, dur: 0.6, p }); F.por('clarao', D.x, D.y, { z: 30, r: 70, dur: 0.4, p }); F.soco(-0.06); Som.tocar('filmeFogo'); } return r; });
+    em(PF, 'p_cinzas', (v) => { const r = v(), j = J(); F.por('fecha', j.x, j.y, { r: 90, dur: 0.35, segue: true, p }); F.por('varre', j.x, j.y, { r: 28, dur: 0.6, segue: true, p }); F.por('poeira', j.x, j.y, { r: 60, dur: 0.6, p }); F.fita(j, 10, A, () => j === J() && PF.cinzaT > 0 && Math.hypot(j.vx, j.vy) > 40, () => j.z + 22); return r; });
+    em(PF, 'superaquecer', (v) => { const r = v(), j = J(), R = CONFIG.fogoPoder.calor.raio; F.por('chamas', j.x, j.y, { r: R, h: 54, dur: 0.6, p }); F.por('anel', j.x, j.y, { r: R * 1.1, dur: 0.5, p }); F.quebrar(j.x, j.y, 24, 10, 280, null, p); F.soco(-0.05); return r; });
+    em(PF, 'voltar', (v) => { const r = v(); if (r) { const j = J(); menosBranco(0.15); F.por('coluna', j.x, j.y, { r: 60, h: 640, dur: 1, segue: true, p }); F.por('clarao', j.x, j.y, { z: 26, r: 130, dur: 0.5, p }); F.por('chamas', j.x, j.y, { r: 200, h: 70, dur: 0.9, p }); F.por('anel', j.x, j.y, { r: 260, dur: 0.8, rgb: P.O, p }); F.quebrar(j.x, j.y, 26, 26, 520, null, p); F.soco(0.1); F.ultLento = -9; F.lento(0.5); Som.tocar('filmeCorte'); } return r; });
+    em(PF, 'passo', (v) => {
+      const M = PF.meteoros.slice(), D = PF.dragoes.slice(), ci = PF.cinzaT, fe = PF.fenT, j = J(), C = CONFIG.fogoPoder, r = v();
+      for (const q of M) if (!PF.meteoros.includes(q) && q.t >= C.meteoro.queda) { menosBranco(0.12); F.por('coluna', q.x, q.y, { r: 54, h: 560, dur: 0.7, p }); F.por('clarao', q.x, q.y, { z: 14, r: 100, dur: 0.4, p }); F.por('chamas', q.x, q.y, { r: q.r * 1.15, h: 68, dur: 0.8, p }); F.por('anel', q.x, q.y, { r: q.r * 1.7, dur: 0.65, p }); F.por('poeira', q.x, q.y, { r: q.r * 1.4, dur: 0.9, p: 'terra' }); F.quebrar(q.x, q.y, 10, 18, 460, null, p); F.soco(-0.11); Som.tocar('filmeGrave'); if (perto(q.r, q)) F.lento(0.28); }
+      for (const q of D) if (!PF.dragoes.includes(q) && q.t >= q.dur) { F.por('clarao', q.x, q.y, { z: 30, r: 70, dur: 0.4, p }); F.por('chamas', q.x, q.y, { r: 66, h: 44, dur: 0.5, p }); F.quebrar(q.x, q.y, 30, 10, 280, null, p); }
+      if (ci > 0 && PF.cinzaT <= 0 && !j.morto && ci < 0.2) { const R = C.cinzas.raio; F.por('coluna', j.x, j.y, { r: 42, h: 340, dur: 0.6, p }); F.por('chamas', j.x, j.y, { r: R, h: 58, dur: 0.65, p }); F.por('anel', j.x, j.y, { r: R * 1.2, dur: 0.55, p }); F.quebrar(j.x, j.y, 24, 14, 360, null, p); F.soco(-0.08); if (perto(R)) F.lento(0.2); Som.tocar('filmeGrave'); }
+      if (fe > 0 && PF.fenT <= 0 && !j.morto && fe < 0.2) { const R = C.fenix.raio * 1.45; menosBranco(0.12); F.por('coluna', j.x, j.y, { r: 58, h: 640, dur: 0.9, p }); F.por('clarao', j.x, j.y, { z: 26, r: 120, dur: 0.45, p }); F.por('chamas', j.x, j.y, { r: R * 0.9, h: 84, dur: 0.95, p }); F.por('anel', j.x, j.y, { r: R * 1.1, dur: 0.75, p }); F.por('anel', j.x, j.y, { r: R * 0.8, dur: 1, espera: 0.12, rgb: P.O, p }); F.quebrar(j.x, j.y, 26, 28, 560, null, p); F.soco(-0.12); F.ultLento = -9; F.lento(0.5); Som.tocar('filmeCorte'); } return r;
+    });
+    em(PF, 'p_fenix', (v) => suprema(p, () => { const r = v(), j = J(), R = CONFIG.fogoPoder.fenix.raio; F.por('chamas', j.x, j.y, { r: R * 1.1, h: 74, dur: 0.85, p }); F.por('anel', j.x, j.y, { r: R * 1.2, dur: 0.7, p }); F.por('coluna', j.x, j.y, { r: 46, h: 480, dur: 0.7, p }); F.quebrar(j.x, j.y, 26, 18, 440, null, p); F.soco(-0.1); Som.tocar('filmeGrave'); return r; }, () => PF.fenT > 0));
+    F.ambientes.push(() => (PF.fenT > 0 ? { e: 0.28, z: 0.05 * clamp(1 - PF.fenT / 0.8, 0, 1) } : PF.meteoros.length ? { e: 0.32 } : PF.dragoes.length ? { e: 0.12 } : null));
+    F.marcas.push((c, t, j, leve) => { if (!(PF.fenT > 0 && PF.fenT < 0.8)) return; const q = 1 - PF.fenT / 0.8, y = j.y * K - j.z - 25; F.juntar(c, j.x, y, 230, q, P.O, leve ? 11 : 20, t, 0.72); Brilho.ponto(c, j.x, y, 20 + q * 36, P.V, 0.7 * q); F.risco(c, j.x, y, 50 + q * 160, 0.8 * q, P.B); });
+  }
+
+  /* ---------- 72e. TERRA: peso, poeira e pedaços do chão ---------- */
+  {
+    const p = 'terra', PT = PoderTerra, P = F.PAL.terra, A = P.A;
+    em(PT, 'p_punho', (v) => { const n = PT.golpes.length, r = v(), g = novo(PT.golpes, n); if (g) { const d = { x: Math.cos(g.a), y: Math.sin(g.a) }, x = g.x + d.x * g.alc * 0.75, y = g.y + d.y * g.alc * 0.75; F.por('jato', g.x + d.x * g.alc * 0.5, g.y + d.y * g.alc * 0.5, { z: 22, r: g.forte ? 84 : 48, a: ang(d), dur: 0.2, p }); if (g.forte) { const R = CONFIG.terraPoder.punho.raio; F.por('anel', x, y, { r: R * 1.2, dur: 0.5, p }); F.por('poeira', x, y, { r: R, dur: 0.7, p }); F.por('rochas', x, y, { r: R * 0.9, n: 6, dur: 0.6, p }); F.por('coluna', x, y, { r: 26, h: 190, dur: 0.4, p }); F.soco(-0.06); if (perto(R, { x, y })) F.lento(0.16); Som.tocar('filmeRocha'); } } return r; });
+    em(PT, 'p_armadura', (v) => { const r = v(), j = J(); F.por('rochas', j.x, j.y, { r: 130, n: 9, s: 9, junta: true, dur: 0.45, segue: true, p }); F.por('fecha', j.x, j.y, { r: 130, dur: 0.42, segue: true, p }); F.por('varre', j.x, j.y, { r: 32, dur: 0.95, espera: 0.4, segue: true, p }); F.por('anel', j.x, j.y, { r: 110, dur: 0.95, espera: 0.42, segue: true, p }); F.por('poeira', j.x, j.y, { r: 80, dur: 0.9, espera: 0.35, p }); F.soco(0.04); Som.tocar('filmeRocha'); return r; });
+    em(PT, 'p_espinhos', (v) => { const n = PT.pontas.length, r = v(), l = PT.pontas.slice(n), j = J(); l.forEach((q, i) => { if (i % 2 === 0) F.por('poeira', q.x, q.y, { r: 40 + i * 3, dur: 0.6 - q.t, espera: -q.t, p }); }); if (l.length) { const u = l[l.length - 1], d = normalizar(u.x - j.x, u.y - j.y); F.por('sopro', j.x, j.y, { dir: d, r: 190, ab: 0.35, dur: 0.4, p }); F.por('coluna', u.x, u.y, { r: 26, h: 170, dur: 0.45, p }); F.quebrar(l[3] ? l[3].x : u.x, l[3] ? l[3].y : u.y, 14, 9, 260, d, p); F.soco(-0.04); Som.tocar('filmeRocha'); } return r; });
+    em(PT, 'p_areiaMov', (v) => { const n = PT.areias.length, r = v(), z = novo(PT.areias, n); if (z) { F.por('feixe', z.x, z.y, { z: 6, dur: 0.35, p }); F.por('espiral', z.x, z.y, { r: z.r, dur: 0.9, giro: -5, p }); F.por('poeira', z.x, z.y, { r: z.r * 1.1, dur: 0.9, p }); F.por('fecha', z.x, z.y, { r: z.r * 1.3, dur: 0.5, p }); } return r; });
+    em(PT, 'p_golem', (v) => { const r = v(), G = PT.golens[0]; if (G) { F.por('coluna', G.x, G.y, { r: 44, h: 300, dur: 0.6, p }); F.por('poeira', G.x, G.y, { r: 100, dur: 1, p }); F.por('rochas', G.x, G.y, { r: 96, n: 8, h: 110, dur: 0.75, p }); F.por('anel', G.x, G.y, { r: 120, dur: 0.6, p }); F.soco(-0.06); Som.tocar('filmeRocha'); } return r; });
+    em(PT, 'p_pedregulho', (v) => { const n = PT.rolando.length, r = v(), q = novo(PT.rolando, n); if (q) { F.fita(q, q.r * 0.62, A, () => PT.rolando.includes(q), () => q.r * 0.7); F.por('jato', q.x, q.y, { z: 24, r: 86, a: ang({ x: -q.d.x, y: -q.d.y }), dur: 0.26, p }); F.por('poeira', q.x, q.y, { r: 64, dur: 0.7, p }); F.soco(-0.04); Som.tocar('filmeRocha'); } return r; });
+    em(PT, 'p_pilar', (v) => { const r = v(), j = J(); F.por('coluna', j.x, j.y, { r: 38, h: 330, dur: 0.6, p }); F.por('poeira', j.x, j.y, { r: 90, dur: 0.9, p }); F.por('rochas', j.x, j.y, { r: 80, n: 7, dur: 0.6, p }); F.por('anel', j.x, j.y, { r: 96, dur: 0.5, p }); Som.tocar('filmeRocha'); return r; });
+    // golem, pedregulho e pilar caem no mesmo impacto; o do pilar é o maior
+    em(PT, 'impacto', (v, [x, y, raio, , , , op]) => { const pega = perto(raio, { x, y }), r = v(), pilar = op && op.rotulo === 'Esmagado!'; F.por('anel', x, y, { r: raio * 1.35, dur: 0.6, p }); F.por('poeira', x, y, { r: raio * 1.2, dur: 0.8, p }); F.por('rochas', x, y, { r: raio, n: pilar ? 10 : 6, h: pilar ? 130 : 80, s: pilar ? 9 : 7, dur: 0.7, p }); F.soco(pilar ? -0.12 : -0.04); if (pilar) { menosBranco(0.12); F.por('coluna', x, y, { r: 50, h: 520, dur: 0.65, p }); F.por('clarao', x, y, { z: 14, r: 100, dur: 0.4, p }); F.quebrar(x, y, 12, 16, 420, null, p); if (pega) F.lento(0.28); Som.tocar('filmeGrave'); } return r; });
+    em(PT, 'passo', (v) => {
+      const q = PT.pil, subia = q && !q.alvo, n = PT.treN, a = PT.treT, j = J(), C = CONFIG.terraPoder.terremoto, r = v();
+      if (subia && PT.pil && PT.pil.alvo) { F.fita(j, 15, A, () => j === J() && !!PT.pil, () => j.z + 24); const o = PT.pil.alvo; F.por('fecha', o.x, o.y, { r: CONFIG.terraPoder.pilar.raio * 1.4, dur: CONFIG.terraPoder.pilar.voo, p }); }
+      if (a > 0 && PT.treN > n) { const R = C.raio * (0.5 + 0.5 * Math.min(1, PT.treN / 4)); F.por('poeira', j.x, j.y, { r: R, dur: 0.8, p }); F.por('rochas', j.x, j.y, { r: R * 0.8, n: 9, h: 80, dur: 0.6, p }); F.soco(-0.035); }
+      if (a > 0 && PT.treT <= 0 && !j.morto && a < 0.2) { menosBranco(0.12); F.por('coluna', j.x, j.y, { r: 58, h: 620, dur: 0.85, p }); F.por('clarao', j.x, j.y, { z: 26, r: 120, dur: 0.45, p }); F.por('anel', j.x, j.y, { r: C.raio * 1.1, dur: 0.75, p }); F.por('anel', j.x, j.y, { r: C.raio * 0.8, dur: 1, espera: 0.13, rgb: P.O, p }); F.por('poeira', j.x, j.y, { r: C.raio * 0.95, dur: 1.3, p }); F.por('rochas', j.x, j.y, { r: C.raio * 0.8, n: 14, h: 190, s: 11, dur: 1, p }); F.quebrar(j.x, j.y, 26, 24, 540, null, p); F.soco(-0.12); F.ultLento = -9; F.lento(0.5); Som.tocar('filmeCorte'); } return r;
+    });
+    em(PT, 'p_terremoto', (v) => suprema(p, () => { const r = v(), j = J(); F.por('anel', j.x, j.y, { r: 270, dur: 0.75, p }); F.por('poeira', j.x, j.y, { r: 230, dur: 1, p }); F.por('rochas', j.x, j.y, { r: 200, n: 11, h: 140, s: 9, dur: 0.85, p }); F.por('coluna', j.x, j.y, { r: 46, h: 460, dur: 0.7, p }); F.quebrar(j.x, j.y, 20, 14, 400, null, p); F.soco(-0.1); Som.tocar('filmeRocha'); return r; }, () => PT.treT > 0));
+    F.ambientes.push(() => (PT.treT > 0 ? { e: 0.28, z: 0.05 * clamp(1 - PT.treT / 0.8, 0, 1) } : PT.pil ? { e: 0.24, z: PT.pil.alvo ? 0.02 : 0.07 } : null));
+    F.marcas.push((c, t, j, leve) => { if (!(PT.treT > 0 && PT.treT < 0.8)) return; const q = 1 - PT.treT / 0.8, y = j.y * K - j.z - 25; F.juntar(c, j.x, y, 230, q, P.O, leve ? 11 : 20, t, 0.72); Brilho.ponto(c, j.x, y, 20 + q * 36, P.V, 0.7 * q); F.risco(c, j.x, y, 50 + q * 160, 0.8 * q, P.B); });
+  }
+
+  /* ---------- 72f. MODO DE TESTE ---------- */
+  TesteModo.OPCOES.push(['Efeitos de filme · Som, Fogo e Terra', [['hy_som', 'Som: experimentar'], ['hy_fogo', 'Fogo: experimentar'], ['hy_terra', 'Terra: experimentar'], ['hz_som', 'Corte do Som'], ['hz_fogo', 'Corte do Fogo'], ['hz_terra', 'Corte da Terra']]]);
+  em(TesteModo, 'ir', function (v, [acao]) {
+    const m = /^h([yz])_(\w+)$/.exec(acao); if (!m) return v(); const id = m[2]; if (!Uniao.feita()) this.ir('uniao_livre');
+    this.quando(() => this.livre(), () => {
+      Uniao.escolher([id, 'ametista', 'gelo', 'telepatia']); this.quando(() => this.livre(), () => {
+        this.irPara(900, 930); F.vistos = {}; if (Selo.atual() !== id) Joias.usar(id); const O = Selo.poder(id); O.energia = O.energiaMax(); for (const k in O.rec) O.rec[k] = 0;
+        for (const [x, y] of [[1050, 900], [1090, 980], [980, 1040], [760, 900], [780, 1010]]) Jogo.inimigos.push(novoInimigo('couraca', x, y));
+        if (m[1] === 'z') setTimeout(() => O.usar({ som: 'sinfonia', fogo: 'fenix', terra: 'terremoto' }[id]), 900);
       });
     });
   });
