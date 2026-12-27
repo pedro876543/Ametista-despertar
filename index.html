@@ -1291,6 +1291,10 @@ body:not([data-pedra="ametista"]) .barra--energia, body:not([data-pedra="ilusao"
 .em-corte #cine-faixas i { transform: none; transition-duration: .16s; }
 .em-corte #cine-nome { bottom: 12%; transition-duration: .12s; }
 .em-corte #esm-tela, .em-corte #obs-tela, .em-corte #ar-tela, .em-corte #som-tela, .em-corte #fogo-tela, .em-corte #terra-tela, .em-corte #agua-tela, .em-corte #agua-fundo, .em-corte #luz-tela, .em-corte #luz-noite, .em-corte #falha-tela { opacity: 0 !important; transition: none; }
+
+/* (3.6) a barra da Pedra Única só existe durante o feitiço */
+body:not([data-pedra="una"]) .barra--una { display: none !important; }
+.pedra-una #btn-vazio { display: none !important; }
 </style>
 </head>
 <body>
@@ -21301,7 +21305,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '3.5.0';
+CONFIG.versao = '3.6.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -31236,6 +31240,410 @@ Filme.CORTES.falha = {
     });
   });
 }
+/* ========== 74. EXPANSÃO 3.6 · PARTE 5: O PREÇO DAS TREZE ==========
+   Alguém com o rosto do herói usou as treze pedras e se perdeu. O herói junta as treze numa pedra só, num feitiço
+   que dura uma luta, e vence. O preço quem paga são Elias e a guardiã, no lugar dele, sem ele saber.
+   74a. O Perdido: figura, boss e golpes · 74b. A Pedra Única (8 botões e 5 poderes que agem sozinhos)
+   74c. A história no parque · 74d. As quatro cenas · 74e. Ligações e modo de teste
+   - Estado: Perfil.dados.parte5 = { cena, et: última etapa alcançada, venceu, sac, desperta }.
+   - A Pedra Única não é guardada: só existe enquanto `Una.on`. Ela fica fora das listas das treze. */
+CHEGADAS.perdido = ['desce', 76, 2.5];
+const COR_PERDIDO = ['#F1ECFF', '#8C82B4', '#14101F', '206,196,240'];
+const PERDIDO = { ar: true, id: 'perdido', tipo: 'bn_perdido', pedra: 'O preço das treze', cor: COR_PERDIDO, nome: 'O Perdido', titulo: 'que usou as treze', salva: true, voa: true, vitoria: ['O Perdido caiu', 'Acabou'], vida: 9600, raio: 21, vel: 126, dist: 215, moedas: 3500, xp: 3600, pausa: 0.75,
+  golpes: ['pd_dupla'], rotulo: (e) => (e.estado === 'exposto' ? 'Vulnerável · ataque!' : e.fase === 1 ? 'Treze pedras com ele' : 'Treze contra uma só'),
+  falas: { inicio: ['Eu usei as treze.', 'Ninguém me devolveu o nome.'], etapa2: 'Quatro pedras? Eu também comecei assim.', derrota: 'Você… não veio sozinho.' },
+  dica: 'Ele usa duas pedras de cada vez. Olhe o chão, ande sempre, e bata quando ele travar.' };
+TIPOS_INIMIGO.bn_perdido = { nome: PERDIDO.nome, titulo: PERDIDO.titulo, categoria: 'boss', personalidade: PERDIDO.titulo, vida: PERDIDO.vida, raio: PERDIDO.raio, velocidade: PERDIDO.vel, xp: 0, moedas: 0, massa: 9, leve: true, falas: PERDIDO.falas };
+DESENHO_INIMIGO.bn_perdido = (c, e, t) => DesenhoBN.inimigo(c, e.estado === 'derrotado' ? { ...e, estado: 'andar', pose: 'joelho', caiu: true } : e, t);
+
+/* ---------- 74a. O PERDIDO ---------- */
+// o mesmo corpo e o mesmo rosto do herói (com a roupa que o jogador usa), sem cor
+const Perdido = {
+  CORES: { pele: '#A79AA8', cabelo: '#D8D3E8', moletom: '#1D1930', moletomClaro: '#322B4E', moletomEscuro: '#100D1C', calca: '#151222', calcaEscura: '#0D0B16', tenis: '#4A4560' },
+  pose: { cena: '', ult: 0, at: null },
+  figura(c, x, y, s, pose, vi, t, o = {}) {
+    // a pose dele é guardada à parte, para não atrapalhar a do herói
+    const M = Cinema, G = { ...COR_JOGADOR }, de = { cena: M.cena, ult: M.ult, at: M.at }, eu = this.pose; M.cena = eu.cena; M.ult = eu.ult; M.at = eu.at || { ...M.at }; Object.assign(COR_JOGADOR, this.CORES);
+    try { const p = M.mover(pose, vi, t, 'perdido'); M.heroi(c, x, y, s, p, { frente: o.frente !== false, t, luz: [o.rgb || COR_PERDIDO[3], o.luz === undefined ? 0.5 : o.luz], lado: o.lado || 0, noite: o.noite === undefined ? 0.28 : o.noite, colar: false }); }
+    finally { eu.cena = M.cena; eu.ult = M.ult; eu.at = M.at; Object.assign(COR_JOGADOR, G); Object.assign(M, de); }
+  },
+  // as treze dele, em roda; usa = as que estão batendo agora
+  roda(c, x, y, rx, ry, l, t, frente, usa = [], a = 1) {
+    Object.keys(SELAVEIS).forEach((id, i) => { const g = i / 13 * 6.2832 + t * 0.9, z = Math.sin(g); if (frente !== null && (z > 0) !== frente) return; const px = x + Math.cos(g) * rx, py = y + z * ry, on = usa.includes(id), S = SELAVEIS[id].cor, q = on ? l * 1.45 : l; if (on || !Filme.leve()) Brilho.ponto(c, px, py, on ? l * 5 : l * 2.6, S[1], (on ? 1 : 0.6) * a); c.save(); c.globalAlpha *= a; c.fillStyle = S[0]; c.strokeStyle = 'rgba(8,6,18,0.95)'; c.lineWidth = Math.max(1, l * 0.18); c.beginPath(); c.moveTo(px, py - q); c.lineTo(px + q * 0.7, py); c.lineTo(px, py + q); c.lineTo(px - q * 0.7, py); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+  },
+};
+Object.assign(DesenhoBN, {
+  perdido(c, e, t, f, P) {
+    const usa = e.estado === 'golpe' ? e.usa || [] : [], jo = P === 'joelho' || P === 'tonto', pose = P === 'erguer' ? 'ergue' : P === 'mirar' ? 'estende' : P === 'tonto' ? 'joelhos' : P === 'joelho' ? 'joelhosOlha' : e.estado === 'transicao' ? 'explode' : 'bravo', k = e.caiu ? 0 : 1;
+    Brilho.ponto(c, 0, -30, 104, e.caiu ? '255,244,220' : '150,136,205', 0.42); if (k) this.farrapos(c, t);
+    if (k) Perdido.roda(c, 0, -34, 52, 17, 6.2, t, false, usa); Perdido.figura(c, 0, 0, 1.14, pose, 0, t, { luz: usa.length ? 0.85 : 0.5, rgb: usa.length ? SELAVEIS[usa[0]].cor[1] : COR_PERDIDO[3] }); if (k) Perdido.roda(c, 0, -34, 52, 17, 6.2, t, true, usa);
+    if (f) { c.save(); c.globalCompositeOperation = 'lighter'; Brilho.ponto(c, 0, -28, 52, '255,255,255', 0.9); c.restore(); } void jo;
+  },
+  // fumaça escura que sobe dele
+  farrapos(c, t) { for (let i = 0; i < 14; i++) { const q = (t * 0.4 + i * 0.618) % 1, x = Math.sin(i * 2.4) * (10 + q * 15) + Math.sin(t * 1.4 + i) * 4, y = -2 - (i * 0.7548 % 1) * 22 - q * 44; c.fillStyle = `rgba(14,9,26,${(Math.sin(q * Math.PI) * 0.34).toFixed(3)})`; circulo(c, x, y, 5 + q * 8); c.fill(); } },
+});
+IA.bn_perdido = Object.assign(Object.create(Ladrao), {
+  // uma pedra que mira no jogador e outra que toma o chão: nunca duas que se fechem uma na outra
+  PARES: [['ametista', 'ar'], ['luz', 'agua'], ['telepatia', 'fogo'], ['esmeralda', 'falha'], ['ametista', 'som'], ['luz', 'ar'], ['esmeralda', 'agua']],
+  SOLOS: ['gelo', 'terra', 'obsidiana', 'ilusao'],
+  escolher(e) {
+    const n = e.cont = (e.cont || 0) + 1, zera = { estado: 'golpe', t: 0, feitos: new Set(), acertou: false, faixa: null, bateu: null, ritmo: 0 };
+    if (n % 5 === 0) { this.expor(e, 'Ele travou!', 2.5); return; }
+    if (n % 5 === 3) { Object.assign(e, zera, { golpe: 'pd_treze', usa: [] }); Hud.anunciar('', 'As treze', 'Uma de cada vez. Não pare!', 'chefe', 1.2); return; }
+    if (n % 5 === 2) { const op = this.SOLOS.filter((g) => g !== e.solo), id = op[Math.floor(Math.random() * op.length)]; Object.assign(e, zera, { golpe: 'el_' + id, solo: id, usa: [id] }); if (id === 'ilusao') e.golpe = 'pd_ilusao'; Efeitos.texto(e.x, e.y, 130, SELAVEIS[id].nome, SELAVEIS[id].cor[0]); return; }
+    const op = this.PARES.filter((p) => p !== e.par), par = op[Math.floor(Math.random() * op.length)]; Object.assign(e, zera, { golpe: 'pd_dupla', par, usa: par, subs: null }); Efeitos.texto(e.x, e.y, 130, par.map((id) => SELAVEIS[id].nome.replace('Pedra d', 'D')).join(' + ').replace(/^D[aeo]s? /, ''), '#EDE6FF');
+  },
+  receber(e, dano, dir, forca, atordoar, op = {}) {
+    if (['chegada', 'transicao', 'derrotado'].includes(e.estado) || e.intocavel) return; if (e.fase >= 2) return Ladrao.receber.call(this, e, Math.max(1, Math.round(dano * Una.DANO)), dir, forca, atordoar, op);
+    const piso = Math.round(e.def.vida * 0.5); e.vida += 1e7; Ladrao.receber.call(this, e, dano, dir, forca, atordoar, op); e.vida -= 1e7; if (e.vida <= piso) { e.vida = piso; this.virar(e); }
+  },
+  virar(e) { const d = Parte5.dados(); e.fase = 2; e.cont = 0; e.usa = null; e.L = { ...PERDIDO, pausa: 0.6, vel: 136 }; Memoria.buraco = null; d.et = 2; Perfil.gravar(); this.mudar(e, 'Etapa 2 de 2', PERDIDO.falas.etapa2); Parte5.feitico = 1.5; },
+});
+Object.assign(GolpesBN, {
+  // duas pedras de uma vez: cada golpe corre no próprio relógio
+  pd_dupla(e, dt, j) {
+    if (!e.subs) e.subs = e.par.map((id, i) => ({ id, fim: false, s: Object.assign(Object.create(e), { t: -i * 0.8, feitos: new Set(), fase: e.fase === 2 && !i ? 2 : 1, pose: null }) }));
+    for (const q of e.subs) { if (q.fim) continue; q.s.t += dt; if (q.s.t >= 0 && this['el_' + q.id](q.s, dt, j) === true) q.fim = true; } this.mirar(e, j); e.pose = 'erguer'; return e.subs.every((q) => q.fim);
+  },
+  // as treze em fila: um raio de cada cor, sempre onde ele está
+  pd_treze(e, dt, j) {
+    e.pose = 'mirar'; const C = e.fase === 2 ? 0.27 : 0.36, ids = Object.keys(SELAVEIS); this.mirar(e, j); ids.forEach((id, i) => { if (!this.vez(e, i, 0.5 + i * C)) return; e.usa = [id]; const a = Math.atan2(j.y + j.vy * 0.25 - e.y, j.x + j.vx * 0.25 - e.x) + (i % 3 - 1) * 0.1; PerigosBN.linha(e, e.x, e.y, a, 780, 44, 0.62, 15, { cor: SELAVEIS[id].cor[1], som: i % 2 ? 'choque' : 'notaSom' + (1 + i % 5) }); if (i % 4 === 3) PerigosBN.circulo(e, j.x, j.y, 58, 0.85, 15, { cor: SELAVEIS[id].cor[1], som: 'impacto' }); });
+    return e.t > 0.5 + 13 * C + 0.7;
+  },
+  // cópias dele em volta, uma de cada vez
+  pd_ilusao(e, dt, j) {
+    e.pose = 'erguer'; this.mirar(e, j); const A = Busca.arena(), n = 5 + e.fase, C = 0.5; if (!A) return true; if (this.vez(e, 'i', 0.1)) { const g = Math.random() * 6.283; e.vultos = Array.from({ length: n }, (_, i) => ({ x: A.x + Math.cos(g + i / n * 6.283) * 285, y: A.y + Math.sin(g + i / n * 6.283) * 285 })); e.vultos.forEach((p, i) => PerigosBN.por({ tipo: 'vultoPd', dono: e, x: p.x, y: p.y, hora: 0.75 + i * C, dur: 1.2 + i * C })); Som.tocar('errou'); }
+    for (let i = 0; i < n; i++) if (this.vez(e, i, 0.85 + i * C)) { const p = e.vultos[i], a = Math.atan2(j.y - p.y, j.x - p.x); for (let k = -2; k <= 2; k++) this.tiro({ ...e, x: p.x, y: p.y }, a + k * 0.2, 245, 13, { bn: elBn('ilusao'), forma: 'gemaTz', raio: 9, alcance: 640, dono: e }); Som.tocar('esquiva'); } return e.t > 0.85 + n * C + 0.5;
+  },
+});
+{
+  const daqui = () => !!Busca.luta && Busca.luta.id === 'perdido', atuO = PerigosBN.atualizar;
+  PerigosBN.atualizar = function (dt) {
+    if (!daqui()) return atuO.call(this, dt); this.l = this.l.filter((z) => z.tipo !== 'vultoPd' || z.t < z.dur); for (const p of Jogo.projeteisInimigos) if (p.espera > 0 && (p.espera -= dt) <= 0) { p.vx = p.vv[0]; p.vy = p.vv[1]; }
+    const vai = this.l.filter((z) => z.espinho && !z.feito); atuO.call(this, dt); for (const z of vai) if (z.feito) Memoria.espinhos.push({ x: z.x, y: z.y, cor: z.espinho, t: 0 });
+  };
+  const desO = PerigosBN.desenhar; PerigosBN.desenhar = function (c, t) { desO.call(this, c, t); if (daqui()) for (const z of this.l) if (z.tipo === 'vultoPd') { const a = clamp(Math.min(1, z.t * 3, (z.dur - z.t) * 4), 0, 1), at = z.hora - z.t; c.save(); c.globalAlpha *= a * (at < 0.35 && at > -0.2 ? 0.95 : 0.5); Perdido.figura(c, z.x, z.y * CONFIG.K, 1.1, 'estende', z.x > 900 ? -1 : 1, t, { luz: 0.7 }); c.restore(); if (at > 0 && at < 0.4) Brilho.ponto(c, z.x, z.y * CONFIG.K - 34, 40, '230,236,255', 0.9); } };
+}
+
+/* ---------- 74b. A PEDRA ÚNICA ---------- */
+SELAVEIS.una || Object.defineProperty(SELAVEIS, 'una', { enumerable: false, value: { nome: 'Pedra Única', curto: 'Única', orb: 'una', cor: ['#FFF4FF', '226,206,255'], passivo: 'Treze em uma', desc: 'Só existe enquanto o feitiço durar.' } });
+Object.defineProperty(OrbitaPedras.CORES, 'una', { enumerable: false, value: ['#FFFFFF', '#E9D6FF', '#6A48B0', '226,206,255'] });
+const Una = {
+  on: false, antes: null,
+  DANO: 0.55, // o Perdido aguenta mais contra a Pedra Única: a luta dura cerca de um minuto
+  // botão → [pedra de onde vem, poder de lá, curto, gasto, recarga]
+  B: [['telepatia', 'lancasMente', 'Lanças', 12, 1.5], ['ar', 'asas', 'Asas', 24, 9], ['ilusao', 'espelhos', 'Espelhos', 26, 13], ['gelo', 'tempestadeGelo', 'Tempest.', 38, 11], ['fogo', 'meteoro', 'Meteoro', 26, 5.5], ['obsidiana', 'estrela', 'Estrela', 34, 9.5], ['esmeralda', 'dejavu', 'Déjà Vu', 24, 8], ['ametista', 'supremacia', 'Suprema', 40, 26]],
+  // os que agem sozinhos → [pedra, poder, primeira vez, de quanto em quanto, nome]
+  S: [['terra', 'golem', 1, 17, 'Golem'], ['luz', 'vagalumes', 3.5, 13, 'Vaga-lumes'], ['agua', 'chuva', 6.5, 17, 'Chuva'], ['som', 'metronomo', 9.5, 15, 'Metrônomo'], ['falha', 'lag', 12.5, 16, 'Lag']],
+  // a pedra: as treze cores passam por dentro dela
+  gema(c, x, y, s, t, a = 1) {
+    const ids = Object.values(SELAVEIS), k = Math.max(0, t) * 1.6, V = [[0, -15], [8.5, -5.5], [6.5, 8.5], [0, 14], [-6.5, 8.5], [-8.5, -5.5]]; c.save(); c.globalAlpha *= a; Brilho.ponto(c, x, y, 40 * s, '236,216,255', 0.75 + Math.sin(t * 3) * 0.12); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round';
+    V.forEach((p, i) => { const q = V[(i + 1) % 6], n = Math.floor(k + i * 2.17), f = k + i * 2.17 - n, A = ids[n % 13].cor[1].split(','), B = ids[(n + 1) % 13].cor[1].split(','); c.fillStyle = `rgb(${A.map((v, m) => Math.round(lerp(+v, +B[m], f))).join(',')})`; c.beginPath(); c.moveTo(0, -2); c.lineTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.closePath(); c.fill(); });
+    c.beginPath(); V.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.4; c.stroke(); c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 0.8; c.beginPath(); for (const p of V) { c.moveTo(0, -2); c.lineTo(p[0], p[1]); } c.stroke(); c.fillStyle = 'rgba(255,255,255,0.9)'; circulo(c, 0, -2, 1.8 + Math.sin(t * 5) * 0.4); c.fill(); c.restore();
+  },
+  ligar() {
+    if (this.on) return; const j = Jogo.jogador; this.antes = Selo.atual(); Joias.largar(); this.on = true; PoderUna.energia = PoderUna.energiaMax(); PoderUna.zerar(); Selo.mudar('una', true); j.energia = j.energiaMax; j.recargaSupremacia = 0; for (const P of [PoderGelo, PoderMente, PoderEsm, PoderObs, PoderAr, ...novasLista().map((q) => q.poder)]) if (P.energiaMax && P !== PoderUna) P.energia = P.energiaMax();
+  },
+  desligar() {
+    if (!this.on) return; const j = Jogo.jogador; if (j && j.supremo) Supremacia.terminar(); for (const P of [PoderGelo, PoderMente, PoderEsm, PoderObs, PoderAr, ...novasLista().map((q) => q.poder)]) if (P.limparMundo) P.limparMundo(); IluAv.esp = null; this.on = false; const v = this.antes; this.antes = null; if (Perfil.dados && j) Selo.mudar(v && v !== 'una' ? v : Selo.lista()[0] || 'ametista', true); else if (PoderUna.ativa) PoderUna.ligar(false, true); Jogo.textos = Jogo.textos || [];
+  },
+};
+const UNA_HAB = Una.B.map((b) => 'una_' + b[1]), UNA_INFO = {}, UNA_CFG = { niveis: [0, 0], libera: {}, energiaBase: 200, regen: 24 };
+Una.B.forEach(([pedra, h, curto, custo, recarga], i) => {
+  const A = ARVORE_INFO[h] || {}, id = UNA_HAB[i]; UNA_CFG[id] = { custo, recarga }; UNA_CFG.libera[id] = 1; UNA_INFO[id] = { curto, tecla: i ? String(i + 1) : 'Espaço', desc: `O poder mais forte ${pedra === 'ametista' ? 'da Ametista. Toque de novo para o Golpe Supremo' : 'da ' + SELAVEIS[pedra].nome}.`, efeito: '' };
+  ARVORE_INFO[id] = { pedra: 'una', nome: i === 7 ? 'Supremacia' : A.nome || h, curto, icone: A.icone || '<path d="M12 5l5 4.5-5 11-5-11z"/><path d="M7 9.5h10"/><path d="M12 1.5V3M4 5l1.3.9M20 5l-1.3.9"/>', foco: '' }; MELHORIAS[id] = [];
+});
+ARVORE_INFO.pedraUna = { pedra: 'una', nome: 'Pedra Única', curto: 'Única', foco: '', icone: '<path d="M12 2l6 6-2 9-4 5-4-5-2-9z"/>' }; MELHORIAS.pedraUna = []; UNA_INFO.pedraUna = { curto: 'Única', desc: '', efeito: '' };
+const PoderUna = {
+  auto: [], ganharXp() {}, zerar() { this.auto = Una.S.map((s) => ({ t: s[2], n: 0 })); this.rec = {}; this.recTotal = {}; for (const h of UNA_HAB) { this.rec[h] = 0; this.recTotal[h] = 1; } this.disse = 0; },
+  // a Supremacia são dois toques: o primeiro transforma, o segundo é o Golpe Supremo
+  custo(h) { return h === 'una_supremacia' && Supremacia.ativo() ? 0 : PoderNovo.custo.call(this, h); },
+  recarga(h) { const j = Jogo.jogador; return h === 'una_supremacia' && j.supremo && !j.supremo.golpeUsado ? 0.8 : this.P.cfg[h].recarga; },
+  ligado(h) { return h === 'una_supremacia' ? Supremacia.ativo() : h === 'una_asas' ? PoderAr.asasT > 0 : h === 'una_espelhos' ? !!IluAv.esp : false; },
+  p_una_lancasMente(p) { return PoderMente.p_lancasMente(p); }, p_una_asas() { return PoderAr.p_asas(); }, p_una_espelhos() { return IluAv.espelhos(); }, p_una_tempestadeGelo() { return PoderGelo.p_tempestadeGelo(); },
+  p_una_meteoro(p) { PoderFogo.mult = 1; return PoderFogo.p_meteoro(p); }, p_una_estrela(p) { return PoderObs.p_estrela(p); }, p_una_dejavu() { return PoderEsm.p_dejavu(); },
+  p_una_supremacia() { const j = Jogo.jogador; if (Filme.corte || (j.supremo && (j.supremo.golpeUsado || j.supremo.golpe > 0))) return false; if (j.supremo) { Supremacia.golpe(); return j.supremo.golpeUsado; } j.energia = j.energiaMax; j.recargaSupremacia = 0; Supremacia.ativar(); return !!j.supremo; },
+  passo(dt) {
+    const S = Busca.luta, j = Jogo.jogador; if (!S || !S.comecou || Cena.atual || Palco.on || S.chefe.estado === 'derrotado') return;
+    this.auto.forEach((q, i) => { if ((q.t -= dt) > 0) return; const [pedra, h, , cada, nome] = Una.S[i], P = PEDRAS_NOVAS[pedra].poder; if (pedra === 'som') P.mult = 1; P['p_' + h](); q.t = cada; if (!q.n++) Efeitos.texto(j.x, j.y, 118, nome + '!', SELAVEIS[pedra].cor[0]); });
+  },
+  desenhar(c, t) {
+    const j = Jogo.jogador, K = CONFIG.K; if (!j || j.morto || !this.ativa) return; const y = j.y * K - j.z; if (!Filme.leve()) Object.values(SELAVEIS).forEach((S, i) => { const a = i / 13 * 6.2832 + t * 1.5, x = j.x + Math.cos(a) * 34, z = y - 24 + Math.sin(a) * 12; Brilho.ponto(c, x, z, 9, S.cor[1], 0.75); }); Una.gema(c, j.x, y - 84 + Math.sin(t * 2.2) * 3, 0.95, t);
+  },
+};
+const PedraUna = criarPedra({ id: 'una', nome: 'Pedra Única', curto: 'Única', sinal: '✦', raiz: 'pedraUna', suprema: 'una_supremacia', HAB: UNA_HAB, INFO: UNA_INFO, cfg: UNA_CFG, cor: ['#F3E4FF'], tema: ['#F6E9FF', '#3A2470', '196,160,255'], tem: () => Una.on, dados: () => ({ tem: Una.on, xp: 0 }), xp: () => 0, nivel: () => 1, nivelMax: () => 1, liberada: () => Una.on, pontosTotais: () => 0 }, PoderUna);
+PoderUna.zerar();
+// cada botão com a cor da pedra de onde ele vem
+PedraUna.hud.iniciar = function () { HudNova.iniciar.call(this); const T = { ametista: '#3A1670', ilusao: '#4A5590', gelo: '#1E5E98', telepatia: '#8A1A70', esmeralda: '#0A5E3A', obsidiana: '#1A1230', ar: '#2E6E6A', fogo: '#7A1E0E' }; Una.B.forEach(([p], i) => { for (const b of [document.getElementById('btn-una-' + UNA_HAB[i]), document.querySelector(`#poderes-una [data-id="${UNA_HAB[i]}"]`)]) if (b) { const cor = p === 'obsidiana' ? '122,92,220' : p === 'ilusao' ? '150,166,230' : p === 'ar' ? '96,176,164' : SELAVEIS[p].cor[1]; b.style.cssText = `--pa:${SELAVEIS[p].cor[0]};--pb:${T[p]};--pr:${cor}`; } }); };
+{
+  const orbO = OrbitaPedras.lista; OrbitaPedras.lista = function () { return Una.on ? [] : orbO.call(this); };
+  const lisO = Selo.lista; Selo.lista = function () { return Una.on ? ['una'] : lisO.call(this); };
+  const vazO = Vazio.entrar; Vazio.entrar = function () { if (Una.on) { Som.tocar('erro'); Hud.toast('Agora não dá para sair daqui.'); return; } return vazO.apply(this, arguments); };
+  const podO = Joias.pode; Joias.pode = function () { return !Una.on && podO.call(this); };
+  const troO = Ilusao.trocar; Ilusao.trocar = function () { if (Una.on) { Som.tocar('erro'); Hud.toast('As treze são uma só agora.'); return; } return troO.apply(this, arguments); };
+  const bloO = Ilusao.bloquearAmetista; Ilusao.bloquearAmetista = function () { if (!Una.on) return bloO.call(this); Som.tocar('erro'); return true; };
+  // na pausa, a aba da Pedra Única só conta o que ela faz
+  const evoO = Telas.montarEvoNova; Telas.montarEvoNova = function (painel, P, poder) {
+    if (P !== PedraUna) return evoO.call(this, painel, P, poder); const li = (l) => l.map(([pedra, h, , , nome]) => `<div class="mundo-item"><div class="mundo-item__icone">${svgSelo(pedra)}</div><div><b>${typeof nome === 'string' ? nome : ARVORE_INFO['una_' + h].nome}</b><small>${SELAVEIS[pedra].nome}</small></div></div>`).join('');
+    painel.innerHTML = `${this.abasPedras('una')}<p class="texto">Treze pedras em uma só, enquanto o feitiço durar.</p><p class="secao">Os seus oito botões</p><div class="mundos-lista">${li(Una.B)}</div><p class="secao">Agem sozinhos</p><div class="mundos-lista">${li(Una.S)}</div>`;
+    painel.querySelectorAll('.aba[data-pedra]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Som.tocar('clique'); this.montarEvolucao(painel, b.dataset.pedra); }));
+  };
+  const munO = Telas.montarMundos; Telas.montarMundos = function (painel) { const v = Una.on; Una.on = false; try { return munO.call(this, painel); } finally { Una.on = v; } };
+}
+
+/* ---------- 74c. A HISTÓRIA NO PARQUE ---------- */
+LEMBRANCAS.push({ boss: PERDIDO, cena: () => PerdidoCena, x: 900, y: 1040, lado: 'ao sul', nome: 'A fenda do Perdido', rgb: COR_PERDIDO[3] });
+Lugar.COR.push({ v: '#050309', p: '#2B2540', b: '#120E1E', l: '214,204,244', k: ['#4A4168', '#2E2746', '#9A90C4'] });
+{ // o lugar dele: o chão rachado em treze cores
+  const pinO = Lugar.pintura; Lugar.pintura = function (i) {
+    if (i !== 4 || this.chaos[4]) return pinO.call(this, i); const cv = pinO.call(this, 4), c = cv.getContext('2d'), K = CONFIG.K, r = aleatorio(313), R = this.R; c.save(); c.globalCompositeOperation = 'source-atop'; c.beginPath(); c.ellipse(0, 0, R - 18, (R - 18) * K, 0, 0, 6.2832); c.clip(); c.scale(1, K); c.lineCap = c.lineJoin = 'round';
+    Object.values(SELAVEIS).forEach((S, k) => { let a = k / 13 * 6.2832 + 0.2, x = Math.cos(a) * 34, y = Math.sin(a) * 34; const p = [[x, y]]; for (let n = 0; n < 11; n++) { a += (r() - 0.5) * 0.7; x += Math.cos(a) * 32; y += Math.sin(a) * 32; p.push([x, y]); } for (const [w, s] of [[11, 'rgba(0,0,0,0.55)'], [5, `rgba(${S.cor[1]},0.14)`], [1.8, `rgba(${S.cor[1]},0.42)`]]) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); p.forEach(([u, v], n) => (n ? c.lineTo(u, v) : c.moveTo(u, v))); c.stroke(); } });
+    c.strokeStyle = 'rgba(214,204,244,0.4)'; for (const [q, w] of [[34, 2.5], [26, 1.2]]) { c.lineWidth = w; circulo(c, 0, 0, q); c.stroke(); } c.restore(); return cv;
+  };
+}
+const Parte5 = {
+  espera: 0, avisou: false, feitico: 0, dito: 0, t: 0,
+  VIGIAS: [{ quem: 'elias', x: 566, y: 640, rgb: COR_ELIAS[3] }, { quem: 'guardia', x: 1234, y: 640, rgb: COR_GUARDIA[3] }],
+  dados() { const P = Perfil.dados; if (!P) return {}; if (!P.parte5 || typeof P.parte5 !== 'object') P.parte5 = {}; return P.parte5; },
+  // nula antes do fim da parte 4 · cena · luta (a fenda) · sac (vencido, falta a cena) · vazio (o parque sem os dois) · fim
+  fase() { if (Parte4.fase() !== 'fim' || !Parte4.dados().fimVisto) return null; const d = this.dados(); return !d.cena ? 'cena' : !d.venceu ? 'luta' : !d.sac ? 'sac' : !d.desperta ? 'vazio' : 'fim'; },
+  parque() { return MapaG.on && !Vazio.ativo && !Busca.luta && !Lugar.on && !emTreino(); },
+  visivel() { return this.fase() === 'luta' && this.parque(); },
+  perto() { const j = Jogo.jogador, L = LEMBRANCAS[4]; return this.visivel() && !!j && !j.morto && Fluxo.estado === 'jogando' && !Cena.atual && Math.hypot(j.x - L.x, j.y - L.y) < 95; },
+  // sem ninguém por perto e sem luta
+  calmo() { return !Arautos.quieto && this.parque() && !Cena.atual && Ascensao.livre() && !inimigosVivos().length; },
+  atualizar(dt) {
+    this.t += dt; const S = Busca.luta, f = this.fase();
+    if (S && S.id === 'perdido') {
+      const e = S.chefe; if (this.feitico > 0 && !Cena.atual) { e.t = Math.min(e.t, 1); if ((this.feitico -= dt) <= 0) { Arautos.parar(); Perfil.gravar(); FeiticoCena.comecar(); } }
+      if (Memoria.buraco && !(e.estado === 'golpe' && e.golpe === 'el_obsidiana')) Memoria.buraco = null;
+      if (e.fase === 2 && Una.on && S.comecou) { const v = e.vida / e.def.vida, l = [[0.36, 'Treze pedras em uma. E ela não pesa nada.'], [0.16, 'Por que eu não estou cansado?']][this.dito]; if (l && v < l[0]) { this.dito++; Hud.aviso(l[1], false); Hud.tAviso = 4.5; } } return;
+    }
+    if (Una.on) Una.desligar(); if (f === 'sac') { if (!Arautos.quieto && MapaG.on && !Vazio.ativo && !Cena.atual && Ascensao.livre() && (this.espera += dt) > 2) { this.espera = 0; Arautos.parar(); SacrificioCena.comecar(); } return; }
+    if (f === 'cena' && this.calmo()) { this.espera += dt; if (this.espera > 14 && !this.avisou) { this.avisou = true; Som.tocar('pressagio'); Jogo.cam.tremor = 6; vibrar([30, 40, 30]); Hud.anunciar('', 'O ar ficou pesado', 'Alguém está atravessando.', '', 2.8); } if (this.espera > 18) { this.espera = 0; Arautos.parar(); Perfil.gravar(); Seguro.copiar('parte5'); PerdidoCena.comecar(); } }
+    if (f === 'vazio' && this.calmo()) { this.espera += dt; if (this.espera > 20) { this.espera = 0; Arautos.parar(); DespertarCena.comecar(); } }
+  },
+  lugar() { const j = Jogo.jogador; Object.assign(j, { x: 900, y: 820, vx: 0, vy: 0, kx: 0, ky: 0, z: 0 }); j.vida = j.vidaMax; Jogo.cam.x = 900; Jogo.cam.y = 780; Entrada.limpar(); },
+  cenaVista() { const d = this.dados(); d.cena = d.cena || Date.now(); d.et = 1; this.lugar(); Vento.lufadas = 30; Perfil.gravar(); Som.tocar('portalEntrar'); Hud.anunciar('Parte 5', 'O preço das treze', 'Ele espera na fenda ao sul do parque. Escolha as suas quatro.', '', 4); },
+  entrar() { if (inimigosVivos().length) { Som.tocar('erro'); Hud.toast('Vença os inimigos por perto antes.'); return; } this.lutar(); },
+  lutar(et) {
+    const j = Jogo.jogador, B = PERDIDO, d = this.dados(), f = et || clamp(Number(d.et) || 1, 1, 2); if (Busca.luta) return; if (j.segurando || j.extras.length) Telecinese.soltar(); Jogo.projeteisInimigos = []; Jogo.perigos = []; PerigosBN.limpar(); Memoria.limpar(); Lugar.entrar(4); this.feitico = 0; this.dito = 0; this.espera = 0;
+    const A = { x: 900, y: 700, r: 365 }, e = novoInimigo(B.tipo, 900, 545); Object.assign(e, { L: f === 2 ? { ...B, pausa: 0.6, vel: 136 } : B, estado: 'chegada', t: 0, fase: f, prox: 0.6, z: 0, previsoes: 0, dir: { x: 0, y: 1 }, feitos: new Set(), vida: Math.round(e.def.vida * (f === 2 ? 0.5 : 1)) }); Jogo.inimigos = [e];
+    const S = Busca.luta = { ar: true, lemb: 4, id: B.id, L: B, chefe: e, es: [e], arena: A, t: 0, fim: 0, comecou: false, intro: 5.6, concluir: (q) => this.venceu(q) };
+    Object.assign(j, { x: 900, y: 870, vx: 0, vy: 0, kx: 0, ky: 0 }); j.vida = j.vidaMax; j.energia = j.energiaMax; Jogo.cam.x = 900; Jogo.cam.y = 780; Entrada.limpar(); Hud.esconderAviso(); Vento.encher(); for (const id of Selo.comigo()) { const P = Selo.poder(id) || (id === 'ilusao' ? Ilusao : null); if (P && P.energiaMax) P.energia = P.energiaMax(); } if (f === 2) Una.ligar();
+    Jogo.flashTela = Math.max(Jogo.flashTela, 0.5); Jogo.cam.tremor = 10; vibrar([60, 40, 80]); Som.tocar('portalEntrar'); Palco.entrada({ id: 'lemb_perdido', luta: S, es: [e], tag: B.pedra, nome: B.nome, titulo: B.titulo, falas: B.falas.inicio });
+  },
+  // a cena do feitiço acabou: a luta continua de onde parou
+  fundir() {
+    const S = Busca.luta, j = Jogo.jogador; if (!S || S.id !== 'perdido') { this.dados().et = 2; this.lutar(2); return; } const e = S.chefe; Una.ligar(); Jogo.projeteisInimigos = []; PerigosBN.limpar(); Object.assign(j, { x: 900, y: 860, vx: 0, vy: 0, kx: 0, ky: 0, invencivel: 2 }); j.vida = j.vidaMax; Object.assign(e, { x: 900, y: 560 }); e.intocavel = false; Ladrao.descansar(e, 1.6); Jogo.cam.x = 900; Jogo.cam.y = 760; Entrada.limpar(); Jogo.flashTela = 0.6; Jogo.cam.tremor = 14; vibrar([80, 40, 140]); Som.tocar('despertarExplosao');
+    for (const [r, q] of [[420, 0.9], [270, 0.7]]) Arautos.anel(j.x, j.y, r, '236,216,255', q); Hud.anunciar('Treze em uma', 'A Pedra Única', 'Oito botões. Cinco poderes agem sozinhos.', '', 3);
+  },
+  venceu(S) { const d = this.dados(), B = PERDIDO, e = S.chefe, k = Jogo.inimigos.indexOf(e); if (k >= 0) Jogo.inimigos.splice(k, 1); Una.desligar(); Busca.limpar(); Memoria.limpar(); d.venceu = d.venceu || Date.now(); d.et = 1; Progressao.ganharXp(B.xp, e.x, e.y); const P = novaAtiva(); if (P && P.poder.ganharXp) P.poder.ganharXp(B.xp * 0.5, e.x, e.y); Moedas.chuva(900, 806, B.moedas, 18, true); Perfil.gravar(); Arautos.parar(); SacrificioCena.comecar(); },
+  sacVisto() { const d = this.dados(); d.sac = d.sac || Date.now(); Lugar.sair(); this.lugar(); this.espera = 0; Vento.lufadas = 45; Perfil.gravar(); },
+  despertou() { const d = this.dados(); d.desperta = d.desperta || Date.now(); this.lugar(); Vento.lufadas = 30; Perfil.gravar(); Hud.anunciar('Continua', 'Alguém acordou', 'Longe daqui, num lugar que ninguém lembra.', '', 4); },
+  objetivo() { const f = this.fase(), d = this.dados(); return f === 'luta' ? ['Ele usou as treze', `Alguém com o seu rosto espera na fenda ao sul do parque. ${(d.et || 1) > 1 ? 'Você volta já com a Pedra Única.' : 'Escolha bem as suas quatro.'}`] : f === 'sac' || f === 'vazio' ? ['O parque está quieto', 'Eles estavam aqui agora há pouco.'] : f === 'fim' ? ['Alguém acordou', 'Um guardião que ninguém lembra abriu os olhos. A história continua na próxima parte.'] : null; },
+  /* ---- desenho ---- */
+  seta(c, t) { const j = Jogo.jogador, K = CONFIG.K, L = LEMBRANCAS[4]; if (!this.visivel() || !j || j.morto || Cena.atual) return; const dx = L.x - j.x, dy = (L.y - j.y) * K; if (Math.hypot(dx, dy) < 190) return; const a = Math.atan2(dy, dx); c.save(); c.translate(j.x + Math.cos(a) * 58, j.y * K - 22 + Math.sin(a) * 58); c.rotate(a); c.translate(Math.sin(t * 5) * 3, 0); DesenhoBN.forma(c, [[12, 0], [-7, -8], [-3, 0], [-7, 8]], `rgb(${L.rgb})`, '#FFF', 1.5); c.restore(); },
+  // Elias e a guardiã assistem da beira da arena. Na etapa 2 eles vão sumindo, e a luz deles corre para o herói
+  forcaVigia() { const S = Busca.luta, e = S && S.chefe; return !e ? 1 : e.fase < 2 ? 1 : clamp(0.16 + 0.84 * e.vida / (e.def.vida * 0.5), 0.16, 1); },
+  vigia(c, s, t) {
+    const K = CONFIG.K, V = this.VIGIAS[s.n], a = this.forcaVigia(), j = Jogo.jogador, y = V.y * K; c.save(); c.globalAlpha *= a; if (V.quem === 'elias') Primeiro.elias(c, V.x, y, 0.82, t, { rosto: 1, serio: true, lado: 1 }); else { c.translate(V.x, y); c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, 0, 1, 24, 9); c.fill(); c.scale(0.7, 0.7); DesenhoBN.guardia(c, { L: GUARDIA, fase: 1, livre: true, id: 1, semCaixa: true }, t, null, null, 0); } c.restore();
+    if (a < 0.98 && j && !j.morto) for (let i = 0; i < 5; i++) { const q = (t * 0.32 + i / 5) % 1, k = q * q * (3 - 2 * q); Brilho.ponto(c, lerp(V.x, j.x, k), lerp(y - 34, j.y * K - 30, k) - Math.sin(q * Math.PI) * 34, 8, V.rgb, Math.sin(q * Math.PI) * 0.85 * (1.1 - a)); }
+  },
+  // o nome de quem ficava ali, por cima dele, quando ele chega perto
+  nome(c) {
+    const j = Jogo.jogador; if (!j || j.morto || Cena.atual || !this.dados().sac || !this.parque()) return; const n = Math.hypot(j.x - EliasLivre.X, j.y - EliasLivre.Y) < 88 ? 0 : Math.hypot(j.x - GuardiaSalva.X, j.y - GuardiaSalva.Y) < 88 ? 1 : -1; if (n < 0) return;
+    const x = n ? 'A guardiã ficava aqui.' : 'Elias ficava aqui.', y = j.y * CONFIG.K - 72; c.save(); c.textAlign = 'center'; c.font = '600 13px system-ui, sans-serif'; c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = 'rgba(6,4,16,0.9)'; c.fillStyle = `rgb(${this.VIGIAS[n].rgb})`; c.strokeText(x, j.x, y); c.fillText(x, j.x, y); c.restore();
+  },
+  // onde cada um ficava: uma luz pequena, e o nome quando ele chega perto
+  marca(c, s, t) {
+    const K = CONFIG.K, V = this.VIGIAS[s.n], y = s.y * K; Brilho.ponto(c, s.x, y, 30, V.rgb, 0.4 + Math.sin(t * 1.6 + s.n * 2) * 0.12, 30 * K); for (let i = 0; i < 4; i++) { const q = (t * 0.13 + i / 4 + s.n * 0.1) % 1; Brilho.ponto(c, s.x + Math.sin(t * 0.8 + i * 2.1) * 9, y - 4 - q * 58, 5.5, V.rgb, Math.sin(q * Math.PI) * 0.95); }
+  },
+};
+
+/* ---------- 74d. AS QUATRO CENAS ---------- */
+// peças comuns: os três de sempre, com os pés em chao + 50 s
+const Elenco = {
+  elias(c, x, y, s, t, a = 1, o = {}) { if (a <= 0) return; c.save(); c.globalAlpha *= a; Primeiro.elias(c, x, y + 50 * s, s * 1.84, t, { rosto: 1, ...o }); c.restore(); },
+  guardia(c, x, y, s, t, a = 1, P = null) { if (a <= 0) return; c.save(); c.globalAlpha *= a; c.translate(x, y + 50 * s); c.fillStyle = 'rgba(0,0,0,0.35)'; elipse(c, 0, 1, 40 * s, 10 * s); c.fill(); c.scale(s * 1.56, s * 1.56); DesenhoBN.guardia(c, { L: GUARDIA, fase: 1, livre: true, id: 1, semCaixa: true }, t, null, P, 0); c.restore(); },
+  perdido(c, x, y, s, t, pose, vi, a = 1, o = {}) { if (a <= 0) return; c.save(); c.globalAlpha *= a; c.save(); c.translate(x, y + 50 * s); c.fillStyle = 'rgba(0,0,0,0.4)'; elipse(c, 0, 1, 34 * s, 8 * s); c.fill(); if (!o.limpo) { c.scale(s * 1.9, s * 1.9); DesenhoBN.farrapos(c, t); } c.restore(); Perdido.figura(c, x, y + 52 * s, s * 2.3, pose, vi, t, o); c.restore(); },
+  // alguém virando luz, de baixo para cima
+  luzes(c, x, y, s, t, k, rgb, n = 26) { if (k <= 0) return; for (let i = 0; i < n; i++) { const q = (t * (0.2 + (i * 0.327 % 1) * 0.2) + i * 0.5698) % 1, px = x + Math.sin(i * 2.4 + t * 0.9) * (14 + (i * 0.618 % 1) * 34) * s, py = y + 46 * s - ((i * 0.7548 % 1) * 110 + q * 190) * s; Brilho.ponto(c, px, py, (5 + i % 4 * 2.4) * s, rgb, Math.sin(q * Math.PI) * k); } },
+  ceu(c, w, h, a, b, d) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(0.62, b); g.addColorStop(1, d); c.fillStyle = g; c.fillRect(0, 0, w, h); },
+  chao(c, w, h, cor, rgb, a = 0.2) { c.fillStyle = cor; c.beginPath(); c.ellipse(w / 2, h * 1.08, w * 0.95, h * 0.44, 0, 0, 6.2832); c.fill(); Cinema.piso(c, w, h, rgb, a); },
+  // fundo da arena dele: escuro, com as treze rachaduras de luz atrás
+  vazio(c, w, h, t, m, chao, k = 1) { const ids = Object.values(SELAVEIS), cx = w / 2; c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; ids.forEach((S, i) => { const x = cx + (i - 6) * Math.max(m * 0.2, w / 13), r = aleatorio(40 + i * 7); let y = chao - m * 0.02, px = x; c.beginPath(); c.moveTo(px, y); for (let n = 0; n < 6; n++) { px += (r() - 0.5) * m * 0.1; y -= m * (0.06 + r() * 0.08); c.lineTo(px, y); } const a = (0.16 + 0.1 * Math.sin(t * 1.3 + i * 1.7)) * k; c.strokeStyle = `rgba(${S.cor[1]},${a.toFixed(3)})`; c.lineWidth = m * 0.02; c.stroke(); c.strokeStyle = `rgba(${S.cor[1]},${(a * 2).toFixed(3)})`; c.lineWidth = m * 0.004; c.stroke(); }); c.restore(); },
+};
+// 1. ele atravessa o ar e chega ao parque
+const PerdidoCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, 'O parque estava quieto. Nós três também.'], [4.2, 'Então alguém atravessou o ar.'], [8, 'Ele tinha o meu rosto.'], [11.6, '“Eu usei as treze. Todas. De uma vez.”'], [15.6, '“Salvei o meu mundo. Depois não sobrou ninguém nele.”'], [20.2, '“Ninguém me devolveu o nome.”'], [23.8, '“Elias… ele sou eu. Um eu que não voltou.”'], [27.8, '“Então eu quero o seu mundo.”'], [31.2, 'Ele voltou para a fenda. E deixou ela aberta para mim.']],
+  SONS: [[0.6, 'silencioSom'], [4, 'pressagio'], [4.6, 'portalEntrar'], [7.6, 'tremor'], [11.4, 'reliquia'], [15.6, 'notaSom3'], [20.2, 'eco'], [27.6, 'chefeRugido'], [31, 'portalEntrar']], DUR: 35,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), de = w > h, chao = h * 0.64, D = de ? 1 : 0.62, hx = cx - m * 0.3 * D, ex = cx - m * 0.62 * D, gx = cx - m * 0.94 * D, fx = cx + m * 0.62 * D, abre = this.suave(4.4, 6.2) * (1 - this.suave(33.4, 34.6) * 0.35), vem = this.suave(6.4, 8.8), vai = this.suave(31, 33.2), px = lerp(lerp(fx, cx + m * 0.3 * D, vem), fx, vai), k = this.ate(6.3, 7.2) * (1 - this.ate(32.2, 33.2)), sombra = this.suave(4.2, 7);
+    Elenco.ceu(c, w, h, '#0B0A20', '#3A2A5E', '#0C0818'); this.estrelas(c, w, h, 0.9 - sombra * 0.4); Cinema.cenario(c, w, h, chao, t, { lx: 0.2, ly: 0.2, s: 71, m1: '#2C2452', m2: '#1C163A' }); Elenco.chao(c, w, h, '#120D26', '150,130,220');
+    if (abre > 0) { this.luz(c, fx, chao - m * 0.12, m * 0.55 * abre, '190,170,255', 0.4 * abre); Primeiro.fenda(c, fx, chao - m * 0.1, m * 0.26, abre, t, COR_PERDIDO[3]); }
+    Elenco.guardia(c, gx, chao, s, t); Elenco.elias(c, ex, chao, s, t, 1, { lado: 1, serio: t > 6, mira: t > 7 && t < 11 ? 1 : 0 }); RouboCena.heroi(c, hx, chao, s * 0.98, 'rgba(190,170,255,0.8)');
+    if (k > 0) { const l = m * 0.022, ry = m * 0.05, usa = t > 27.4 && t < 31 ? [Object.keys(SELAVEIS)[Math.floor(t * 7) % 13]] : []; c.save(); c.globalAlpha = k; this.luz(c, px, chao, m * 0.3, '170,150,235', 0.4 * k); Perdido.roda(c, px, chao - 14 * s, m * 0.17, ry, l, t, false, usa, k); c.globalAlpha = 1; Elenco.perdido(c, px, chao, s, t, t < 11 ? 'calmo' : t < 15.4 ? 'maos' : t < 20 ? 'sereno' : t < 27.4 ? 'calmo' : t < 31 ? 'estende' : 'bravo', vai > 0 ? 0.8 : -0.9, k, { lado: 0.5, luz: 0.6 }); c.globalAlpha = k; Perdido.roda(c, px, chao - 14 * s, m * 0.17, ry, l, t, true, usa, k); c.restore(); }
+    if (t > 16.4 && t < 20) this.titulo(c, 'O Perdido', 'que usou as treze', h * 0.2, Math.min(this.ate(16.8, 17.6), 1 - this.ate(19.2, 19.9)));
+    this.vinheta(c, w, h, h * 0.5, 0.6);
+  },
+  terminar() { if (this.encerrar()) Parte5.cenaVista(); },
+});
+// 2. o feitiço: as treze viram uma
+const FeiticoCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.6, 'Quatro pedras não bastam. Ele tem treze.'], [4, 'Então eu chamei as outras nove.'], [7.4, '“Nunca as treze! Você prometeu!”'], [11, '“Não são treze, Elias. É uma só.”'], [15.4, ''], [20.4, 'Usar as treze tem um preço. Eu esperei ele chegar.'], [24.4, 'Ele não chegou.']],
+  SONS: [[0.4, 'tremor'], [4, 'reliquia'], ...Array.from({ length: 13 }, (_, i) => [4.4 + i * 0.22, 'notaSom' + (1 + i % 5)]), [7.4, 'eco'], [11, 'convergencia'], [15, 'despertarExplosao'], [15.6, 'evolucao'], [20.4, 'silencioSom'], [24.4, 'notaSom1']], DUR: 28,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), de = w > h, D = de ? 1 : 0.6, chao = h * 0.64, q = m / 300, ex = cx - m * 0.66 * D, gx = cx - m * 0.98 * D, px = cx + m * 0.8 * D, une = this.suave(11.4, 15.1), feita = t >= 15.1, gy = chao - m * 0.27, tr = feita ? 0 : une;
+    Elenco.ceu(c, w, h, '#06040C', '#1E1836', '#08060F'); this.estrelas(c, w, h, 0.5); Elenco.vazio(c, w, h, t, m, chao, 1); Elenco.chao(c, w, h, '#0C0916', '190,176,240', 0.24);
+    // ele, do outro lado, olhando
+    Perdido.roda(c, px, chao - 14 * s, m * 0.14, m * 0.04, m * 0.017, t, false); Elenco.perdido(c, px, chao, s * 0.92, t, t > 15 ? 'surpreso' : 'bravo', -0.9, 1, { lado: -0.5 }); Perdido.roda(c, px, chao - 14 * s, m * 0.14, m * 0.04, m * 0.017, t, true);
+    // no fim, a luz dos dois já corre para a pedra. O herói não repara
+    const paga = this.suave(19.6, 22), some = 1 - paga * 0.22; Elenco.guardia(c, gx, chao, s, t, some); Elenco.elias(c, ex, chao, s, t, some, { lado: 1, serio: true, br: t > 7.2 && t < 10.8 ? 0.7 : 0 });
+    if (paga > 0) for (const [x, rgb, o] of [[gx, COR_GUARDIA[3], 0], [ex, COR_ELIAS[3], 0.5]]) for (let i = 0; i < 9; i++) { const f = (t * 0.26 + i / 9 + o) % 1, e = f * f * (3 - 2 * f); Brilho.ponto(c, lerp(x, cx, e), lerp(chao - 20 * s, gy, e) - Math.sin(f * Math.PI) * m * 0.12, m * 0.022, rgb, Math.sin(f * Math.PI) * paga); }
+    // a caixa abre e as treze sobem
+    const bx = cx, by = chao + 30 * s, sobe = this.suave(3.6, 4.6) * (1 - this.suave(15.4, 16.6)); if (sobe > 0 && t < 17) { c.save(); c.globalAlpha = sobe; c.translate(bx + m * 0.36 * D, by); c.scale(q * 0.75, q * 0.75); CaixaUniao.nova(c, t, { tampa: sobe, acesas: (id, i) => (t < 4.4 + i * 0.22 ? 1 : 0) }); c.restore(); }
+    this.luz(c, cx, chao - m * 0.05, m * 0.6, '220,200,255', 0.12 + tr * 0.4 + (feita ? 0.35 : 0)); RouboCena.heroi(c, cx, chao, s * 0.98, 'rgba(226,210,255,0.9)');
+    if (!feita) Object.keys(SELAVEIS).forEach((id, i) => { const k = this.suave(4.4 + i * 0.22, 5.8 + i * 0.22); if (k <= 0) return; const g = i / 13 * 6.2832 + t * (0.6 + une * 5), R = (1 - une) * (1 - une * 0.2), x = lerp(bx + m * 0.36 * D, cx + Math.cos(g) * m * 0.42 * R * (de ? 1.15 : 0.8), k), y = lerp(by - 20 * s, gy + Math.sin(g) * m * 0.2 * R, k) - Math.sin(k * Math.PI) * m * 0.1; if (une > 0.05) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgba(${SELAVEIS[id].cor[1]},${(une * 0.6).toFixed(3)})`; c.lineWidth = 2.4 * q; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(cx + Math.cos(g - 0.8) * m * 0.2 * R, gy + Math.sin(g - 0.8) * m * 0.1 * R, cx, gy); c.stroke(); c.restore(); } Brilho.ponto(c, x, y, m * 0.075, SELAVEIS[id].cor[1], 0.8); Selo.uma(c, id, x, y, q * 1.05, t); });
+    if (feita) { const a = this.t - 15.1, p = 1 + Math.max(0, 1 - a * 1.4) * 0.8; c.save(); c.globalCompositeOperation = 'lighter'; c.translate(cx, gy); c.rotate(t * 0.12); Object.values(SELAVEIS).forEach((S, i) => { c.save(); c.rotate(i / 13 * 6.2832); const l = m * (0.62 + 0.06 * Math.sin(t * 2 + i)) * Math.min(1, a * 2); c.fillStyle = `rgba(${S.cor[1]},${(0.2 * (1 - this.ate(19.6, 22) * 0.45)).toFixed(3)})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(l, -l * 0.075); c.lineTo(l, l * 0.075); c.closePath(); c.fill(); c.restore(); }); c.restore(); Una.gema(c, cx, gy, m * 0.0054 * p, t); for (const [i, v] of [[0, 1.1], [0.16, 0.8]]) { const k = clamp((a - i) / 0.9, 0, 1); if (k <= 0 || k >= 1) continue; c.strokeStyle = `rgba(240,226,255,${((1 - k) * 0.8).toFixed(3)})`; c.lineWidth = m * 0.02 * (1 - k) + 1; circulo(c, cx, gy, m * v * k); c.stroke(); } }
+    const fl = Math.max(0, 1 - Math.abs(t - 15.1) / 0.4) * 0.75; if (fl > 0) { c.fillStyle = `rgba(250,244,255,${fl.toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    if (t > 15.6 && t < 20.4) this.titulo(c, 'A Pedra Única', 'treze em uma, só por agora', h * 0.18, Math.min(this.ate(15.9, 16.8), 1 - this.ate(19.2, 20)));
+    this.vinheta(c, w, h, h * 0.5, 0.6);
+  },
+  terminar() { if (this.encerrar()) Parte5.fundir(); },
+});
+// 3. o preço
+const SacrificioCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, '“Você… não veio sozinho.”'], [4.2, '“Era isso que faltava em mim.”'], [8.2, 'O feitiço acabou. As treze voltaram para a caixa.'], [12.6, 'Eu esperei o preço. E continuei inteiro.'], [16.8, 'Atrás de mim, os dois já sabiam.'], [20.6, '“Eu jurei cuidar delas. Era de você que eu devia cuidar.”'], [25.4, '“Você escolheu me ajudar. Agora é a minha vez.”'], [30.2, 'Eles não me contaram. Sabiam que eu ia dizer não.'], [35, '“Elias, a gente conse…”'], [38.4, ''], [42, 'Não tinha ninguém ali.']],
+  SONS: [[0.4, 'eco'], [4.2, 'notaSom2'], [6.6, 'notaSom4'], [8.2, 'escudoQuebra'], [9, 'reliquia'], [12.6, 'silencioSom'], [16.6, 'notaSom1'], [20.6, 'notaSom3'], [25.4, 'notaSom5'], [30.2, 'notaSom2'], [33.2, 'evolucao'], [37.8, 'silencioSom'], [42, 'eco']], DUR: 48,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), de = w > h, D = de ? 1 : 0.62, chao = h * 0.64, q = m / 300;
+    if (t < 16.4) {
+      const px = cx + m * 0.4 * D, hx = cx - m * 0.28 * D, some = this.suave(4.6, 8), gy = chao - m * 0.3, quebra = this.suave(8.2, 9.2); Elenco.ceu(c, w, h, '#0A0814', '#2E2650', '#0A0812'); this.estrelas(c, w, h, 0.7); Elenco.vazio(c, w, h, t, m, chao, 1 - this.suave(5, 9)); Elenco.chao(c, w, h, '#100C1E', '190,176,240', 0.22);
+      if (some < 1) { this.luz(c, px, chao, m * 0.4, '255,240,210', 0.25 + some * 0.4); Elenco.perdido(c, px, chao, s, t, t < 4 ? 'joelhosOlha' : 'joelhos', -0.8, 1 - some, { limpo: true, rgb: '255,240,214', luz: 0.7, noite: 0.1 }); } Elenco.luzes(c, px, chao, s, t, Math.min(some * 2, 1) * (1 - this.ate(8.6, 10.4)), '255,244,220', 34);
+      RouboCena.heroi(c, hx, chao, s * 0.98, 'rgba(226,210,255,0.8)'); if (quebra < 1 && t < 8.6) Una.gema(c, hx, gy, m * 0.0052 * (1 + quebra * 0.5), t, 1 - quebra);
+      if (t > 8.2) { const bx = cx + m * 0.06 * D, by = chao + 34 * s; c.save(); c.globalAlpha = this.ate(8, 8.8); c.translate(bx, by); c.scale(q * 0.8, q * 0.8); CaixaUniao.nova(c, t, { tampa: 1 - this.suave(12.4, 13.4), acesas: (id, i) => this.ate(9.6 + i * 0.16, 9.9 + i * 0.16) }); c.restore(); Object.keys(SELAVEIS).forEach((id, i) => { const k = this.suave(8.3 + i * 0.16, 9.8 + i * 0.16); if (k >= 1) return; const a = i / 13 * 6.2832, x = lerp(hx + Math.cos(a) * m * 0.13 * quebra, bx, k), y = lerp(gy + Math.sin(a) * m * 0.13 * quebra, by - 26 * q, k) - Math.sin(k * Math.PI) * m * 0.14; Brilho.ponto(c, x, y, m * 0.06, SELAVEIS[id].cor[1], 0.8 * quebra); c.save(); c.globalAlpha = quebra; Selo.uma(c, id, x, y, q, t); c.restore(); }); }
+      this.vinheta(c, w, h, h * 0.5, 0.6); return;
+    }
+    // de volta ao parque: ele na frente, os dois atrás
+    const ex = cx - m * 0.34 * D, gx = cx + m * 0.36 * D, k = this.suave(26, 36.6), vai = this.suave(34, 37.4), so = this.suave(37.4, 40), manha = this.suave(16.4, 34); Elenco.ceu(c, w, h, `rgb(${Math.round(16 + manha * 26)},${Math.round(14 + manha * 22)},${Math.round(44 + manha * 30)})`, `rgb(${Math.round(70 + manha * 120)},${Math.round(50 + manha * 64)},${Math.round(104 + manha * 14)})`, '#0E0A1C'); this.estrelas(c, w, h, 0.8 * (1 - manha * 0.7)); Cinema.cenario(c, w, h, chao, t, { semLua: true, s: 71, m1: '#3E2F62', m2: '#271D46' }); Elenco.chao(c, w, h, '#1A1230', '235,200,190', 0.2);
+    const atras = chao - 14 * s, z = s * 0.9; if (vai < 1) { this.luz(c, ex, atras, m * 0.26, COR_ELIAS[3], k * 0.5 * (1 - vai)); this.luz(c, gx, atras, m * 0.26, COR_GUARDIA[3], k * 0.5 * (1 - vai)); Elenco.elias(c, ex, atras, z, t, (1 - k * 0.72) * (1 - vai), { lado: 1, joelho: false }); Elenco.guardia(c, gx, atras, z, t, (1 - k * 0.72) * (1 - vai), t > 25.2 && t < 30 ? 'erguer' : null); }
+    Elenco.luzes(c, ex, atras, z, t, k * (1 - this.ate(39.6, 42)), COR_ELIAS[3], 30); Elenco.luzes(c, gx, atras, z, t, k * (1 - this.ate(39.6, 42)), COR_GUARDIA[3], 30);
+    // duas luzes sobem juntas e vão embora
+    if (vai > 0.4) for (const [x, rgb, d] of [[ex, COR_ELIAS[3], 0], [gx, COR_GUARDIA[3], 0.35]]) { const f = clamp((t - 36.6 - d) / 7.4, 0, 1), e = f * f; if (f >= 1) continue; const lx = lerp(x, cx + m * 0.5 * D, e) + Math.sin(t * 1.4 + d * 9) * m * 0.02, ly = lerp(atras, -m * 0.1, e); Brilho.ponto(c, lx, ly, m * 0.11 * (1 - f * 0.5), rgb, 0.9); Brilho.ponto(c, lx, ly, m * 0.03, '255,255,255', 1); }
+    const hy = chao + 34 * s; RouboCena.heroi(c, cx, hy, s * 1.12, 'rgba(255,226,196,0.8)');
+    if (so > 0) { c.fillStyle = `rgba(10,8,24,${(so * 0.3).toFixed(3)})`; c.fillRect(0, 0, w, h); } this.vinheta(c, w, h, h * 0.5, 0.55 + so * 0.15);
+  },
+  terminar() { if (this.encerrar()) Parte5.sacVisto(); },
+});
+// 4. o guardião que ninguém lembra
+const ESQUECIDO = { pedras: [['Memória', '#F2C48A', '242,190,128'], ['Sombra', '#A8323E', '176,44,58'], ['Animais', '#8FBF57', '146,196,92'], ['Realidade', '#EDE6D6', '236,228,208']] };
+const DespertarCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, 'Longe dali existe um lugar que ninguém lembra.'], [4.8, 'Tudo o que o mundo esquece vem parar aqui.'], [9, 'Naquela noite, caíram duas luzes.'], [13.6, 'E alguém que não acordava havia muito tempo…'], [17.4, '…abriu os olhos.'], [20.4, '“Vocês dois, não. Ninguém devia esquecer vocês.”'], [25.2, 'Na caixa dele, quatro pedras que ninguém contou.'], [30.4, '']],
+  SONS: [[0.6, 'eco'], [4.8, 'notaSom1'], [9, 'reliquia'], [12.2, 'sinoLuz'], [12.7, 'sinoLuz'], [13.6, 'pressagio'], [17.4, 'silencioSom'], [20.4, 'notaSom3'], [25.4, 'notaSom2'], [26.1, 'notaSom3'], [26.8, 'notaSom4'], [27.5, 'notaSom5'], [30.4, 'convergencia']], DUR: 37,
+  // o que foi esquecido: pilhas de coisas, em silhueta
+  coisas(c, w, h, m, chao, k, cor, sem, dy) {
+    const r = aleatorio(sem); c.save(); c.fillStyle = cor; c.strokeStyle = cor; c.lineCap = 'round'; const n = Math.round(w / (m * 0.105)); for (let i = 0; i <= n; i++) {
+      const x = i / n * w, meio = Math.abs(x - w / 2) / (w / 2), alto = m * (0.05 + 0.3 * Math.pow(meio, 1.25) * k + r() * 0.05), y = chao + dy - alto, l = m * (0.05 + r() * 0.035), tipo = Math.floor(r() * 7); c.fillRect(x - m * 0.07, y, m * 0.15, h); c.save(); c.translate(x, y); c.rotate((r() - 0.5) * 0.7); c.lineWidth = l * 0.16;
+      if (tipo === 0) { c.fillRect(-l * 0.5, -l * 1.7, l * 0.16, l * 1.7); c.fillRect(-l * 0.5, -l * 0.8, l, l * 0.16); c.fillRect(l * 0.34, -l * 0.8, l * 0.16, l * 0.9); c.fillRect(-l * 0.5, -l * 1.7, l * 0.34, l * 0.6); } // cadeira
+      else if (tipo === 1) { circulo(c, 0, -l * 0.7, l * 0.62); c.stroke(); c.beginPath(); c.moveTo(0, -l * 0.7); c.lineTo(0, -l * 1.1); c.moveTo(0, -l * 0.7); c.lineTo(l * 0.26, -l * 0.6); c.stroke(); } // relógio
+      else if (tipo === 2) { for (let b = 0; b < 4; b++) c.fillRect(-l * (0.6 - b * 0.06), -l * 0.24 * (b + 1), l * (1.2 - b * 0.12), l * 0.19); } // livros
+      else if (tipo === 3) { circulo(c, 0, -l * 1.25, l * 0.3); c.fill(); for (const u of [-1, 1]) { circulo(c, u * l * 0.24, -l * 1.5, l * 0.13); c.fill(); } c.beginPath(); c.ellipse(0, -l * 0.6, l * 0.38, l * 0.5, 0, 0, 6.2832); c.fill(); } // urso de pano
+      else if (tipo === 4) { c.beginPath(); c.arc(0, -l * 1.1, l * 0.75, Math.PI, 6.2832); c.closePath(); c.fill(); c.beginPath(); c.moveTo(0, -l * 1.1); c.lineTo(0, -l * 0.1); c.stroke(); } // guarda-chuva
+      else if (tipo === 5) { c.strokeRect(-l * 0.5, -l * 1.5, l, l * 1.4); c.beginPath(); c.moveTo(0, -l * 1.5); c.lineTo(0, -l * 0.1); c.moveTo(-l * 0.5, -l * 0.8); c.lineTo(l * 0.5, -l * 0.8); c.stroke(); } // janela
+      else { circulo(c, 0, -l * 1.1, l * 0.26); c.stroke(); c.beginPath(); c.moveTo(0, -l * 0.84); c.lineTo(0, 0); c.moveTo(0, -l * 0.2); c.lineTo(l * 0.24, -l * 0.2); c.stroke(); } // chave
+      c.restore();
+    } c.restore();
+  },
+  // sentado, coberto de poeira e raiz. v = quanto já acordou
+  dono(c, x, y, e, t, v, luz) {
+    const tr = 'rgba(8,6,14,0.95)', r = aleatorio(5), sob = v * 5 + Math.sin(t * 1.3) * (0.4 + v * 0.9); c.save(); c.translate(x, y); c.scale(e, e); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = tr; c.lineWidth = 1.6;
+    // o manto de retalhos
+    const corpo = () => { c.beginPath(); c.moveTo(-12, -50 - sob); c.quadraticCurveTo(-34, -36, -44, -2); c.quadraticCurveTo(0, 9, 44, -2); c.quadraticCurveTo(34, -36, 12, -50 - sob); c.closePath(); }; const g = c.createLinearGradient(0, -52, 0, 4); g.addColorStop(0, '#5C5668'); g.addColorStop(1, '#28242F'); c.fillStyle = g; corpo(); c.fill(); c.save(); corpo(); c.clip(); for (let i = 0; i < 15; i++) { c.save(); c.translate((r() - 0.5) * 76, -r() * 46); c.rotate((r() - 0.5) * 1.4); c.fillStyle = ['#7A6A5C', '#4E5A66', '#6E4E58', '#5E6650', '#80786A'][i % 5]; c.globalAlpha = 0.6; c.fillRect(-7, -6, 14, 12); c.globalAlpha = 0.9; c.setLineDash([2, 2]); c.strokeStyle = 'rgba(20,16,26,0.9)'; c.lineWidth = 0.9; c.strokeRect(-7, -6, 14, 12); c.setLineDash([]); c.restore(); } if (luz > 0) Brilho.ponto(c, 0, -16, 60, '255,236,200', luz * 0.5); c.restore(); c.strokeStyle = tr; c.lineWidth = 1.6; corpo(); c.stroke();
+    // as raízes que prendiam ele, e que soltam quando ele acorda
+    c.strokeStyle = '#3A3226'; for (let i = 0; i < 6; i++) { const u = (i - 2.5) * 13, q = v * 13; c.lineWidth = 2.6 - i % 2; c.globalAlpha = 1 - v * 0.55; c.beginPath(); c.moveTo(u * 1.5, 4); c.quadraticCurveTo(u * 1.4 + 6, -10 + q, u * 0.9, -20 - (i % 3) * 7 + q * 1.6); c.stroke(); } c.globalAlpha = 1;
+    // o capuz; dentro, só os olhos
+    c.save(); c.translate(0, -52 - sob); c.rotate((1 - v) * 0.28); c.fillStyle = '#4C4658'; c.strokeStyle = tr; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-16, 6); c.quadraticCurveTo(-19, -20, 0, -27); c.quadraticCurveTo(19, -20, 16, 6); c.quadraticCurveTo(0, 13, -16, 6); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#0B0912'; c.beginPath(); c.ellipse(0, -5, 10.5, 12, 0, 0, 6.2832); c.fill(); c.stroke();
+    const o = clamp((v - 0.45) / 0.35, 0, 1) * ((t * 0.7) % 4.1 < 0.12 ? 0.15 : 1); for (const u of [-1, 1]) { if (o > 0.02) { Brilho.ponto(c, u * 4.2, -5, 13, '255,232,190', 0.75 * o); c.fillStyle = '#FFF3DC'; c.beginPath(); c.ellipse(u * 4.2, -5, 1.9, 2.3 * o, 0, 0, 6.2832); c.fill(); } else { c.strokeStyle = 'rgba(200,186,170,0.35)'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(u * 4.2 - 2, -4.6); c.lineTo(u * 4.2 + 2, -4.6); c.stroke(); } } c.restore();
+    // a poeira que cai
+    if (v > 0 && v < 1) for (let i = 0; i < 16; i++) { const f = (t * 0.6 + i * 0.618) % 1; c.fillStyle = `rgba(190,178,160,${(Math.sin(f * Math.PI) * 0.6).toFixed(3)})`; circulo(c, (i * 0.377 % 1 - 0.5) * 76, -58 + f * 62, 1.3); c.fill(); } c.restore();
+  },
+  caixa(c, x, y, e, t, acesas) {
+    c.save(); c.translate(x, y); c.scale(e, e); c.lineJoin = 'round'; c.fillStyle = 'rgba(0,0,0,0.4)'; elipse(c, 0, 2, 40, 9); c.fill(); c.strokeStyle = 'rgba(8,5,14,0.96)'; c.lineWidth = 2; const g = c.createLinearGradient(-32, 0, 32, 0); g.addColorStop(0, '#2C2622'); g.addColorStop(0.5, '#6A5C4E'); g.addColorStop(1, '#241E1A'); c.fillStyle = g; c.fillRect(-32, -30, 64, 30); c.strokeRect(-32, -30, 64, 30); c.fillStyle = '#51463B'; c.beginPath(); c.moveTo(-35, -30); c.quadraticCurveTo(-28, -46, 0, -46); c.quadraticCurveTo(28, -46, 35, -30); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#A9A29A'; for (const q of [-32, 27]) c.fillRect(q, -30, 5, 30); c.fillRect(-32, -32, 64, 4);
+    ESQUECIDO.pedras.forEach(([, cor, rgb], i) => { const u = -19.5 + i * 13, k = acesas(i); c.fillStyle = '#0C0910'; circulo(c, u, -14, 5.4); c.fill(); c.strokeStyle = '#A9A29A'; c.lineWidth = 1.2; c.stroke(); if (k > 0) { c.save(); c.globalAlpha *= k; Brilho.ponto(c, u, -14, 17 + Math.sin(t * 2.4 + i) * 2, rgb, 0.85); c.fillStyle = cor; circulo(c, u, -14, 4); c.fill(); c.fillStyle = 'rgba(255,255,255,0.75)'; circulo(c, u - 1.2, -15.3, 1.1); c.fill(); c.restore(); } }); c.restore();
+  },
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), chao = h * 0.66, v = this.suave(13.4, 18.4), cai = this.suave(9.2, 12.4), aqui = this.suave(12, 13), e = s * 2.15, y0 = chao + 40 * s;
+    Elenco.ceu(c, w, h, '#0A0A12', '#2A2836', '#08070C'); const claro = 0.16 + aqui * 0.2; this.luz(c, cx, h * 0.1, m * 0.9, '190,196,220', claro);
+    c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, 0, 0, chao); g.addColorStop(0, `rgba(214,216,236,${(claro * 0.75).toFixed(3)})`); g.addColorStop(1, 'rgba(214,216,236,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(cx - m * 0.08, 0); c.lineTo(cx + m * 0.08, 0); c.lineTo(cx + m * 0.42, chao + 20 * s); c.lineTo(cx - m * 0.42, chao + 20 * s); c.closePath(); c.fill(); c.restore();
+    this.coisas(c, w, h, m, chao, 1.75, '#191823', 21, -m * 0.1); this.coisas(c, w, h, m, chao, 1.25, '#111019', 9, m * 0.02); c.fillStyle = '#0B0A11'; c.fillRect(0, chao + m * 0.03, w, h);
+    c.save(); c.translate(cx, y0); c.scale(1, 0.24); const p = c.createRadialGradient(0, 0, 0, 0, 0, m * 0.6); p.addColorStop(0, `rgba(210,200,190,${(0.22 + aqui * 0.16).toFixed(3)})`); p.addColorStop(1, 'rgba(210,200,190,0)'); c.fillStyle = p; circulo(c, 0, 0, m * 0.6); c.fill(); c.restore();
+    // poeira parada no ar
+    for (let i = 0; i < 22; i++) Brilho.ponto(c, (i * 0.618 % 1) * w, ((i * 0.377 + t * 0.008) % 1) * h * 0.8, 2.4 * s + 1, '214,208,196', 0.16 + 0.14 * Math.sin(t + i));
+    this.dono(c, cx, y0, e, t, v, aqui); const bx = cx + m * 0.36 * Math.min(1, w / m), by = y0 + 4 * s; if (t > 24.4) { c.save(); c.globalAlpha = this.ate(24.4, 25.4); this.caixa(c, bx, by, s * 1.5, t, (i) => this.ate(25.6 + i * 0.7, 26.1 + i * 0.7)); c.restore(); }
+    // as duas luzes: caem, pousam nas mãos dele e ficam
+    if (t > 9) for (const [d, rgb, i] of [[-1, COR_ELIAS[3], 0], [1, COR_GUARDIA[3], 0.5]]) { const k = clamp((t - 9.2 - i) / 3, 0, 1), q = 1 - (1 - k) * (1 - k), x = lerp(cx + d * m * 0.12, cx + d * 13 * e, q) + Math.sin(t * 1.5 + i * 7) * m * 0.012, y = lerp(-m * 0.1, y0 - (14 + v * 5) * e, q) + Math.sin(t * 1.9 + i * 5) * m * 0.006; if (k < 1) for (let n = 1; n < 7; n++) Brilho.ponto(c, x, y - n * m * 0.035 * (1 - q), m * 0.03 * (1 - n / 8), rgb, 0.5); Brilho.ponto(c, x, y, m * 0.1, rgb, 0.85); Brilho.ponto(c, x, y, m * 0.026, '255,255,255', 1); } void cai;
+    if (t > 30.2) this.titulo(c, 'Continua', 'o guardião que ninguém lembra', h * 0.2, Math.min(this.ate(30.8, 32), 1 - this.ate(35.4, 36.4)));
+    this.vinheta(c, w, h, h * 0.55, 0.7);
+  },
+  terminar() { if (this.encerrar()) Parte5.despertou(); },
+});
+
+/* ---------- 74e. LIGAÇÕES ---------- */
+{
+  // as cenas novas usam a mesma câmera, as mesmas faixas e o herói de perto das outras
+  const NOVAS = { PerdidoCena, FeiticoCena, SacrificioCena, DespertarCena };
+  Object.assign(Cinema.TELA, {
+    PerdidoCena: { pose: [[0, 'sereno', 1, 0.2], [4.4, 'surpreso', 1, 0.8], [11, 'calmo', 1, 0.9], [15.4, 'surpreso', 1, 0.9], [23.6, 'calmo', 1, -0.8], [27.6, 'bravo', 1, 0.9]], plano: [[0, 1.2, 0.34, 0.54], [4.2, 1, 0.5, 0.5], [8, 1.5, 0.66, 0.53], [11.6, 1.7, 0.65, 0.5], [15.6, 1, 0.5, 0.5], [20, 1.7, 0.65, 0.5], [23.8, 1.45, 0.33, 0.54], [27.6, 1.35, 0.6, 0.52], [31, 1, 0.5, 0.5]], lado: 0.9 },
+    FeiticoCena: { pose: [[0, 'joelhos', 1, 0], [3.4, 'ergue', 1, 0], [7.4, 'calmo', 1, -0.9], [11, 'gloria', 1, 0], [14.8, 'explode', 1, 0], [16.4, 'gloria', 1, 0], [20.2, 'maos', 1, 0], [24.2, 'calmo', 1, 0]], plano: [[0, 1.5, 0.52, 0.58], [3.8, 1, 0.5, 0.5], [7.3, 1.4, 0.34, 0.54], [10.9, 1.2, 0.5, 0.48], [14.9, 1, 0.5, 0.46], [20.2, 1.5, 0.5, 0.52], [24.2, 1.08, 0.42, 0.5]] },
+    SacrificioCena: { pose: [[0, 'calmo', 1, 0.9], [8, 'surpreso', 1, 0], [12.4, 'maos', 1, 0], [16.4, 'sereno', 1, 0], [30, 'sorriso', 1, 0], [35.4, 'calmo', 0, 0]], plano: [[0, 1.5, 0.64, 0.56], [4, 1.35, 0.58, 0.55], [8, 1.05, 0.5, 0.5], [12.4, 1.5, 0.4, 0.55], [16.4, 1, 0.5, 0.5], [20.4, 1.55, 0.42, 0.53], [25.2, 1.55, 0.58, 0.53], [30, 1.15, 0.5, 0.54], [35, 1.05, 0.5, 0.5], [41.6, 1, 0.5, 0.5]] },
+    DespertarCena: { plano: [[0, 1.12, 0.5, 0.4], [4.6, 1, 0.5, 0.52], [9, 1.05, 0.5, 0.42], [13.4, 1.4, 0.5, 0.58], [17.2, 1.95, 0.5, 0.5], [20.4, 1.5, 0.5, 0.56], [25, 1.5, 0.6, 0.62], [30.2, 1, 0.5, 0.5]] },
+  });
+  for (const [id, S] of Object.entries(NOVAS)) {
+    const medO = S.medir, des = S.desenhar; S.medir = function () { medO.call(this); const d = Math.min(this.dpr, 1.5) * Cinema.corte; if (d < this.dpr) { this.dpr = d; this.cv.width = Math.round(this.w * d); this.cv.height = Math.round(this.h * d); } };
+    S.desenhar = function () {
+      if (Cinema.medir(true)) this.medir(); const c = this.ctx, E = Cinema.enquadrar(this, id), d = this.dpr, w = this.w, h = this.h, base = CanvasRenderingContext2D.prototype.setTransform; Cinema.tela = id; c.setTransform = function (a, b, e, f, x, y) { return base.call(this, a * E.z, b, e, f * E.z, x + E.x * d, y + E.y * d); }; try { des.call(this); } finally { delete c.setTransform; Cinema.tela = null; }
+      c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; Cinema.filme(c, w, h, this.t); const f = h * (w > h ? 0.085 : 0.075) * Math.min(1, this.t / 0.9); c.fillStyle = '#000'; c.fillRect(0, 0, w, f); c.fillRect(0, h - f, w, f + 1); const ap = Math.max(0, 1 - this.t / 0.7, (this.t - this.DUR + 0.7) / 0.7); if (ap > 0) { c.fillStyle = `rgba(0,0,0,${Math.min(1, ap).toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    };
+  }
+  const natO = Cinema.naTela; Cinema.naTela = function (c, x, y, s, luz) {
+    const id = this.tela, S = NOVAS[id], R = this.TELA[id]; if (!S) return natO.call(this, c, x, y, s, luz); const l = R.pose && this.linha(R.pose, S.t); if (!l) return false; const m = /rgba?\(([^)]+)\)/.exec(luz || ''), n = m ? m[1].split(',').map(Number) : [200, 180, 255, 0.5], p = this.mover(l[1], l[3], S.t, id), k = s * 2.35;
+    c.save(); c.fillStyle = 'rgba(2,0,10,0.5)'; c.beginPath(); c.ellipse(x, y + 50 * s, 34 * s, 8 * s, 0, 0, 6.2832); c.fill(); c.restore(); this.heroi(c, x, y + 52 * s, k, p, { frente: !!l[2], t: S.t, luz: [n.slice(0, 3).join(','), clamp((n[3] || 0.5) * 0.9, 0.25, 0.9)], lado: R.lado ? R.lado * clamp(p.vi, -1, 1) : 0, noite: 0.1, colar: !Selo.guardada('ametista') }); return true;
+  };
+  const renO = Render.desenhar; Render.desenhar = function () { for (const S of Object.values(NOVAS)) if (S.rodando && S.t > 1 && S.el && S.el.isConnected) return; return renO.call(this); };
+
+  const G = Parte5, foi = () => !!(Perfil.dados && Perfil.dados.parte5 && Perfil.dados.parte5.sac);
+  // depois do sacrifício, os dois não estão mais no parque
+  const guaO = GuardiaSalva.onde; GuardiaSalva.onde = function () { return foi() ? null : guaO.call(this); };
+  const eliO = EliasLivre.onde; EliasLivre.onde = function () { return foi() ? null : eliO.call(this); };
+  const falas = (O, l) => { const d = Object.getOwnPropertyDescriptor(O, 'falas'), de = d.get ? () => d.get.call(O) : () => d.value; Object.defineProperty(O, 'falas', { configurable: true, get() { return G.fase() === 'luta' ? l : de(); } }); };
+  falas(EliasLivre, ['“Eu já fui ele. Falta pouco para você ser também.”', '“Nunca as treze. Olhe para ele e entenda.”', '“A gente vai com você. Não discuta.”']); falas(GuardiaSalva, ['“Ele tem o seu rosto. E ninguém do lado.”', '“Eu sei como é perder todas. Não deixe acontecer com você.”', '“Vou estar na beira da arena. Sempre que você olhar.”']);
+  const addO = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (l) {
+    addO.call(this, l); const S = Busca.luta; if (G.visivel()) l.push({ classe: 'estatico', tipo: 'fendaPd', x: 900, y: 1040, raio: 16 }); if (S && S.id === 'perdido') G.VIGIAS.forEach((V, n) => l.push({ classe: 'estatico', tipo: 'vigiaPd', n, x: V.x, y: V.y, raio: 0 }));
+    if (foi() && G.parque()) l.push({ classe: 'estatico', tipo: 'marcaPd', n: 0, x: EliasLivre.X, y: EliasLivre.Y, raio: 0 }, { classe: 'estatico', tipo: 'marcaPd', n: 1, x: GuardiaSalva.X, y: GuardiaSalva.Y, raio: 0 });
+  };
+  const estO = desenharEstatico; desenharEstatico = function (c, s, t, j) { if (s.tipo === 'vigiaPd') return G.vigia(c, s, t); if (s.tipo === 'marcaPd') return G.marca(c, s, t); if (s.tipo === 'fendaPd') return Parte4.fenda(c, { n: 4, x: s.x, y: s.y }, t); return estO.call(this, c, s, t, j); };
+  const munO = Ext.desenharMundo; Ext.desenharMundo = function (c, t, j) { munO.call(this, c, t, j); if (!Vazio.ativo) { G.seta(c, t); G.nome(c); } };
+  const ilO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { ilO.call(this, dt); if (Fluxo.estado === 'jogando' && !Roubo.ativo()) G.atualizar(dt); };
+  const parO = Vento.parque; Vento.parque = function (dt) { if (['cena', 'sac', 'vazio'].includes(G.fase()) && !Arautos.quieto) return; return parO.call(this, dt); };
+  const defO = HudExt.def; HudExt.def = function (k, v, fn) { if (k === 'inter' && !v && G.perto()) v = 'Enfrentar o Perdido'; return defO.call(this, k, v, fn); };
+  const intO = Vazio.interagir; Vazio.interagir = function () { if (!this.ativo && G.perto()) { Som.iniciar(); Som.tocar('clique'); G.entrar(); return; } return intO.apply(this, arguments); };
+  const objO = Vento.objetivo; Vento.objetivo = function () { return (G.fase() && G.objetivo()) || objO.call(this); };
+  const ondO = Fluxo.textoOnda; Fluxo.textoOnda = function () { if (this.estado !== 'abertura') { if (Busca.luta && Busca.luta.id === 'perdido') return Una.on ? 'A Pedra Única' : 'O preço das treze'; if (G.visivel()) return 'Perdido ao sul'; if (G.parque() && ['sac', 'vazio'].includes(G.fase())) return 'Silêncio'; } return ondO.call(this); };
+  const comO = Fluxo.comecar; Fluxo.comecar = function () { if (Una.on) Una.desligar(); G.espera = 0; G.avisou = false; G.feitico = 0; return comO.apply(this, arguments); };
+  const novO = Perfil.novoJogo; Perfil.novoJogo = function () { if (Una.on) Una.desligar(); novO.apply(this, arguments); this.dados.parte5 = {}; this.gravar(); };
+  const derO = Telas.derrota; Telas.derrota = function () { derO.apply(this, arguments); const S = Vento.luta() || Vento.caiu, tx = S && S.id === 'perdido' && document.querySelector('#camada .texto'); if (tx) tx.textContent = `${PERDIDO.dica} A fenda continua aberta ao sul do parque.${(G.dados().et || 1) > 1 ? ' Você volta já com a Pedra Única.' : ''}`; };
+  Object.assign(Seguro.LIMITE, { parte5: 1 }); Object.assign(Seguro.MOTIVO, { parte5: 'Antes de o Perdido chegar' });
+
+  // modo de teste
+  TesteModo.OPCOES.push(['Parte 5 · O preço das treze', [['pv_cena', 'O Perdido chega'], ['pv_b1', 'O Perdido, etapa 1'], ['pv_feitico', 'O feitiço das treze'], ['pv_b2', 'Etapa 2: a Pedra Única'], ['pv_sac', 'O preço'], ['pv_vazio', 'O parque vazio'], ['pv_despertar', 'Alguém acorda']]]);
+  const irO = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (Una.on) Una.desligar(); if (Perfil.dados) Perfil.dados.parte5 = {}; G.feitico = 0; if (!acao.startsWith('pv_')) return irO.apply(this, arguments); irO.call(this, 'p5_livre'); const q = acao.slice(3), d = G.dados(), ja = Date.now(); G.espera = 0; G.avisou = false; Vento.lufadas = 30; Arautos.quieto = false;
+    if (q === 'cena') { G.espera = 12; Perfil.gravar(); return; } d.cena = ja; d.et = 1; Perfil.gravar(); Arautos.parar(); if (q === 'b1') G.lutar(1); else if (q === 'feitico') FeiticoCena.comecar(); else if (q === 'b2') { d.et = 2; G.lutar(2); } else { d.venceu = ja; if (q === 'sac') SacrificioCena.comecar(); else { d.sac = ja; G.lugar(); Perfil.gravar(); if (q === 'despertar') DespertarCena.comecar(); } }
+  };
+  const tudO = TMTeste.tudo; TMTeste.tudo = function () { if (Una.on) Una.desligar(); Perfil.dados.parte5 = {}; return tudO.apply(this, arguments); };
+}
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -31305,7 +31713,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
