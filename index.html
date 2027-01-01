@@ -21315,7 +21315,7 @@ const OrbitaPedras = {
    Pouco ataque, muita leitura da luta. Energia (barra verde ✦), nível e árvore próprios.
    Troca: Ametista → Ilusão → Gelo → Telepatia → Esmeralda → Ametista.
    Estado salvo em Perfil.dados.esmeralda (formada, formadaEm, vista, xp, pontosExtra). */
-CONFIG.versao = '4.0.0';
+CONFIG.versao = '4.1.0';
 CONFIG.esmPoder = {
   energiaBase: 100, regen: 13, troca: 1.2,
   niveis: [0, 0, 90, 220, 400, 620, 880, 1200],   // experiência da Esmeralda por nível (máximo 7)
@@ -33196,6 +33196,148 @@ registrarCena('RascPedraCena', RascPedraCena, { pose: [[0, 'calmo', 1, 0.9], [4.
     const m = /^(re|pr)_(tudo|nivel1|corte|aviso|cena|boss|pedra)$/.exec(acao); if (!m) return irO.apply(this, arguments); irO.call(this, 'so_tudo'); const ja = Date.now(), G = ProvaReal, d = G.dados(), q = m[2]; G.espera = 0; Vento.lufadas = 30;
     if (m[1] === 're') { Object.assign(d, { cena: ja, vi: ja, venceu: ja }); Arautos.quieto = true; G.ganhar(q === 'nivel1' ? 0 : 1200); PedraReal.dados().vista = ja; Uniao.escolher(['realidade', 'sombra', 'memoria', 'animais']); Selo.mudar('realidade', true); PoderReal.reiniciar(); Vento.lufadas = q === 'corte' ? 30 : 3; Perfil.gravar(); if (q === 'corte') setTimeout(() => PoderReal.usar('re_assim'), 900); return; }
     Arautos.quieto = false; if (q === 'aviso') { G.espera = 10; Perfil.gravar(); return; } d.cena = ja; Perfil.gravar(); Arautos.parar(); if (q === 'cena') RascCena.comecar(); else if (q === 'boss') G.lutar(); else { d.vi = d.venceu = ja; RascPedraCena.comecar(); }
+  };
+}
+
+/* ========== 79. EXPANSÃO 4.1 · A DESPEDIDA ==========
+   As quatro pedras do guardião esquecido, juntas, trazem Elias e a guardiã de volta até o sol nascer.
+   As duas caixas viram uma, com 17 pedras. Sem luta: três cenas e os créditos.
+   Estado: Perfil.dados.adeus = { cena, fim }.
+   79a. A CAIXA DE 17 · 79b. VOLTA · 79c. A CAIXA ÚNICA · 79d. ADEUS · 79e. CRÉDITOS · 79f. HISTÓRIA E PARQUE · 79g. MODO DE TESTE */
+const Adeus = {
+  espera: 0, avisou: false,
+  dados() { const P = Perfil.dados; if (!P) return {}; if (!P.adeus || typeof P.adeus !== 'object') P.adeus = {}; return P.adeus; },
+  // nula antes da Pedra da Realidade · espera (o parque calmo) · fim
+  fase() { if (ProvaReal.fase() !== 'fim') return null; return this.dados().fim ? 'fim' : 'espera'; },
+  unida() { return this.fase() === 'fim'; },
+  atualizar(dt) {
+    if (this.fase() !== 'espera' || !Parte5.calmo()) return; this.espera += dt;
+    if (this.espera > 10 && !this.avisou) { this.avisou = true; Som.tocar('sinoLuz'); Som.tocar('convergencia'); Jogo.cam.tremor = 4; vibrar([20, 40, 20]); Hud.anunciar('', 'As quatro se acenderam', 'Memória, Sombra, Animais e Realidade.', '', 3); }
+    if (this.espera > 14.5) { this.espera = 0; this.avisou = false; Arautos.parar(); this.dados().cena = Date.now(); Perfil.gravar(); VoltaCena.comecar(); }
+  },
+  terminou() { const d = this.dados(); d.fim = d.fim || Date.now(); Parte5.lugar(); this.espera = 0; Vento.lufadas = 30; Perfil.gravar(); Fluxo.estado = 'pausa'; CreditosAdeus.abrir(); },
+  livre() { Hud.anunciar('Guardião das Dezessete Pedras', 'Uma caixa só', 'As dezessete estão com você. Jogue quando quiser.', '', 4); },
+};
+/* ---------- 79a. A CAIXA DE 17 ---------- */
+CaixaUniao.lugarMais = (i) => [-27 + i * 18, 0];
+{
+  // mais = os quatro encaixes de baixo: função (id, i) => 0 a 1. No parque, depois do fim, aparecem sozinhos
+  const novaO = CaixaUniao.nova; CaixaUniao.nova = function (c, t, o = {}) {
+    novaO.call(this, c, t, o); const m = o.mais || (Adeus.unida() ? (id) => (Selo.guardada(id) ? 1 : 0) : null); if (!m) return; c.save(); c.strokeStyle = 'rgba(8,5,20,0.96)'; c.lineWidth = 1.6; c.fillStyle = '#4A4038'; c.fillRect(-40, -6.5, 80, 12.5); c.strokeRect(-40, -6.5, 80, 12.5); c.fillStyle = '#A9A29A'; c.fillRect(-40, -6.5, 80, 1.8);
+    CAIXA_NOVA.forEach((id, i) => { const [x, y] = this.lugarMais(i), k = m(id, i), C = SELAVEIS[id].cor; c.fillStyle = '#0A0718'; circulo(c, x, y, 4.3); c.fill(); c.strokeStyle = '#F0D48A'; c.lineWidth = 1.1; c.stroke(); if (k > 0) { c.save(); c.globalAlpha *= k; c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${C[1]},0.35)`; circulo(c, x, y, 7 + Math.sin(t * 2.4 + i) * 0.8); c.fill(); c.globalCompositeOperation = 'source-over'; c.fillStyle = C[0]; circulo(c, x, y, 3.2); c.fill(); c.fillStyle = 'rgba(255,255,255,0.8)'; circulo(c, x - 1, y - 1.1, 1); c.fill(); c.restore(); } }); c.restore();
+  };
+}
+/* ---------- 79b. VOLTA ---------- */
+Object.assign(Elenco, {
+  // os dois, em pé, com os pés em (x, y + 50s). q: 'elias' ou 'guardia'
+  deles(c, q, x, y, s, t, a = 1, o = {}) { return q === 'elias' ? this.elias(c, x, y, s, t, a, o) : this.guardia(c, x, y, s, t, a, o.pose || null); },
+  pintaDele(q) { return (c) => { if (q === 'elias') Primeiro.elias(c, 0, 0, 1.84, 1, { rosto: 1, lado: -1 }); else { c.scale(1.56, 1.56); DesenhoBN.guardia(c, { L: GUARDIA, fase: 1, livre: true, id: 1, semCaixa: true }, 1, null, null, 0); } }; },
+  // só a linha dourada de um desenho
+  linha(id, pinta) { const l = Folha.l, k0 = 'd_' + id; if (l[k0]) return l[k0]; const M = Treva.M, Q = Treva.Q, nova = () => { const k = document.createElement('canvas'); k.width = k.height = Math.round(M * Q); return k; }, a = nova(), b = nova(), f = nova(), c = a.getContext('2d'); c.scale(Q, Q); c.translate(M / 2, Treva.PE); pinta(c); c.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 3; i++) { c.globalCompositeOperation = 'destination-in'; c.drawImage(a, 0, 0); } const s = b.getContext('2d'); s.drawImage(a, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = '#FFE3A0'; s.fillRect(0, 0, b.width, b.height); const r = f.getContext('2d'); for (let i = 0; i < 12; i++) r.drawImage(b, Math.cos(i / 12 * 6.2832) * 3, Math.sin(i / 12 * 6.2832) * 3); r.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 3; i++) r.drawImage(a, 0, 0); a.width = b.width = 0; return l[k0] = f; },
+  // o guardião esquecido, já sem as duas luzes
+  donoSo(c, x, y, s, t, a = 1) { if (a <= 0) return; c.save(); c.globalAlpha *= a; DespertarCena.dono(c, x, y + 50 * s, s * 2.05, t, 1, 0.8); c.restore(); },
+});
+const VoltaCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, 'As quatro pedras se acenderam sozinhas.'], [4.6, '“Ninguém some de verdade enquanto alguém lembra.”'], [9, 'A Memória lembrou quem eles eram.'], [13.4, 'A Sombra guardou a forma deles.'], [17.8, 'Os Animais deram a vida.'], [22.2, 'E a Realidade fez ser.'], [27, '“…Você demorou.”'], [30.4, 'Eu não consegui falar nada.'], [34, '“É só até o sol nascer.”'], [38, '“Então a gente tem tempo.”']],
+  SONS: [[0.6, 'reliquia'], [4.6, 'eco'], [9, 'lembrar'], [13.4, 'sombraSo'], [17.8, 'notaSom2'], [18.6, 'notaSom3'], [19.4, 'notaSom5'], [22.2, 'lapisRe'], [23.2, 'lapisRe'], [24.2, 'lapisRe'], [25.6, 'convergencia'], [27, 'silencioSom'], [30.4, 'notaSom3'], [34, 'eco'], [38, 'notaSom5']], DUR: 42,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), D = w > h ? 1 : 0.6, chao = h * 0.64, q = m / 300, gx0 = cx - m * 0.95 * D, hx = lerp(cx - m * 0.4 * D, cx - m * 0.26 * D, this.suave(28, 30)), X = { elias: cx + m * 0.26 * D, guardia: cx + m * 0.74 * D }, real = this.suave(22.6, 26), luz = this.suave(25, 27);
+    Elenco.ceu(c, w, h, '#0B0A20', '#3A2A5E', '#0C0818'); this.estrelas(c, w, h, 0.9); Cinema.cenario(c, w, h, chao, t, { lx: 0.2, ly: 0.2, s: 71, m1: '#2C2452', m2: '#1C163A' }); Elenco.chao(c, w, h, '#120D26', '200,190,240', 0.2); if (luz > 0) this.luz(c, (X.elias + X.guardia) / 2, chao, m * 0.8, '255,226,170', 0.3 * luz);
+    // 1. a lembrança: a foto dos três, enorme e clara
+    const fo = this.suave(8.8, 10.4) * (1 - this.suave(13, 14.2)); if (fo > 0) { const x = cx + m * 0.5 * D, y = chao - m * 0.2; this.luz(c, x, y, m * 0.5, '242,196,138', 0.45 * fo); Album.retrato(c, 'tres', x, y + Math.sin(t * 1.3) * 4, m * 0.42 * lerp(0.7, 1, fo), 0.04 * Math.sin(t), fo); }
+    for (const id of ['elias', 'guardia']) {
+      const x = X[id], y = chao, k = this.suave(13.4, 15.6), V = Parte5.VIGIAS[id === 'elias' ? 0 : 1].rgb, pinta = Elenco.pintaDele(id), pe = y + 50 * s;
+      // as luzes que o guardião guardava vão até os lugares deles
+      const v = this.suave(12.6, 15); if (v > 0 && t < 24) { const lx = lerp(gx0, x, v), ly = lerp(chao + 12 * s, chao - 6 * s, v) - Math.sin(v * Math.PI) * m * 0.2; Brilho.ponto(c, lx, ly, 52 * s, V, 0.9 * (1 - real)); Brilho.ponto(c, lx, ly, 13 * s, '255,255,255', 1 - real); }
+      if (k > 0 && real < 1) { c.save(); c.translate(x, pe); c.scale(1, 0.06 + 0.94 * k); Treva.por(c, Treva.vulto('v_' + id, pinta), 0, 0, s, 1, k * (1 - real * 0.9)); c.restore(); Treva.poca(c, x, pe, 40 * s * k, t, 0.7 * (1 - real), 0); }
+      // 3. a vida: um pulso verde no peito, e pássaros em volta
+      const vi = this.suave(17.8, 19.4) * (1 - this.suave(25, 26.4)); if (vi > 0) { const b = 0.6 + 0.4 * Math.pow(Math.max(0, Math.sin(t * 4.2)), 3); Brilho.ponto(c, x, y - 18 * s, 70 * s * b, COR_ANIMAIS[3], 0.95 * vi); for (let i = 0; i < 3; i++) { const g = t * 1.1 + i * 2.1 + (id === 'elias' ? 0 : 1); Bicho.no(c, 'passaro', x + Math.cos(g) * m * 0.16, y - 30 * s - i * 20 * s + Math.sin(g * 1.3) * 12 * s, 0.9 * s, Math.sin(g) > 0 ? -1 : 1, t * 3 + i, 1, vi); } }
+      // 4. a linha dourada sobe e, atrás dela, eles existem
+      if (real > 0) { const H = 190 * s, L = pe + 6 * s - H * real; c.save(); c.beginPath(); c.rect(x - m * 0.4, L, m * 0.8, H * real + m * 0.1); c.clip(); Elenco.deles(c, id, x, y, s, t, 1, { lado: -1, serio: false, mira: 0 }); c.restore(); if (real < 1) { Treva.por(c, Elenco.linha(id, pinta), x, pe, s, 1, Math.min(1, real * 8)); Brilho.ponto(c, x, L, 54 * s, COR_REAL[3], 0.9); } }
+      if (t > 25.4 && t < 30) Elenco.luzes(c, x, y, s, t, 1 - this.suave(27.4, 30), V, 18);
+    }
+    if (t < 13) Elenco.dono(c, gx0, chao, s, t); else Elenco.donoSo(c, gx0, chao, s, t); RouboCena.heroi(c, hx, chao, s * 0.98, luz > 0.3 ? 'rgba(255,226,180,0.85)' : 'rgba(190,170,255,0.8)');
+    // as quatro, em arco em cima dele. Cada uma acende na sua vez
+    const some = 1 - this.suave(26.4, 28); if (some > 0) ['memoria', 'sombra', 'animais', 'realidade'].forEach((id, i) => { const T = 9 + i * 4.4, on = this.suave(T - 0.4, T + 0.5) * (1 - this.suave(T + 3.8, T + 4.6) * 0.6), a = (i - 1.5) * 0.42 - 1.5708, x = cx - m * 0.4 * D + Math.cos(a) * m * 0.3, y = chao - m * 0.1 + Math.sin(a) * m * 0.26 + Math.sin(t * 2 + i) * 3, k = this.suave(0.6 + i * 0.5, 1.6 + i * 0.5) * some; this.luz(c, x, y, m * (0.07 + on * 0.12), SELAVEIS[id].cor[1], (0.5 + on * 0.5) * k); c.save(); c.globalAlpha = k; Selo.uma(c, id, x, y, q * (1.3 + on * 0.7), t); c.restore(); if (on > 0.05 && t < 26) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = on * 0.6; for (const j of ['elias', 'guardia']) Folha.risco(c, Treva.curva([x, y], [(x + X[j]) / 2, y - m * 0.14], [X[j], chao - 20 * s], 14), this.ate(T, T + 0.9), `rgb(${SELAVEIS[id].cor[1]})`, 3); c.restore(); } });
+    this.vinheta(c, w, h, h * 0.52, 0.55);
+  },
+  terminar() { if (this.encerrar()) UnicaCena.comecar(); },
+});
+/* ---------- 79c. A CAIXA ÚNICA ---------- */
+const UnicaCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, '“Eu achei um desenho pela metade. Terminei. Ficou torto.”'], [5, '“Esse traço… é da minha filha.”'], [9.2, '“Ela desenhava um herói, para me esperar.”'], [13.4, '“Ela ia gostar de você ter terminado.”'], [17.8, '“Leve a minha caixa também. Eu só guardava.”'], [21.6, 'As duas caixas se reconheceram.'], [25.4, 'Treze e quatro. Dezessete pedras.'], [30.4, '“Ela partiu a caixa. Você juntou.”'], [34.8, '“Quatro por vez.” “Nunca todas. Eu prometo.”'], [38.8, '']],
+  SONS: [[0.6, 'papelRe'], [5, 'lembrar'], [9.2, 'notaSom3'], [13.4, 'notaSom5'], [17.8, 'reliquia'], [21.6, 'tremor'], [23.6, 'gravidade'], [25.2, 'despertarExplosao'], ...Array.from({ length: 17 }, (_, i) => [25.9 + i * 0.22, 'notaSom' + (1 + i % 5)]), [30.4, 'eco'], [34.8, 'notaSom4'], [38.8, 'evolucao'], [39, 'vitoria']], DUR: 44.5,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), D = w > h ? 1 : 0.6, chao = h * 0.64, q = m / 300, gx = cx - m * 1.0 * D, hx = cx - m * 0.5 * D, ex = cx + m * 0.5 * D, dx = cx + m * 1.0 * D, feita = t >= 25.3, am = this.suave(30, 40);
+    Elenco.ceu(c, w, h, `rgb(${Math.round(12 + am * 30)},${Math.round(11 + am * 24)},${Math.round(36 + am * 44)})`, `rgb(${Math.round(62 + am * 110)},${Math.round(46 + am * 58)},${Math.round(98 + am * 28)})`, '#0C0818'); this.estrelas(c, w, h, 0.9 - am * 0.4); Cinema.cenario(c, w, h, chao, t, { lx: 0.2, ly: 0.2, s: 71, m1: '#332A5C', m2: '#211A42' }); Elenco.chao(c, w, h, '#150F2A', '235,205,190', 0.2);
+    // ela, feita de luz, desenhando
+    const fi = this.suave(9, 10.4) * (1 - this.suave(16, 17.4)); if (fi > 0) { c.save(); c.globalAlpha = fi * 0.85; this.luz(c, cx + m * 0.3 * D, chao, m * 0.24, '255,236,180', 0.6 * fi); Primeiro.filha(c, cx + m * 0.27 * D, chao + 50 * s, s * 1.7, t, { bracos: 0.5 + 0.3 * Math.sin(t * 6), lado: -1 }); c.restore(); }
+    Elenco.guardia(c, gx, chao, s, t); Elenco.elias(c, ex, chao, s, t, 1, { lado: -1, mira: this.suave(5, 6) * (1 - this.suave(8.4, 9.2)) }); Elenco.donoSo(c, dx, chao, s, t); RouboCena.heroi(c, hx, chao, s * 0.98, 'rgba(255,226,180,0.85)');
+    // o desenho terminado. No fim, Elias guarda com ele
+    const vai = this.suave(15.4, 17.4), ab = this.suave(0.4, 1.8); if (ab > 0 && vai < 1) { const x = lerp(cx - m * 0.04 * D, ex, vai), y = lerp(chao - m * 0.11, chao - 10 * s, vai) + Math.sin(t * 1.5) * 3, l = m * 0.34 * ab * lerp(1, 0.16, vai), a = l * 1.05; this.luz(c, x, y, m * 0.4, COR_REAL[3], 0.3 * ab); c.save(); c.globalAlpha = Math.min(1, (1 - vai) * 5); Elenco.folha(c, x, y, l, a, 1, -0.05); const z = l / (m * 0.34); Elenco.rascunho(c, x, y + 8 * s * z, 0.6 * s * z, 0, -1, 1, null, { cor: 1, cheio: true, ri: true, semLapis: true }); c.restore(); }
+    // as duas caixas, e depois uma só
+    const by = chao + 44 * s, u = q * 0.95, vem = this.suave(17.6, 19.6), tr = this.ate(21.6, 24.8) * (feita ? 0 : 1), jun = this.suave(23.6, 25.3), bate = Math.sin(t * 46) * 2 * tr; if (!feita && vem > 0) { const d = m * 0.19 * (1 - jun); this.luz(c, cx, by - m * 0.08, m * 0.5, '255,226,160', 0.2 + 0.4 * tr); c.save(); c.globalAlpha = vem; c.translate(cx - d + bate, by - jun * m * 0.06); c.scale(u * 0.9, u * 0.9); CaixaUniao.nova(c, t); c.restore(); DespertarCena.caixa(c, lerp(dx - 20 * s, cx + d, vem) - bate, by - Math.sin(vem * Math.PI) * m * 0.1 - jun * m * 0.06, u * 1.05 * lerp(0.4, 1, vem), t, () => 1);
+      if (tr > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const r = aleatorio(Math.floor(t * 12) * 7 + 3); for (let k = 0; k < 3; k++) { c.strokeStyle = `rgba(${k % 2 ? '255,226,160' : '200,180,255'},${(0.75 * tr).toFixed(3)})`; c.lineWidth = 1.5 + r() * 2; c.beginPath(); const x0 = cx - m * 0.12, x1 = cx + m * 0.12, y = by - m * 0.08 + (r() - 0.5) * m * 0.1; c.moveTo(x0, y); for (let i = 1; i < 6; i++) c.lineTo(lerp(x0, x1, i / 6), y + (r() - 0.5) * m * 0.06); c.lineTo(x1, y); c.stroke(); } c.restore(); } }
+    if (feita) { const ids = [...CaixaUniao.ids(), ...CAIXA_NOVA], p = 1 + 0.25 * Math.max(0, 1 - (t - 25.3) * 2.5), z = u * 1.15, lug = (i) => (i < 13 ? CaixaUniao.lugar(i) : CaixaUniao.lugarMais(i - 13)), T = (i) => 25.8 + i * 0.22; this.luz(c, cx, by - m * 0.1, m * 0.7, '255,226,160', 0.4); c.save(); c.translate(cx, by); c.scale(z * p, z * p); CaixaUniao.nova(c, t, { acesas: (id, i) => this.ate(T(i) + 0.3, T(i) + 0.5), mais: (id, i) => this.ate(T(i + 13) + 0.3, T(i + 13) + 0.5) }); c.restore();
+      ids.forEach((id, i) => { const k = this.suave(T(i) - 0.1, T(i) + 0.4); if (k >= 1) return; const a = i / 17 * 6.2832 - 1.57 + t * 0.35, l = lug(i), x = lerp(cx + Math.cos(a) * m * 0.44, cx + l[0] * z, k), y = lerp(chao - m * 0.17 + Math.sin(a) * m * 0.19, by + l[1] * z, k); this.luz(c, x, y, m * 0.07 * (1 - k * 0.6), SELAVEIS[id].cor[1], 0.8); Selo.uma(c, id, x, y, (1.5 - k) * q, t); }); }
+    const cl = 1 - Math.abs(t - 25.3) / 0.5; if (cl > 0) { c.fillStyle = `rgba(255,248,230,${(cl * 0.9).toFixed(3)})`; c.fillRect(0, 0, w, h); }
+    this.vinheta(c, w, h, h * 0.52, 0.5 - am * 0.15); const z = this.suave(38.6, 39.8) * (1 - this.ate(43.4, 44.2)); if (z > 0) { const g = c.createLinearGradient(0, 0, 0, h * 0.42); g.addColorStop(0, `rgba(20,8,40,${(0.94 * z).toFixed(3)})`); g.addColorStop(0.65, `rgba(20,8,40,${(0.72 * z).toFixed(3)})`); g.addColorStop(1, 'rgba(20,8,40,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h * 0.42); this.titulo(c, 'A Caixa Única', 'dezessete pedras, um guardião', h * 0.18, z); }
+  },
+  terminar() { if (this.encerrar()) AdeusCena.comecar(); },
+});
+/* ---------- 79d. ADEUS ---------- */
+const AdeusCena = Object.assign(Object.create(CenaSup), {
+  FALAS: [[0.8, 'A gente voltou para a colina, como daquela vez.'], [4.8, '“Desculpa não ter contado. Você ia dizer não.”'], [9.2, '“Eu ia.”'], [12.4, '“Olhe quanta gente você lembrou. Você não está sozinho.”'], [17.4, 'O sol começou a nascer.'], [21.4, 'E alguém veio buscar o Elias.'], [25.4, '“Pai! Você demorou!”'], [29, '“Eu sei. Mas eu lembrei o caminho.”'], [33.4, '“Cuide delas. E deixe alguém cuidar de você.”'], [38.2, '“Obrigado. Por tudo.”'], [42, ''], [47.4, 'Desta vez, eu pude dizer tchau.'], [52, '']],
+  SONS: [[0.6, 'eco'], [4.8, 'notaSom2'], [9.2, 'notaSom1'], [12.4, 'notaSom3'], [17.4, 'sinoLuz'], [21.4, 'reliquia'], [25.4, 'notaSom5'], [29, 'notaSom4'], [33.4, 'notaSom3'], [38.2, 'notaSom2'], [42, 'evolucao'], [44, 'sinoLuz'], [47.4, 'silencioSom'], [52.2, 'vitoria']], DUR: 60,
+  desenhar() {
+    const { c, w, h, t, m, cx, s } = this.preparar(), n = this.suave(15, 40), mis = (a, b) => Math.round(a + (b - a) * n), chao = h * 0.72, P = Math.min(m * 0.27, w * 0.11), y = chao + 40 * s, vai = this.suave(41.6, 45);
+    const g = c.createLinearGradient(0, 0, 0, chao); g.addColorStop(0, `rgb(${mis(24, 96)},${mis(26, 136)},${mis(74, 204)})`); g.addColorStop(0.6, `rgb(${mis(92, 255)},${mis(62, 186)},${mis(126, 150)})`); g.addColorStop(1, `rgb(${mis(176, 255)},${mis(104, 226)},${mis(120, 160)})`); c.fillStyle = g; c.fillRect(0, 0, w, h); this.estrelas(c, w, h, 0.85 * (1 - n));
+    const sy = chao + m * 0.14 - n * m * 0.42, r = m * 0.12; this.luz(c, cx, sy, m * 0.95, '255,232,170', 0.16 + n * 0.3); c.save(); c.globalCompositeOperation = 'lighter'; c.translate(cx, sy); c.rotate(t * 0.02); for (let i = 0; i < 14; i++) { c.rotate(0.4488); c.fillStyle = `rgba(255,232,170,${(0.08 * n).toFixed(3)})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(-m * 0.05, -m * 1.1); c.lineTo(m * 0.05, -m * 1.1); c.closePath(); c.fill(); } c.restore(); c.fillStyle = '#FFFBEA'; circulo(c, cx, sy, r); c.fill(); c.strokeStyle = 'rgba(255,214,130,0.8)'; c.lineWidth = 3; c.stroke();
+    Primeiro.cidade(c, w, chao + m * 0.05, m * 0.8, `rgb(${mis(64, 168)},${mis(46, 104)},${mis(88, 118)})`, '#FFE9B0', 0.8, 12); c.fillStyle = `rgb(${mis(30, 74)},${mis(28, 82)},${mis(54, 66)})`; c.beginPath(); c.moveTo(0, h); c.lineTo(0, chao + h * 0.06); c.quadraticCurveTo(cx, chao - h * 0.06, w, chao + h * 0.06); c.lineTo(w, h); c.closePath(); c.fill();
+    // quem ele lembrou, um pouco atrás: a Última, o Breu aceso, o guardião, a Saudade e o Rascunho colorido
+    const at = this.suave(10.6, 12.8), z = s * 0.66, ya = y - 12 * s - 50 * z; if (at > 0) { Elenco.ultima(c, cx - P * 3.95, ya + 6 * s, z * 0.9, t, 1, at); Elenco.donoSo(c, cx - P * 2.25, ya, z, t, at); Elenco.breu(c, cx - P * 3.05, ya + 4 * s, z, t, 1, at, null, { caiu: true, semPedra: true }); Elenco.saudade(c, cx + P * 2.55, ya, z, t, -1, at); Elenco.rascunho(c, cx + P * 3.5, ya + 4 * s, z, t, -1, at, null, { cor: 1, cheio: true, caiu: true, ri: true }); }
+    const gx = cx - P * 1.25, ex = cx + P * 1.05, fx = lerp(w * 0.5 + P * 3.2, cx + P * 1.75, this.suave(21.4, 25)), yy = y - 50 * s * 0.84, k = this.suave(36, 42), vivo = (1 - k * 0.45) * (1 - vai);
+    Elenco.guardia(c, gx, yy, s * 0.84, t, vivo); Elenco.elias(c, ex, yy, s * 0.84, t, vivo, { lado: t > 21 && t < 33 ? 1 : -1, rosto: 1 });
+    // a menina vem do lado do sol
+    const f = this.suave(20.8, 22.8) * (1 - vai); if (f > 0) { c.save(); c.globalAlpha = f * 0.95; this.luz(c, fx, y - 16 * s, m * 0.2, '255,240,190', 0.7 * f); Primeiro.filha(c, fx, y + 2 * s, s * 1.35, t, { bracos: t > 25 && t < 29.4 ? 1 : 0.3, lado: -1 }); c.restore(); }
+    RouboCena.heroi(c, cx - P * 0.1, yy, s * 0.82, 'rgba(255,226,170,0.9)');
+    // viram luz e sobem juntos para o sol
+    if (k > 0) for (const [x, rgb, d] of [[gx, COR_GUARDIA[3], 0], [ex, COR_ELIAS[3], 0.3], [fx, '255,236,170', 0.6]]) { Elenco.luzes(c, x, yy, s * 0.84, t, k * (1 - this.ate(45, 47.4)), rgb, 22); const e = clamp((t - 43 - d) / 6.4, 0, 1), q = e * e * (3 - 2 * e); if (e > 0 && e < 1) { const X = lerp(x, cx + Math.sin(t * 1.6 + d * 12) * m * 0.05 * (1 - q), q), Y = lerp(yy, sy, q) - Math.sin(q * Math.PI) * m * 0.16, a = Math.min(1, e * 8) * (1 - this.ate(48.6 + d, 49.4 + d)); Brilho.ponto(c, X, Y, m * 0.1, rgb, 0.95 * a); Brilho.ponto(c, X, Y, m * 0.028, '255,255,255', a); } }
+    for (let i = 0; i < 16; i++) { const x = ((i * 0.618 + t * 0.015) % 1) * w, e = (i * 0.37 + t * 0.03) % 1; Brilho.ponto(c, x, h * (1 - e), 9, i % 2 ? '255,236,190' : '210,170,255', 0.5 * Math.sin(e * Math.PI)); }
+    this.vinheta(c, w, h, h * 0.5, 0.35); const kt = this.suave(52, 54); if (kt > 0) { const o = c.createLinearGradient(0, 0, 0, h * 0.5); o.addColorStop(0, `rgba(40,16,60,${(0.9 * kt).toFixed(3)})`); o.addColorStop(0.7, `rgba(40,16,60,${(0.66 * kt).toFixed(3)})`); o.addColorStop(1, 'rgba(40,16,60,0)'); c.fillStyle = o; c.fillRect(0, 0, w, h * 0.5); this.titulo(c, 'O Despertar dos Poderes', 'Fim', h * 0.2, kt); }
+  },
+  terminar() { if (this.encerrar()) Adeus.terminou(); },
+});
+registrarCena('VoltaCena', VoltaCena, { pose: [[0, 'surpreso', 1, 0], [4.6, 'calmo', 1, -0.8], [9, 'surpreso', 1, 0.8], [13.4, 'calmo', 1, 0.8], [17.8, 'sereno', 1, 0.8], [22.2, 'estende', 1, 0.9], [26.4, 'surpreso', 1, 0.9], [30.4, 'maos', 1, 0.9], [34, 'calmo', 1, -0.7], [38, 'sorriso', 1, 0.9]], plano: [[0, 1.1, 0.42, 0.48], [4.6, 1.4, 0.32, 0.52], [9, 1.15, 0.56, 0.48], [13.4, 1.05, 0.52, 0.5], [17.8, 1.3, 0.62, 0.5], [22.2, 1.35, 0.64, 0.5], [27, 1.55, 0.6, 0.52], [30.4, 1.6, 0.46, 0.52], [34, 1, 0.5, 0.5], [38, 1.4, 0.6, 0.52]], lado: 0.7, veu: 0.88 });
+registrarCena('UnicaCena', UnicaCena, { pose: [[0, 'estende', 1, 0.8], [5, 'surpreso', 1, 0.8], [9.2, 'calmo', 1, 0.8], [13.4, 'sorriso', 1, 0.8], [17.8, 'calmo', 1, 0.8], [21.6, 'surpreso', 1, 0.7], [25.4, 'surpreso', 1, 0.7], [30.4, 'sereno', 1, 0.8], [34.8, 'sorriso', 1, 0.8], [38.6, 'gloria', 1, 0]], plano: [[0, 1.4, 0.46, 0.5], [5, 1.5, 0.56, 0.5], [9.2, 1.45, 0.56, 0.52], [13.4, 1.55, 0.58, 0.52], [17.8, 1, 0.5, 0.5], [21.6, 1.35, 0.5, 0.58], [25.3, 1.2, 0.5, 0.54], [30.4, 1.4, 0.56, 0.54], [34.8, 1.45, 0.46, 0.54], [38.6, 1, 0.5, 0.5]], lado: 0.7, veu: 0.88 });
+registrarCena('AdeusCena', AdeusCena, { pose: [[0, 'calmo', 1, 0.3], [4.8, 'calmo', 1, 0.8], [9.2, 'sereno', 1, 0.8], [12.4, 'surpreso', 1, -0.8], [17.4, 'sereno', 1, 0], [21.4, 'surpreso', 1, 0.8], [25.4, 'sorriso', 1, 0.8], [33.4, 'calmo', 1, -0.8], [38.2, 'maos', 1, 0.4], [42, 'sereno', 1, 0], [47.4, 'sorriso', 1, 0]], plano: [[0, 1, 0.5, 0.5], [4.8, 1.4, 0.54, 0.6], [9.2, 1.55, 0.5, 0.6], [12.4, 1.02, 0.5, 0.52], [17.4, 1, 0.5, 0.5], [21.4, 1.25, 0.6, 0.58], [25.4, 1.5, 0.62, 0.6], [33.4, 1.45, 0.44, 0.6], [38.2, 1.25, 0.5, 0.56], [42, 1, 0.5, 0.5], [47.4, 1.4, 0.5, 0.56], [52, 1, 0.5, 0.5]], lado: 0.7, veu: 0.9 });
+/* ---------- 79e. CRÉDITOS ---------- */
+const CreditosAdeus = Object.assign(Object.create(CreditosFinais), {
+  aberto: false,
+  html() {
+    const l = (a, b) => `<div class="fc-bloco"><p class="fc-rot">${a}</p>${b}</div>`, p = (x) => x.map((q) => `<p>${q}</p>`).join(''), B = (x) => p(x.map((L) => `${L.nome}, ${L.titulo}`));
+    return `<p class="fc-titulo">Ametista</p><p class="fc-sub">O Despertar dos Poderes</p>${l('Criado por', '<p class="fc-nome">Pedro Henrique de Lima</p>')}${l('História, ideias e testes', '<p class="fc-nome">Pedro Henrique de Lima</p>')}${l('As dezessete pedras', p([...Object.keys(SELAVEIS), ...CAIXA_NOVA].map((id) => SELAVEIS[id].nome)))}${l('Quem ninguém lembrava', B([ULTIMA, SAUDADE, BREU, RASCUNHO]) + '<p>O guardião esquecido</p>')}${l('Quem usou as treze', p([`${PERDIDO.nome}, ${PERDIDO.titulo}`]))}${l('Quem voltou para se despedir', p(['Elias, o primeiro guardião', 'A Guardiã', 'Uma menina que gostava de desenhar']))}${l('Versão', `<p>${CONFIG.versao}</p>`)}<p class="fc-sub" style="margin:30px 0 0">Ninguém some de verdade enquanto alguém lembra.</p><p class="fc-fim">Obrigado por jogar!</p><p class="fc-nota">As dezessete pedras continuam com você. Jogue quando quiser.</p>`;
+  },
+  fechar() { if (!this.aberto) return; this.aberto = false; window.removeEventListener('keydown', this.tecla, true); const el = this.el; el.classList.remove('on'); setTimeout(() => el.remove(), 520); if (Fluxo.estado === 'pausa') Fluxo.estado = 'jogando'; Adeus.livre(); },
+});
+/* ---------- 79f. HISTÓRIA E PARQUE ---------- */
+{
+  const ilO = Ilusao.atualizar; Ilusao.atualizar = function (dt) { ilO.call(this, dt); if (Fluxo.estado === 'jogando' && !Roubo.ativo()) Adeus.atualizar(dt); };
+  const parO = Vento.parque; Vento.parque = function (dt) { if (Adeus.fase() === 'espera' && !Arautos.quieto) return; return parO.call(this, dt); };
+  // a caixinha some: as quatro dela agora moram na grande
+  const addO = Ilusao.adicionarDesenho; Ilusao.adicionarDesenho = function (l) { addO.call(this, l); if (Adeus.unida()) { const i = l.findIndex((q) => q.tipo === 'caixaEsq'); if (i >= 0) l.splice(i, 1); } };
+  const quaO = Telas.quatroPedras; Telas.quatroPedras = function () { quaO.apply(this, arguments); if (!Adeus.unida()) return; const p = document.querySelector('#camada .pre'); if (p) p.textContent = 'A Caixa Única'; };
+  const mdsO = Telas.montarMundos; Telas.montarMundos = function (painel) { mdsO.call(this, painel); if (!Adeus.unida()) return; for (const b of painel.querySelectorAll('.nota b')) if (b.textContent === 'Guardião das Treze Pedras') b.textContent = 'Guardião das Dezessete Pedras'; };
+  const objO = Vento.objetivo; Vento.objetivo = function () { const f = Adeus.fase(); return f === 'espera' ? ['As quatro estão juntas', 'Fique um pouco no parque calmo. Elas querem mostrar uma coisa.'] : f === 'fim' ? ['Guardião das Dezessete Pedras', 'As duas caixas viraram uma. Explore, treine e lute quando quiser.'] : objO.call(this); };
+  const comO = Fluxo.comecar; Fluxo.comecar = function () { Adeus.espera = 0; Adeus.avisou = false; return comO.apply(this, arguments); };
+  const novO = Perfil.novoJogo; Perfil.novoJogo = function () { novO.apply(this, arguments); this.dados.adeus = {}; this.gravar(); };
+  const tudO = TMTeste.tudo; TMTeste.tudo = function () { Perfil.dados.adeus = {}; return tudO.apply(this, arguments); };
+  /* ---------- 79g. MODO DE TESTE ---------- */
+  TesteModo.OPCOES.push(['O final · A despedida', [['fq_aviso', 'As quatro se acendem'], ['fq_volta', 'Cena 1: eles voltam'], ['fq_caixa', 'Cena 2: a Caixa Única'], ['fq_adeus', 'Cena 3: a despedida'], ['fq_creditos', 'Os créditos'], ['fq_livre', 'O parque com a caixa de 17']]]);
+  const irO = TesteModo.ir;
+  TesteModo.ir = function (acao) {
+    if (Perfil.dados) Perfil.dados.adeus = {}; Adeus.espera = 0; Adeus.avisou = false; const m = /^fq_(\w+)$/.exec(acao); if (!m) return irO.apply(this, arguments); irO.call(this, 're_tudo'); Vento.lufadas = 30; const q = m[1], d = Adeus.dados(); Jogo.inimigos = [];
+    if (q === 'livre') { d.cena = d.fim = Date.now(); Uniao.escolher(['ametista', 'ilusao', 'gelo', 'telepatia']); Parte5.lugar(); Perfil.gravar(); return; } Arautos.quieto = false; if (q === 'aviso') { Adeus.espera = 7; Perfil.gravar(); return; } d.cena = Date.now(); Perfil.gravar(); Arautos.parar(); if (q === 'creditos') Adeus.terminou(); else ({ volta: VoltaCena, caixa: UnicaCena, adeus: AdeusCena })[q].comecar();
   };
 }
 /* ========== 19. LOOP ========== */
