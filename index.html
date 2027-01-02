@@ -33577,10 +33577,10 @@ const LEMBRA_PESSOAS = {
 };
 /* ---------- 83c. A SALA ---------- */
 const SalaMemorias = {
-  // f: foto de uma cena · p: pessoa
+  // f: foto de uma cena · p: pessoa · r: retrato de um chefe num quadro (seção 85)
   ALAS: [
-    { n: '1', nome: 'As primeiras pedras', l: ['f:esm', 'f:fim', 'f:obs', 'f:roubo', 'p:augure', 'f:supremo', 'p:supremo', 'f:queda'] },
-    { n: '2', nome: 'A outra guardiã', l: ['f:outra', 'p:siroco'] },
+    { n: '1', nome: 'As primeiras pedras', l: ['f:esm', 'f:fim', 'f:obs', 'f:roubo', 'r:bastiao', 'r:rasgaVeu', 'r:mirela', 'r:hiberna', 'r:carcereiro', 'r:sussurro', 'p:augure', 'f:supremo', 'p:supremo', 'f:queda'] },
+    { n: '2', nome: 'A outra guardiã', l: ['f:outra', 'r:tesoura', 'r:ampulheta', 'p:siroco'] },
     { n: '3', nome: 'As duas caixas', l: ['f:sussurro', 'p:requiem', 'f:forja', 'p:cinabrio', 'f:montanha', 'p:monolito', 'f:praia', 'p:nerida', 'f:templo', 'p:aurora', 'f:acordo', 'f:uniao', 'p:guardia', 'f:grato'] },
     { n: '4', nome: 'O mundo falha', l: ['f:falha', 'p:semRosto', 'f:juramento', 'f:treze', 'f:filha', 'p:filha', 'f:nome', 'f:chegada', 'f:final', 'p:elias'] },
     { n: '5', nome: 'O preço das treze', l: ['f:perdido', 'p:perdido', 'f:feitico', 'f:preco', 'f:despertar'] },
@@ -33609,7 +33609,7 @@ const SalaMemorias = {
   medir() { const d = this.dpr = dprLimitado(window.innerWidth, window.innerHeight); this.w = window.innerWidth; this.h = window.innerHeight; this.cv.width = Math.round(this.w * d); this.cv.height = Math.round(this.h * d); this.z = clamp(this.h / 246, 1.2, 3.2); this.fundo = {}; },
   // põe cada coisa no seu lugar do corredor
   arrumar() {
-    let x = 0; this.itens = []; this.ALAS.forEach((A, i) => { A.x0 = x; x += 104; for (const q of A.l) { const [k, id] = q.split(':'), D = k === 'f' ? LEMBRA_CENAS[id] : LEMBRA_PESSOAS[id], l = k === 'f' ? 118 : 84; if (k === 'p' && D.viu && !D.viu()) continue; x += l / 2; this.itens.push({ k, id, D, x, ala: i, viu: !D.viu || D.viu(), cor: 0, fase: (x * 0.37) % 6.28 }); x += l / 2; } A.x1 = x; x += 26; A.viu = this.itens.some((q) => q.ala === i && q.k === 'f' && q.viu); }); this.fimX = x;
+    let x = 0; this.itens = []; this.ALAS.forEach((A, i) => { A.x0 = x; x += 104; for (const q of A.l) { const [k, id] = q.split(':'), D = k === 'f' ? LEMBRA_CENAS[id] : k === 'r' ? LEMBRA_RETRATOS[id] : LEMBRA_PESSOAS[id], l = k === 'f' ? 118 : k === 'r' ? 90 : 84; if (k === 'p' && D.viu && !D.viu()) continue; if (k === 'p' && this.itens.length && this.itens[this.itens.length - 1].k === 'r') x += 30; x += l / 2; this.itens.push({ k, id, D, x, ala: i, viu: !D.viu || D.viu(), cor: 0, fase: (x * 0.37) % 6.28 }); x += l / 2; } A.x1 = x; x += 26; A.viu = this.itens.some((q) => q.ala === i && q.k === 'f' && q.viu); }); this.fimX = x;
     this.el.querySelectorAll('[data-ala]').forEach((b, i) => { b.disabled = !this.ALAS[i].viu; });
   },
   abrir() {
@@ -33624,7 +33624,7 @@ const SalaMemorias = {
     setTimeout(() => { this.aberto = false; cancelAnimationFrame(this.raf); this.el.hidden = true; this.el.classList.remove('saindo'); this.toque = null; this.teclas.clear(); for (const f of Object.values(this.fotos)) f[0].width = f[1].width = 0; this.fotos = {}; this.fundo = {}; if (Fluxo.estado === 'pausa' && document.getElementById('camada').hidden) Fluxo.estado = 'jogando'; Entrada.limpar(); }, 420);
   },
   irAla(i) { const A = this.ALAS[i]; if (!A || !A.viu) return; const q = this.itens.find((k) => k.ala === i); this.ida = null; this.j.x = this.cx = q.x - 46; this.perto = null; this.caixa.hidden = true; this.veu = 1; },
-  agir() { const q = this.perto; if (!q || !q.viu || this.fechando || this.vendo) return; if (q.k === 'f') { Som.tocar('camera'); this.rever(q); } else this.falar(q); },
+  agir() { const q = this.perto; if (!q || !q.viu || this.fechando || this.vendo) return; if (q.k === 'f') { Som.tocar('camera'); this.rever(q); } else if (q.k === 'r') this.lutar(); else this.falar(q); },
   falar(q) {
     const F = q.D.falas.concat(Adeus.fase() === 'fim' && q.D.depois ? q.D.depois : []), i = q.i = q.i === undefined ? 0 : (q.i + 1) % F.length, tx = F[i]; Som.tocar('eco'); this.escrever(q.D.nome, q.D.sub, tx, F.length > 1 ? 'Ouvir mais' : '');
     // a boca acompanha, como nas cenas
@@ -33653,8 +33653,8 @@ const SalaMemorias = {
     let mx = (T.has('KeyD') || T.has('ArrowRight') ? 1 : 0) - (T.has('KeyA') || T.has('ArrowLeft') ? 1 : 0), my = (T.has('KeyS') || T.has('ArrowDown') ? 1 : 0) - (T.has('KeyW') || T.has('ArrowUp') ? 1 : 0), longe = mx !== 0; if (this.toque) { const dx = (this.toque.x - this.w / 2) / this.z + this.cx - j.x, dy = ((this.toque.y - this.base()) / this.z) / CONFIG.K - j.y; mx = Math.abs(dx) > 8 ? Math.sign(dx) : 0; my = Math.abs(dy) > 14 && dy > -30 ? Math.sign(dy) * 0.4 : 0; longe = Math.abs(dx) > 110; }
     const v = longe ? 245 : 160; j.vx += (mx * v - j.vx) * Math.min(1, dt * 12); j.vy += (my * 110 - j.vy) * Math.min(1, dt * 12); if (!mx && Math.abs(j.vx) < 4) j.vx = 0; if (!my && Math.abs(j.vy) < 4) j.vy = 0; j.x = clamp(j.x + j.vx * dt, 16, this.fimX - 16); j.y = clamp(j.y + j.vy * dt, 22, 50); this.x = j.x; if (mx) { j.olhar = { x: mx, y: 0 }; j.dir = 'lado'; } else if (this.perto && !this.toque) { j.olhar = { x: clamp((this.perto.x - j.x) / 40, -1, 1), y: -1 }; j.dir = 'cima'; }
     j.velocidade = Math.hypot(j.vx, j.vy); j.fase += j.velocidade * dt * 0.06; j.correndo = longe && !!mx; this.cx += (clamp(j.x, this.w / 2 / this.z - 30, this.fimX - this.w / 2 / this.z + 30) - this.cx) * Math.min(1, dt * 7);
-    let p = null, md = 50; for (const q of this.itens) { const d = Math.abs(q.x - j.x) - (q === this.perto ? 7 : 0); if (d < md && d < (q.k === 'f' ? 50 : 38)) { md = d; p = q; } } for (const q of this.itens) q.cor += ((q === p ? 1 : 0) - q.cor) * Math.min(1, dt * 7);
-    if (p !== this.perto) { this.perto = p; if (Voz.S === this.fala) Voz.S = null; this.fala = null; if (!p) this.caixa.hidden = true; else if (!p.viu) this.escrever('Ainda não aconteceu', '', 'Esta moldura está esperando.', ''); else if (p.k === 'p') this.falar(p); else { Som.tocar('camera'); this.escrever(p.D.nome, '', p.D.tx, 'Rever cena'); } }
+    let p = null, md = 50; for (const q of this.itens) { const d = Math.abs(q.x - j.x) - (q === this.perto ? 7 : 0); if (d < md && d < (q.k === 'f' ? 50 : q.k === 'r' ? 44 : 38)) { md = d; p = q; } } for (const q of this.itens) q.cor += ((q === p ? 1 : 0) - q.cor) * Math.min(1, dt * 7);
+    if (p !== this.perto) { this.perto = p; if (Voz.S === this.fala) Voz.S = null; this.fala = null; if (!p) this.caixa.hidden = true; else if (!p.viu) this.escrever('Ainda não aconteceu', '', 'Esta moldura está esperando.', ''); else if (p.k === 'p') this.falar(p); else if (p.k === 'r') { Som.tocar('camera'); this.escrever(p.D.nome, p.D.L().titulo, p.D.tx, ''); } else { Som.tocar('camera'); this.escrever(p.D.nome, '', p.D.tx, 'Rever cena'); } }
     let a = 0; this.ALAS.forEach((A, i) => { if (j.x >= A.x0 - 13) a = i; }); if (a !== this.ala) { this.ala = a; this.el.querySelectorAll('[data-ala]').forEach((b, i) => b.setAttribute('aria-current', String(i === a))); }
   },
   base() { return this.h * 0.635; }, // onde a parede encontra o chão
@@ -33672,8 +33672,8 @@ const SalaMemorias = {
     // o começo de cada parte
     this.ALAS.forEach((A, i) => { if (A.x0 + 110 < x0 || A.x0 - 20 > x1) return; const x = A.x0; c.fillStyle = '#1A0F09'; c.fillRect(x - 15, -h / z, 11, h / z); c.fillStyle = 'rgba(255,214,160,0.14)'; c.fillRect(x - 15, -h / z, 1, h / z); c.globalAlpha = A.viu ? 1 : 0.4; c.textAlign = 'center'; c.fillStyle = '#FFE3B8'; c.font = '400 17px Cinzel, Georgia, serif'; c.fillText(i === 6 ? 'Final' : `Parte ${A.n}`, x + 50, -82); c.fillStyle = 'rgba(255,227,184,0.78)'; c.font = '400 9px Georgia, serif'; const p = A.nome.split(' '), m = A.nome.length < 14 ? p.length : Math.ceil(p.length / 2); c.fillText(p.slice(0, m).join(' '), x + 50, -66); c.fillText(p.slice(m).join(' '), x + 50, -55); c.globalAlpha = 1; });
     // o varal das fotos
-    const F = this.itens.filter((q) => q.k === 'f' && q.x > x0 - 130 && q.x < x1 + 130), [fw, fh] = this.FOTO, alto = -this.ALT - fh / 2 - 12; c.strokeStyle = 'rgba(214,176,128,0.5)'; c.lineWidth = 1; c.beginPath(); F.forEach((q, i) => { const n = F[i + 1]; if (i === 0) c.moveTo(q.x, alto); if (n && n.ala === q.ala) c.quadraticCurveTo((q.x + n.x) / 2, alto + 9, n.x, alto); else if (n) c.moveTo(n.x, alto); }); c.stroke();
-    for (const q of F) this.moldura(c, q, t, fw, fh, alto);
+    const F = this.itens.filter((q) => q.k !== 'p' && q.x > x0 - 130 && q.x < x1 + 130), [fw, fh] = this.FOTO, alto = -this.ALT - fh / 2 - 12; c.strokeStyle = 'rgba(214,176,128,0.5)'; c.lineWidth = 1; c.beginPath(); F.forEach((q, i) => { const n = F[i + 1]; if (i === 0) c.moveTo(q.x, alto); if (n && n.ala === q.ala) c.quadraticCurveTo((q.x + n.x) / 2, alto + 9, n.x, alto); else if (n) c.moveTo(n.x, alto); }); c.stroke();
+    for (const q of F) if (q.k === 'r') this.quadro(c, q, t, alto); else this.moldura(c, q, t, fw, fh, alto);
     // as pessoas: de longe, recorte de foto antiga; de perto, em cores
     for (const q of this.itens) {
       if (q.k !== 'p' || q.x < x0 || q.x > x1) continue; const y = 6, e = q.D.e || 1, k = q.cor; if (k > 0.02) Brilho.ponto(c, q.x, y - 34, 74, '255,206,140', 0.4 * k); c.save(); c.translate(q.x, y); c.fillStyle = 'rgba(0,0,0,0.4)'; elipse(c, 0, 1, 20, 5); c.fill(); c.scale(e, e);
@@ -33719,7 +33719,7 @@ const SalaMemorias = {
    Nada aqui mexe no progresso: enquanto a lembrança dura, Perfil.dados é uma CÓPIA e nada é gravado; no fim a cópia vai fora e o original volta, com o herói,
    os inimigos e os objetos do parque do jeito que estavam. Sem experiência e sem moedas.
    84a. AS LUTAS · 84b. ENTRAR, TENTAR DE NOVO E SAIR · 84c. LIGAÇÕES E MODO DE TESTE
-   Chefe novo: uma linha em Reviver.LUTAS, com 'p:<pessoa>' ou 'f:<cena>' da Sala. */
+   Chefe novo: uma linha em Reviver.LUTAS, com 'p:<pessoa>', 'f:<cena>' ou 'r:<retrato>' da Sala. */
 const Reviver = {
   real: null, id: null, antes: null, fim: null, tentativas: 0,
   /* ---------- 84a. AS LUTAS ---------- vai(): começa a luta pelo caminho da própria história */
@@ -33773,7 +33773,7 @@ const Reviver = {
   encerrar() {
     if (!this.real) return; const v = this.fim === 'venceu', sala = this.antes.sala, [k, id] = this.id.split(':'), G = SalaMemorias; Telas.fechar(); this.devolver(); Fluxo.estado = 'jogando'; if (!sala) { if (v) Hud.toast('Lembrança vencida.'); return; }
     G.abrir(); if (!G.aberto) return; const q = G.itens.find((i) => i.k === k && i.id === id); if (!q) return; G.perto = q; q.cor = 1; G.j.olhar = { x: clamp((q.x - G.j.x) / 40, -1, 1), y: -1 };
-    if (v) G.escrever(q.D.nome, q.D.sub || '', 'Você venceu de novo. Foi só uma lembrança: lá fora, tudo continua como estava.', k === 'f' ? 'Rever cena' : 'Ouvir mais'); else if (k === 'f') G.escrever(q.D.nome, '', q.D.tx, 'Rever cena'); else G.falar(q);
+    const sub = k === 'r' ? q.D.L().titulo : q.D.sub || ''; if (v) G.escrever(q.D.nome, sub, 'Você venceu de novo. Foi só uma lembrança: lá fora, tudo continua como estava.', k === 'f' ? 'Rever cena' : k === 'r' ? '' : 'Ouvir mais'); else if (k === 'r') G.escrever(q.D.nome, sub, q.D.tx, ''); else if (k === 'f') G.escrever(q.D.nome, '', q.D.tx, 'Rever cena'); else G.falar(q);
   },
   cartao(pre, titulo, texto, um, dois) {
     Telas.abrir(`<p class="pre">${pre}</p><h2 class="titulo-cartao">${titulo}</h2><p class="texto">${texto}</p><div class="acoes-cartao"><button class="btn btn--primario" id="b-rv-um" data-foco>${um[0]}</button>${dois.map(([n], i) => `<button class="btn btn--secundario" data-rv="${i}">${n}</button>`).join('')}</div>`, (cam) => {
@@ -33819,6 +33819,55 @@ const Reviver = {
   const irO = TesteModo.ir; TesteModo.ir = function (a) { const m = /^rl_(\w)_(\w+)$/.exec(a); if (!m) return irO.apply(this, arguments); irO.call(this, 'sm_sala'); this.quando(() => G.aberto && G.t > 0.5, () => { const q = G.itens.find((i) => i.k === m[1] && i.id === m[2]); if (!q) return; G.j.x = G.cx = q.x; G.x = q.x; G.perto = q; G.lutar(); }); };
 }
 CONFIG.versao = '4.5.0';
+
+/* ========== 85. EXPANSÃO 4.6 · OS QUADROS DA SALA, primeira entrega: LADRÕES, RASGA-VÉU, CARCEREIRO, TESOURA E AMPULHETA ==========
+   Chefes que não têm cena nem conversa na Sala ganham um quadro com o retrato, na ordem da história, com "Reviver a luta".
+   Quadro novo: uma linha em LEMBRA_RETRATOS, uma em Reviver.LUTAS ('r:<id>') e o lugar dele em SalaMemorias.ALAS.
+   Falta (segunda entrega, só quando ele pedir): os chefes antigos, de Ônix ao Devorador, Gelo e Mente, que usam outro sistema de luta.
+   z: aproximação do retrato · y: quanto o desenho desce no quadro · tx: o que ele lembra */
+const LEMBRA_RETRATOS = {
+  bastiao: { nome: 'Bastião', tipo: 'bn_ametista', L: () => LADROES.ametista, z: 0.62, y: 76, tx: 'Ele jogava as ruínas em cima de mim. E usava a minha pedra para isso.' },
+  rasgaVeu: { nome: 'Rasga-Véu', tipo: 'bn_rasgaVeu', L: () => VILOES_BN.rasgaVeu, z: 0.8, y: 76, tx: 'Ela seguiu o cheiro da pedra preta até me achar.' },
+  mirela: { nome: 'Mirela', tipo: 'bn_ilusao', L: () => LADROES.ilusao, z: 0.8, y: 76, tx: 'Todas sorriam igual. Só uma tinha os olhos dourados.' },
+  hiberna: { nome: 'Hiberna', tipo: 'bn_gelo', L: () => LADROES.gelo, z: 0.76, y: 77, tx: 'Com ela eu aprendi a sair do lugar antes de a flecha chegar.' },
+  carcereiro: { nome: 'Carcereiro', tipo: 'bn_carcereiro', L: () => VILOES_BN.carcereiro, z: 0.7, y: 76, tx: 'Ele já tinha escrito o meu nome na porta de uma cela.' },
+  sussurro: { nome: 'Sussurro', tipo: 'bn_telepatia', L: () => LADROES.telepatia, z: 0.7, y: 80, tx: 'Por um momento, não era eu quem mandava nos meus passos.' },
+  tesoura: { nome: 'Tesoura', tipo: 'bn_tesoura', L: () => VENTO.tesoura, z: 0.78, y: 78, tx: 'Ela olhou para mim e só viu um fio. A luta é contra os dois juntos: ela e Ampulheta.' },
+  ampulheta: { nome: 'Ampulheta', tipo: 'bn_ampulheta', L: () => VENTO.ampulheta, z: 0.7, y: 76, tx: 'Onde a areia dele caía, tudo ficava lento. A luta é contra os dois juntos: ele e Tesoura.' },
+};
+{
+  const R = Reviver, G = SalaMemorias;
+  /* ---------- 85a. AS LUTAS ---------- */
+  const ladrao = (id) => ({ vai() { delete Busca.dados().vencidos[id]; Busca.comecar(LADROES[id]); } }), vilao = (id) => ({ vai() { Busca.comecar(VILOES_BN[id]); } }), dupla = { vai() { Vento.comecar('dupla'); } };
+  Object.assign(R.LUTAS, { 'r:bastiao': ladrao('ametista'), 'r:rasgaVeu': vilao('rasgaVeu'), 'r:mirela': ladrao('ilusao'), 'r:hiberna': ladrao('gelo'), 'r:carcereiro': vilao('carcereiro'), 'r:sussurro': ladrao('telepatia'), 'r:tesoura': dupla, 'r:ampulheta': dupla });
+  /* ---------- 85b. O QUADRO ----------
+     O quadro inteiro (madeira, retrato e plaquinha) é pintado uma vez, em cores e em sépia. De perto, o retrato se mexe. */
+  const LQ = 68, AQ = 76, X = 7, Y = 7, LR = 54, AR = 50, E = 3.4; // tamanho do quadro, canto e tamanho do retrato, nitidez
+  const pessoa = (q, c, t) => { c.save(); c.translate(X + LR / 2, Y + q.D.y); c.scale(q.D.z, q.D.z); try { G.viva(q, c, t); } catch (e) { /* sem o desenho fica o fundo */ } c.restore(); };
+  const fundo = (q, c) => { const k = q.D.L().cor, g = c.createRadialGradient(X + LR / 2, Y + AR * 0.5, 2, X + LR / 2, Y + AR * 0.5, LR * 0.72); g.addColorStop(0, `rgba(${k[3]},0.62)`); g.addColorStop(1, `rgba(${k[3]},0.08)`); c.fillStyle = '#1B1220'; c.fillRect(X, Y, LR, AR); c.fillStyle = g; c.fillRect(X, Y, LR, AR); };
+  G.tela = function (q) {
+    const id = 'r:' + q.id; if (this.fotos[id]) return this.fotos[id]; if (this.fez) return null; this.fez = true;
+    const nova = () => { const k = document.createElement('canvas'); k.width = Math.round(LQ * E); k.height = Math.round(AQ * E); return k; }, a = nova(), b = nova(), c = a.getContext('2d'); c.scale(E, E);
+    // madeira com filete dourado
+    let g = c.createLinearGradient(0, 0, LQ, AQ); g.addColorStop(0, '#8A5A2E'); g.addColorStop(0.5, '#5E3819'); g.addColorStop(1, '#3E230E'); c.fillStyle = g; c.fillRect(0, 0, LQ, AQ); c.strokeStyle = 'rgba(20,9,3,0.9)'; c.lineWidth = 1; c.strokeRect(0.5, 0.5, LQ - 1, AQ - 1); c.strokeStyle = 'rgba(255,214,150,0.35)'; c.lineWidth = 0.7; c.strokeRect(1.8, 1.8, LQ - 3.6, AQ - 3.6);
+    c.save(); c.beginPath(); c.rect(X, Y, LR, AR); c.clip(); fundo(q, c); pessoa(q, c, 3); c.restore(); c.strokeStyle = '#E2B466'; c.lineWidth = 1.5; c.strokeRect(X - 0.7, Y - 0.7, LR + 1.4, AR + 1.4);
+    // plaquinha com o nome
+    g = c.createLinearGradient(0, AQ - 16, 0, AQ - 5); g.addColorStop(0, '#F3D28E'); g.addColorStop(1, '#B9883C'); c.fillStyle = g; rr(c, 7, AQ - 16, LQ - 14, 11.5, 2); c.fill(); c.fillStyle = '#2C1708'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 8.6px Georgia, serif'; c.fillText(q.D.nome, LQ / 2, AQ - 10, LQ - 18);
+    const s = b.getContext('2d'); s.drawImage(a, 0, 0); s.globalCompositeOperation = 'color'; s.fillStyle = '#B98B58'; s.fillRect(0, 0, b.width, b.height); s.globalCompositeOperation = 'source-over'; return this.fotos[id] = [a, b];
+  };
+  G.quadro = function (c, q, t, alto) {
+    const k = q.cor, s = 1 + k * 0.1, f = this.tela(q); c.save(); c.translate(q.x, alto); c.rotate(Math.sin(t * 0.7 + q.fase) * 0.009); if (k > 0.02) Brilho.ponto(c, 0, AQ / 2, 92, '255,206,140', 0.42 * k); c.scale(s, s); c.translate(-LQ / 2, 3);
+    c.fillStyle = 'rgba(0,0,0,0.36)'; c.fillRect(3, 4, LQ, AQ); c.fillStyle = '#5E3819'; c.fillRect(0, 0, LQ, AQ);
+    if (f) { if (k < 0.97) c.drawImage(f[1], 0, 0, LQ, AQ); if (k > 0.03) { c.globalAlpha = Math.min(1, k); c.drawImage(f[0], 0, 0, LQ, AQ); if (k > 0.6) { c.save(); c.globalAlpha = Math.min(1, (k - 0.6) * 3); c.beginPath(); c.rect(X, Y, LR, AR); c.clip(); fundo(q, c); pessoa(q, c, t); c.restore(); } c.globalAlpha = 1; } }
+    c.fillStyle = '#B98A58'; for (const x of [12, LQ - 14]) c.fillRect(x, -6, 2.4, 8); c.restore();
+  };
+  /* ---------- 85c. LIGAÇÕES E MODO DE TESTE ---------- */
+  // no quadro só existe um botão, e ele é o principal
+  const escO = G.escrever; G.escrever = function () { escO.apply(this, arguments); const b = this.caixa.querySelector('.sm-luta'), so = !!this.perto && this.perto.k === 'r'; b.classList.toggle('btn--primario', so); b.classList.toggle('btn--secundario', !so); };
+  const grupo = TesteModo.OPCOES.find((g) => g[0] === 'Reviver as lutas'); grupo[1].push(...Object.entries(LEMBRA_RETRATOS).map(([id, D]) => ['rl_r_' + id, 'Quadro: ' + D.nome]));
+}
+CONFIG.versao = '4.6.0';
+
 
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
@@ -33889,7 +33938,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { Reviver, SalaMemorias, LEMBRA_CENAS, LEMBRA_PESSOAS, Clareza, PoderReal, PoderSombra, PoderMemoria, PoderAnimais, Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { LEMBRA_RETRATOS, Reviver, SalaMemorias, LEMBRA_CENAS, LEMBRA_PESSOAS, Clareza, PoderReal, PoderSombra, PoderMemoria, PoderAnimais, Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
