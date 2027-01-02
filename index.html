@@ -33831,7 +33831,7 @@ const LEMBRA_RETRATOS = {
   bastiao: { nome: 'Bastião', tipo: 'bn_ametista', L: () => LADROES.ametista, z: 0.62, y: 76, tx: 'Ele jogava as ruínas em cima de mim. E usava a minha pedra para isso.' },
   rasgaVeu: { nome: 'Rasga-Véu', tipo: 'bn_rasgaVeu', L: () => VILOES_BN.rasgaVeu, z: 0.8, y: 76, tx: 'Ela seguiu o cheiro da pedra preta até me achar.' },
   mirela: { nome: 'Mirela', tipo: 'bn_ilusao', L: () => LADROES.ilusao, z: 0.8, y: 76, tx: 'Todas sorriam igual. Só uma tinha os olhos dourados.' },
-  hiberna: { nome: 'Hiberna', tipo: 'bn_gelo', L: () => LADROES.gelo, z: 0.76, y: 77, tx: 'Com ela eu aprendi a sair do lugar antes de a flecha chegar.' },
+  hiberna: { nome: 'Hiberna', tipo: 'bn_gelo', L: () => LADROES.gelo, z: 0.76, y: 80.5, tx: 'Com ela eu aprendi a sair do lugar antes de a flecha chegar.' },
   carcereiro: { nome: 'Carcereiro', tipo: 'bn_carcereiro', L: () => VILOES_BN.carcereiro, z: 0.7, y: 76, tx: 'Ele já tinha escrito o meu nome na porta de uma cela.' },
   sussurro: { nome: 'Sussurro', tipo: 'bn_telepatia', L: () => LADROES.telepatia, z: 0.7, y: 80, tx: 'Por um momento, não era eu quem mandava nos meus passos.' },
   tesoura: { nome: 'Tesoura', tipo: 'bn_tesoura', L: () => VENTO.tesoura, z: 0.78, y: 78, tx: 'Ela olhou para mim e só viu um fio. A luta é contra os dois juntos: ela e Ampulheta.' },
@@ -33898,17 +33898,17 @@ CONFIG.versao = '4.6.1';
   r('tempestade', 'tempestade', '130,200,255', 0.9, 80, 'Ela nunca tocava o chão. Precisei trazer o céu para baixo.');
   r('colosso', 'colosso', '200,170,130', 0.55, 76, 'Ele não desviava de nada. Quem precisava desviar era eu.');
   r('guardiao', 'guardiao', '170,200,255', 0.55, 84, 'Ele não era mau. Estava testando quem carregava a ametista.', 'Guardião');
-  r('devorador', 'devorador', '190,110,255', 0.42, 74, 'Ele estava esperando do outro lado da fenda. E eu fui até lá abrir a porta.', 'Devorador');
+  r('devorador', 'devorador', '190,110,255', 0.4, 74.5, 'Ele estava esperando do outro lado da fenda. E eu fui até lá abrir a porta.', 'Devorador');
   r('reflexo', 'reflexo', '191,239,255', 0.8, 76, 'Ele copiava cada passo meu. Só que ao contrário.');
   r('pesadelo', 'pesadelo', '154,107,255', 0.65, 76, 'Quando as luzes se apagaram, eu ouvi alguém respirar.');
   r('distorcedor', 'distorcedor', '255,184,240', 0.55, 58, 'As ruas se dobravam em volta dele, como se o mundo fosse papel.');
-  r('lago', 'guardiaLago', '140,210,255', 0.66, 79, 'O gelo rachava debaixo de mim. Embaixo dele, ela esperava.', 'Guardiã do Lago');
+  r('lago', 'guardiaLago', '140,210,255', 0.6, 79.5, 'O gelo rachava debaixo de mim. Embaixo dele, ela esperava.', 'Guardiã do Lago');
   r('cristal', 'colossoCristal', '200,180,255', 0.5, 76, 'Uma montanha de cristal que andava. Cada passo fazia o chão brotar.', 'Colosso de Cristal');
   r('nevasca', 'senhorNevasca', '220,240,255', 0.85, 74, 'O vento tinha voz lá em cima. E a voz era a dele.', 'Senhor da Nevasca');
   r('inverno', 'invernoEterno', '150,215,255', 0.48, 76, 'Dentro de todo aquele frio, tinha um coração. Eu levei ele comigo.');
   r('medo', 'oMedo', '255,111,200', 0.72, 58, 'Ele crescia toda vez que eu dava um passo para trás. Então eu parei de dar.', 'O Medo');
   r('sombrio', 'euSombrio', '255,111,200', 0.8, 76, 'Ele era eu. A parte que eu não deixava falar.', 'O Eu Sombrio');
-  r('renascido', 'devorador', '80,235,150', 0.42, 74, 'Ele voltou com fome das minhas pedras. Foi por isso que eu aprendi a não soltar.', 'Devorador');
+  r('renascido', 'devorador', '80,235,150', 0.4, 74.5, 'Ele voltou com fome das minhas pedras. Foi por isso que eu aprendi a não soltar.', 'Devorador');
   LEMBRA_RETRATOS.renascido.L = () => ({ cor: ['#FFF', '#CCC', '#333', '80,235,150'], titulo: 'Renascido, o fim das fendas' });
   // um corredor novo antes da parte 1; o Devorador Renascido é do tempo da Esmeralda
   SalaMemorias.ALAS.unshift({ n: 'Início', nome: 'Os primeiros chefes', l: ['onix', 'vesper', 'soberano', 'ilusionista', 'tempestade', 'colosso', 'guardiao', 'devorador', 'reflexo', 'pesadelo', 'distorcedor', 'lago', 'cristal', 'nevasca', 'inverno', 'medo', 'sombrio'].map((id) => 'r:' + id) });
@@ -33971,7 +33971,7 @@ Object.assign(LEMBRA_FORCA.VIDA, { onix: 1800, vesper: 1900, soberano: 3000, ilu
   const podO = Joias.pode; Joias.pode = function () { if (!R.on() || !Glacial.ativo) return podO.apply(this, arguments); Vazio.ativo = false; try { return podO.apply(this, arguments); } finally { Vazio.ativo = true; } };
   const grupo = TesteModo.OPCOES.find((g) => g[0] === 'Reviver as lutas')[1]; for (const [id, D] of Object.entries(LEMBRA_RETRATOS)) if (!grupo.some(([q]) => q === 'rl_r_' + id)) grupo.push(['rl_r_' + id, 'Quadro: ' + (id === 'renascido' ? 'Devorador Renascido' : D.nome)]);
 }
-CONFIG.versao = '4.7.1'; // 4.7.1: a coroa do Soberano aparece inteira no quadro dele
+CONFIG.versao = '4.7.2'; // 4.7.1: a coroa do Soberano aparece inteira no quadro dele · 4.7.2: o mesmo com a Guardiã do Lago, os dois Devoradores e a Hiberna
 
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
