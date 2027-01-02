@@ -33893,7 +33893,7 @@ CONFIG.versao = '4.6.1';
   const r = (id, tipo, rgb, z, y, tx, nome) => { const d = TIPOS_INIMIGO[tipo], L = { cor: ['#FFF', '#CCC', '#333', rgb], titulo: d.titulo }; LEMBRA_RETRATOS[id] = { nome: nome || d.nome.replace(/^O /, ''), tipo, L: () => L, z, y, tx }; };
   r('onix', 'onix', '170,140,255', 0.62, 76, 'O primeiro que tentou tirar o colar de mim. Ele só queria a pedra de volta no lugar.');
   r('vesper', 'vesper', '255,150,90', 1, 82, 'Ela ria e se escondia entre cópias. Só a verdadeira tinha sombra.');
-  r('soberano', 'soberano', '255,178,90', 0.5, 79, 'Ele dizia que o colar era dele. Foi a primeira vez que o céu escureceu por minha causa.');
+  r('soberano', 'soberano', '255,178,90', 0.46, 82, 'Ele dizia que o colar era dele. Foi a primeira vez que o céu escureceu por minha causa.');
   r('ilusionista', 'ilusionista', '255,210,122', 0.85, 78, 'Para ele, tudo era espetáculo. Eu era a plateia e o truque.');
   r('tempestade', 'tempestade', '130,200,255', 0.9, 80, 'Ela nunca tocava o chão. Precisei trazer o céu para baixo.');
   r('colosso', 'colosso', '200,170,130', 0.55, 76, 'Ele não desviava de nada. Quem precisava desviar era eu.');
@@ -33971,7 +33971,7 @@ Object.assign(LEMBRA_FORCA.VIDA, { onix: 1800, vesper: 1900, soberano: 3000, ilu
   const podO = Joias.pode; Joias.pode = function () { if (!R.on() || !Glacial.ativo) return podO.apply(this, arguments); Vazio.ativo = false; try { return podO.apply(this, arguments); } finally { Vazio.ativo = true; } };
   const grupo = TesteModo.OPCOES.find((g) => g[0] === 'Reviver as lutas')[1]; for (const [id, D] of Object.entries(LEMBRA_RETRATOS)) if (!grupo.some(([q]) => q === 'rl_r_' + id)) grupo.push(['rl_r_' + id, 'Quadro: ' + (id === 'renascido' ? 'Devorador Renascido' : D.nome)]);
 }
-CONFIG.versao = '4.7.0';
+CONFIG.versao = '4.7.1'; // 4.7.1: a coroa do Soberano aparece inteira no quadro dele
 
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
