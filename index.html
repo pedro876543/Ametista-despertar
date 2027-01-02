@@ -1372,6 +1372,8 @@ body[data-pedra="memoria"] .acoes .acao--memorias { display: grid; left: auto; r
 .sm-caixa > .sm-botoes { flex: none; display: flex; flex-direction: column; gap: 6px; }
 .sm-botoes .btn { width: 100%; }
 .sm-botoes .btn[hidden] { display: none; }
+/* (4.7.0) numa lembrança, a saída é a pausa: o botão do Vazio some */
+.na-lembranca #btn-vazio { display: none !important; }
 @media (max-width: 560px) { .sm-topo { flex-wrap: wrap; gap: 8px; } .sm-topo nav button { min-width: 34px; height: 34px; padding: 0 6px; } }
 </style>
 </head>
@@ -33591,7 +33593,7 @@ const SalaMemorias = {
   disponivel() { return PoderMemoria.disponivel() && PoderMemoria.ativa; },
   montar() {
     if (this.el) return; const d = this.el = document.createElement('div'); d.id = 'sala-mem'; d.hidden = true;
-    d.innerHTML = `<canvas></canvas><div class="sm-topo"><b>Memórias</b><nav aria-label="Partes da história">${this.ALAS.map((a, i) => `<button data-ala="${i}" aria-label="${a.n === 'Final' ? 'Final' : 'Parte ' + a.n}: ${a.nome}">${a.n}</button>`).join('')}</nav></div><button class="btn btn--secundario btn--pequeno sm-sair">Voltar</button><div class="sm-caixa" hidden><div><b></b><small></small><p></p></div><button class="btn btn--primario btn--pequeno"></button></div>`;
+    d.innerHTML = `<canvas></canvas><div class="sm-topo"><b>Memórias</b><nav aria-label="Partes da história">${this.ALAS.map((a, i) => `<button data-ala="${i}" aria-label="${a.n.length > 1 ? a.n : 'Parte ' + a.n}: ${a.nome}">${a.n}</button>`).join('')}</nav></div><button class="btn btn--secundario btn--pequeno sm-sair">Voltar</button><div class="sm-caixa" hidden><div><b></b><small></small><p></p></div><button class="btn btn--primario btn--pequeno"></button></div>`;
     document.body.append(d); this.cv = d.querySelector('canvas'); this.ctx = this.cv.getContext('2d', { alpha: false }); this.caixa = d.querySelector('.sm-caixa');
     for (const ev of ['pointerdown', 'touchstart', 'mousedown']) d.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
     d.querySelector('.sm-sair').addEventListener('click', () => { Som.tocar('clique'); this.fechar(); });
@@ -33609,7 +33611,7 @@ const SalaMemorias = {
   medir() { const d = this.dpr = dprLimitado(window.innerWidth, window.innerHeight); this.w = window.innerWidth; this.h = window.innerHeight; this.cv.width = Math.round(this.w * d); this.cv.height = Math.round(this.h * d); this.z = clamp(this.h / 246, 1.2, 3.2); this.fundo = {}; },
   // põe cada coisa no seu lugar do corredor
   arrumar() {
-    let x = 0; this.itens = []; this.ALAS.forEach((A, i) => { A.x0 = x; x += 104; for (const q of A.l) { const [k, id] = q.split(':'), D = k === 'f' ? LEMBRA_CENAS[id] : k === 'r' ? LEMBRA_RETRATOS[id] : LEMBRA_PESSOAS[id], l = k === 'f' ? 118 : k === 'r' ? 90 : 84; if (k === 'p' && D.viu && !D.viu()) continue; if (k === 'p' && this.itens.length && this.itens[this.itens.length - 1].k === 'r') x += 30; x += l / 2; this.itens.push({ k, id, D, x, ala: i, viu: !D.viu || D.viu(), cor: 0, fase: (x * 0.37) % 6.28 }); x += l / 2; } A.x1 = x; x += 26; A.viu = this.itens.some((q) => q.ala === i && q.k === 'f' && q.viu); }); this.fimX = x;
+    let x = 0; this.itens = []; this.ALAS.forEach((A, i) => { A.x0 = x; x += 104; for (const q of A.l) { const [k, id] = q.split(':'), D = k === 'f' ? LEMBRA_CENAS[id] : k === 'r' ? LEMBRA_RETRATOS[id] : LEMBRA_PESSOAS[id], l = k === 'f' ? 118 : k === 'r' ? 90 : 84; if (k === 'p' && D.viu && !D.viu()) continue; if (k === 'p' && this.itens.length && this.itens[this.itens.length - 1].k === 'r') x += 30; x += l / 2; this.itens.push({ k, id, D, x, ala: i, viu: !D.viu || D.viu(), cor: 0, fase: (x * 0.37) % 6.28 }); x += l / 2; } A.x1 = x; x += 26; A.viu = this.itens.some((q) => q.ala === i && q.k !== 'p' && q.viu); }); this.fimX = x;
     this.el.querySelectorAll('[data-ala]').forEach((b, i) => { b.disabled = !this.ALAS[i].viu; });
   },
   abrir() {
@@ -33623,7 +33625,7 @@ const SalaMemorias = {
     if (!this.aberto || this.fechando || this.vendo) return; this.fechando = 1; this.el.classList.remove('abrindo'); this.el.classList.add('saindo'); Som.tocar('camera'); if (Voz.S === this.fala) Voz.S = null; this.fala = null;
     setTimeout(() => { this.aberto = false; cancelAnimationFrame(this.raf); this.el.hidden = true; this.el.classList.remove('saindo'); this.toque = null; this.teclas.clear(); for (const f of Object.values(this.fotos)) f[0].width = f[1].width = 0; this.fotos = {}; this.fundo = {}; if (Fluxo.estado === 'pausa' && document.getElementById('camada').hidden) Fluxo.estado = 'jogando'; Entrada.limpar(); }, 420);
   },
-  irAla(i) { const A = this.ALAS[i]; if (!A || !A.viu) return; const q = this.itens.find((k) => k.ala === i); this.ida = null; this.j.x = this.cx = q.x - 46; this.perto = null; this.caixa.hidden = true; this.veu = 1; },
+  irAla(i) { const A = this.ALAS[i]; if (!A || !A.viu) return; const q = this.itens.find((k) => k.ala === i); this.ida = null; this.j.x = this.cx = q.x - (q.k === 'r' ? 20 : 46); this.perto = null; this.caixa.hidden = true; this.veu = 1; },
   agir() { const q = this.perto; if (!q || !q.viu || this.fechando || this.vendo) return; if (q.k === 'f') { Som.tocar('camera'); this.rever(q); } else if (q.k === 'r') this.lutar(); else this.falar(q); },
   falar(q) {
     const F = q.D.falas.concat(Adeus.fase() === 'fim' && q.D.depois ? q.D.depois : []), i = q.i = q.i === undefined ? 0 : (q.i + 1) % F.length, tx = F[i]; Som.tocar('eco'); this.escrever(q.D.nome, q.D.sub, tx, F.length > 1 ? 'Ouvir mais' : '');
@@ -33670,7 +33672,7 @@ const SalaMemorias = {
     // tábuas do chão e da parede, que passam conforme ele anda
     c.lineWidth = 1; c.strokeStyle = 'rgba(0,0,0,0.26)'; c.beginPath(); for (let x = Math.floor(x0 / 46) * 46; x < x1; x += 46) { c.moveTo(x, 0); c.lineTo(this.cx + (x - this.cx) * 1.75, h / z); } c.stroke(); c.strokeStyle = 'rgba(0,0,0,0.13)'; c.beginPath(); for (let x = Math.floor(x0 / 30) * 30; x < x1; x += 30) { c.moveTo(x, -h / z); c.lineTo(x, -5); } c.stroke();
     // o começo de cada parte
-    this.ALAS.forEach((A, i) => { if (A.x0 + 110 < x0 || A.x0 - 20 > x1) return; const x = A.x0; c.fillStyle = '#1A0F09'; c.fillRect(x - 15, -h / z, 11, h / z); c.fillStyle = 'rgba(255,214,160,0.14)'; c.fillRect(x - 15, -h / z, 1, h / z); c.globalAlpha = A.viu ? 1 : 0.4; c.textAlign = 'center'; c.fillStyle = '#FFE3B8'; c.font = '400 17px Cinzel, Georgia, serif'; c.fillText(i === 6 ? 'Final' : `Parte ${A.n}`, x + 50, -82); c.fillStyle = 'rgba(255,227,184,0.78)'; c.font = '400 9px Georgia, serif'; const p = A.nome.split(' '), m = A.nome.length < 14 ? p.length : Math.ceil(p.length / 2); c.fillText(p.slice(0, m).join(' '), x + 50, -66); c.fillText(p.slice(m).join(' '), x + 50, -55); c.globalAlpha = 1; });
+    this.ALAS.forEach((A, i) => { if (A.x0 + 110 < x0 || A.x0 - 20 > x1) return; const x = A.x0; c.fillStyle = '#1A0F09'; c.fillRect(x - 15, -h / z, 11, h / z); c.fillStyle = 'rgba(255,214,160,0.14)'; c.fillRect(x - 15, -h / z, 1, h / z); c.globalAlpha = A.viu ? 1 : 0.4; c.textAlign = 'center'; c.fillStyle = '#FFE3B8'; c.font = '400 17px Cinzel, Georgia, serif'; c.fillText(A.n.length > 1 ? A.n : `Parte ${A.n}`, x + 50, -82); c.fillStyle = 'rgba(255,227,184,0.78)'; c.font = '400 9px Georgia, serif'; const p = A.nome.split(' '), m = A.nome.length < 14 ? p.length : Math.ceil(p.length / 2); c.fillText(p.slice(0, m).join(' '), x + 50, -66); c.fillText(p.slice(m).join(' '), x + 50, -55); c.globalAlpha = 1; });
     // o varal das fotos
     const F = this.itens.filter((q) => q.k !== 'p' && q.x > x0 - 130 && q.x < x1 + 130), [fw, fh] = this.FOTO, alto = -this.ALT - fh / 2 - 12; c.strokeStyle = 'rgba(214,176,128,0.5)'; c.lineWidth = 1; c.beginPath(); F.forEach((q, i) => { const n = F[i + 1]; if (i === 0) c.moveTo(q.x, alto); if (n && n.ala === q.ala) c.quadraticCurveTo((q.x + n.x) / 2, alto + 9, n.x, alto); else if (n) c.moveTo(n.x, alto); }); c.stroke();
     for (const q of F) if (q.k === 'r') this.quadro(c, q, t, alto); else this.moldura(c, q, t, fw, fh, alto);
@@ -33745,7 +33747,7 @@ const Reviver = {
   comecar(id) {
     if (this.real || !this.LUTAS[id]) return false; const G = SalaMemorias; if (!this.pode()) { Som.tocar('erro'); return false; }
     Perfil.gravar(); const V = Vento, A = Arautos;
-    this.antes = { jogo: { ...Jogo }, cam: { ...Jogo.cam }, pedra: Selo.atual(), sala: G.aberto, poder: this.poderes().map((P) => [P, P.energia, { ...P.rec }, { ...P.recTotal }]), passos: [PoderAr.passos, PoderAr.passoRec], vento: [V.espera, V.lufadas, V.tinha], arautos: [A.espera, A.vindo, A.turno], selo: [Selo.chance, Selo.vulto, Selo.calmo], chao: PoderReal.chaoT };
+    this.antes = { fluxo: Antigas.guardar(), tema: Mundo.tema, estaticos: Mundo.estaticos.slice(), quebrados: (Mundo.quebrados || []).slice(), jogo: { ...Jogo }, cam: { ...Jogo.cam }, pedra: Selo.atual(), sala: G.aberto, poder: this.poderes().map((P) => [P, P.energia, { ...P.rec }, { ...P.recTotal }]), passos: [PoderAr.passos, PoderAr.passoRec], vento: [V.espera, V.lufadas, V.tinha], arautos: [A.espera, A.vindo, A.turno], selo: [Selo.chance, Selo.vulto, Selo.calmo], chao: PoderReal.chaoT };
     this.real = Perfil.dados; Perfil.dados = JSON.parse(JSON.stringify(this.real)); Perfil.sujo = false; this.id = id; this.fim = null; this.tentativas = 0;
     // a luta começa do começo, com a entrada inteira (um toque pula)
     Perfil.dados.entradas = {}; Parte4.dados().et = 1; Parte5.dados().et = 1; Selo._k = null; if (G.aberto) G.sairParaLuta(); return this.tentar();
@@ -33754,7 +33756,7 @@ const Reviver = {
   tentar() {
     this.limpar(); this.tentativas++; this.fim = null; const q = Mundo.quebrados, xp = this.antes.jogo.jogador.xp; Mundo.quebrados = []; try { reiniciarMundo(xp); } finally { Mundo.quebrados = q; }
     Ilusao.reiniciar(); Object.assign(Selo, { chance: true, vulto: 0 }); PoderReal.chaoT = 0; Jogo.jogador.y = 900; Telas.fechar(); Hud.reiniciar(); Entrada.limpar(); Fluxo.estado = 'jogando';
-    try { this.LUTAS[this.id].vai(); } catch (e) { Busca.luta = null; } const S = Busca.luta; if (!S) { this.encerrar(); Hud.toast('Não deu para reviver esta luta agora.'); return false; }
+    try { this.LUTAS[this.id].vai(); } catch (e) { Busca.luta = Antigas.S = null; this.erro = e; } const S = Busca.luta || Antigas.S; if (!S) { this.encerrar(); Hud.toast('Não deu para reviver esta luta agora.'); return false; }
     S.concluir = () => this.venceu(); return true;
   },
   // o fim só acontece entre dois quadros (Hud.atualizar), para não trocar o mundo no meio de uma conta
@@ -33766,7 +33768,7 @@ const Reviver = {
   // tudo volta ao que era: a cópia do progresso vai fora, e o parque, o herói e as pedras ficam como estavam
   devolver() {
     if (!this.real) return; const a = this.antes; this.limpar(); Perfil.dados = this.real; this.real = null; Perfil.sujo = false; Selo._k = null; const { tempo, idSeq, cam } = Jogo; Object.assign(Jogo, a.jogo, { tempo, idSeq, cam }); Object.assign(cam, a.cam, { tremor: 0 }); Object.assign(Jogo, { camAlvo: null, camZoom: 1, camZoomAlvo: 1, hitstop: 0, lentidao: 0, flashDano: 0, flashTela: 0 });
-    Ilusao.reiniciar(); Selo.mudar(a.pedra, true); for (const [P, e, r, t] of a.poder) { P.energia = e; P.rec = r; P.recTotal = t; } [PoderAr.passos, PoderAr.passoRec] = a.passos; [Vento.espera, Vento.lufadas, Vento.tinha] = a.vento; [Arautos.espera, Arautos.vindo, Arautos.turno] = a.arautos; [Selo.chance, Selo.vulto, Selo.calmo] = a.selo; PoderReal.chaoT = a.chao;
+    Object.assign(Fluxo, a.fluxo); definirTema(a.tema); Ilusao.reiniciar(); Selo.mudar(a.pedra, true); for (const [P, e, r, t] of a.poder) { P.energia = e; P.rec = r; P.recTotal = t; } [PoderAr.passos, PoderAr.passoRec] = a.passos; [Vento.espera, Vento.lufadas, Vento.tinha] = a.vento; [Arautos.espera, Arautos.vindo, Arautos.turno] = a.arautos; [Selo.chance, Selo.vulto, Selo.calmo] = a.selo; PoderReal.chaoT = a.chao;
     this.antes = null; this.fim = null; Entrada.limpar(); Hud.reiniciar();
   },
   // de volta à Sala, na frente de quem ele enfrentou
@@ -33780,7 +33782,7 @@ const Reviver = {
       const ab = performance.now(), liga = (b, f) => b.addEventListener('click', () => { if (performance.now() - ab < 350) return; Som.tocar('clique'); f(); }); liga(cam.querySelector('#b-rv-um'), um[1]); cam.querySelectorAll('[data-rv]').forEach((b) => liga(b, dois[+b.dataset.rv][1]));
     }, 'cartao--poder');
   },
-  chefe() { const S = Busca.luta; return S ? S.L : null; },
+  chefe() { const S = Busca.luta || Antigas.S; return S ? S.L : null; },
   pausa() { const L = this.chefe(); this.cartao('Uma lembrança', L ? L.nome : 'Pausa', 'Nada do que acontece aqui muda o seu progresso.', ['Continuar', () => Fluxo.alternarPausa()], [['Recomeçar a luta', () => { Parte4.dados().et = Parte5.dados().et = 1; this.tentar(); }], ['Voltar à Sala', () => this.encerrar()]]); },
   perdeu() { const L = this.chefe(), e = Busca.luta && Busca.luta.chefe, et = e && L.id === 'elias' ? Parte4.dados().et : e && L.id === 'perdido' ? Parte5.dados().et : 1; this.cartao('Uma lembrança', L ? `${L.nome} venceu desta vez` : 'A lembrança venceu desta vez', `${L ? L.dica : ''}${et > 1 ? ` Você volta da etapa ${et}.` : ''}`, ['Tentar de novo', () => this.tentar()], [['Voltar à Sala', () => this.encerrar()]]); },
 };
@@ -33882,6 +33884,95 @@ const LEMBRA_FORCA = {
 }
 CONFIG.versao = '4.6.1';
 
+/* ========== 87. EXPANSÃO 4.7 · OS QUADROS DA SALA, segunda entrega: OS CHEFES ANTIGOS (Ônix até o Devorador, Reflexo, Gelo e Mente) ==========
+   Eles não usam a luta da seção 45 (Busca.luta): chegam por cenas (Cena), pelas fendas verdes (EcoEsm), ou vivem no Reino Glacial (LG) e no Reino da Mente (LM).
+   Antigas.S faz as vezes de Busca.luta para a seção 84. Cada um começa pela chegada da própria história, e o fim de todos é Reviver.venceu().
+   87a. OS RETRATOS · 87b. AS LUTAS · 87c. LIGAÇÕES E MODO DE TESTE */
+/* ---------- 87a. OS RETRATOS ---------- */
+{
+  const r = (id, tipo, rgb, z, y, tx, nome) => { const d = TIPOS_INIMIGO[tipo], L = { cor: ['#FFF', '#CCC', '#333', rgb], titulo: d.titulo }; LEMBRA_RETRATOS[id] = { nome: nome || d.nome.replace(/^O /, ''), tipo, L: () => L, z, y, tx }; };
+  r('onix', 'onix', '170,140,255', 0.62, 76, 'O primeiro que tentou tirar o colar de mim. Ele só queria a pedra de volta no lugar.');
+  r('vesper', 'vesper', '255,150,90', 1, 82, 'Ela ria e se escondia entre cópias. Só a verdadeira tinha sombra.');
+  r('soberano', 'soberano', '255,178,90', 0.5, 79, 'Ele dizia que o colar era dele. Foi a primeira vez que o céu escureceu por minha causa.');
+  r('ilusionista', 'ilusionista', '255,210,122', 0.85, 78, 'Para ele, tudo era espetáculo. Eu era a plateia e o truque.');
+  r('tempestade', 'tempestade', '130,200,255', 0.9, 80, 'Ela nunca tocava o chão. Precisei trazer o céu para baixo.');
+  r('colosso', 'colosso', '200,170,130', 0.55, 76, 'Ele não desviava de nada. Quem precisava desviar era eu.');
+  r('guardiao', 'guardiao', '170,200,255', 0.55, 84, 'Ele não era mau. Estava testando quem carregava a ametista.', 'Guardião');
+  r('devorador', 'devorador', '190,110,255', 0.42, 74, 'Ele estava esperando do outro lado da fenda. E eu fui até lá abrir a porta.', 'Devorador');
+  r('reflexo', 'reflexo', '191,239,255', 0.8, 76, 'Ele copiava cada passo meu. Só que ao contrário.');
+  r('pesadelo', 'pesadelo', '154,107,255', 0.65, 76, 'Quando as luzes se apagaram, eu ouvi alguém respirar.');
+  r('distorcedor', 'distorcedor', '255,184,240', 0.55, 58, 'As ruas se dobravam em volta dele, como se o mundo fosse papel.');
+  r('lago', 'guardiaLago', '140,210,255', 0.66, 79, 'O gelo rachava debaixo de mim. Embaixo dele, ela esperava.', 'Guardiã do Lago');
+  r('cristal', 'colossoCristal', '200,180,255', 0.5, 76, 'Uma montanha de cristal que andava. Cada passo fazia o chão brotar.', 'Colosso de Cristal');
+  r('nevasca', 'senhorNevasca', '220,240,255', 0.85, 74, 'O vento tinha voz lá em cima. E a voz era a dele.', 'Senhor da Nevasca');
+  r('inverno', 'invernoEterno', '150,215,255', 0.48, 76, 'Dentro de todo aquele frio, tinha um coração. Eu levei ele comigo.');
+  r('medo', 'oMedo', '255,111,200', 0.72, 58, 'Ele crescia toda vez que eu dava um passo para trás. Então eu parei de dar.', 'O Medo');
+  r('sombrio', 'euSombrio', '255,111,200', 0.8, 76, 'Ele era eu. A parte que eu não deixava falar.', 'O Eu Sombrio');
+  r('renascido', 'devorador', '80,235,150', 0.42, 74, 'Ele voltou com fome das minhas pedras. Foi por isso que eu aprendi a não soltar.', 'Devorador');
+  LEMBRA_RETRATOS.renascido.L = () => ({ cor: ['#FFF', '#CCC', '#333', '80,235,150'], titulo: 'Renascido, o fim das fendas' });
+  // um corredor novo antes da parte 1; o Devorador Renascido é do tempo da Esmeralda
+  SalaMemorias.ALAS.unshift({ n: 'Início', nome: 'Os primeiros chefes', l: ['onix', 'vesper', 'soberano', 'ilusionista', 'tempestade', 'colosso', 'guardiao', 'devorador', 'reflexo', 'pesadelo', 'distorcedor', 'lago', 'cristal', 'nevasca', 'inverno', 'medo', 'sombrio'].map((id) => 'r:' + id) });
+  const P1 = SalaMemorias.ALAS[1].l; P1.splice(P1.indexOf('f:esm') + 1, 0, 'r:renascido');
+}
+/* ---------- 87b. AS LUTAS ---------- */
+const Antigas = {
+  S: null, // a luta de agora: { id, tipo, L: { id, nome, dica } }
+  DICAS: {
+    onix: 'Ônix bloqueia a Rajada. Abale ele com objetos arremessados ou com as outras pedras e ataque quando o núcleo aparecer.', vesper: 'A Vésper verdadeira é a única que tem sombra. Golpes em área desfazem as cópias.',
+    soberano: 'Na última etapa, quebre a coroa do Soberano e aguente o Julgamento: depois dele, ele fica exausto.', ilusionista: 'Os espelhos do Ilusionista devolvem cacos. Espere o aviso no chão quando ele sumir.',
+    tempestade: 'Não fique parado: os raios caem onde você está. Depois da Sobrecarga, ela fica sem carga.', colosso: 'Saia da frente quando o Colosso erguer os punhos. Eles ficam presos no chão, e é a hora de atacar.',
+    guardiao: 'O Guardião se acostuma com o poder que você repete. Troque sempre de ataque.', devorador: 'Saia das fendas que o Devorador abre no chão e guarde um poder forte para o Colapso.',
+    reflexo: 'Fuja das linhas de cacos. Depois da investida, o Reflexo fica rachado e leva mais dano.', pesadelo: 'No escuro, as mãos nascem debaixo de você: não pare de andar. Afaste-se quando ele for gritar.',
+    distorcedor: 'O verdadeiro é o que tem o núcleo dourado. As cópias só confundem.',
+    renascido: 'Ele tenta engolir as suas pedras na última etapa: cause dano forte durante a mordida para salvar.',
+  },
+  // as chegadas que são cenas do parque
+  CENA: { onix: 'chefeIntro', vesper: 'vesperIntro', soberano: 'soberanoIntro', ilusionista: 'ilusionistaIntro', tempestade: 'tempestadeIntro', colosso: 'colossoIntro', guardiao: 'guardiaoIntro', devorador: 'devoradorIntro' }, REFLEXO: ['reflexo', 'pesadelo', 'distorcedor'],
+  guardar() { const o = {}; for (const [k, v] of Object.entries(Fluxo)) if (typeof v !== 'function' && k !== 'estado') o[k] = Array.isArray(v) ? v.slice() : v && typeof v === 'object' ? { ...v } : v; return o; },
+  comecar(id) {
+    const D = LEMBRA_RETRATOS[id], j = Jogo.jogador, nome = TIPOS_INIMIGO[D.tipo].nome, zera = (d, k) => { d[k] = null; if (Array.isArray(d.vistos)) d.vistos = d.vistos.filter((x) => x !== 'dica_' + k); };
+    Object.assign(Fluxo, { passo: 4, fila: [], transicao: 0, finalPendente: 0, missaoPendente: 0, aoTerminarDespertar: null, vitoriaEspecial: null, aguardandoVazio: false, tempoJogo: 0 });
+    this.S = { antiga: true, id, tipo: D.tipo, L: { id, nome: id === 'renascido' ? 'Devorador Renascido' : nome, dica: this.DICAS[id] || ((GV_CHEFES[id] || MV_CHEFES[id] || {}).dica || '') } };
+    if (this.CENA[id]) { definirTema('parque'); Cena.iniciar(this.CENA[id]); return; }
+    if (this.REFLEXO.includes(id)) { definirTema('reflexo'); Cena.iniciar('iluChefeIntro', { chefeTipo: id }); return; }
+    if (id === 'renascido') { const d = EcoEsm.dados(); d.ecos.devorador = null; const F = ECO_ESM.devorador; Object.assign(j, { x: F.x, y: F.y + 200 }); EcoEsm.desafiar('devorador'); if (!EcoEsm.luta) this.S = null; return; }
+    // os outros dois mundos: entra direto, sem a passagem, e o parque fica guardado como em qualquer visita
+    const gelo = !!GV_CHEFES[id], M = gelo ? Glacial : ReinoMente, L = gelo ? LG : LM, C = (gelo ? GV_CHEFES : MV_CHEFES)[id], pedra = Selo.atual(); Vazio.montar(); M.montar(); if (!gelo) ReinoMente.doMundo = true;
+    const v = (gelo ? GV : MV).dados(), ja = Date.now(); zera(v, id); if (id === 'inverno') v.portao = v.portao || ja; if (id === 'sombrio') { v.medo = v.medo || ja; v.torre = v.torre || ja; } M.remontarSelos(); Selo.mudar(pedra, true); Object.assign(j, { x: C.ex, y: C.ey + (gelo && id === 'lago' ? 0 : 20), vx: 0, vy: 0, fadeVazio: 0 }); M.regiaoAtual = C.regiao; Jogo.cam.x = j.x; Jogo.cam.y = j.y; Jogo.flashTela = 0.6; Hud.esconderAnuncio(); L.desafiar(id); if (!L.luta) this.S = null;
+  },
+  chefe() { const S = this.S; return S ? Jogo.inimigos.find((e) => e.tipo === S.tipo && !e.mae) : null; },
+  // tira tudo o que essas lutas deixam pelo caminho, e volta para o parque se for o caso
+  sair() {
+    this.S = null; EcoEsm.limpar(); EcoEsm.fx = []; Devorador.limpar(); ChefesIlu.zerar(); Vazio.transicao = null; if (Vazio.cartaoAberto) Vazio.cartaoAberto = false;
+    if (Vazio.ativo) { Vazio.desmontar(); Glacial.limpar(); ReinoMente.ativo = false; ReinoMente.terreno = null; } LG.limparLuta(); LM.limparLuta(); const j = Jogo.jogador; if (j) j.fadeVazio = 0;
+  },
+};
+Glacial.remontarSelos = () => PGGlacial.remontar(); ReinoMente.remontarSelos = () => LM.remontar();
+Object.assign(LEMBRA_FORCA.VIDA, { onix: 1800, vesper: 1900, soberano: 3000, ilusionista: 2000, tempestade: 1900, colosso: 2400, guardiao: 2200, devorador: 4200, reflexo: 3000, pesadelo: 3400, distorcedor: 4000, lago: 2800, cristal: 3400, nevasca: 3400, inverno: 4600, medo: 3600, sombrio: 4800, renascido: 4800 });
+/* ---------- 87c. LIGAÇÕES E MODO DE TESTE ---------- */
+{
+  const R = Reviver, A = Antigas, G = SalaMemorias;
+  for (const id of Object.keys(LEMBRA_RETRATOS)) if (!R.LUTAS['r:' + id]) R.LUTAS['r:' + id] = { antiga: true, vai() { A.comecar(id); } };
+  const limO = R.limpar; R.limpar = function () { A.sair(); const a = this.antes; if (a) { Mundo.estaticos.length = 0; for (const s of a.estaticos) Mundo.estaticos.push(s); const Q = Mundo.quebrados; if (Q) { Q.length = 0; Q.push(...a.quebrados); } } return limO.apply(this, arguments); }; // as colunas quebradas na lembrança voltam
+  // a vida nova entra assim que o chefe aparece (ele chega numa cena, e não junto com a luta)
+  let na = false; const hudO = Hud.atualizar; Hud.atualizar = function (dt) { if (R.on() !== na) { na = R.on(); document.body.classList.toggle('na-lembranca', na); } if (A.S && R.on()) { const e = A.chefe(), v = LEMBRA_FORCA.VIDA[A.S.id]; if (e && v && !e._lembra) { const k = e.vida / e.def.vida; e._lembra = true; e.def = { ...e.def, vida: v }; e.vida = Math.round(v * k); } } return hudO.call(this, dt); };
+  // todo fim de luta volta para a Sala: sem prêmio, sem cartão e sem continuar a história
+  for (const k of ['recompensaEspecial', 'recompensaSoberano', 'recompensaGuardiao', 'recompensaDevorador', 'recompensaChefeIlu']) { const o = Fluxo[k]; Fluxo[k] = function () { if (R.on()) { R.venceu(); return; } return o.apply(this, arguments); }; }
+  for (const O of [LG, LM, EcoEsm]) { const o = O.concluir; O.concluir = function () { if (R.on()) { R.venceu(); return; } return o.apply(this, arguments); }; }
+  // perder nos outros mundos abre o cartão da lembrança, e não a volta para a entrada do reino
+  const derO = Fluxo.derrota; Fluxo.derrota = function () { if (!R.on() || !A.S) return derO.apply(this, arguments); const S = A.S; this.estado = 'derrota'; Hud.esconderAviso(); Som.tocar('derrota'); setTimeout(() => { if (A.S === S) Telas.derrota(); }, 1300); };
+  // numa lembrança não dá para sair pelo Vazio, pelos portais nem conversar: a saída é a pausa
+  const preso = () => { Som.tocar('erro'); Hud.toast('Você está dentro de uma lembrança. Para sair, abra a pausa.'); };
+  for (const [O, l] of [[Vazio, ['entrar', 'sair']], [Glacial, ['entrar', 'voltar']], [ReinoMente, ['entrar', 'voltar']], [FendaMundo, ['entrar']]]) for (const k of l) { const o = O[k]; O[k] = function () { if (R.on()) { preso(); return; } return o.apply(this, arguments); }; }
+  const intO = Vazio.interagir; Vazio.interagir = function () { if (R.on()) return; return intO.apply(this, arguments); };
+  const defO = HudExt.def; HudExt.def = function (k, v, fn) { return defO.call(this, k, k === 'inter' && R.on() ? '' : v, fn); };
+  // as quatro pedras de sempre, também no Reino Glacial
+  const regO = Selo.regra; Selo.regra = function () { return R.on() ? this.vale() : regO.apply(this, arguments); };
+  const podO = Joias.pode; Joias.pode = function () { if (!R.on() || !Glacial.ativo) return podO.apply(this, arguments); Vazio.ativo = false; try { return podO.apply(this, arguments); } finally { Vazio.ativo = true; } };
+  const grupo = TesteModo.OPCOES.find((g) => g[0] === 'Reviver as lutas')[1]; for (const [id, D] of Object.entries(LEMBRA_RETRATOS)) if (!grupo.some(([q]) => q === 'rl_r_' + id)) grupo.push(['rl_r_' + id, 'Quadro: ' + (id === 'renascido' ? 'Devorador Renascido' : D.nome)]);
+}
+CONFIG.versao = '4.7.0';
+
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
@@ -33951,7 +34042,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
   Carregamento.esconder();
   requestAnimationFrame(quadro);
   // acesso para testes automáticos
-  window.__ametista = { LEMBRA_RETRATOS, Reviver, SalaMemorias, LEMBRA_CENAS, LEMBRA_PESSOAS, Clareza, PoderReal, PoderSombra, PoderMemoria, PoderAnimais, Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
+  window.__ametista = { Antigas, LEMBRA_FORCA, LEMBRA_RETRATOS, Reviver, SalaMemorias, LEMBRA_CENAS, LEMBRA_PESSOAS, Clareza, PoderReal, PoderSombra, PoderMemoria, PoderAnimais, Parte5, Una, Filme, Seguro, MedidorFps, Parte4, Nome, ELIAS, ChegadaCena, FinalCena, CreditosFinais, Lugar, Memoria, Primeiro, LEMBRANCAS, FalhaCena, JuramentoCena, TrezeCena, FilhaCena, NomeCena, Fileira, Arrumar, Giro, Joias, Virar, Uniao, UniaoCena, GratoCena, CaixaUniao, PoderFalha, PedraFalha, AcordoCena, GUARDIA, GuardiaIA, GuardiaSalva, Bug, PoderLuz, PedraLuz, TemploCena, AURORA, Cristais, IlhasPortal, PoderAr, PoderAgua, PedraAgua, PraiaCena, NERIDA, PoderTerra, PedraTerra, MontanhaCena, MONOLITO, PoderFogo, PedraFogo, ForjaCena, CINABRIO, Arautos, PoderSom, PedraSom, PEDRAS_NOVAS, SussurroCena, REQUIEM, Brilho, Palco, Cinema, Selo, Vento, PoderAr, Ar, MapaG, Ascensao, SemRosto, Roubo, RouboCena, PoderObs, Espiritos, OB_HAB, Busca, LADROES, PerigosBN, GolpesBN, Ladrao, Qualidade, Historia, Obs, ObsCena, ObsVislumbre, Convergencia, Gelo, Tele, GV, GV_CHEFES, MV, MV_CHEFES, ALTAR, Artefatos, LerMentes, OrbitaPedras, FENDA_MUNDO, FendaMundo, Carregamento, TesteModo, DevR, FimCena, Creditos, EcoEsm, ECO_ESM, Esm, PoderEsm, LM, MV, MV_CHEFES, MV_VOZES, Tele, PoderMente, ReinoMente, MenteInterior, TMTeste, LeituraMental, VERSOES, TM_HAB, RM_MEMORIAS, LG, GV, GV_CHEFES, Treino, MenuInicio, PoderGelo, PGGlacial, HudGelo, PG_LAGO, PG_VENTO, PG_HAB, Gelo, Glacial, GL_REGIOES, NASCE, Convergencia, ALTAR, CHEFES_CONVERGENCIA, Artefatos, ARTEFATOS, Vazio, IluAv, ChefesIlu, Reflexo, Pesadelo, Distorcedor, EcoIlu, DEF_REVANCHE, PAGINAS_ILUSAO, Entrada, Gravidade, Ilusionista, Espelho, Tempestade, Colosso, Guardiao, Mundo, Jogo, Fluxo, Telecinese, Rajada, Movimento, Progressao, Chefe, Cena, Combate, CONFIG, Render, TIPOS_INIMIGO, Salvamento, Perfil, Escudo, Explosao, Vesper, Soberano, Telas, Hud, Visual, novoInimigo, soltarEnxame, TK, Supremacia, Vazio, HudExt, Combate2: Combate, Ilusao, HudIlusao, definirTema, Devorador, Artefatos, IA };
 })();
 </script>
 <script>
