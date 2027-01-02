@@ -33869,6 +33869,19 @@ const LEMBRA_RETRATOS = {
 CONFIG.versao = '4.6.0';
 
 
+/* ========== 86. AJUSTE 4.6.1 · OS CHEFES DOS QUADROS, MAIS FORTES NA LEMBRANÇA ==========
+   Esses chefes são do tempo em que o herói tinha poucas pedras: com as de hoje, caíam em segundos. Só ao reviver pela Sala eles têm mais vida e batem mais.
+   Na história (e no modo de teste antigo) continuam como eram: a vida nova fica só naquele inimigo, e não em TIPOS_INIMIGO. */
+const LEMBRA_FORCA = {
+  VIDA: { ametista: 3600, rasgaVeu: 2400, ilusao: 3800, gelo: 4200, carcereiro: 3000, telepatia: 4800, tesoura: 2600, ampulheta: 3100 }, DANO: 1.3,
+  on() { return Reviver.on() && String(Reviver.id).startsWith('r:'); },
+};
+{
+  const tenO = Reviver.tentar; Reviver.tentar = function () { const r = tenO.apply(this, arguments), S = Busca.luta; if (r && S && LEMBRA_FORCA.on()) for (const e of S.es || [S.chefe]) { const v = LEMBRA_FORCA.VIDA[e.L.id]; if (v) { e.def = { ...e.def, vida: v }; e.vida = v; } } return r; };
+  const danO = Combate.danoJogador; Combate.danoJogador = function (dano, dir, op) { return danO.call(this, LEMBRA_FORCA.on() && dano > 0 ? Math.round(dano * LEMBRA_FORCA.DANO) : dano, dir, op); };
+}
+CONFIG.versao = '4.6.1';
+
 /* ========== 19. LOOP ========== */
 const PASSO = 1 / 60;
 let ultimoQuadro = performance.now(), acumulado = 0, mediaQuadro = 1 / 60;
